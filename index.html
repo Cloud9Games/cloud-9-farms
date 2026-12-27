@@ -881,11 +881,11 @@ function horse(c, look, stride, who) {     // facing right, in metres
   oval(c, 1.2, -.2, .12, .06, look.mane, -.5); oval(c, 1.2, .2, .12, .06, look.mane, .5);
   c.lineWidth = .13; c.beginPath(); c.moveTo(.55, 0); c.lineTo(1.3, 0); c.stroke();
   if (look.blaze) oval(c, 1.5, 0, .2, .05, "#fff");
-  if (who.long) oval(c, -.22, 0, .24, .1, who.hair);
+  if (who.long) oval(c, -.22, 0, .24, .1, who.hair); 
   c.fillStyle = look.pad; c.beginPath(); c.roundRect(-.42, -.47, .72, .94, .12); c.fill();
   oval(c, -.08, .43, .28, .11, "#fff"); oval(c, -.08, -.43, .28, .11, "#fff");
   c.strokeStyle = who.coat; c.lineWidth = .15; c.beginPath(); c.moveTo(0, -.28); c.lineTo(.5, -.13); c.moveTo(0, .28); c.lineTo(.5, .13); c.stroke();
-  oval(c, -.05, 0, .25, .36, who.coat); if (who.long) oval(c, -.2, 0, .2, .09, who.hair); else oval(c, .03, 0, .23, .22, who.light); oval(c, .1, 0, .22, .2, "#15151c"); oval(c, .05, -.06, .08, .06, "#5b5b6d");
+  oval(c, -.05, 0, .25, .36, who.coat); if (who.long) oval(c, -.2, 0, .2, .09, who.hair); else if (who.tail === "Braid") for (const i of [2, 1, 0]) oval(c, -.17 - i * .1, 0, .07, .065 - i * .01, i % 2 ? who.light : who.hair); else if (who.tail) { oval(c, -.3, 0, .17, .06, who.hair); oval(c, -.16, 0, .035, .06, "#d8322a"); } else oval(c, .03, 0, .23, .22, who.light); oval(c, .1, 0, .22, .2, "#15151c"); oval(c, .05, -.06, .08, .06, "#5b5b6d");
 }
 function line(x, y, name, half = 3) {
   g.fillStyle = "#fff"; g.fillRect(x - .08, y - half, .16, half * 2);
@@ -1249,8 +1249,11 @@ const tack = h => `<path d="M286 42L298 86M286 44L312 47M318 94L332 77M298 86L32
   <path d="M154 92Q168 104 190 100Q202 98 210 86Q216 96 208 108L202 128Q184 132 176 112Q160 110 154 92Z" fill="#3a2418"/>
   <path d="M184 118V148" stroke="#3a2418" stroke-width="3"/><path d="M178 148H190V158H178Z" fill="none" stroke="#8a8a94" stroke-width="3"/>`;
 function standing(w) {      // a rider facing you, without arms
-  const backHair = w.long ? `<path d="M-17 -152Q-24 -126 -19 -112Q0 -102 19 -112Q25 -128 17 -152Z" fill="${w.hair}"/>` : "";
-  const topHair = w.long
+  const backHair = w.long ? `<path d="M-17 -152Q-24 -126 -19 -112Q0 -102 19 -112Q25 -128 17 -152Z" fill="${w.hair}"/>`
+    : w.tail === "Ponytail" ? `<path d="M10 -160Q31 -164 31 -139Q30 -117 20 -106Q23 -126 11 -140Z" fill="${w.hair}"/><path d="M17 -154Q26 -152 26 -137Q26 -126 23 -118" fill="none" stroke="${w.light}" stroke-width="2.500" stroke-linecap="round"/><path d="M14 -158L18 -145" stroke="#d8322a" stroke-width="4" stroke-linecap="round"/>` : "";
+  const topHair = w.tail
+    ? `<path d="M-15 -145Q-21 -174 0 -175Q21 -174 15 -145Q14 -158 3 -163Q-10 -160 -15 -145Z" fill="${w.hair}"/><path d="M-10 -166Q-2 -173 8 -169" fill="none" stroke="${w.light}" stroke-width="2" stroke-linecap="round"/>` + (w.tail === "Braid" ? `<path d="M14 -152Q19 -145 11 -136" fill="none" stroke="${w.hair}" stroke-width="6" stroke-linecap="round"/>${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${10 - i * .7}" cy="${-134 + i * 7.5}" rx="${5.4 - i * .4}" ry="5" fill="${i % 2 ? w.light : w.hair}"/>`).join("")}<path d="M4 -98H10" stroke="#d8322a" stroke-width="4" stroke-linecap="round"/><path d="M4.500 -96H9.500L7 -89Z" fill="${w.hair}"/>` : "")
+    : w.long
     ? `<path d="M-15 -140Q-22 -174 0 -175Q22 -174 15 -140Q14 -156 4 -164Q-8 -160 -15 -140Z" fill="${w.hair}"/><path d="M-17 -150Q-23 -128 -17 -114Q-9 -122 -13 -146ZM17 -150Q23 -128 17 -114Q9 -122 13 -146Z" fill="${w.light}"/>`
     : `<path d="M-15 -146Q-19 -164 -11 -171Q0 -181 12 -172Q19 -164 15 -146L12 -158Q2 -160 -4 -165Q-7 -159 -12 -157Z" fill="${w.hair}"/><path d="M-15 -146Q-17 -156 -14 -161L-11 -157L-13 -145ZM15 -146Q17 -156 14 -161L11 -157L13 -145Z" fill="${w.light}"/><path d="M-6 -173Q2 -177 9 -170M-9 -168Q-2 -174 4 -170" fill="none" stroke="${w.light}" stroke-width="2"/>`;
   return `${backHair}
@@ -1260,10 +1263,11 @@ function standing(w) {      // a rider facing you, without arms
     <path d="M-19 -126Q0 -136 19 -126Q17 -104 14 -96L18 -72Q0 -66 -18 -72L-14 -96Q-17 -104 -19 -126Z" fill="${w.coat}"/>
     <path d="M-7 -131L0 -112L7 -131Z" fill="#fff"/><circle cx="0" cy="-100" r="1.6" fill="#e8c65a"/><circle cx="0" cy="-90" r="1.6" fill="#e8c65a"/>
     <ellipse cx="0" cy="-152" rx="14" ry="17" fill="${w.skin}"/>
-    ${topHair}
+    ${w.beard ? `<path d="M-14.500 -153Q-16 -131 0 -130Q16 -131 14.500 -153Q12 -146 9 -146Q8 -139 0 -138Q-8 -139 -9 -146Q-12 -146 -14.500 -153Z" fill="${w.hair}"/>` : ""}${topHair}
     <path d="M-8 -152Q-5.500 -156 -3 -152M3 -152Q5.500 -156 8 -152" fill="none" stroke="#2b1a12" stroke-width="1.800"/>
     ${w.gender === "Female" ? `<path d="M-7.500 -152.500Q-9.500 -153 -10.500 -155M7.500 -152.500Q9.500 -153 10.500 -155" fill="none" stroke="#2b1a12" stroke-width="1.500" stroke-linecap="round"/>` : w.gender === "Male" ? `<path d="M-9.500 -157.500Q-6 -160.500 -2.500 -158M9.500 -157.500Q6 -160.500 2.500 -158" fill="none" stroke="${w.hair}" stroke-width="2.600" stroke-linecap="round"/>` : ""}
-    <path d="M-7 -145Q0 -143 7 -145Q5 -136 0 -136Q-5 -136 -7 -145Z" fill="#fff" stroke="#b4473f" stroke-width="1.500"/>`;
+    <path d="M-7 -145Q0 -143 7 -145Q5 -136 0 -136Q-5 -136 -7 -145Z" fill="#fff" stroke="#b4473f" stroke-width="1.500"/>
+    ${w.tache ? `<path d="M0 -148.500Q-6 -152 -11 -145.500Q-5 -144 0 -146Q5 -144 11 -145.500Q6 -152 0 -148.500Z" fill="${w.hair}"/>` : ""}`;
 }
 function ribbon(place, x, y, r) {      // a rosette with its place in the middle
   const [name, , colour] = RIBBONS[place], n = 12, edge = Array.from({length:n}, (_, i) => { const a = i * 2 * Math.PI / n; return `<circle cx="${(Math.cos(a) * r * .8).toFixed(1)}" cy="${(Math.sin(a) * r * .8).toFixed(1)}" r="${(r * .27).toFixed(1)}"/>`; }).join("");
@@ -1601,7 +1605,8 @@ function setRider(name) {
 }
 function face(n) {      // the little portrait on a rider's button
   const w = RIDERS[n];
-  $(n).querySelector("i").innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 40Q6 29 20 29T35 40Z" fill="${w.coat}"/>${w.long ? `<path d="M9 14Q7 30 10 33H30Q33 30 31 14Z" fill="${w.hair}"/>` : ""}<path d="M16 24H24V32H16Z" fill="${w.neck}"/><ellipse cx="20" cy="17" rx="9" ry="11" fill="${w.skin}"/><path d="M10 18Q8 3 20 3Q32 3 30 18Q29 10 22 9Q14 10 10 18Z" fill="${w.hair}"/>${w.long ? "" : `<path d="M10 18Q9 12 12 9L12.500 16ZM30 18Q31 12 28 9L27.500 16Z" fill="${w.light}"/><path d="M14 6Q20 3 26 7" fill="none" stroke="${w.light}" stroke-width="1.500"/>`}<path d="M15 21Q20 26 25 21" fill="none" stroke="#b4473f" stroke-width="1.800"/><circle cx="16.500" cy="16" r="1.200" fill="#2b1a12"/><circle cx="23.500" cy="16" r="1.200" fill="#2b1a12"/></svg>`;
+  const plait = [0, 1, 2].map(i => `<circle cx="${30.500 - i * .7}" cy="${22 + i * 5}" r="${3.4 - i * .4}" fill="${i % 2 ? w.light : w.hair}"/>`).join("");
+  $(n).querySelector("i").innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true">${w.tail === "Ponytail" ? `<path d="M27 11Q38 10 37 22Q36 30 31 34Q33 25 27 19Z" fill="${w.hair}"/>` : ""}<path d="M5 40Q6 29 20 29T35 40Z" fill="${w.coat}"/>${w.long ? `<path d="M9 14Q7 30 10 33H30Q33 30 31 14Z" fill="${w.hair}"/>` : ""}<path d="M16 24H24V32H16Z" fill="${w.neck}"/><ellipse cx="20" cy="17" rx="9" ry="11" fill="${w.skin}"/><path d="M10 18Q8 3 20 3Q32 3 30 18Q29 10 22 9Q14 10 10 18Z" fill="${w.hair}"/>${w.beard ? `<path d="M11 18Q10 31 20 31T29 18Q27 23 25 22Q20 21 15 22Q13 23 11 18Z" fill="${w.hair}"/>` : w.tache ? `<path d="M20 20Q16 18 14 23Q20 23 26 23Q24 18 20 20Z" fill="${w.hair}"/>` : ""}${w.tail === "Braid" ? plait : ""}${w.long || w.tail ? "" : `<path d="M10 18Q9 12 12 9L12.500 16ZM30 18Q31 12 28 9L27.500 16Z" fill="${w.light}"/><path d="M14 6Q20 3 26 7" fill="none" stroke="${w.light}" stroke-width="1.500"/>`}<path d="M15 21Q20 26 25 21" fill="none" stroke="#b4473f" stroke-width="1.800"/><circle cx="16.500" cy="16" r="1.200" fill="#2b1a12"/><circle cx="23.500" cy="16" r="1.200" fill="#2b1a12"/></svg>`;
   $(n).onclick = () => setRider(n);
 }
 for (const n in RIDERS) face(n);
@@ -1670,7 +1675,8 @@ const PARTS = {
     gender:["Gender (optional)", ["Female", "Male", "Non-binary"]],
     skin:["Skin", {Light:["#f6d2b8", "#e0b08f"], Fair:["#efbd9a", "#d99f7c"], Tan:["#d9a273", "#bb8456"], Olive:["#c08a5a", "#a06f43"], Brown:["#8f5c3a", "#734628"], "Dark brown":["#5f3b26", "#482a19"]}],
     hair:["Hair", {Black:["#1e1a1c", "#39333a"], "Dark brown":["#4a2a18", "#5f3820"], Brown:["#7d4a28", "#96613a"], Red:["#a8431d", "#c25c30"], Blonde:["#d9b25a", "#eccb7f"], Grey:["#8d8a90", "#aeabb2"], Purple:["#7a3fa0", "#a56bc9"]}],
-    style:["Hair length", ["Long", "Short"]],
+    style:["Hairstyle", ["Long", "Short", "Ponytail", "Braid"]],
+    beard:["Facial hair", ["None", "Moustache", "Beard", "Both"]],
     coat:["Jacket", {Navy:"#1d2746", Black:"#25222c", Burgundy:"#6e1f35", Red:"#b82a24", Green:"#1f5a3c", Blue:"#2468b8", Purple:"#54277a", Pink:"#d0638f"}],
   },
 };
@@ -1692,14 +1698,14 @@ const tidy = name => name.trim().replace(/\s+/g, " ").replace(/\u2019/g, "'");
 function readMade(kind) {      // what this player made, if anything, ignoring a damaged save
   try {
     const m = JSON.parse(localStorage.getItem("own-" + kind)); if (!m || !NAME_OK.test(m.called) || rude(m.called)) return null;
-    for (const part in PARTS[kind]) { if (part === "gender" && !m.gender) continue; const list = PARTS[kind][part][1]; if (!(Array.isArray(list) ? list : Object.keys(list)).includes(m[part])) return null; }
+    for (const part in PARTS[kind]) { if ((part === "gender" || part === "beard") && !m[part]) continue; const list = PARTS[kind][part][1]; if (!(Array.isArray(list) ? list : Object.keys(list)).includes(m[part])) return null; }
     return m;
   } catch { return null; }
 }
 function build(kind, m) {      // from the choices to a horse or rider the game can draw
   const pick = part => PARTS[kind][part][1][m[part]];
   if (kind === "horse") return {called:m.called, coat:pick("coat")[0], shade:pick("coat")[1], mane:pick("mane"), pad:pick("pad"), blaze:/Blaze|Both/.test(m.marks), socks:/Socks|Both/.test(m.marks)};
-  return {called:m.called, skin:pick("skin")[0], neck:pick("skin")[1], hair:pick("hair")[0], light:pick("hair")[1], long:m.style === "Long", coat:pick("coat"), gender:m.gender};
+  return {called:m.called, skin:pick("skin")[0], neck:pick("skin")[1], hair:pick("hair")[0], light:pick("hair")[1], long:m.style === "Long", tail:/Ponytail|Braid/.test(m.style) ? m.style : "", tache:/Moustache|Both/.test(m.beard), beard:/Beard|Both/.test(m.beard), coat:pick("coat"), gender:m.gender};
 }
 const made = {horse:readMade("horse"), rider:readMade("rider")};
 function showMade() {      // put the player's own horse and rider on the choosing page
@@ -1719,7 +1725,7 @@ function drawMaker() {
 }
 const inUse = kind => S && (kind === "horse" ? S.name : S.rider) === "Own";
 function openMaker(kind) {
-  const first = kind === "horse" ? {coat:"Palomino", mane:"White", pad:"Blue", marks:"Blaze"} : {skin:"Fair", hair:"Brown", style:"Long", coat:"Navy"};
+  const first = kind === "horse" ? {coat:"Palomino", mane:"White", pad:"Blue", marks:"Blaze"} : {skin:"Fair", hair:"Brown", style:"Long", beard:"None", coat:"Navy"};
   making = {kind, look:{...first, called:"", ...made[kind]}};
   $("makerTitle").textContent = (made[kind] ? "Change my " : "Create my ") + kind; $("makerLabel").textContent = kind === "horse" ? "Horse's name" : "Rider's name"; $("makerName").value = making.look.called; $("makerNote").textContent = "";
   $("makerParts").replaceChildren(...Object.entries(PARTS[kind]).map(([part, [label, list]]) => {
