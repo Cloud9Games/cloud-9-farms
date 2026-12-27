@@ -73,6 +73,15 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 .woof{opacity:0}.barking .head{animation:hop .42s ease-out .7s 2}.barking .woof{animation:woof .42s linear .7s 2}
 @keyframes hop{0%,55%,100%{transform:none}20%{transform:translateY(-5px)}}
 @keyframes woof{0%,45%{opacity:1}46%,100%{opacity:0}}
+#arrive{position:absolute;inset:0;z-index:2;overflow:hidden;background:linear-gradient(#9fd6ee,#e4f4f8 70%);cursor:pointer}
+#grounds,#grounds svg{position:absolute;left:0;bottom:0}#grounds{bottom:26%;width:max(130%,1100px);height:min(52%,360px);animation:drift var(--trip) linear both}#grounds svg{width:100%;height:100%}
+#lane{position:absolute;inset:74% 0 0;background:linear-gradient(#76ad4f 0 14%,#d9b98a 14% 78%,#76ad4f 78%)}
+#arriveText{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:8px 18px;border-radius:10px;background:var(--plum);color:var(--cream);font-size:20px;font-weight:700;text-align:center}
+#ride{position:absolute;bottom:9%;left:0;width:min(330px,72%);animation:trip var(--trip) linear both}#ride svg{display:block;width:100%;overflow:visible}
+#ride .bounce{animation:bounce .22s ease-in-out infinite alternate}#ride .wheel{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}#ride .puff{animation:puff .7s ease-out infinite}
+#skipRide{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 20px;background:var(--plum);color:var(--cream);touch-action:manipulation}
+@keyframes trip{from{transform:translateX(-105%)}to{transform:translateX(100vw)}}@keyframes drift{to{transform:translateX(-14%)}}@keyframes bounce{to{transform:translateY(-3px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes puff{from{opacity:.7;transform:none}to{opacity:0;transform:translate(-34px,-10px)}}
+@media(prefers-reduced-motion:reduce){#grounds,#ride .bounce,#ride .wheel,#ride .puff{animation:none}#ride{animation:none;left:14%}}
 @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
 @keyframes pat{from{transform:rotate(0)}to{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){#wave,#pat,.wag,.barking .head,.barking .woof{animation:none}}
@@ -117,6 +126,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   <canvas id="view" aria-label="The course seen from above"></canvas>
   <div id="msg" role="status"></div>
   <button id="retire">Retire</button>
+  <div id="arrive" hidden><div id="grounds"></div><div id="lane"></div><p id="arriveText" role="status"></p><div id="ride"></div><button id="skipRide">Skip</button></div>
   <div id="panel"><div id="card">
     <div id="scene"></div>
     <div id="brand"><svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 284" role="img" aria-label="Cloud 9 Jumpers logo: a violet horse jumping over a cloud">
@@ -244,6 +254,7 @@ const PRIZES = {
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
+const ARRIVE_SECONDS = 4;  // how long the ride to the arena lasts (0 turns it off)
 const BONUS_LIMIT = 24;    // finish with this many faults or fewer to unlock the barrel race
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
 const ROUNDS_PER_MUCK = 3; // finished jumping rounds before the stall needs cleaning
@@ -758,6 +769,56 @@ function begin(name, bonus) {
   if (bonus) enterBarrels(); else if (courseId === "barrels") setCourse(chosen);
   S = newRound(name); prints = []; for (const k in keys) keys[k] = false;
   $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic();
+}
+
+// ===== OFF TO THE ARENA: the rider arrives by golf cart or scooter =====
+let arriving = 0;
+function rideOver(name) {
+  if (stallDirty()) return openMuck();
+  begin(name); if (!ARRIVE_SECONDS) return;
+  const cart = Math.random() < .5;
+  $("grounds").innerHTML = showGrounds(); $("ride").innerHTML = cart ? golfCart(RIDERS[rider], HORSES[name]) : scooter(RIDERS[rider]);
+  $("arriveText").textContent = rider + " is off to ride " + name + " at " + (courseId === "royal" ? "the " : "") + COURSES[courseId].name + "!";
+  $("arrive").style.setProperty("--trip", ARRIVE_SECONDS + "s"); $("arrive").hidden = false;
+  clearTimeout(arriving); arriving = setTimeout(arrived, ARRIVE_SECONDS * 1000);
+}
+function arrived() { clearTimeout(arriving); arriving = 0; $("arrive").hidden = true; $("ride").innerHTML = $("grounds").innerHTML = ""; document.activeElement?.blur(); }
+$("arrive").onclick = arrived;
+addEventListener("keydown", e => { if (arriving && !e.repeat && !/^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) { e.preventDefault(); arrived(); } });
+
+const wheel = (x, y, r) => `<g class="wheel"><circle cx="${x}" cy="${y}" r="${r}" fill="#1b1720"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="#d9d5de"/><path d="M${x - r * .5} ${y}H${x + r * .5}M${x} ${y - r * .5}V${y + r * .5}" stroke="#77727f" stroke-width="${r * .14}"/></g>`;
+const puffs = (x, y) => [0, .23, .46].map(wait => `<circle class="puff" cx="${x}" cy="${y}" r="7" fill="#fff6e2" style="animation-delay:-${wait}s"/>`).join("");
+const sleeve = (d, w) => `<path d="${d}" fill="none" stroke="${w.coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="#efbd9a"/>`;
+const helmet = `<path d="M-17 -157Q-18 -182 0 -182Q18 -182 17 -157Q0 -164 -17 -157Z" fill="#1b1720"/><path d="M-15 -160Q0 -167 15 -160L17 -155Q0 -161 -17 -155Z" fill="#3a3344"/><circle cx="0" cy="-182" r="2.500" fill="#3a3344"/>`;
+function golfCart(w, h) {      // the horse's saddle rides in the back
+  return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider drives a golf cart to the arena"><ellipse cx="150" cy="219" rx="140" ry="6" fill="#0003"/>${puffs(14, 204)}
+    <g class="bounce"><path d="M92 28L84 142M214 28L238 134" stroke="#e6e1ea" stroke-width="6"/><path d="M84 88H98V148H78Q76 104 84 88Z" fill="#7a4e2a"/>
+      <clipPath id="seat"><rect x="60" y="0" width="150" height="160"/></clipPath><g clip-path="url(#seat)"><g transform="translate(136 218)">${standing(w)}</g></g>
+      <path d="M190 146L204 116" stroke="#3a3344" stroke-width="5"/><path d="M194 108L213 124" stroke="#1b1720" stroke-width="7" stroke-linecap="round"/>
+      ${sleeve("M121 98L142 130L192 116", w)}${sleeve("M151 98L176 122L200 118", w)}${hand(196, 114)}${hand(204, 120)}
+      <path d="M22 142H92L104 160H196L210 128Q250 126 270 150Q278 160 276 188H22Q16 164 22 142Z" fill="#7a3fa0"/><path d="M104 160H196L190 180H110Z" fill="#54277a"/><path d="M210 128Q250 126 270 150L262 152Q240 136 207 137Z" fill="#a56bc9"/>
+      <circle cx="268" cy="164" r="6" fill="#fff3a8"/><path d="M22 176H276" stroke="#54277a" stroke-width="4"/>
+      <circle cx="236" cy="156" r="13" fill="#fffaf0"/><text x="236" y="162" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="17" fill="#54277a">9</text>
+      <path d="M28 130H74V142H28Z" fill="#8a5a33"/><path d="M26 122Q50 108 76 122L74 136H28Z" fill="${h.pad}"/><path d="M28 112Q42 122 58 116Q68 114 72 104Q80 116 70 124L66 134H54Q50 124 38 124Q30 122 28 112Z" fill="#3a2418"/>
+      <path d="M70 20Q150 8 232 20Q240 22 238 30H68Q64 24 70 20Z" fill="#fffaf0"/><path d="M68 30H238" stroke="#cfc8d2" stroke-width="3"/></g>
+    ${wheel(62, 196, 22)}${wheel(236, 196, 22)}</svg>`;
+}
+function scooter(w) {
+  return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider zips to the arena on a scooter"><ellipse cx="150" cy="219" rx="100" ry="5" fill="#0003"/>${puffs(56, 206)}
+    <g class="bounce"><path d="M222 200L204 96" stroke="#7a3fa0" stroke-width="8" stroke-linecap="round"/><path d="M62 190Q64 178 80 184" fill="none" stroke="#54277a" stroke-width="7" stroke-linecap="round"/><path d="M76 191H206Q216 190 219 180" fill="none" stroke="#54277a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 186H196" stroke="#a56bc9" stroke-width="3"/>
+      <g transform="translate(142 186)">${standing(w)}${helmet}</g><path d="M192 100L216 92" stroke="#1b1720" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="112" r="5" fill="#fff3a8"/>
+      ${sleeve("M127 66L150 100L194 98", w)}${sleeve("M157 66L182 94L206 94", w)}${hand(198, 98)}${hand(209, 94)}</g>
+    ${wheel(74, 203, 14)}${wheel(224, 203, 14)}</svg>`;
+}
+function showGrounds() {      // barns, trees, a tent and flags
+  const tree = (x, r) => `<rect x="${x - 5}" y="${300 - r * 1.2}" width="10" height="${r * 1.2}" fill="#6d4526"/><circle cx="${x}" cy="${290 - r * 1.6}" r="${r}" fill="#4a8c42"/><circle cx="${x - r * .3}" cy="${280 - r * 1.7}" r="${r * .55}" fill="#6aab58"/>`;
+  const barn = (x, tone, dark) => `<path d="M${x} 300V190L${x + 100} 135L${x + 200} 190V300Z" fill="${tone}"/><path d="M${x - 12} 196L${x + 100} 132L${x + 212} 196" fill="none" stroke="#fffaf0" stroke-width="9"/>${[20, 80, 140].map(q => `<rect x="${x + q}" y="222" width="42" height="78" fill="${dark}"/><path d="M${x + q} 262H${x + q + 42}V300H${x + q}ZM${x + q} 262L${x + q + 42} 300M${x + q + 42} 262L${x + q} 300" fill="${tone}" stroke="#fffaf0" stroke-width="3"/>`).join("")}<circle cx="${x + 100}" cy="180" r="13" fill="#fffaf0"/>`;
+  return `<svg viewBox="0 0 1100 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V230Q140 180 300 222T620 214T900 224T1100 204V300Z" fill="#a9d08a"/>
+    ${tree(40, 44)}${barn(110, "#b5382c", "#3a1a16")}${tree(360, 52)}${tree(415, 36)}
+    <path d="M470 300V230H650V300Z" fill="#fffaf0"/><path d="M455 234Q520 214 560 160Q600 214 665 234Z" fill="#7a3fa0"/><path d="M520 233Q548 210 560 160Q572 210 600 233Z" fill="#fffaf0"/><path d="M560 160V136" stroke="#3b1d4d" stroke-width="4"/><path d="M560 136L588 145L560 154Z" fill="#d8322a"/>
+    ${tree(715, 46)}${barn(780, "#7a5a3c", "#2f2018")}${tree(1040, 50)}
+    ${Array.from({length:23}, (_, i) => `<rect x="${i * 50}" y="262" width="8" height="38" fill="#fff"/>`).join("")}<path d="M0 272H1100M0 288H1100" stroke="#fff" stroke-width="6"/></svg>`;
 }
 
 // ===== DRAWING =====
@@ -1697,7 +1758,7 @@ $("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; 
 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
-const riding = () => S && !S.done && $("panel").hidden;
+const riding = () => S && !arriving && !S.done && $("panel").hidden;
 const press = (k, on) => { if (on && k === "jump" && !keys.jump) jump(); keys[k] = on; $(k).classList.toggle("on", on); };
 addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && riding()) { e.preventDefault(); if (!e.repeat) press(k, true); } });
 addEventListener("keyup", e => { if (muck && e.key === " ") e.preventDefault(); const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) press(k, false); });
@@ -1708,16 +1769,16 @@ for (const k of ["left", "right", "slower", "faster", "jump"]) {
   for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, () => press(k, false));
   b.addEventListener("contextmenu", e => e.preventDefault());
 }
-$("violet").onclick = () => begin("Violet");
-$("narcos").onclick = () => begin("Narcos");
-$("inka").onclick = () => begin("Inka");
-$("jacob").onclick = () => begin("Jacob");
+$("violet").onclick = () => rideOver("Violet");
+$("narcos").onclick = () => rideOver("Narcos");
+$("inka").onclick = () => rideOver("Inka");
+$("jacob").onclick = () => rideOver("Jacob");
 
 let last = 0, owed = 0;
 function loop(now) {
   if (muck) muckStep(Math.min(.1, (now - last) / 1000));
   owed = Math.min(.1, owed + (now - last) / 1000); last = now;
-  while (owed >= 1 / 120) { if (S && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
+  while (owed >= 1 / 120) { if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
   draw(); requestAnimationFrame(loop);
 }
 const hot = window.claude?.hot;
