@@ -31,6 +31,26 @@ service cloud.firestore {
         && request.resource.data.rank < resource.data.rank;
     }
 
+    // Today's scores, for the weekly prize money. A day closes at midnight in Toronto.
+    match /days/{day}/{board}/{uid} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 25;
+      allow create: if isMe(uid) && isDay(day, request.time) && believable(board, uid, request.resource.data);
+      allow update: if isMe(uid) && isDay(day, request.time) && believable(board, uid, request.resource.data)
+        && request.resource.data.rank < resource.data.rank;
+    }
+
+    function isDay(day, time) {
+      let winter = time - duration.value(5, 'h');
+      let local = isSummer(winter.month(), winter.day() - winter.dayOfWeek() % 7) ? time - duration.value(4, 'h') : winter;
+      return day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && int(day.replace('-', '')) == local.year() * 10000 + local.month() * 100 + local.day();
+    }
+    // Clocks go forward on the second Sunday in March and back on the first Sunday in November.
+    function isSummer(month, lastSunday) {
+      return (month > 3 && month < 11) || (month == 3 && lastSunday >= 8) || (month == 11 && lastSunday < 1);
+    }
+
     function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
 
     function newPlayer(uid, p) {

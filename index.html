@@ -84,11 +84,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #nameCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
 #nameCard button{width:100%;margin-top:10px;touch-action:manipulation}#saveName{background:#d9332b;color:#fff}#skipName{background:#ece2f0}#nameNote{margin:8px 0 0}#nameNote:empty{display:none}
 #boardCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}
-#boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#boards button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}#boards button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
+#boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#boards button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}#boards button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
 #boardNote{margin:10px 0}#boardNote:empty{display:none}#boardList{list-style:none;margin:10px 0 14px;padding:0}
 #boardList li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #e0d2e8}
+#champions{width:100%;margin-bottom:10px;background:#ece2f0;touch-action:manipulation}#moneyInfo p{margin:0 0 10px}
 #boardList b{font-size:18px}#boardList small{display:block;font-size:14px}#boardList li>:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-@media(max-width:600px){#boards{gap:6px}#boards button{font-size:12px;border-width:2px}}
+@media(max-width:600px){#boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -157,9 +158,11 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   </form>
   <div id="boardCard" hidden>
     <h1>Leaderboard</h1>
-    <div id="boards" role="group" aria-label="Event"><button data-b="jumping">Showjumping</button><button data-b="eventing">Eventing</button><button data-b="barrels">Barrel race</button></div>
+    <div id="boards" role="group" aria-label="Event"><button data-b="jumping">Showjumping</button><button data-b="eventing">Eventing</button><button data-b="barrels">Barrel race</button><button data-b="money">Weekly money</button></div>
     <p id="boardNote" role="status"></p>
     <ol id="boardList"></ol>
+    <div id="moneyInfo" hidden></div>
+    <button id="champions" hidden>Past champions</button>
     <button id="hideBoard">Back</button>
   </div>
   <div id="muckCard" hidden>
@@ -199,6 +202,13 @@ const FAULTS = 4;          // faults for a knocked pole or a refusal
 // ===== LEADERBOARD CONNECTION: from the Firebase project settings. Leave blank to switch the leaderboard off. =====
 // These two values are meant to be public. The rules in firestore.rules protect the scores.
 const FIREBASE = {projectId:"cloud-9-farms", apiKey:"AIzaSyAbNhseTjeLNuyWypQjaZmm5fSvGJOV_8M"};
+// ===== PRIZE MONEY: pretend dollars for 1st to 10th in each event, paid out every day =====
+const PRIZES = {
+  jumping:  [1000, 600, 400, 100, 100, 100, 100, 100, 100, 100],
+  eventing: [1000, 600, 400, 100, 100, 100, 100, 100, 100, 100],
+  barrels:  [ 500, 300, 200,  50,  50,  50,  50,  50,  50,  50],
+};
+const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
 const BONUS_LIMIT = 24;    // finish with this many faults or fewer to unlock the barrel race
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
 const ROUNDS_PER_MUCK = 3; // finished jumping rounds before the stall needs cleaning
@@ -996,7 +1006,13 @@ function getPass() {      // gives this device its own player number the first t
     remember(); return pass.token;
   })().finally(() => { joining = null; });
 }
-const askDatabase = async (path, body) => ask(STORE + DATABASE + path, {method:body ? "POST" : "GET", body:body && JSON.stringify(body), headers:{Authorization:"Bearer " + await getPass(), ...(body && {"Content-Type":"application/json"})}});
+let skew = null;      // how far this device's clock is from the database's clock
+const askDatabase = async (path, body) => {
+  const answer = await askStore(path, body), time = Array.isArray(answer) ? answer[0]?.readTime : answer.commitTime;
+  if (time) skew = Date.parse(time) - Date.now();
+  return answer;
+};
+const askStore = async (path, body) => ask(STORE + DATABASE + path, {method:body ? "POST" : "GET", body:body && JSON.stringify(body), headers:{Authorization:"Bearer " + await getPass(), ...(body && {"Content-Type":"application/json"})}});
 const look = path => askDatabase(path).then(d => d.fields, e => { if (e.status === 404) return null; throw e; });      // null means it isn't there
 const text = v => ({stringValue:v}), whole = v => ({integerValue:String(v)}), now = fieldPath => ({fieldPath, setToServerValue:"REQUEST_TIME"});
 
@@ -1015,37 +1031,118 @@ function recordRound() {      // keeps the owner's player list up to date
   if (!boardOn || !player?.name) return;
   askDatabase(":commit", {writes:[{transform:{document:DATABASE + "/players/" + player.uid, fieldTransforms:[{fieldPath:"rounds", increment:whole(1)}, now("last")]}, currentDocument:{exists:true}}]}).catch(() => {});
 }
-async function postScore(round) {      // each player keeps one score per event: their best
+async function keepBest(path, round) {      // saves this round if it beats the one already there
   const faults = round.course === "barrels" ? 0 : total(round), tenths = Math.round(round.time * 10), rank = faults * 100000 + tenths;
-  await getPass();
-  const path = "/boards/" + round.course + "/scores/" + player.uid, old = await look(path);
+  await getPass(); path += "/" + player.uid;
+  const old = await look(path);
   if (old && Number(old.rank.integerValue) <= rank) return false;
   await askDatabase(":commit", {writes:[{update:{name:DATABASE + path, fields:{
     name:text(player.name), rider:text(round.rider), horse:text(round.name), faults:whole(faults), tenths:whole(tenths), rank:whole(rank),
   }}, updateTransforms:[now("at")]}]});
   return true;
 }
-async function topScores(board) {
-  const rows = await askDatabase("/boards/" + board + ":runQuery", {structuredQuery:{from:[{collectionId:"scores"}], orderBy:[{field:{fieldPath:"rank"}}], limit:10}});
-  return rows.filter(r => r.document).map(({document:{name:id, fields:f}}) => ({
-    me:id.endsWith("/" + player.uid), name:f.name.stringValue, rider:f.rider.stringValue, horse:f.horse.stringValue, faults:Number(f.faults.integerValue), tenths:Number(f.tenths.integerValue),
-  }));
+async function postScore(round) {      // returns what to tell the player
+  const best = await keepBest("/boards/" + round.course + "/scores", round);
+  let today = false;
+  try { const day = await showDay(); today = day >= FIRST_DAY && await keepBest("/days/" + day + "/" + round.course, round); }
+  catch { return "Your score " + (best ? "is on" : "didn't beat your best on") + " the leaderboard, but it couldn't be entered for today's prize money. Try again in a moment."; }
+  if (best) return "Posted! Open the leaderboard to see how you did.";
+  return today ? "Entered for today's prize money. Your all-time best still stands." : "Your best score on the leaderboard still stands.";
 }
+async function readScores(path, limit) {
+  const rows = await askDatabase(path[0] + ":runQuery", {structuredQuery:{from:[{collectionId:path[1]}], orderBy:[{field:{fieldPath:"rank"}}], limit}});
+  return rows.filter(r => r.document).map(({document:{name:id, fields:f}}) => ({
+    uid:id.split("/").pop(), name:f.name.stringValue, rider:f.rider.stringValue, horse:f.horse.stringValue, faults:Number(f.faults.integerValue), tenths:Number(f.tenths.integerValue), rank:Number(f.rank.integerValue), at:f.at.timestampValue,
+  })).sort((a, b) => a.rank - b.rank || (a.at < b.at ? -1 : 1));      // in a tie, whoever posted first is ahead
+}
+const topScores = board => readScores(["/boards/" + board, "scores"], 10);
+
+// ===== WEEKLY MONEY =====
+const zone = new Intl.DateTimeFormat("en-US", {timeZone:SHOW_ZONE, year:"numeric", month:"2-digit", day:"2-digit"});
+function dayAt(time) { const p = Object.fromEntries(zone.formatToParts(time).map(x => [x.type, x.value])); return p.year + "-" + p.month + "-" + p.day; }
+const addDays = (day, n) => new Date(Date.parse(day + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const mondayOf = day => addDays(day, -((new Date(day + "T12:00:00Z").getUTCDay() + 6) % 7));
+const niceDay = day => new Date(day + "T12:00:00Z").toLocaleDateString("en-CA", {month:"long", day:"numeric", timeZone:"UTC"});
+const dollars = n => "$" + n.toLocaleString("en-US");
+async function showDay() { if (skew === null) await readScores(["/boards/jumping", "scores"], 1); return dayAt(Date.now() + skew); }
+
+function payDay(results) {      // {jumping:[scores in order], ...} becomes {player:{name, money}}
+  const won = {};
+  for (const event in PRIZES) (results[event] || []).slice(0, PRIZES[event].length).forEach((s, place) => { (won[s.uid] ||= {name:s.name, money:0}).money += PRIZES[event][place]; });
+  return won;
+}
+function addUp(days) {      // adds the days together, richest first
+  const sum = {};
+  for (const won of days) for (const uid in won) (sum[uid] ||= {uid, name:won[uid].name, money:0}).money += won[uid].money;
+  return Object.values(sum).sort((a, b) => b.money - a.money || a.name.localeCompare(b.name));
+}
+// Finished days don't change, so this device keeps them for 12 hours instead of asking the database again.
+let kept = {}; try { kept = JSON.parse(localStorage.getItem("paidDays")) || {}; } catch {}
+async function dayMoney(day, today) {
+  if (day < today && kept[day]?.until > Date.now()) return {won:kept[day].won};
+  const events = Object.keys(PRIZES), lists = await Promise.all(events.map(e => readScores(["/days/" + day, e], 12)));
+  const results = Object.fromEntries(events.map((e, i) => [e, lists[i]])), won = payDay(results);
+  if (day < today) {
+    kept[day] = {won, until:Date.now() + 12 * 3600000};
+    for (const d in kept) if (!(kept[d].until > Date.now())) delete kept[d];
+    try { localStorage.setItem("paidDays", JSON.stringify(kept)); } catch {}
+  }
+  return {won, results};
+}
+async function weekMoney(monday, today) {
+  const days = [0, 1, 2, 3, 4, 5, 6].map(n => addDays(monday, n)).filter(d => d >= FIRST_DAY && d <= today);
+  const paid = await Promise.all(days.map(d => dayMoney(d, today))), live = days.indexOf(today);
+  return {rows:addUp(paid.map(p => p.won)), today:live < 0 ? null : paid[live]};
+}
+async function champion(monday, today) {      // the winner of a finished week, or everyone who tied
+  const {rows} = await weekMoney(monday, today); if (!rows.length) return null;
+  const best = rows.filter(r => r.money === rows[0].money);
+  return {names:best.map(r => r.name + (r.uid === player.uid ? " (you)" : "")).join(" and "), money:rows[0].money};
+}
+function row(place, name, detail, right) {
+  const li = document.createElement("li"), add = (tag, words, to = li) => { const e = document.createElement(tag); e.textContent = words; to.append(e); return e; };
+  add("span", place); const who = add("div", ""); add("b", name, who); if (detail) add("small", detail, who); add("span", right); return li;
+}
+const info = (...lines) => $("moneyInfo").replaceChildren(...lines.map(words => { const p = document.createElement("p"); p.textContent = words; return p; }));
+async function showMoney() {
+  const today = await showDay(), monday = mondayOf(today), here = () => boardShown === "money";
+  if (!here()) return;
+  const prizes = "Each day pays 1st $1,000, 2nd $600, 3rd $400 and 4th to 10th $100 in Showjumping and Eventing. The Barrel race pays half. It's all pretend money.";
+  if (today < FIRST_DAY) { $("boardNote").textContent = "The first week of prize money starts Monday, " + niceDay(FIRST_DAY) + "."; info(prizes); return; }
+  const week = await weekMoney(monday, today); if (!here()) return;
+  $("boardNote").textContent = "Week of " + niceDay(monday) + " to " + niceDay(addDays(monday, 6)) + ". " + (week.rows.length ? "Today's money can change until midnight, Toronto time." : "Nobody has won any money yet. Post a score to be first!");
+  const line = (r, i) => { const t = week.today.won[r.uid]?.money; return row(i + 1, r.name + (r.uid === player.uid ? " (you)" : ""), t ? dollars(t) + " today so far" : "", dollars(r.money)); };
+  const mine = week.rows.findIndex(r => r.uid === player.uid);
+  $("boardList").replaceChildren(...week.rows.slice(0, 10).map(line), ...(mine >= 10 ? [line(week.rows[mine], mine)] : []));
+  const names = {jumping:"Showjumping", eventing:"Eventing", barrels:"Barrel race"};
+  const leaders = Object.keys(names).filter(e => week.today.results[e].length).map(e => names[e] + ": " + week.today.results[e][0].name);
+  const lines = [...(leaders.length ? ["Leading today. " + leaders.join(". ") + "."] : []), prizes]; info(...lines); $("champions").hidden = false;
+  const before = addDays(monday, -7);
+  if (before >= mondayOf(FIRST_DAY)) { const c = await champion(before, today).catch(() => null); if (c && here()) info("Last week's champion: " + c.names + ", " + dollars(c.money) + ".", ...lines); }
+}
+async function showChampions() {      // the last four finished weeks
+  boardShown = "champions"; $("champions").hidden = true; $("moneyInfo").hidden = true; $("boardList").textContent = ""; $("boardNote").textContent = "Loading champions…";
+  try {
+    const today = await showDay(), weeks = [1, 2, 3, 4].map(n => addDays(mondayOf(today), -7 * n)).filter(m => m >= mondayOf(FIRST_DAY));
+    const winners = await Promise.all(weeks.map(m => champion(m, today))); if (boardShown !== "champions") return;
+    $("boardList").replaceChildren(...weeks.flatMap((m, i) => winners[i] ? [row("★", winners[i].names, "Week of " + niceDay(m), dollars(winners[i].money))] : []));
+    $("boardNote").textContent = $("boardList").children.length ? "Champions of the Week" : "No champions yet. The first is crowned when this week ends.";
+  } catch { if (boardShown === "champions") $("boardNote").textContent = "The champions can't be reached right now. Try again in a moment."; }
+}
+$("champions").onclick = showChampions;
+
 let boardShown = "";
 async function openBoard(board) {
   boardShown = board;
   $("card").hidden = true; $("boardCard").hidden = false; $("panel").scrollTop = 0;
   for (const b of $("boards").children) b.setAttribute("aria-pressed", b.dataset.b === board);
   $("boardList").textContent = ""; $("boardNote").textContent = "Loading scores…";
+  $("moneyInfo").hidden = board !== "money"; $("moneyInfo").textContent = ""; $("champions").hidden = true;
   try {
+    if (board === "money") return await showMoney();
     const rows = await topScores(board); if (boardShown !== board) return;
     $("boardNote").textContent = rows.length ? "" : "No scores yet. Be the first!";
-    $("boardList").replaceChildren(...rows.map((s, i) => {
-      const li = document.createElement("li"), add = (tag, words, to = li) => { const e = document.createElement(tag); e.textContent = words; to.append(e); return e; };
-      add("span", i + 1); const who = add("div", ""); add("b", s.name + (s.me ? " (you)" : ""), who); add("small", s.rider + " on " + s.horse, who);
-      add("span", (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s");
-      return li;
-    }));
+    $("boardList").replaceChildren(...rows.map((s, i) => row(i + 1, s.name + (s.uid === player.uid ? " (you)" : ""), s.rider + " on " + s.horse, (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s")));
   } catch { if (boardShown === board) $("boardNote").textContent = "The leaderboard can't be reached right now. Try again in a moment."; }
 }
 function offerPost() {      // shown after each finished round
@@ -1056,8 +1153,8 @@ $("send").onclick = async () => {
   const round = S;
   $("send").disabled = true; $("postNote").textContent = "Posting…";
   try {
-    const better = await postScore(round);
-    if (S === round) { $("send").hidden = true; $("postNote").textContent = better ? "Posted! Open the leaderboard to see how you did." : "Your best score on the leaderboard still stands."; }
+    const result = await postScore(round);
+    if (S === round) { const again = result.includes("Try again"); $("send").disabled = !again; $("send").hidden = !again; $("postNote").textContent = result; }
   } catch { if (S === round) { $("send").disabled = false; $("postNote").textContent = "That didn't post. Check your connection and try again."; } }
 };
 function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
