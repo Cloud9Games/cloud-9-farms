@@ -70,11 +70,17 @@ service cloud.firestore {
         && s.tenths is int && s.tenths <= 20000
         && s.rank == s.faults * 100000 + s.tenths
         && s.at == request.time
-        // tenths of a second: too fast is impossible, and too slow must carry time faults
-        && ((board == 'jumping' && s.tenths >= 300 && s.faults * 10 >= s.tenths - 630)
-         || (board == 'eventing' && s.tenths >= 300 && s.faults * 10 >= s.tenths - 660)
-         || (board == 'stadium' && s.tenths >= 270 && s.faults * 10 >= s.tenths - 540)
-         || (board == 'barrels' && s.tenths >= 100 && s.faults == 0));
+        && inTime(board, s.tenths, s.faults);
+    }
+    // For each course: the quickest time that's possible and the time allowed, in tenths of a second.
+    // Going over the time allowed must cost 1 fault a second.
+    function inTime(board, tenths, faults) {
+      let limits = {
+        'jumping': [300, 630], 'stadium': [270, 540], 'spruce': [340, 780], 'royal': [170, 380],
+        'eventing': [300, 660], 'badminton': [330, 770], 'burghley': [320, 750], 'luhmuhlen': [290, 670]
+      };
+      return (board == 'barrels' && tenths >= 100 && faults == 0)
+        || (board in limits && tenths >= limits[board][0] && faults * 10 >= tenths - limits[board][1]);
     }
   }
 }

@@ -2,14 +2,15 @@
 
 A horse riding game that runs in a web browser, on a computer or a phone.
 
-- **Showjumping:** a figure 8 course of 12 numbered jumps in the sand arena, around barrels and flower boxes
-- **Eventing:** cross-country over logs, hedges, water and hills, minding the sheep, trees and farm carts
-- **Stadium:** a night-time Grand Prix under floodlights, with a crowd, five high jumps, and a tractor, trees and hay to ride around
+- **Jumper courses:** Angelstone (a figure 8 in the sand), Ocala (a night stadium), Spruce Meadows (a huge grass ring) and the Royal Winter Fair (a tight indoor ring)
+- **Eventing courses:** Kentucky (hills, logs and water), Badminton (through the lake), Burghley (steep hills) and Luhmühlen (through the forest)
 - **Barrel race:** a bonus round, unlocked with 24 faults or fewer
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
 
 - **Ribbons:** every round is a class against 9 made-up pairs. Ribbons use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
-- **Leaderboards:** all-time bests for each event, plus weekly pretend prize money. Every day pays the top 10 in each event, and the biggest total from Monday to Sunday (Toronto time) wins the week
+- **Leaderboards:** all-time bests for every course, plus weekly pretend prize money. Each day one Jumper course and one Eventing course are featured. Those two and the barrel race pay the top 10, and the biggest total from Monday to Sunday (Toronto time) wins the week
+
+The courses are named after famous venues for fun. This game isn't connected with them.
 
 ## Controls
 
