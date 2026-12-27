@@ -1475,7 +1475,7 @@ function afterChores() {
 }
 
 // ===== PAY THE SHOW BILLS: four cards face down, and a choice of what to sell =====
-const EXTRAS = [["Stall for the weekend", 275], ["Braiding", 120], ["Vet visit", 900], ["Farrier", 260], ["Horse's massage", 200], ["Horse's chiropractor", 180], ["Shavings", 96], ["New show jacket", 450], ["Hauling", 340], ["Trainer's fees", 520], ["Fancy carrots", 38], ["Third saddle pad this month", 85], ["Photos of the horse", 165], ["Horse's fly mask, in purple", 45]];
+const EXTRAS = [["Stall for the weekend", 550], ["Braiding", 240], ["Vet visit", 1800], ["Farrier", 520], ["Horse's massage", 400], ["Horse's chiropractor", 360], ["Shavings", 192], ["New show jacket", 900], ["Hauling", 680], ["Trainer's fees", 1040], ["Fancy carrots", 76], ["Third saddle pad this month", 170], ["Photos of the horse", 330], ["Horse's fly mask, in purple", 90]];
 const FOR_SALE = {
   "Kidney": ["You only need one, and the horse needs new boots.", () => `<path d="M62 26Q92 16 98 50Q102 88 72 100Q52 106 50 88Q50 76 60 70Q68 62 58 54Q44 40 62 26Z" fill="#c8554f" stroke="#8d3330" stroke-width="3"/><path d="M76 32Q90 40 88 62" fill="none" stroke="#e89a90" stroke-width="5" stroke-linecap="round"/><path d="M57 64Q40 66 36 84T28 104" fill="none" stroke="#e8b04f" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="58" r="3.500" fill="#2b1216"/><circle cx="90" cy="58" r="3.500" fill="#2b1216"/><path d="M74 72Q82 66 90 72" fill="none" stroke="#2b1216" stroke-width="3" stroke-linecap="round"/>`],
   "Car": ["You'll be arriving by golf cart from now on.", () => `<ellipse cx="65" cy="92" rx="54" ry="5" fill="#0002"/><path d="M12 84Q10 64 26 62L40 42Q43 38 50 38H80Q86 38 90 42L104 60Q120 62 119 84Z" fill="#2468b8"/><path d="M34 62L46 46H62V62ZM68 62V46H82L95 62Z" fill="#cfe8f2"/><circle cx="35" cy="84" r="11" fill="#1b1720"/><circle cx="35" cy="84" r="5" fill="#d9d5de"/><circle cx="96" cy="84" r="11" fill="#1b1720"/><circle cx="96" cy="84" r="5" fill="#d9d5de"/><circle cx="114" cy="70" r="4" fill="#fff3a8"/><path d="M52 67H80V79H52Z" fill="#fffaf0" stroke="#a3211b" stroke-width="1.500"/><text x="66" y="76.500" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="9" fill="#a3211b">SOLD</text>`],
@@ -1486,7 +1486,7 @@ let settled = false;
 function openBills() {
   for (const c of ["card", "resultCard", "mapCard", "muckCard"]) $(c).hidden = true;
   $("billCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; settled = false;
-  const extras = EXTRAS.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]), lines = [["Entry fees", 450], ...extras, ["Your lunch", 4]];
+  const extras = EXTRAS.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]), lines = [["Entry fees", 900], ...extras, ["Your lunch", 4]];
   $("billLines").replaceChildren(...[...lines, ["Total due", lines.reduce((sum, x) => sum + x[1], 0)]].map(([what, cost]) => { const li = document.createElement("li"); for (const words of [what, "$" + cost.toLocaleString("en-CA")]) { const e = document.createElement("span"); e.textContent = words; li.append(e); } return li; }));
   $("billPaid").hidden = $("billNext").hidden = true; $("billText").textContent = "You're a little short this month. Pick a card to see what you're selling.";
   const deck = Object.keys(FOR_SALE).map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
