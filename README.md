@@ -4,7 +4,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 
 - **Showjumping:** a figure 8 course of 12 numbered jumps in the sand arena
 - **Eventing:** cross-country over logs, hedges, water and hills
-- **Stadium:** a night-time Grand Prix under floodlights, with a crowd and five high jumps
+- **Stadium:** a night-time Grand Prix under floodlights, with a crowd, five high jumps, and a tractor, trees and hay to ride around
 - **Barrel race:** a bonus round, unlocked with 24 faults or fewer
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
 

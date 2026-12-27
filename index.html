@@ -324,8 +324,15 @@ const COURSES = {
   },
   stadium: {
     width:100, height:72, time:54, best:"bestStadium", stands:8, ground:"#d9b67c", hills:[], woods:[],
-    about:"A night-time Grand Prix under the lights, with five high jumps, tight turns and a full crowd.",
-    map:"Follow the arrows from start to finish. 6A and 6B are the double, and 10A, 10B and 10C are the triple.",
+    about:"A night-time Grand Prix under the lights. Five high jumps, a full crowd, and a tractor, trees and hay to ride around.",
+    map:"Follow the arrows from start to finish, and ride around the tractor, trees, hay and cloud statue. 6A and 6B are the double, and 10A, 10B and 10C are the triple.",
+    // solid things to ride around: x and y in metres, r is how much room they take up
+    decor:[
+      {kind:"tractor", x:36, y:26, r:2.7, dir:-20}, {kind:"cloud", x:72.5, y:35.5, r:2.8},
+      {kind:"tree", x:22.5, y:33.5, r:1.7}, {kind:"tree", x:24, y:21.5, r:1.7}, {kind:"tree", x:75.5, y:20.6, r:1.7}, {kind:"tree", x:55, y:22.5, r:1.7},
+      {kind:"hay", x:77.5, y:51, r:2.1}, {kind:"hay", x:43, y:52.7, r:2.1},
+      {kind:"tree", x:10.5, y:10.5, r:1.7}, {kind:"tree", x:89.5, y:10.5, r:1.7}, {kind:"tree", x:89.5, y:61.5, r:1.7}, {kind:"tree", x:10.5, y:61.5, r:1.7},
+    ],
     start:{x:22, y:58.5, dir:0}, finish:{x:35.5, y:48, dir:180},
     jumps:[
       {n:"1",   type:"normal", x:34, y:58.5, dir:0,   colour:"#d8322a"},
@@ -442,6 +449,16 @@ function stopAt(i, p) {
   else say(S.next < LAST ? "Fence " + COURSE[S.next].n + " is next" : "Head for the finish", 4);
 }
 
+function goAround() {      // decorations are solid: the horse slows down and has to go round. No faults, just lost time.
+  const all = COURSES[S.course].decor; if (!all || S.air?.fence >= 0) return;
+  for (const d of all) for (const k of [NOSE, .4, -.9]) {
+    const dx = S.x + Math.cos(S.a) * k - d.x, dy = S.y + Math.sin(S.a) * k - d.y, far = Math.hypot(dx, dy) || .01, over = d.r + .4 - far;
+    if (over <= 0) continue;
+    S.x += dx / far * over; S.y += dy / far * over;
+    if (S.v > 3) say("Whoa! Go around the " + (d.kind === "cloud" ? "statue" : d.kind), 1.8);
+    S.v = Math.min(S.v, 2);
+  }
+}
 function ranPast() {      // heading for the next jump, then going by the side of it, counts as a refusal
   const f = COURSE[S.next]; if (!f || S.back > 0 || (S.air && S.air.fence >= 0)) return;
   const p = fromFence(f), side = Math.abs(p.side);
@@ -517,7 +534,7 @@ function step(dt) {
       if (S.back <= 0 && Math.abs(p.along) < f.t.deep && Math.abs(p.side) < HALF + 0.4) stopAt(i, p);
     });
   }
-  if (S.course !== "barrels") ranPast();
+  if (S.course !== "barrels") { goAround(); ranPast(); }
   S.x = Math.max(EDGE + 2, Math.min(W - EDGE - 2, S.x)); S.y = Math.max(EDGE + 2, Math.min(H - EDGE - 2, S.y));
   if (S.course === "barrels") roundBarrels();
   if (!S.timing && S.next === 0 && beforeStart < 0 && past(START) >= 0) { S.timing = true; S.msg = ""; }
@@ -711,6 +728,30 @@ function fence(f, i) {
   g.fillStyle = "#3b1d4d"; g.font = "700 1.1px Barlow, sans-serif"; g.fillText(f.t.word, f.x + f.s * o, f.y - f.c * o);
 }
 
+function decoration(c, d) {      // drawn from above
+  c.save(); c.translate(d.x, d.y);
+  const box = (x, y, w, h, fill, round = .2) => { c.fillStyle = fill; c.beginPath(); c.roundRect(x, y, w, h, round); c.fill(); };
+  if (d.kind === "tree") {
+    oval(c, .5, .6, 1.9, 1.9, "#0003"); box(-1.5, -1.5, 3, 3, "#fffaf0", .4); box(-1.25, -1.25, 2.5, 2.5, "#5a3a1e", .3);
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; oval(c, Math.cos(a) * 1.35, Math.sin(a) * 1.35, .22, .22, ["#ee86ae", "#f2c531", "#d8322a"][i % 3]); }
+    oval(c, 0, 0, 1.2, 1.2, "#2f6a35"); oval(c, -.25, -.3, .75, .75, "#4a8c42"); oval(c, -.4, -.45, .3, .3, "#77b562");
+  } else if (d.kind === "hay") {
+    oval(c, .4, .5, 2.2, 1.9, "#0003");
+    for (const [x, y] of [[-1.05, -.85], [1.05, -.85], [-1.05, .85], [1.05, .85], [0, 0]]) { oval(c, x, y, 1, .85, "#b98a2e"); oval(c, x, y, .85, .7, "#e0bd62"); c.strokeStyle = "#b98a2e"; c.lineWidth = .1; for (const q of [.25, .5]) { c.beginPath(); c.ellipse(x, y, q, q * .82, 0, 0, 7); c.stroke(); } }
+  } else if (d.kind === "tractor") {      // facing right before it's turned
+    c.rotate(d.dir * Math.PI / 180); box(-2.3, -1.3, 5, 3.1, "#0003", .5);
+    for (const y of [-1.7, 1]) { box(-2.3, y, 2.1, .75, "#1b1720", .25); c.fillStyle = "#4a4552"; for (let i = 0; i < 5; i++) c.fillRect(-2.15 + i * .4, y, .14, .75); }
+    for (const y of [-1.35, .85]) box(1.35, y, 1.1, .5, "#1b1720", .18);
+    box(-.2, -.62, 2.9, 1.24, "#c9251d", .25); box(.1, -.4, 2.3, .8, "#e4483d", .2); box(2.6, -.5, .22, 1, "#8a8a94", .08); oval(c, 1.7, -.25, .16, .16, "#1b1720");
+    for (const y of [-1.05, .55]) box(-2.1, y, 1.7, .5, "#c9251d", .2);
+    box(-1.75, -.6, 1.7, 1.2, "#f2e6c8", .2); box(-1.5, -.42, 1.2, .84, "#d8c79c", .15); oval(c, 2.75, -.42, .15, .15, "#fff3a8"); oval(c, 2.75, .42, .15, .15, "#fff3a8");
+  } else {      // the Cloud 9 statue
+    oval(c, .5, .7, 2.8, 2.3, "#0003"); oval(c, 0, 0, 2.8, 2.4, "#54277a"); oval(c, 0, 0, 2.5, 2.1, "#7f3fb0");
+    for (const [x, y, q] of [[-1.2, .3, .85], [-.4, -.45, 1.05], [.75, -.25, 1], [1.35, .4, .75], [0, .55, .95]]) oval(c, x, y, q, q, "#e9dcf5");
+    c.fillStyle = "#54277a"; c.font = "800 1.9px Barlow, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("9", .1, .15);
+  }
+  c.restore();
+}
 let crowd = null, cheering = 0;
 function stands() {      // the seats, crowd and banners are painted once, then reused
   if (crowd) return crowd;
@@ -779,6 +820,7 @@ function draw() {
   g.strokeStyle = "#fff"; g.lineWidth = .28; g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.stroke();
   if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
   else { line(START.x, START.y, "Start"); line(FINISH.x, FINISH.y, "Finish"); }
+  land.decor?.forEach(d => decoration(g, d));
   COURSE.forEach(fence);
   if (S) {
     const lift = S.air?.fence >= 0 ? COURSE[S.air.fence].t.lift : .25;
@@ -1098,6 +1140,7 @@ function drawMap() {
   if (land.stands) { q.fillStyle = "#33274d"; q.fillRect(0, 0, w, h); q.fillStyle = back; q.beginPath(); q.roundRect(2 * z, 2 * zy, w - 4 * z, h - 4 * zy, 8); q.fill(); q.translate(-trim * z, -trim * zy); }
   const right = w + trim * z;
   for (const p of land.hills) for (const [k, c] of [[.9, "#a3cf74"], [.5, "#b9de8b"]]) { q.fillStyle = c; q.beginPath(); q.ellipse(p.x * z, p.y * zy, p.r * z * k, p.r * zy * k, 0, 0, 7); q.fill(); }
+  land.decor?.forEach(d => { q.save(); q.translate(d.x * z, d.y * zy); q.scale(Math.max(z, 5.2), Math.max(z, 5.2)); decoration(q, {...d, x:0, y:0}); q.restore(); });
   q.strokeStyle = "#fffaf0"; q.lineWidth = Math.max(3, z * .6); q.lineCap = "round";
   const heads = [];
   for (const curve of route()) {
