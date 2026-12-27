@@ -4,7 +4,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 
 - **Jumper courses:** Angelstone (a figure 8 in the sand), Ocala (a night stadium), Spruce Meadows (a huge grass ring) and the Royal Winter Fair (a tight indoor ring)
 - **Eventing courses:** Kentucky (hills, logs and water), Badminton (through the lake), Burghley (steep hills) and Luhmühlen (through the forest)
-- **Off to the arena:** the rider arrives by golf cart or scooter before each round
+- **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
 
