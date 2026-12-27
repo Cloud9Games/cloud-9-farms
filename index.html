@@ -1557,7 +1557,7 @@ const JUNK = [      // each is drawn about 60 wide, around its middle, with a li
     says:["So that's where all nine of them went!", "Hoof pick number six. Keep going.", "You bought a new one yesterday."]},
 ];
 const KEYS = `<g class="keys"><circle r="30" fill="#fff3a8" opacity=".8"/><g transform="rotate(16 -3 -8)"><path d="M-6.500 4H-.500V25L-3.500 28L-6.500 25Z" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><path d="M-6.500 11H-11V15H-6.500M-6.500 18H-10V22H-6.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-1" r="8.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-3" r="3" fill="#fff3a8" stroke="#8a6410" stroke-width="1.200"/></g><g transform="rotate(-24 6 -8)"><rect x="1" y="-8" width="15" height="25" rx="6" fill="#25222c"/><circle cx="8.500" cy="0" r="2.600" fill="#d8322a"/><circle cx="8.500" cy="8" r="2.600" fill="#d9d5de"/></g><circle cx="1" cy="-12" r="8.500" fill="none" stroke="#7d8490" stroke-width="3"/></g>`;
-let hunt = null;
+let hunt = null, trying = false;      // trying: opened from the test link, so the round count is left alone
 function openKeys() {
   for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard"]) $(c).hidden = true;
   $("keysCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("keysNext").hidden = true;
@@ -1586,14 +1586,14 @@ function toss(el) {
   const [x, y] = hunt.spots[spot]; $("found").innerHTML = `<g role="button" tabindex="0" aria-label="Your keys" transform="translate(${x} ${y})"><circle r="34" fill="#0000"/>${KEYS}</g>`; $("keysText").textContent += " Wait, there they are! Grab the keys!";
 }
 function endHunt(won) {
-  hunt.over = true; setKeyRounds(0); $("keysNext").hidden = false;
+  hunt.over = true; if (!trying) setKeyRounds(0); $("keysNext").hidden = false;
   if (won) { $("found").innerHTML = `<g transform="translate(180 150) scale(2.6)">${KEYS}</g>`; $("keysText").textContent = "Found them with " + hunt.left.toFixed(1) + " seconds to spare! Off to the show. The mess can wait. It always does."; }
   else { $("found").innerHTML = `<g class="trot">${nikoRuns(`<g transform="translate(134 68) scale(.6)">${KEYS}</g>`).replace("<svg ", '<svg x="70" y="110" width="220" height="176" overflow="visible" ')}</g>`; $("keysText").textContent = "Out of time! But look, Niko had your keys all along. Good boy, Niko. Sort of."; }
   $("keysNext").scrollIntoView({block:"nearest"});
 }
 const tapCar = e => { const junk = e.target.closest(".junk"); if (junk) toss(junk); else if (hunt && !hunt.over && e.target.closest("#found")) endHunt(true); };
 $("car").onclick = tapCar; $("car").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) tapCar(e); } };
-$("keysNext").onclick = () => { hunt = null; $("car").innerHTML = ""; $("keysCard").hidden = true; afterChores(); };
+$("keysNext").onclick = () => { hunt = null; trying = false; $("car").innerHTML = ""; $("keysCard").hidden = true; afterChores(); };
 
 
 // ===== MUSIC: an original 80s-style synth tune, played by the browser =====
@@ -2182,6 +2182,7 @@ hot?.snapshot?.(() => ({S}));
 addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer();
+if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
 /*TEST*/
 }
 </script>
