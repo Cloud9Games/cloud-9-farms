@@ -145,7 +145,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
         <g transform="translate(26 30)"><g fill="#cdb2e6"><circle cx="118" cy="222" r="22"/><circle cx="156" cy="208" r="29"/><circle cx="204" cy="204" r="33"/><circle cx="244" cy="222" r="22"/><rect x="94" y="216" width="172" height="30" rx="15"/></g>
         <g fill="#e9dcf5"><circle cx="198" cy="208" r="22"/><circle cx="152" cy="214" r="18"/><circle cx="240" cy="226" r="13"/></g></g>
       </svg><h1 id="title">Cloud 9 Jumpers</h1></div>
-    <p id="text">Choose a course, then jump the numbered fences in order, following the red arrow. Press Jump when the horse's nose is in the marked zone. Each knockdown, refusal or run past a jump costs 4 faults, and each second over the time allowed costs 1. Finishing any course with <span id="under">24</span> faults or fewer unlocks a bonus barrel race. Every round, you ride against 9 made-up pairs for a ribbon. After every three rounds, the stall needs mucking out!</p>
+    <p id="text">Choose a course, then jump the numbered fences in order, following the red arrow. Press Jump when the horse's nose is in the marked zone. Each knockdown, refusal or run past a jump costs 4 faults, and each second over the time allowed costs 1. Finishing any course with <span id="under">16</span> faults or fewer unlocks one go at the bonus barrel race. Every round, you ride against 9 made-up pairs for a ribbon. After every three rounds, the stall needs mucking out!</p>
     <div id="chores" hidden><p>Stop right there! After three rounds, the stall is a mess. Clean it before anyone rides again.</p><button id="goMuck">Muck the Stalls</button></div>
     <div id="post" hidden>
       <button id="send">Post score</button>
@@ -255,7 +255,7 @@ const PRIZES = {
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
 const ARRIVE_SECONDS = 4;  // how long the ride to the arena lasts (0 turns it off)
-const BONUS_LIMIT = 24;    // finish with this many faults or fewer to unlock the barrel race
+const BONUS_LIMIT = 16;    // finish with this many faults or fewer to unlock the barrel race
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
 const ROUNDS_PER_MUCK = 3; // finished jumping rounds before the stall needs cleaning
 const MUCK_SECONDS = 20;   // how long the stall cleaning lasts
@@ -755,13 +755,13 @@ function finish() {
   if (barrels) {
     const down = S.knocked.filter(k => k).length;
     
-    $("text").textContent = "Time: " + S.time.toFixed(1) + " seconds. " + (down ? "That includes " + down * BARREL_PENALTY + " seconds for " + down + (down === 1 ? " barrel" : " barrels") + " knocked over. " : "All three barrels still standing! ") + (best ? "It's your best barrel race for this pair." : "Best for this pair: " + old.time.toFixed(1) + " seconds.");
+    $("text").textContent = "Time: " + S.time.toFixed(1) + " seconds. " + (down ? "That includes " + down * BARREL_PENALTY + " seconds for " + down + (down === 1 ? " barrel" : " barrels") + " knocked over. " : "All three barrels still standing! ") + (best ? "It's your best barrel race for this pair." : "Best for this pair: " + old.time.toFixed(1) + " seconds.") + " Finish another course with " + BONUS_LIMIT + " faults or fewer to earn another go.";
   } else if (bonus) $("text").textContent += " You've unlocked the barrel race!";
   else $("text").textContent += " Get " + BONUS_LIMIT + " faults or fewer to unlock the bonus barrel race.";
   const field = runClass(S); S.place = field.findIndex(f => f.you); winRibbon(S.place); showClass(field);
   $("text").textContent = (barrels ? "" : total(S) ? "" : "Clear round! ") + $("text").textContent;
   $("title").textContent = RIBBONS[S.place][0] + " place for " + S.rider + " and " + S.name + "!";
-  $("bonus").hidden = !bonus && !barrels; $("bonus").textContent = barrels ? "Race the barrels again" : "Bonus round: barrel race";
+  $("bonus").hidden = !bonus;      // one go each time it's earned
   $("paused").hidden = true; $("scene").innerHTML = celebrate(HORSES[S.name], S.name, RIDERS[S.rider], S.rider); bark(); showBest(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function begin(name, bonus) {
@@ -1523,13 +1523,14 @@ function pause() {
   if (!riding()) return;
   letGo();
   $("logo").style.display = "none";
-  $("title").textContent = "Retire from this round?"; $("text").textContent = "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
+  $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
+  $("again").hidden = S.course === "barrels";
   $("scene").innerHTML = ""; $("bonus").hidden = true; $("post").hidden = true; $("class").hidden = true; $("paused").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
   portraits(); $("resume").focus({preventScroll:true});
 }
 $("retire").onclick = pause;
 $("resume").onclick = () => { setRider(S.rider); S.course === "barrels" ? enterBarrels() : setCourse(S.course); $("panel").hidden = true; document.activeElement?.blur(); };
-$("again").onclick = () => begin(S.name, courseId === "barrels");
+$("again").onclick = () => begin(S.name);
 $("bonus").onclick = () => { setRider(S.rider); begin(S.name, true); };
 
 // ===== PLAYERS AND LEADERBOARD =====
