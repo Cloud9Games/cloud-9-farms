@@ -1262,6 +1262,7 @@ function standing(w) {      // a rider facing you, without arms
     <ellipse cx="0" cy="-152" rx="14" ry="17" fill="${w.skin}"/>
     ${topHair}
     <path d="M-8 -152Q-5.500 -156 -3 -152M3 -152Q5.500 -156 8 -152" fill="none" stroke="#2b1a12" stroke-width="1.800"/>
+    ${w.gender === "Female" ? `<path d="M-7.500 -152.500Q-9.500 -153 -10.500 -155M7.500 -152.500Q9.500 -153 10.500 -155" fill="none" stroke="#2b1a12" stroke-width="1.500" stroke-linecap="round"/>` : w.gender === "Male" ? `<path d="M-9.500 -157.500Q-6 -160.500 -2.500 -158M9.500 -157.500Q6 -160.500 2.500 -158" fill="none" stroke="${w.hair}" stroke-width="2.600" stroke-linecap="round"/>` : ""}
     <path d="M-7 -145Q0 -143 7 -145Q5 -136 0 -136Q-5 -136 -7 -145Z" fill="#fff" stroke="#b4473f" stroke-width="1.500"/>`;
 }
 function ribbon(place, x, y, r) {      // a rosette with its place in the middle
@@ -1666,6 +1667,7 @@ const PARTS = {
     marks:["White markings", ["None", "Blaze", "Socks", "Both"]],
   },
   rider: {
+    gender:["Gender (optional)", ["Female", "Male", "Non-binary"]],
     skin:["Skin", {Light:["#f6d2b8", "#e0b08f"], Fair:["#efbd9a", "#d99f7c"], Tan:["#d9a273", "#bb8456"], Olive:["#c08a5a", "#a06f43"], Brown:["#8f5c3a", "#734628"], "Dark brown":["#5f3b26", "#482a19"]}],
     hair:["Hair", {Black:["#1e1a1c", "#39333a"], "Dark brown":["#4a2a18", "#5f3820"], Brown:["#7d4a28", "#96613a"], Red:["#a8431d", "#c25c30"], Blonde:["#d9b25a", "#eccb7f"], Grey:["#8d8a90", "#aeabb2"], Purple:["#7a3fa0", "#a56bc9"]}],
     style:["Hair length", ["Long", "Short"]],
@@ -1690,14 +1692,14 @@ const tidy = name => name.trim().replace(/\s+/g, " ").replace(/\u2019/g, "'");
 function readMade(kind) {      // what this player made, if anything, ignoring a damaged save
   try {
     const m = JSON.parse(localStorage.getItem("own-" + kind)); if (!m || !NAME_OK.test(m.called) || rude(m.called)) return null;
-    for (const part in PARTS[kind]) { const list = PARTS[kind][part][1]; if (!(Array.isArray(list) ? list : Object.keys(list)).includes(m[part])) return null; }
+    for (const part in PARTS[kind]) { if (part === "gender" && !m.gender) continue; const list = PARTS[kind][part][1]; if (!(Array.isArray(list) ? list : Object.keys(list)).includes(m[part])) return null; }
     return m;
   } catch { return null; }
 }
 function build(kind, m) {      // from the choices to a horse or rider the game can draw
   const pick = part => PARTS[kind][part][1][m[part]];
   if (kind === "horse") return {called:m.called, coat:pick("coat")[0], shade:pick("coat")[1], mane:pick("mane"), pad:pick("pad"), blaze:/Blaze|Both/.test(m.marks), socks:/Socks|Both/.test(m.marks)};
-  return {called:m.called, skin:pick("skin")[0], neck:pick("skin")[1], hair:pick("hair")[0], light:pick("hair")[1], long:m.style === "Long", coat:pick("coat")};
+  return {called:m.called, skin:pick("skin")[0], neck:pick("skin")[1], hair:pick("hair")[0], light:pick("hair")[1], long:m.style === "Long", coat:pick("coat"), gender:m.gender};
 }
 const made = {horse:readMade("horse"), rider:readMade("rider")};
 function showMade() {      // put the player's own horse and rider on the choosing page
@@ -1725,7 +1727,8 @@ function openMaker(kind) {
     for (const value of Array.isArray(list) ? list : Object.keys(list)) {
       const b = document.createElement("button"); b.type = "button"; b.dataset.part = part; b.dataset.value = value;
       if (Array.isArray(list)) b.textContent = value; else { b.className = "dot"; b.style.background = [list[value]].flat()[0]; b.setAttribute("aria-label", value); b.title = value; }
-      b.onclick = () => { making.look[part] = value; drawMaker(); }; box.append(b);
+      b.onclick = () => { making.look[part] = part === "gender" && making.look.gender === value ? "" : value;      // tapping a chosen gender again clears it
+        drawMaker(); }; box.append(b);
     }
     return set;
   }));
