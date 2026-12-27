@@ -38,7 +38,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #bonus{width:100%;background:var(--red);color:#fff;font-size:19px;margin-bottom:12px;touch-action:manipulation}
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
-.dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #hint{display:none!important}
+.dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
 #goMuck,#muckNext{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #muckCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}
@@ -94,11 +94,18 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #pad button.on{background:#c49bd8}
 #pad #jump{background:var(--red);color:#fff;font-size:20px}
 #pad #jump.on{background:#a3211b}
-@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick canvas{height:76px}#riders button{gap:3px;font-size:14px;padding:0}#riders i,#riders svg{width:24px;height:24px;flex:none}}
+@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick.more #own{grid-column:1/-1}#riders.more{grid-template-columns:repeat(2,minmax(0,1fr))!important}#pick canvas{height:76px}#riders button{gap:3px;font-size:14px;padding:0}#riders i,#riders svg{width:24px;height:24px;flex:none}}
 #brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}#brand h1{margin:0}#logo{flex:none;width:98px}@media(max-width:600px){#logo{width:84px}}
 #showBoard,#hideBoard{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#showBoard{margin-top:10px}
 #post{margin-bottom:12px}#post button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#post p{margin:8px 0 0;font-weight:700}#post p:empty{display:none}
 #playingAs{margin:12px 0 0;overflow-wrap:anywhere}
+#makers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#makers button{background:#ece2f0;border:2px dashed #7a3fa0;font-size:15px;padding:0 6px;overflow-wrap:anywhere;touch-action:manipulation}
+#riders button[hidden],#pick button[hidden]{display:none}@media(min-width:601px){#riders.more{grid-template-columns:repeat(4,minmax(0,1fr))}#pick.more{grid-template-columns:repeat(5,minmax(0,1fr))}}#Own span,#own span{overflow-wrap:anywhere}#on,#who{display:block;overflow:hidden;text-overflow:ellipsis}header>*{flex:none}header div:first-child{flex:0 1 auto;min-width:0}
+#makerCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(560px,100%)}#makerPic svg{display:block;height:min(30vh,220px);max-width:100%;margin:0 auto 12px;background:#bfe2ef;border-radius:10px}
+#makerCard label{display:block;font-weight:700;margin-bottom:6px}#makerCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);margin-bottom:6px}
+#makerCard fieldset{border:0;margin:0 0 12px;padding:0}#makerCard legend{font-weight:700;padding:0;margin-bottom:6px}#makerCard fieldset div{display:flex;flex-wrap:wrap;gap:8px}
+#makerCard fieldset button{min-height:44px;min-width:44px;border:3px solid #fffaf0;box-shadow:0 0 0 1px #2a163688;padding:0 12px;font-size:15px;background:#ece2f0;touch-action:manipulation}#makerCard fieldset button.dot{border-radius:50%;padding:0;width:44px}#makerCard fieldset button[aria-pressed=true]{box-shadow:0 0 0 4px #7a3fa0}
+#makerSave,#makerBack,#makerDelete{width:100%;margin-top:10px;touch-action:manipulation}#makerSave{background:var(--red);color:#fff}#makerBack{background:#ece2f0}#makerDelete{background:none;color:#a3211b}#makerNote{margin:0;font-weight:700;color:#a3211b}#makerNote:empty{display:none}
 #nameCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(460px,100%)}#nameCard label{display:block;font-weight:700;margin-bottom:6px}
 #nameCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
 #nameCard button{width:100%;margin-top:10px;touch-action:manipulation}#saveName{background:#d9332b;color:#fff}#skipName{background:#ece2f0}#nameNote{margin:8px 0 0}#nameNote:empty{display:none}
@@ -154,14 +161,16 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <p id="about"></p>
     <p id="paysToday"></p>
     <div id="riders" role="group" aria-label="Rider">
-      <button id="Bec" aria-pressed="true"><i></i>Bec</button><button id="Yannick" aria-pressed="false"><i></i>Yannick</button><button id="Emma" aria-pressed="false"><i></i>Emma</button>
+      <button id="Bec" aria-pressed="true"><i></i>Bec</button><button id="Yannick" aria-pressed="false"><i></i>Yannick</button><button id="Emma" aria-pressed="false"><i></i>Emma</button><button id="Own" aria-pressed="false" hidden><i></i><span></span></button>
     </div>
     <div id="pick">
       <button id="violet"><canvas></canvas>Violet<small id="bestViolet"></small></button>
       <button id="narcos"><canvas></canvas>Narcos<small id="bestNarcos"></small></button>
       <button id="inka"><canvas></canvas>Inka<small id="bestInka"></small></button>
       <button id="jacob"><canvas></canvas>Jacob<small id="bestJacob"></small></button>
+      <button id="own" hidden><canvas></canvas><span></span><small id="bestOwn"></small></button>
     </div>
+    <div id="makers"><button id="makeHorse">Create my horse</button><button id="makeRider">Create my rider</button></div>
     <p id="playingAs" hidden></p>
     <button id="showRibbons">My ribbons</button>
     <button id="showBoard" hidden>Leaderboard</button>
@@ -183,6 +192,18 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <h2 id="askAgain">Want to ride again?</h2>
     <button id="rideAgain">Yes, ride again</button>
   </div>
+  <form id="makerCard" hidden>
+    <h1 id="makerTitle"></h1>
+    <div id="makerPic"></div>
+    <label for="makerName" id="makerLabel"></label>
+    <input id="makerName" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false">
+    <p>Only you will see this name. The leaderboard just says "own horse" or "own rider".</p>
+    <div id="makerParts"></div>
+    <p id="makerNote" role="status"></p>
+    <button id="makerSave">Save</button>
+    <button id="makerBack" type="button">Back</button>
+    <button id="makerDelete" type="button">Delete</button>
+  </form>
   <form id="nameCard" hidden>
     <h1>Choose your rider name</h1>
     <p>This is the name other players see on the leaderboard. Make one up, and don't use your real name.</p>
@@ -549,6 +570,9 @@ const RIDERS = {
   Yannick: {hair:"#654a37", light:"#978577", coat:"#6e1f35", long:false},
   Emma:    {hair:"#7d4a28", light:"#96613a", coat:"#1f5a3c", long:true},
 };
+for (const n in RIDERS) Object.assign(RIDERS[n], {skin:"#efbd9a", neck:"#d99f7c"});
+// A player's own horse and rider are both filed under "Own". Their made-up names stay on this device.
+const horseName = n => HORSES[n]?.called || n, riderName = n => RIDERS[n]?.called || n;
 const HALF = 2, NOSE = 1.6;
 const CHOICES = Object.keys(COURSES).filter(id => COURSES[id].kind), ROUND = 200 * Math.PI / 180;      // how far around a barrel counts
 let picked = false;      // has the player chosen a course yet?
@@ -739,7 +763,7 @@ function runClass(round) {      // you and 9 rivals, best first: fewest faults, 
     const [horse, who] = pairs.pop(), time = barrels ? between(group.barrels) : TIME_ALLOWED * between(group.time);
     return {horse, who, time, faults:barrels ? 0 : oneOf(group.mistakes) * FAULTS + timeFaults(time)};
   }));
-  field.unshift({you:true, horse:round.name, who:round.rider, time:round.time, faults:barrels ? 0 : total(round)});
+  field.unshift({you:true, horse:horseName(round.name), who:riderName(round.rider), time:round.time, faults:barrels ? 0 : total(round)});
   return field.sort((a, b) => a.faults - b.faults || a.time - b.time);
 }
 function showClass(field) {
@@ -771,9 +795,9 @@ function finish() {
   else $("resultText").textContent += " Get " + BONUS_LIMIT + " faults or fewer to unlock the bonus barrel race.";
   const field = runClass(S); S.place = field.findIndex(f => f.you); winRibbon(S.place); showClass(field);
   $("resultText").textContent = (barrels ? "" : total(S) ? "" : "Clear round! ") + $("resultText").textContent;
-  $("resultTitle").textContent = RIBBONS[S.place][0] + " place for " + S.rider + " and " + S.name + "!";
+  $("resultTitle").textContent = RIBBONS[S.place][0] + " place for " + riderName(S.rider) + " and " + horseName(S.name) + "!";
   $("bonus").hidden = !bonus;      // one go each time it's earned
-  $("scene").innerHTML = celebrate(HORSES[S.name], S.name, RIDERS[S.rider], S.rider); bark(); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
+  $("scene").innerHTML = celebrate(HORSES[S.name], horseName(S.name), RIDERS[S.rider], riderName(S.rider)); bark(); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function begin(name, bonus) {
   if (stallDirty()) return openMuck();
@@ -792,7 +816,7 @@ function rideOver(name) {
   arrived(); const cart = Math.random() < .5;
   $("grounds").innerHTML = showGrounds(); $("ride").innerHTML = cart ? golfCart(RIDERS[rider], HORSES[name]) : scooter(RIDERS[rider]);
   $("ride").insertAdjacentHTML("beforeend", nikoRuns()); for (const part of [.53, .75]) yaps.push(setTimeout(yap, ARRIVE_SECONDS * 1000 * part));
-  $("arriveText").textContent = rider + " is off to ride " + name + " at " + (courseId === "royal" ? "the " : "") + COURSES[courseId].name + "!";
+  $("arriveText").textContent = riderName(rider) + " is off to ride " + horseName(name) + " at " + (courseId === "royal" ? "the " : "") + COURSES[courseId].name + "!";
   $("arrive").style.setProperty("--trip", ARRIVE_SECONDS + "s"); $("arrive").hidden = false;
   arriving = setTimeout(arrived, ARRIVE_SECONDS * 1000);
 }
@@ -809,14 +833,14 @@ addEventListener("keydown", e => { if (arriving && !e.repeat && !/^(Tab|Shift|Co
 const wheel = (x, y, r) => `<g class="wheel"><circle cx="${x}" cy="${y}" r="${r}" fill="#1b1720"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="#d9d5de"/><path d="M${x - r * .5} ${y}H${x + r * .5}M${x} ${y - r * .5}V${y + r * .5}" stroke="#77727f" stroke-width="${r * .14}"/></g>`;
 const puffs = (x, y) => [0, .23, .46].map(wait => `<circle class="puff" cx="${x}" cy="${y}" r="7" fill="#fff6e2" style="animation-delay:-${wait}s"/>`).join("");
 const sleeve = (d, w) => `<path d="${d}" fill="none" stroke="${w.coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
-const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="#efbd9a"/>`;
+const hand = (x, y, w) => `<circle cx="${x}" cy="${y}" r="6" fill="${w.skin}"/>`;
 const helmet = `<path d="M-17 -157Q-18 -182 0 -182Q18 -182 17 -157Q0 -164 -17 -157Z" fill="#1b1720"/><path d="M-15 -160Q0 -167 15 -160L17 -155Q0 -161 -17 -155Z" fill="#3a3344"/><circle cx="0" cy="-182" r="2.500" fill="#3a3344"/>`;
 function golfCart(w, h) {      // the horse's saddle rides in the back
   return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider drives a golf cart to the arena"><ellipse cx="150" cy="219" rx="140" ry="6" fill="#0003"/>${puffs(14, 204)}
     <g class="bounce"><path d="M92 28L84 142M214 28L238 134" stroke="#e6e1ea" stroke-width="6"/><path d="M84 88H98V148H78Q76 104 84 88Z" fill="#7a4e2a"/>
       <clipPath id="seat"><rect x="60" y="0" width="150" height="160"/></clipPath><g clip-path="url(#seat)"><g transform="translate(136 218)">${standing(w)}</g></g>
       <path d="M190 146L204 116" stroke="#3a3344" stroke-width="5"/><path d="M194 108L213 124" stroke="#1b1720" stroke-width="7" stroke-linecap="round"/>
-      ${sleeve("M121 98L142 130L192 116", w)}${sleeve("M151 98L176 122L200 118", w)}${hand(196, 114)}${hand(204, 120)}
+      ${sleeve("M121 98L142 130L192 116", w)}${sleeve("M151 98L176 122L200 118", w)}${hand(196, 114, w)}${hand(204, 120, w)}
       <path d="M22 142H92L104 160H196L210 128Q250 126 270 150Q278 160 276 188H22Q16 164 22 142Z" fill="#7a3fa0"/><path d="M104 160H196L190 180H110Z" fill="#54277a"/><path d="M210 128Q250 126 270 150L262 152Q240 136 207 137Z" fill="#a56bc9"/>
       <circle cx="268" cy="164" r="6" fill="#fff3a8"/><path d="M22 176H276" stroke="#54277a" stroke-width="4"/>
       <circle cx="236" cy="156" r="13" fill="#fffaf0"/><text x="236" y="162" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="17" fill="#54277a">9</text>
@@ -828,7 +852,7 @@ function scooter(w) {
   return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider zips to the arena on a scooter"><ellipse cx="150" cy="219" rx="100" ry="5" fill="#0003"/>${puffs(56, 206)}
     <g class="bounce"><path d="M222 200L204 96" stroke="#7a3fa0" stroke-width="8" stroke-linecap="round"/><path d="M62 190Q64 178 80 184" fill="none" stroke="#54277a" stroke-width="7" stroke-linecap="round"/><path d="M76 191H206Q216 190 219 180" fill="none" stroke="#54277a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 186H196" stroke="#a56bc9" stroke-width="3"/>
       <g transform="translate(142 186)">${standing(w)}${helmet}</g><path d="M192 100L216 92" stroke="#1b1720" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="112" r="5" fill="#fff3a8"/>
-      ${sleeve("M127 66L150 100L194 98", w)}${sleeve("M157 66L182 94L206 94", w)}${hand(198, 98)}${hand(209, 94)}</g>
+      ${sleeve("M127 66L150 100L194 98", w)}${sleeve("M157 66L182 94L206 94", w)}${hand(198, 98, w)}${hand(209, 94, w)}</g>
     ${wheel(74, 203, 14)}${wheel(224, 203, 14)}</svg>`;
 }
 function showGrounds() {      // barns, trees, a tent and flags
@@ -1189,7 +1213,7 @@ function draw() {
       g.beginPath(); g.moveTo(27, 0); g.lineTo(14, -11); g.lineTo(14, 11); g.fill(); g.restore();
       g.fillStyle = "#fff"; g.font = "800 16px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t === FINISH ? "F" : nextName(), ax, ay + 1);
     }
-    $("who").textContent = S.name; $("on").textContent = S.rider + " on"; $("next").textContent = nextName();
+    $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = nextName();
     $("faults").textContent = S.course === "barrels" ? S.knocked.filter(k => k).length : total(S); $("time").classList.toggle("late", timeFaults(S.time) > 0); $("time").textContent = S.time.toFixed(1);
     if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /\d faults?\b|Barrel down/.test(S.msg)); }
   }
@@ -1197,7 +1221,7 @@ function draw() {
 function portraits() {
   for (const n in HORSES) {
     const c = $(n.toLowerCase()).querySelector("canvas"), w = c.clientWidth, q = c.getContext("2d"); if (!w) continue;
-    c.width = w * 2; c.height = c.clientHeight * 2; const s = Math.min(w / 4.4, 60) * 2;
+    c.width = w * 2; c.height = c.clientHeight * 2; const s = Math.min(w / 4.4, c.clientHeight / 2.4) * 2;
     q.translate(w, c.height * .52); q.scale(s, s); q.rotate(-.2); oval(q, .1, .25, 1.6, .5, "#0000002e"); horse(q, HORSES[n], .8, RIDERS[rider]);
   }
 }
@@ -1206,8 +1230,8 @@ function portraits() {
 function sideHorse(h) {      // the horse from the side, without a saddle
   const leg = (d, c) => `<path d="${d}" fill="${c}"/>`;
   const hoof = x => `<path d="M${x} 230h13l4 11h-19z" fill="#2b201c"/>`;
-  const front = c => leg("M226 140H258Q256 172 250 190Q251 210 249 232H238Q238 210 236 192Q228 168 226 140Z", c) + hoof(237);
-  const hind = c => leg("M80 120H132Q130 158 106 178Q98 188 101 200L103 232H91L86 196Q84 186 88 176Q74 150 80 120Z", c) + hoof(90);
+  const front = c => leg("M226 140H258Q256 172 250 190Q251 210 249 232H238Q238 210 236 192Q228 168 226 140Z", c) + (h.socks ? leg("M237 203H250L249 232H238Z", "#fff") : "") + hoof(237);
+  const hind = c => leg("M80 120H132Q130 158 106 178Q98 188 101 200L103 232H91L86 196Q84 186 88 176Q74 150 80 120Z", c) + (h.socks ? leg("M87 203H101L103 232H91Z", "#fff") : "") + hoof(90);
   return `<g transform="translate(20 -3)">${hind(h.shade)}</g><g transform="translate(-17 -3)">${front(h.shade)}</g>
   <path d="M84 106Q56 108 56 150Q56 186 46 204Q72 200 76 164Q78 134 92 122Z" fill="${h.mane}"/>
   ${hind(h.coat)}${front(h.coat)}
@@ -1232,10 +1256,10 @@ function standing(w) {      // a rider facing you, without arms
   return `${backHair}
     <path d="M-15 -82H15L14 -40H3L0 -66L-3 -40H-14Z" fill="#fffaf0"/>
     <path d="M-14 -42H-2V0H-19Q-19 -6 -13 -8ZM14 -42H2V0H19Q19 -6 13 -8Z" fill="#1b1720"/>
-    <path d="M-6 -144H6V-126H-6Z" fill="#d99f7c"/>
+    <path d="M-6 -144H6V-126H-6Z" fill="${w.neck}"/>
     <path d="M-19 -126Q0 -136 19 -126Q17 -104 14 -96L18 -72Q0 -66 -18 -72L-14 -96Q-17 -104 -19 -126Z" fill="${w.coat}"/>
     <path d="M-7 -131L0 -112L7 -131Z" fill="#fff"/><circle cx="0" cy="-100" r="1.6" fill="#e8c65a"/><circle cx="0" cy="-90" r="1.6" fill="#e8c65a"/>
-    <ellipse cx="0" cy="-152" rx="14" ry="17" fill="#efbd9a"/>
+    <ellipse cx="0" cy="-152" rx="14" ry="17" fill="${w.skin}"/>
     ${topHair}
     <path d="M-8 -152Q-5.500 -156 -3 -152M3 -152Q5.500 -156 8 -152" fill="none" stroke="#2b1a12" stroke-width="1.800"/>
     <path d="M-7 -145Q0 -143 7 -145Q5 -136 0 -136Q-5 -136 -7 -145Z" fill="#fff" stroke="#b4473f" stroke-width="1.500"/>`;
@@ -1246,14 +1270,14 @@ function ribbon(place, x, y, r) {      // a rosette with its place in the middle
   <circle r="${r * .8}" fill="${colour}"/><circle r="${r * .58}" fill="#fffaf0" stroke="#2a163655"/><text y="${r * .28}" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${r * .8}" fill="#2a1636">${parseInt(name)}</text></g>`;
 }
 function drawRibbons() {      // the stall wall, best ribbons first
-  const name = S?.name || "Violet", all = ribbons.flatMap((n, place) => Array(Math.min(n, 21)).fill(place)).slice(0, 21), sum = ribbons.reduce((a, b) => a + b, 0);
+  const look = HORSES[S?.name || "Violet"], name = horseName(S?.name || "Violet"), all = ribbons.flatMap((n, place) => Array(Math.min(n, 21)).fill(place)).slice(0, 21), sum = ribbons.reduce((a, b) => a + b, 0);
   const planks = Array.from({length:14}, (_, i) => `<path d="M${i * 32} 0V300" stroke="#8a5530" stroke-width="2"/>`).join("");
   $("ribbonWall").innerHTML = `<svg viewBox="0 0 430 300" role="img" aria-label="${name} looks out of a barn stall with ${sum} ribbons on the wall">
     <rect width="430" height="300" fill="#a9703f"/>${planks}<rect width="430" height="14" fill="#6d4526"/><rect y="282" width="430" height="18" fill="#e0bd62"/>
     <clipPath id="stallDoor"><rect x="20" y="42" width="150" height="150"/></clipPath><rect x="20" y="42" width="150" height="240" fill="#3a2418"/>
-    <g clip-path="url(#stallDoor)"><g transform="translate(-182 52)">${sideHorse(HORSES[name])}</g></g>
+    <g clip-path="url(#stallDoor)"><g transform="translate(-182 52)">${sideHorse(look)}</g></g>
     <rect x="20" y="180" width="150" height="102" fill="#8a5a33"/><path d="M24 184L166 278M166 184L24 278" stroke="#6d4526" stroke-width="9"/><rect x="20" y="180" width="150" height="102" fill="none" stroke="#6d4526" stroke-width="9"/>
-    <path d="M15 286V37H175V286" fill="none" stroke="#6d4526" stroke-width="10"/><rect x="52" y="215" width="86" height="28" rx="4" fill="#e8c65a" stroke="#7a5a1c" stroke-width="2"/><text x="95" y="235" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="18" fill="#2a1636">${name}</text>
+    <path d="M15 286V37H175V286" fill="none" stroke="#6d4526" stroke-width="10"/><rect x="52" y="215" width="86" height="28" rx="4" fill="#e8c65a" stroke="#7a5a1c" stroke-width="2"/><text x="95" y="235" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${Math.min(18, 135 / name.length).toFixed(1)}" fill="#2a1636">${name}</text>
     ${[42, 124, 206].map(y => `<path d="M188 ${y - 8}Q305 ${y + 2} 422 ${y - 8}" fill="none" stroke="#f1dcb8" stroke-width="2.500"/>`).join("")}
     ${all.map((place, i) => ribbon(place, 206 + i % 7 * 33, 48 + Math.floor(i / 7) * 82, 14)).join("")}</svg>`;
   $("ribbonNote").textContent = sum ? sum + (sum === 1 ? " ribbon" : " ribbons") + " won on this device." + (sum > 21 ? " Your best 21 are on the wall." : "") : "No ribbons yet. Finish a round to win your first!";
@@ -1326,9 +1350,9 @@ function celebrate(h, name, w, who) {
   ${ribbon(S.place, 281, 62, 16)}
   <g transform="translate(364 242) scale(.9)" stroke-linecap="round" stroke-linejoin="round">
     ${standing(w)}
-    <g id="pat" style="transform-origin:-15px -121px"><path d="M-15 -121L-52 -112L-88 -134" fill="none" stroke="${w.coat}" stroke-width="11"/><path d="M-90 -136L-99 -143" stroke="#efbd9a" stroke-width="9"/></g>
+    <g id="pat" style="transform-origin:-15px -121px"><path d="M-15 -121L-52 -112L-88 -134" fill="none" stroke="${w.coat}" stroke-width="11"/><path d="M-90 -136L-99 -143" stroke="${w.skin}" stroke-width="9"/></g>
     <path d="M15 -121L44 -132" stroke="${w.coat}" stroke-width="11"/>
-    <g id="wave" style="transform-origin:44px -132px"><path d="M44 -132L47 -168" stroke="${w.coat}" stroke-width="10"/><path d="M47 -175L48 -182M44 -183L40 -193M47 -184L46 -197M50 -184L52 -197M52 -182L58 -193M52 -178L60 -183" stroke="#efbd9a" stroke-width="4"/><circle cx="48" cy="-179" r="6" fill="#efbd9a"/></g>
+    <g id="wave" style="transform-origin:44px -132px"><path d="M44 -132L47 -168" stroke="${w.coat}" stroke-width="10"/><path d="M47 -175L48 -182M44 -183L40 -193M47 -184L46 -197M50 -184L52 -197M52 -182L58 -193M52 -178L60 -183" stroke="${w.skin}" stroke-width="4"/><circle cx="48" cy="-179" r="6" fill="${w.skin}"/></g>
   </g>${niko(302, 264, .72)}</svg>`;
 }
 
@@ -1356,7 +1380,7 @@ function openMuck() {
   <g transform="translate(166 0)">${sideHorse(h)}</g>
   <g transform="translate(74 244) scale(.9)" stroke-linecap="round" stroke-linejoin="round">${standing(w)}
     <g id="dig" style="transform-origin:0 -112px"><path d="M34 -118L68 -34" stroke="#7a4e2a" stroke-width="6"/><path d="M56 -40L78 -48L92 -14Q80 -4 68 -10Z" fill="#8a8f9c"/>
-    <path d="M-15 -121L6 -96L42 -98M15 -121L32 -112L50 -78" fill="none" stroke="${w.coat}" stroke-width="10"/><circle cx="42" cy="-98" r="6" fill="#efbd9a"/><circle cx="50" cy="-78" r="6" fill="#efbd9a"/></g></g>
+    <path d="M-15 -121L6 -96L42 -98M15 -121L32 -112L50 -78" fill="none" stroke="${w.coat}" stroke-width="10"/><circle cx="42" cy="-98" r="6" fill="${w.skin}"/><circle cx="50" cy="-78" r="6" fill="${w.skin}"/></g></g>
   ${niko(452, 257, .68, -2)}
   <g id="heap"></g><g id="plops"></g></svg>`;
   muck = {level:MESS_START, left:MUCK_SECONDS, on:false, over:false, plop:0, falling:[], dig:0, ease:Math.max(.6, 1 - tries * .1)};
@@ -1574,11 +1598,12 @@ function setRider(name) {
   try { localStorage.setItem("rider", name); } catch {}
   showBest(); portraits();
 }
-for (const n in RIDERS) {
+function face(n) {      // the little portrait on a rider's button
   const w = RIDERS[n];
-  $(n).querySelector("i").innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 40Q6 29 20 29T35 40Z" fill="${w.coat}"/>${w.long ? `<path d="M9 14Q7 30 10 33H30Q33 30 31 14Z" fill="${w.hair}"/>` : ""}<path d="M16 24H24V32H16Z" fill="#d99f7c"/><ellipse cx="20" cy="17" rx="9" ry="11" fill="#efbd9a"/><path d="M10 18Q8 3 20 3Q32 3 30 18Q29 10 22 9Q14 10 10 18Z" fill="${w.hair}"/>${w.long ? "" : `<path d="M10 18Q9 12 12 9L12.500 16ZM30 18Q31 12 28 9L27.500 16Z" fill="${w.light}"/><path d="M14 6Q20 3 26 7" fill="none" stroke="${w.light}" stroke-width="1.500"/>`}<path d="M15 21Q20 26 25 21" fill="none" stroke="#b4473f" stroke-width="1.800"/><circle cx="16.500" cy="16" r="1.200" fill="#2b1a12"/><circle cx="23.500" cy="16" r="1.200" fill="#2b1a12"/></svg>`;
+  $(n).querySelector("i").innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 40Q6 29 20 29T35 40Z" fill="${w.coat}"/>${w.long ? `<path d="M9 14Q7 30 10 33H30Q33 30 31 14Z" fill="${w.hair}"/>` : ""}<path d="M16 24H24V32H16Z" fill="${w.neck}"/><ellipse cx="20" cy="17" rx="9" ry="11" fill="${w.skin}"/><path d="M10 18Q8 3 20 3Q32 3 30 18Q29 10 22 9Q14 10 10 18Z" fill="${w.hair}"/>${w.long ? "" : `<path d="M10 18Q9 12 12 9L12.500 16ZM30 18Q31 12 28 9L27.500 16Z" fill="${w.light}"/><path d="M14 6Q20 3 26 7" fill="none" stroke="${w.light}" stroke-width="1.500"/>`}<path d="M15 21Q20 26 25 21" fill="none" stroke="#b4473f" stroke-width="1.800"/><circle cx="16.500" cy="16" r="1.200" fill="#2b1a12"/><circle cx="23.500" cy="16" r="1.200" fill="#2b1a12"/></svg>`;
   $(n).onclick = () => setRider(n);
 }
+for (const n in RIDERS) face(n);
 
 // ===== COURSE MAP =====
 function drawMap() {
@@ -1632,6 +1657,102 @@ function pause() {
   portraits(); $("resume").focus({preventScroll:true});
 }
 $("retire").onclick = pause;
+// ===== MAKE YOUR OWN horse and rider: one of each, kept on this device =====
+const PARTS = {
+  horse: {
+    coat:["Coat", {White:["#f7f4ef", "#cfc8d2"], Grey:["#a9a9b3", "#7f7f8b"], Palomino:["#dcae62", "#b38543"], Buckskin:["#cba878", "#9c7d51"], Chestnut:["#a9552c", "#7c3a1b"], Bay:["#7b4424", "#532a14"], "Dark brown":["#4c2e20", "#331d13"], Black:["#34343d", "#1e1e25"]}],
+    mane:["Mane and tail", {White:"#f4eff2", Cream:"#ecd9a6", Grey:"#8f8c98", Red:"#8a4020", Brown:"#4a2812", Black:"#15141a"}],
+    pad:["Saddle pad", {Purple:"#7a3fa0", Red:"#d8322a", Orange:"#e07a1f", Yellow:"#f0c233", Green:"#2f8a44", Teal:"#1f7f86", Blue:"#2468b8", Pink:"#ee86ae"}],
+    marks:["White markings", ["None", "Blaze", "Socks", "Both"]],
+  },
+  rider: {
+    skin:["Skin", {Light:["#f6d2b8", "#e0b08f"], Fair:["#efbd9a", "#d99f7c"], Tan:["#d9a273", "#bb8456"], Olive:["#c08a5a", "#a06f43"], Brown:["#8f5c3a", "#734628"], "Dark brown":["#5f3b26", "#482a19"]}],
+    hair:["Hair", {Black:["#1e1a1c", "#39333a"], "Dark brown":["#4a2a18", "#5f3820"], Brown:["#7d4a28", "#96613a"], Red:["#a8431d", "#c25c30"], Blonde:["#d9b25a", "#eccb7f"], Grey:["#8d8a90", "#aeabb2"], Purple:["#7a3fa0", "#a56bc9"]}],
+    style:["Hair length", ["Long", "Short"]],
+    coat:["Jacket", {Navy:"#1d2746", Black:"#25222c", Burgundy:"#6e1f35", Red:"#b82a24", Green:"#1f5a3c", Blue:"#2468b8", Purple:"#54277a", Pink:"#d0638f"}],
+  },
+};
+const WORDS = {      // words we won't allow in names, scrambled so nobody has to read them here (each letter is moved 13 places)
+  anywhere:"shpx avttre avttn snttbg shx sipx cuhpx fuvg phag ovgpu ovngpu nffubyr nefrubyr onfgneq juber fyhg jnaxre obyybpx qvyqb cravf intvan cbea chffl wvmm oybjwbo qvpxurnq pbpxfhpx zbgures ergneq uvgyre anmv genaal crqbcuvyr cnrqbcuvyr zbyrfg betnfz znfgheong pyvgbevf grfgvpyr fpebghz rwnphyng jrgonpx wnpxnff qhzonff gnoneanx chgnva fnybcr pbaaneq raphyr zreqr",
+  alone:"nff nefr gvg gvggl gvggvrf pbpx qvpx phz snt ubzb ubr jnax gjng encr encvfg frk frkl nany nahf obbo obare cvff cvffrq xvxr puvax fcvp cnxv tbbx pbba qlxr xxx crqb cnrqb cevpx frzra zvys ubbxre fxnax arteb xlf",
+};
+for (const k in WORDS) WORDS[k] = WORDS[k].split(" ").map(w => [...w].map(c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97) + "+").join(""));      // the + also catches stretched-out letters
+function rude(name) {
+  const plain = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace("shiitake", "");
+  const swap = {0:"o", 1:"i", 3:"e", 4:"a", 5:"s", 7:"t", 8:"b", "@":"a", $:"s", "!":"i"};
+  return [plain.replace(/[013457 8@$!]/g, c => swap[c] || c), plain.replace(/[0-9]/g, "")].some(t => {
+    const words = t.replace(/[_.\-]/g, " ").replace(/[^a-z ]/g, "").replace(/\b([a-z]) (?=[a-z]\b)/g, "$1").split(/ +/), joined = words.join("");
+    return WORDS.anywhere.slice(0, 4).some(w => RegExp(w).test(joined)) || words.some(q => WORDS.anywhere.some(w => RegExp(w).test(q)) || WORDS.alone.some(w => RegExp("^" + w + "(e?s|z)?$").test(q)));
+  });
+}
+const NAME_OK = /^\p{L}[\p{L}0-9 '.-]{1,13}$/u;
+const tidy = name => name.trim().replace(/\s+/g, " ").replace(/\u2019/g, "'");
+function readMade(kind) {      // what this player made, if anything, ignoring a damaged save
+  try {
+    const m = JSON.parse(localStorage.getItem("own-" + kind)); if (!m || !NAME_OK.test(m.called) || rude(m.called)) return null;
+    for (const part in PARTS[kind]) { const list = PARTS[kind][part][1]; if (!(Array.isArray(list) ? list : Object.keys(list)).includes(m[part])) return null; }
+    return m;
+  } catch { return null; }
+}
+function build(kind, m) {      // from the choices to a horse or rider the game can draw
+  const pick = part => PARTS[kind][part][1][m[part]];
+  if (kind === "horse") return {called:m.called, coat:pick("coat")[0], shade:pick("coat")[1], mane:pick("mane"), pad:pick("pad"), blaze:/Blaze|Both/.test(m.marks), socks:/Socks|Both/.test(m.marks)};
+  return {called:m.called, skin:pick("skin")[0], neck:pick("skin")[1], hair:pick("hair")[0], light:pick("hair")[1], long:m.style === "Long", coat:pick("coat")};
+}
+const made = {horse:readMade("horse"), rider:readMade("rider")};
+function showMade() {      // put the player's own horse and rider on the choosing page
+  for (const [kind, list, id, group] of [["horse", HORSES, "own", "pick"], ["rider", RIDERS, "Own", "riders"]]) {
+    const m = made[kind]; if (m) list.Own = build(kind, m); else delete list.Own;
+    $(id).hidden = !m; $(group).classList.toggle("more", Boolean(m)); $(id).querySelector("span").textContent = m ? m.called : "";
+    $(kind === "horse" ? "makeHorse" : "makeRider").textContent = m ? "Change " + m.called : "Create my " + kind;
+  }
+  if (made.rider) face("Own");
+}
+let making = null;      // {kind, look} while the creating page is open
+function drawMaker() {
+  const {kind, look} = making, it = build(kind, look);
+  $("makerPic").innerHTML = kind === "horse" ? `<svg viewBox="20 0 340 254" aria-hidden="true"><rect x="20" y="222" width="340" height="32" fill="#a9d08a"/><ellipse cx="190" cy="242" rx="130" ry="7" fill="#0003"/>${sideHorse(it)}${tack(it)}</svg>`
+    : `<svg viewBox="-90 -194 180 206" aria-hidden="true"><rect x="-90" y="-14" width="180" height="26" fill="#a9d08a"/><ellipse cx="0" cy="1" rx="34" ry="5" fill="#0003"/>${standing(it)}${sleeve("M-15 -120L-27 -98L-25 -78", it)}${sleeve("M15 -120L27 -98L25 -78", it)}${hand(-25, -72, it)}${hand(25, -72, it)}</svg>`;
+  for (const b of $("makerParts").querySelectorAll("button")) b.setAttribute("aria-pressed", look[b.dataset.part] === b.dataset.value);
+}
+const inUse = kind => S && (kind === "horse" ? S.name : S.rider) === "Own";
+function openMaker(kind) {
+  const first = kind === "horse" ? {coat:"Palomino", mane:"White", pad:"Blue", marks:"Blaze"} : {skin:"Fair", hair:"Brown", style:"Long", coat:"Navy"};
+  making = {kind, look:{...first, called:"", ...made[kind]}};
+  $("makerTitle").textContent = (made[kind] ? "Change my " : "Create my ") + kind; $("makerLabel").textContent = kind === "horse" ? "Horse's name" : "Rider's name"; $("makerName").value = making.look.called; $("makerNote").textContent = "";
+  $("makerParts").replaceChildren(...Object.entries(PARTS[kind]).map(([part, [label, list]]) => {
+    const set = document.createElement("fieldset"), title = document.createElement("legend"), box = document.createElement("div"); title.textContent = label; set.append(title, box);
+    for (const value of Array.isArray(list) ? list : Object.keys(list)) {
+      const b = document.createElement("button"); b.type = "button"; b.dataset.part = part; b.dataset.value = value;
+      if (Array.isArray(list)) b.textContent = value; else { b.className = "dot"; b.style.background = [list[value]].flat()[0]; b.setAttribute("aria-label", value); b.title = value; }
+      b.onclick = () => { making.look[part] = value; drawMaker(); }; box.append(b);
+    }
+    return set;
+  }));
+  $("makerDelete").hidden = !made[kind]; $("makerDelete").textContent = "Delete"; $("card").hidden = true; $("makerCard").hidden = false; $("panel").scrollTop = 0; drawMaker();
+}
+function closeMaker() { making = null; $("makerCard").hidden = true; document.activeElement?.blur(); showHome(); showBest(); portraits(); $("makers").scrollIntoView({block:"center"}); }
+$("makeHorse").onclick = () => openMaker("horse"); $("makeRider").onclick = () => openMaker("rider"); $("makerBack").onclick = closeMaker;
+$("makerCard").onsubmit = e => {
+  e.preventDefault(); const {kind, look} = making, name = tidy($("makerName").value), say = words => { $("makerNote").textContent = words; };
+  if (!NAME_OK.test(name)) return say("Use 2 to 14 letters or numbers, starting with a letter.");
+  if (rude(name)) return say("Let's keep it friendly. Try another name.");
+  if (Object.keys(kind === "horse" ? HORSES : RIDERS).some(n => n !== "Own" && n.toLowerCase() === name.toLowerCase())) return say("There's already a " + name + " in the game. Try another name.");
+  look.called = name; made[kind] = look; try { localStorage.setItem("own-" + kind, JSON.stringify(look)); } catch {}
+  showMade(); if (kind === "rider") setRider("Own"); closeMaker();
+};
+$("makerDelete").onclick = () => {
+  const {kind} = making, b = $("makerDelete");
+  if (inUse(kind) && !S.done) { $("makerNote").textContent = "You're riding with " + made[kind].called + " right now. Finish the round first."; return; }
+  if (b.textContent === "Delete") { b.textContent = "Tap again to delete " + made[kind].called + " for good"; return; }
+  try {
+    localStorage.removeItem("own-" + kind);
+    for (const c in COURSES) for (const n in kind === "horse" ? RIDERS : HORSES) localStorage.removeItem(COURSES[c].best + (kind === "horse" ? n + "Own" : "Own" + n));
+  } catch {}
+  if (inUse(kind)) S = null;
+  made[kind] = null; showMade(); if (kind === "rider" && rider === "Own") setRider("Bec"); closeMaker();
+};
+showMade();
 $("resume").onclick = () => { setRider(S.rider); S.course === "barrels" ? enterBarrels() : setCourse(S.course); $("panel").hidden = true; document.activeElement?.blur(); };
 $("again").onclick = () => begin(S.name);
 function chooseRide() {      // from the results to choosing a course, rider and horse
@@ -1818,7 +1939,7 @@ async function openBoard(board) {
     if (board === "money") return await showMoney();
     const rows = await topScores(board); if (boardShown !== board) return;
     $("boardNote").textContent = rows.length ? "" : "No scores yet. Be the first!";
-    $("boardList").replaceChildren(...rows.map((s, i) => row(i + 1, s.name + (s.uid === player.uid ? " (you)" : ""), s.rider + " on " + s.horse, (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s")));
+    $("boardList").replaceChildren(...rows.map((s, i) => row(i + 1, s.name + (s.uid === player.uid ? " (you)" : ""), (s.rider === "Own" ? "Own rider" : s.rider) + " on " + (s.horse === "Own" ? "own horse" : s.horse), (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s")));
   } catch { if (boardShown === board) $("boardNote").textContent = "The leaderboard can't be reached right now. Try again in a moment."; }
 }
 function offerPost() {      // shown after each finished round
@@ -1838,13 +1959,14 @@ $("send").onclick = async () => {
 function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
 function askName() {
   if (!boardOn || player?.name || riding()) return;
-  for (const c of ["card", "resultCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
   $("nameCard").hidden = false; $("panel").hidden = false;
 }
 function closeName() { $("nameCard").hidden = true; showHome(); showPlayer(); portraits(); }
 $("nameCard").onsubmit = async e => {
   e.preventDefault();
   const name = $("nick").value.trim().replace(/\s+/g, " "), say = words => { $("nameNote").textContent = words; };
+  if (rude(name)) return say("Let's keep it friendly. Try another name.");
   if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,23}$/.test(name) || name.replace(/[^A-Za-z0-9]/g, "").length < 2) return say("Use 2 to 24 letters or numbers.");
   $("saveName").disabled = true; say("Saving your name…");
   try {
@@ -1883,6 +2005,7 @@ $("violet").onclick = () => rideOver("Violet");
 $("narcos").onclick = () => rideOver("Narcos");
 $("inka").onclick = () => rideOver("Inka");
 $("jacob").onclick = () => rideOver("Jacob");
+$("own").onclick = () => rideOver("Own");
 
 let last = 0, owed = 0;
 function loop(now) {
@@ -1895,7 +2018,7 @@ const hot = window.claude?.hot;
 function boot(d) {
   if (d?.S?.course === "figure8wide") d.S.course = "jumping";
   if (d?.S && !Array.isArray(d.S.rounded)) Object.assign(d.S, {turned:[0, 0, 0], angle:[null, null, null], rounded:[0, 1, 2].map(i => i < (d.S.barrel || 0))});
-  if (d?.S && !d.S.done && d.S.course in COURSES) { S = d.S; $("panel").hidden = true; }
+  if (d?.S && !d.S.done && d.S.course in COURSES && d.S.name in HORSES && d.S.rider in RIDERS) { S = d.S; $("panel").hidden = true; }
   let saved = null, sound = null, last = null; try { last = localStorage.getItem("course"); saved = localStorage.getItem("rider"); sound = localStorage.getItem("music"); } catch {}
   setMusic(sound !== "off"); setCourse(S && CHOICES.includes(S.course) ? S.course : CHOICES.includes(last) ? last : "jumping", Boolean(S)); if (S?.course === "barrels") enterBarrels(); setRider(S ? S.rider : saved in RIDERS ? saved : "Bec"); showChores(); requestAnimationFrame(loop);
 }
