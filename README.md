@@ -8,7 +8,8 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
 
-- **Ribbons:** every round is a class against 9 made-up pairs. Ribbons use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
+- **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
+- **Ribbons:** these use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
 - **Leaderboards:** all-time bests for every course, plus weekly pretend prize money. Each day one Jumper course and one Eventing course are featured. Those two and the barrel race pay the top 10, and the biggest total from Monday to Sunday (Toronto time) wins the week
 
 The courses are named after famous venues for fun. This game isn't connected with them.

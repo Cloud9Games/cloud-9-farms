@@ -66,8 +66,8 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #riders i,#riders svg{display:block;width:40px;height:40px}
 #music{min-height:44px;padding:0 12px;font-size:15px;background:#5b3372;color:var(--cream);touch-action:manipulation}
 #scene svg{display:block;width:min(100%,40vh);margin-inline:auto;border-radius:10px;margin-bottom:14px}
-#scene:not(:empty)~#hint,#scene:not(:empty)~#pick canvas{display:none}
-#scene:not(:empty)~#pick button{padding-top:10px}
+#resultCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(560px,100%)}#resultCard h2{font-size:22px;line-height:1.15;margin:0 0 8px}#classNote{font-size:14px;margin:6px 0 16px}
+#rideAgain{width:100%;background:var(--plum);color:var(--cream);font-size:19px;touch-action:manipulation}#post #resultBoard{background:#ece2f0;color:var(--ink);margin-top:10px}
 #wave{animation:wave .45s ease-in-out infinite alternate}#pat{animation:pat .4s ease-in-out infinite alternate}.wag{animation:wag .18s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}
 .woof{opacity:0}.barking .head{animation:hop .42s ease-out .7s 2}.barking .woof{animation:woof .42s linear .7s 2}
@@ -92,7 +92,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #pad button.on{background:#c49bd8}
 #pad #jump{background:var(--red);color:#fff;font-size:20px}
 #pad #jump.on{background:#a3211b}
-@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick canvas{height:76px}#riders button{gap:4px;font-size:15px;padding:0 2px}#riders i,#riders svg{width:28px;height:28px}}
+@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick canvas{height:76px}#riders button{gap:3px;font-size:14px;padding:0}#riders i,#riders svg{width:24px;height:24px;flex:none}}
 #brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}#brand h1{margin:0}#logo{flex:none;width:98px}@media(max-width:600px){#logo{width:84px}}
 #showBoard,#hideBoard{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#showBoard{margin-top:10px}
 #post{margin-bottom:12px}#post button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#post p{margin:8px 0 0;font-weight:700}#post p:empty{display:none}
@@ -103,8 +103,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #showRibbons,#hideRibbons{width:100%;touch-action:manipulation}#showRibbons{margin-top:12px;background:#ece2f0}#hideRibbons{background:var(--plum);color:var(--cream)}
 #ribbonCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#ribbonWall svg{display:block;width:min(100%,66vh);margin:10px auto;border-radius:10px}#ribbonNote{margin:0 0 10px}
 #ribbonCounts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;padding:0;font-weight:700}#ribbonCounts li{display:flex;align-items:center;gap:6px}#ribbonCounts i{width:16px;height:16px;border-radius:50%;border:1px solid #2a163688}
-#class{background:#ece2f0;border-radius:10px;margin-bottom:12px}#class summary{padding:14px 12px;font-weight:700;cursor:pointer}#class p{margin:0;padding:8px 12px 12px;font-size:14px}
-#classList{list-style:none;margin:0;padding:0 6px}#classList li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:6px;padding:5px 6px;font-size:15px;border-top:1px solid #d3c1de}#classList .you{background:var(--plum);color:var(--cream);border-radius:6px;font-weight:700}
+#classList{list-style:none;margin:0;padding:6px;background:#ece2f0;border-radius:10px}#classList li{display:grid;grid-template-columns:16px 34px minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px;font-size:15px;line-height:1.25;border-top:1px solid #d3c1de}#classList li:first-child{border:0}#classList i{width:15px;height:15px;border-radius:50%;border:1px solid #2a163688}#classList li>:last-child{text-align:right}#classList .you{background:var(--plum);color:var(--cream);border-radius:6px;font-weight:700}
 #boardCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}
 #boards button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}#boards button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
 #boardNote{margin:10px 0}#boardNote:empty{display:none}#boardList{list-style:none;margin:10px 0 14px;padding:0}
@@ -128,7 +127,6 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   <button id="retire">Retire</button>
   <div id="arrive" hidden><div id="grounds"></div><div id="lane"></div><p id="arriveText" role="status"></p><div id="ride"></div><button id="skipRide">Skip</button></div>
   <div id="panel"><div id="card">
-    <div id="scene"></div>
     <div id="brand"><svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 284" role="img" aria-label="Cloud 9 Jumpers logo: a violet horse jumping over a cloud">
         <g transform="translate(6 34) rotate(-17 180 120)" stroke-linecap="round" stroke-linejoin="round">
           <g fill="none" stroke="#54277a"><path d="M238 146L286 142L280 170" stroke-width="15"/><path d="M108 134L66 144L30 122" stroke-width="16"/></g>
@@ -147,12 +145,6 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
       </svg><h1 id="title">Cloud 9 Jumpers</h1></div>
     <p id="text">Choose a course, then jump the numbered fences in order, following the red arrow. Press Jump when the horse's nose is in the marked zone. Each knockdown, refusal or run past a jump costs 4 faults, and each second over the time allowed costs 1. Finishing any course with <span id="under">16</span> faults or fewer unlocks one go at the bonus barrel race. Every round, you ride against 9 made-up pairs for a ribbon. After every three rounds, the stall needs mucking out!</p>
     <div id="chores" hidden><p>Stop right there! After three rounds, the stall is a mess. Clean it before anyone rides again.</p><button id="goMuck">Muck the Stalls</button></div>
-    <div id="post" hidden>
-      <button id="send">Post score</button>
-      <p id="postNote" role="status"></p>
-    </div>
-    <button id="bonus" hidden>Bonus round: barrel race</button>
-    <details id="class" hidden><summary id="classWon"></summary><ol id="classList"></ol><p>The other riders are made up, just for fun.</p></details>
     <div id="paused" hidden><button id="resume">Keep riding</button><button id="again">Restart round</button></div>
     <div id="courses" role="group" aria-label="Course">
       <label>Jumper<select id="pickJumper" data-kind="jumper"></select></label><label>Eventing<select id="pickEventing" data-kind="eventing"></select></label><button id="showMap">Course map</button>
@@ -172,6 +164,22 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <button id="showRibbons">My ribbons</button>
     <button id="showBoard" hidden>Leaderboard</button>
     <p id="hint" style="margin:14px 0 0">Keyboard: arrow keys to steer and change speed, space to jump. On a phone, use the buttons.</p>
+  </div>
+  <div id="resultCard" hidden>
+    <div id="scene"></div>
+    <h1 id="resultTitle"></h1>
+    <p id="resultText"></p>
+    <h2 id="classWon"></h2>
+    <ol id="classList"></ol>
+    <p id="classNote">The other horses and riders are made up, just for fun.</p>
+    <div id="post" hidden>
+      <button id="send">Post score</button>
+      <p id="postNote" role="status"></p>
+      <button id="resultBoard">Leaderboard</button>
+    </div>
+    <button id="bonus" hidden>Bonus round: barrel race</button>
+    <h2 id="askAgain">Want to ride again?</h2>
+    <button id="rideAgain">Yes, ride again</button>
   </div>
   <form id="nameCard" hidden>
     <h1>Choose your rider name</h1>
@@ -733,41 +741,42 @@ function runClass(round) {      // you and 9 rivals, best first: fewest faults, 
   return field.sort((a, b) => a.faults - b.faults || a.time - b.time);
 }
 function showClass(field) {
-  $("classWon").textContent = "Class results: you beat " + (9 - S.place) + " of 9";
+  $("classWon").textContent = S.place ? S.place === 9 ? "Class results: all 9 beat you this time" : "Class results: you beat " + (9 - S.place) + " of 9" : "Class results: you beat all 9!";
   $("classList").replaceChildren(...field.map((f, i) => {
-    const li = document.createElement("li"); if (f.you) li.className = "you";
+    const li = document.createElement("li"); if (f.you) li.className = "you"; const dot = document.createElement("i"); dot.style.background = RIBBONS[i][2]; li.append(dot);
     for (const words of [RIBBONS[i][0], f.horse + " and " + f.who + (f.you ? " (you)" : ""), (S.course === "barrels" ? "" : plural(f.faults) + ", ") + f.time.toFixed(1) + " s"]) { const e = document.createElement("span"); e.textContent = words; li.append(e); }
     return li;
   }));
-  $("class").open = false; $("class").hidden = false;
 }
 let ribbons = null;      // how many of each ribbon this device has won, 1st to 10th
 try { ribbons = JSON.parse(localStorage.getItem("ribbons")); } catch {}
 if (!Array.isArray(ribbons) || ribbons.length !== 10) ribbons = Array(10).fill(0);
 function winRibbon(place) { ribbons[place]++; try { localStorage.setItem("ribbons", JSON.stringify(ribbons)); } catch {} }
+let onResults = false;      // is the results page showing, or the page for choosing a course, rider and horse?
+function showHome() { $("resultCard").hidden = !onResults; $("card").hidden = onResults; }
 function finish() {
-  $("logo").style.display = "none";
   S.done = true; S.msg = ""; cheer(true);
   const barrels = S.course === "barrels", old = load(S.name, S.course), best = !old || total(S) < total(old) || (total(S) === total(old) && S.time < old.time);
   if (best) try { localStorage.setItem(COURSES[S.course].best + S.rider + S.name, JSON.stringify({faults:S.faults, time:S.time})); } catch {}
-  $("text").textContent = "Jumping: " + plural(S.faults) + ". Time: " + S.time.toFixed(1) + " s of " + TIME_ALLOWED + " allowed, " + plural(timeFaults(S.time)) + "." + (best ? " That's your best round for this pair." : "") + " Choose a rider and horse to go again.";
+  $("resultText").textContent = "Jumping: " + plural(S.faults) + ". Time: " + S.time.toFixed(1) + " s of " + TIME_ALLOWED + " allowed, " + plural(timeFaults(S.time)) + "." + (best ? " That's your best round for this pair." : "");
   if (!barrels) setRounds(roundsDone() + 1);
   const bonus = !barrels && total(S) <= BONUS_LIMIT;
   if (barrels) {
     const down = S.knocked.filter(k => k).length;
     
-    $("text").textContent = "Time: " + S.time.toFixed(1) + " seconds. " + (down ? "That includes " + down * BARREL_PENALTY + " seconds for " + down + (down === 1 ? " barrel" : " barrels") + " knocked over. " : "All three barrels still standing! ") + (best ? "It's your best barrel race for this pair." : "Best for this pair: " + old.time.toFixed(1) + " seconds.") + " Finish another course with " + BONUS_LIMIT + " faults or fewer to earn another go.";
-  } else if (bonus) $("text").textContent += " You've unlocked the barrel race!";
-  else $("text").textContent += " Get " + BONUS_LIMIT + " faults or fewer to unlock the bonus barrel race.";
+    $("resultText").textContent = "Time: " + S.time.toFixed(1) + " seconds. " + (down ? "That includes " + down * BARREL_PENALTY + " seconds for " + down + (down === 1 ? " barrel" : " barrels") + " knocked over. " : "All three barrels still standing! ") + (best ? "It's your best barrel race for this pair." : "Best for this pair: " + old.time.toFixed(1) + " seconds.") + " Finish another course with " + BONUS_LIMIT + " faults or fewer to earn another go.";
+  } else if (bonus) $("resultText").textContent += " You've unlocked the barrel race!";
+  else $("resultText").textContent += " Get " + BONUS_LIMIT + " faults or fewer to unlock the bonus barrel race.";
   const field = runClass(S); S.place = field.findIndex(f => f.you); winRibbon(S.place); showClass(field);
-  $("text").textContent = (barrels ? "" : total(S) ? "" : "Clear round! ") + $("text").textContent;
-  $("title").textContent = RIBBONS[S.place][0] + " place for " + S.rider + " and " + S.name + "!";
+  $("resultText").textContent = (barrels ? "" : total(S) ? "" : "Clear round! ") + $("resultText").textContent;
+  $("resultTitle").textContent = RIBBONS[S.place][0] + " place for " + S.rider + " and " + S.name + "!";
   $("bonus").hidden = !bonus;      // one go each time it's earned
-  $("paused").hidden = true; $("scene").innerHTML = celebrate(HORSES[S.name], S.name, RIDERS[S.rider], S.rider); bark(); showBest(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
+  $("scene").innerHTML = celebrate(HORSES[S.name], S.name, RIDERS[S.rider], S.rider); bark(); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function begin(name, bonus) {
   if (stallDirty()) return openMuck();
   if (bonus) enterBarrels(); else if (courseId === "barrels") setCourse(chosen);
+  onResults = false; showHome(); $("bonus").hidden = true;
   S = newRound(name); prints = []; for (const k in keys) keys[k] = false;
   $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic();
 }
@@ -1304,11 +1313,14 @@ let countRounds = 0;
 function setRounds(n) { countRounds = n; try { localStorage.setItem("roundsSinceMuck", n); } catch {} }
 const stallDirty = () => roundsDone() >= ROUNDS_PER_MUCK;
 function showChores() {      // while the stall is dirty, cleaning it is the only choice
-  $("card").classList.toggle("dirty", stallDirty()); $("chores").hidden = !stallDirty();
+  const dirty = stallDirty(), bonus = !$("bonus").hidden;
+  $("card").classList.toggle("dirty", dirty); $("resultCard").classList.toggle("dirty", dirty); $("chores").hidden = !dirty;
+  $("askAgain").textContent = dirty ? "Three rounds done, and the stall is a mess! Clean it before anyone rides again." + (bonus ? " Your barrel race will be waiting." : "") : bonus ? "Or skip the barrel race and ride again?" : "Want to ride again?";
+  $("rideAgain").textContent = dirty ? "Muck the Stalls" : "Yes, ride again";
 }
 function openMuck() {
   const h = HORSES[S?.name || "Violet"], w = RIDERS[S?.rider || rider];
-  $("card").hidden = true; $("mapCard").hidden = true; $("muckCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
+  $("card").hidden = true; $("resultCard").hidden = true; $("mapCard").hidden = true; $("muckCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
   $("stall").innerHTML = `<svg viewBox="0 0 520 262" role="img" aria-label="A horse making a mess in its stall while the rider shovels and Niko the dog watches, wagging his tail">
   <rect width="520" height="262" fill="#a9713f"/>${Array.from({length:14}, (_, i) => `<path d="M${i * 40} 0V212" stroke="#8a5a30" stroke-width="3"/>`).join("")}
   <rect x="400" y="18" width="92" height="70" rx="4" fill="#bfe2ef" stroke="#6d4526" stroke-width="8"/><path d="M446 18V88M400 53H492" stroke="#6d4526" stroke-width="5"/>
@@ -1377,9 +1389,9 @@ $("shovel").addEventListener("contextmenu", e => e.preventDefault());
 addEventListener("keydown", e => { if (muck && !muck.over && (e.key === " " || e.key === "Enter")) { e.preventDefault(); if (!e.repeat) shovel(); } });
 $("muckNext").onclick = () => {
   if (stallDirty()) return openMuck();
-  muck = null; $("muckCard").hidden = true; $("card").hidden = false;
-  if (!S) $("title").textContent = "Cloud 9 Jumpers";
-  showChores(); portraits();
+  muck = null; $("muckCard").hidden = true;
+  if (onResults && !$("bonus").hidden) { showHome(); showChores(); $("panel").scrollTop = 0; $("bonus").scrollIntoView({block:"center"}); }      // the barrel race is still waiting
+  else { showChores(); chooseRide(); }
 };
 
 // ===== MUSIC: an original 80s-style synth tune, played by the browser =====
@@ -1590,12 +1602,18 @@ function pause() {
   $("logo").style.display = "none";
   $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
   $("again").hidden = S.course === "barrels";
-  $("scene").innerHTML = ""; $("bonus").hidden = true; $("post").hidden = true; $("class").hidden = true; $("paused").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
+  onResults = false; showHome(); $("paused").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
   portraits(); $("resume").focus({preventScroll:true});
 }
 $("retire").onclick = pause;
 $("resume").onclick = () => { setRider(S.rider); S.course === "barrels" ? enterBarrels() : setCourse(S.course); $("panel").hidden = true; document.activeElement?.blur(); };
 $("again").onclick = () => begin(S.name);
+function chooseRide() {      // from the results to choosing a course, rider and horse
+  onResults = false; showHome(); $("paused").hidden = true; $("logo").style.display = "";
+  $("title").textContent = S ? "Choose your next ride" : "Cloud 9 Jumpers"; if (S) $("text").textContent = "Pick your course and rider, then tap a horse to set off.";
+  fillMenus(); showBest(); portraits(); $("panel").scrollTop = 0;
+}
+$("rideAgain").onclick = () => stallDirty() ? openMuck() : chooseRide();
 $("bonus").onclick = () => { setRider(S.rider); begin(S.name, true); };
 
 // ===== PLAYERS AND LEADERBOARD =====
@@ -1766,7 +1784,7 @@ $("champions").onclick = showChampions;
 let boardShown = "";
 async function openBoard(board) {
   boardShown = board;
-  $("card").hidden = true; $("boardCard").hidden = false; $("panel").scrollTop = 0;
+  $("card").hidden = true; $("resultCard").hidden = true; $("boardCard").hidden = false; $("panel").scrollTop = 0;
   fillMenus(); for (const b of $("boards").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.b === board);
   $("boardList").textContent = ""; $("boardNote").textContent = "Loading scores…";
   $("moneyInfo").hidden = board !== "money"; $("moneyInfo").textContent = ""; $("champions").hidden = true;
@@ -1794,10 +1812,10 @@ $("send").onclick = async () => {
 function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
 function askName() {
   if (!boardOn || player?.name || riding()) return;
-  for (const c of ["card", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
   $("nameCard").hidden = false; $("panel").hidden = false;
 }
-function closeName() { $("nameCard").hidden = true; $("card").hidden = false; showPlayer(); portraits(); }
+function closeName() { $("nameCard").hidden = true; showHome(); showPlayer(); portraits(); }
 $("nameCard").onsubmit = async e => {
   e.preventDefault();
   const name = $("nick").value.trim().replace(/\s+/g, " "), say = words => { $("nameNote").textContent = words; };
@@ -1817,10 +1835,10 @@ async function checkPlayer() {      // if the owner has removed this player, ask
   remember(); showPlayer(); $("post").hidden = true; askName();
 }
 $("showBoard").hidden = !boardOn;
-$("showBoard").onclick = () => openBoard(S?.done ? S.course : chosen);
+$("showBoard").onclick = $("resultBoard").onclick = () => openBoard(S?.done ? S.course : chosen);
 for (const b of $("boards").querySelectorAll("button")) b.onclick = () => openBoard(b.dataset.b);
 for (const id of ["boardJumper", "boardEventing"]) $(id).onchange = e => e.target.value ? openBoard(e.target.value) : fillMenus();
-$("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; $("card").hidden = false; fillMenus(); portraits(); };
+$("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; showHome(); fillMenus(); portraits(); };
 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
