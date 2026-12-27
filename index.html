@@ -276,8 +276,13 @@ function timeFaults(time) {
 const COURSES = {
   jumping: {
     width:100, height:46, time:63, best:"best8wide", hills:[], woods:[],
-    about:"A figure 8 in the sand arena, over poles and water.",
+    about:"A figure 8 in the sand arena, over poles and water, with barrels and flower boxes to ride around.",
     map:"Follow the arrows from start to finish. 6A and 6B are the double, and 10A, 10B and 10C are the triple.",
+    decor:[
+      {kind:"barrels", x:86.5, y:33.6, r:2}, {kind:"barrels", x:14.5, y:32, r:2}, {kind:"barrels", x:45, y:14, r:2}, {kind:"barrels", x:43, y:41, r:2},
+      {kind:"flowers", x:17, y:16, r:1.9, dir:-45}, {kind:"flowers", x:87, y:14, r:1.9, dir:45}, {kind:"flowers", x:61, y:41.5, r:1.9, dir:0}, {kind:"flowers", x:66, y:22.8, r:1.9, dir:0},
+      {kind:"flowers", x:4.6, y:4.6, r:1.9, dir:-45}, {kind:"flowers", x:95.4, y:4.6, r:1.9, dir:45}, {kind:"flowers", x:95.4, y:41.4, r:1.9, dir:-45}, {kind:"flowers", x:4.6, y:41.4, r:1.9, dir:45},
+    ],
     start:{x:41, y:7, dir:0}, finish:{x:18, y:26, dir:180},
     jumps:[
       {n:"1",   type:"normal", x:52, y:7, dir:0,   colour:"#d8322a"},
@@ -299,8 +304,12 @@ const COURSES = {
   },
   eventing: {
     width:150, height:72, time:66, best:"bestEvent1", grass:true,
-    about:"Cross-country over grass, logs and hedges. Hills slow the horse going up and speed it up coming down.",
+    about:"Cross-country over grass, logs and hedges. Hills slow the horse going up and speed it up coming down. Mind the sheep, trees and farm carts!",
     map:"Follow the arrows from start to finish. Pale circles are hills, and jumps without a label are logs. 4A and 4B are the double, and 11A, 11B and 11C are the triple.",
+    decor:[
+      {kind:"cart", x:49.5, y:38, r:2.8, dir:15}, {kind:"cart", x:93, y:18, r:2.8, dir:-25},
+      {kind:"sheep", x:129, y:48, r:2.4}, {kind:"sheep", x:20, y:24.5, r:2.4}, {kind:"sheep", x:93, y:46, r:2.4}, {kind:"sheep", x:60, y:66.5, r:2.4},
+    ],
     start:{x:16, y:62, dir:0}, finish:{x:44, y:50, dir:0},
     hills:[{x:61, y:56, r:13, h:4}, {x:103, y:30, r:14, h:5}, {x:115, y:60, r:12, h:4}, {x:68, y:37, r:13, h:4}, {x:22, y:16, r:12, h:4}],
     woods:[[34,32],[38,35],[41,31],[106,44],[110,42],[113,46],[62,12],[67,15],[72,10],[82,14],[86,10],[134,10],[139,13],[78,66],[83,64],[138,66],[142,62],[24,33],[120,40]],
@@ -380,7 +389,7 @@ let g = arena;
 const keys = {};
 let S = null, prints = [], lastMsg = "";
 const aim = f => { f.a = f.dir * Math.PI / 180; f.c = Math.cos(f.a); f.s = Math.sin(f.a); f.t = TYPES[f.type]; };
-for (const c of Object.values(COURSES)) { c.jumps.forEach(aim); aim(c.start); aim(c.finish); }
+for (const c of Object.values(COURSES)) { c.jumps.forEach(aim); aim(c.start); aim(c.finish); c.solid = [...(c.decor || []), ...c.woods.map(([x, y]) => ({kind:"tree", x, y, r:1.7}))]; }
 function useCourse(id) {
   const c = COURSES[id]; courseId = id;
   COURSE = c.jumps; START = c.start; FINISH = c.finish; W = c.width; H = c.height; EDGE = c.stands || 1; TIME_ALLOWED = c.time; LAST = COURSE.length;
@@ -450,12 +459,12 @@ function stopAt(i, p) {
 }
 
 function goAround() {      // decorations are solid: the horse slows down and has to go round. No faults, just lost time.
-  const all = COURSES[S.course].decor; if (!all || S.air?.fence >= 0) return;
-  for (const d of all) for (const k of [NOSE, .4, -.9]) {
+  if (S.air?.fence >= 0) return;
+  for (const d of COURSES[S.course].solid) for (const k of [NOSE, .4, -.9]) {
     const dx = S.x + Math.cos(S.a) * k - d.x, dy = S.y + Math.sin(S.a) * k - d.y, far = Math.hypot(dx, dy) || .01, over = d.r + .4 - far;
     if (over <= 0) continue;
     S.x += dx / far * over; S.y += dy / far * over;
-    if (S.v > 3) say("Whoa! Go around the " + (d.kind === "cloud" ? "statue" : d.kind), 1.8);
+    if (S.v > 3) say("Whoa! Go around the " + ({cloud:"statue", flowers:"flower box", cart:"farm cart"}[d.kind] || d.kind), 1.8);
     S.v = Math.min(S.v, 2);
   }
 }
@@ -738,6 +747,26 @@ function decoration(c, d) {      // drawn from above
   } else if (d.kind === "hay") {
     oval(c, .4, .5, 2.2, 1.9, "#0003");
     for (const [x, y] of [[-1.05, -.85], [1.05, -.85], [-1.05, .85], [1.05, .85], [0, 0]]) { oval(c, x, y, 1, .85, "#b98a2e"); oval(c, x, y, .85, .7, "#e0bd62"); c.strokeStyle = "#b98a2e"; c.lineWidth = .1; for (const q of [.25, .5]) { c.beginPath(); c.ellipse(x, y, q, q * .82, 0, 0, 7); c.stroke(); } }
+  } else if (d.kind === "barrels") {
+    oval(c, .4, .5, 2, 1.9, "#0003");
+    for (const [x, y, tone] of [[-.85, -.65, "#d8322a"], [.85, -.65, "#2468b8"], [0, .8, "#f2c531"]]) { oval(c, x, y, .92, .92, "#2a1636"); oval(c, x, y, .85, .85, tone); oval(c, x, y, .62, .62, "#fff"); oval(c, x, y, .48, .48, tone); }
+  } else if (d.kind === "flowers") {
+    c.rotate(d.dir * Math.PI / 180); box(-1.9, -.7, 4.2, 1.9, "#0003", .3); box(-2.1, -.9, 4.2, 1.8, "#fffaf0", .25); box(-1.85, -.65, 3.7, 1.3, "#2f6a35", .2);
+    for (let i = 0; i < 14; i++) { const x = -1.6 + i % 7 * .53, y = i < 7 ? -.32 : .32; oval(c, x, y, .25, .25, ["#ee86ae", "#fffaf0", "#d8322a", "#f2c531", "#7a3fa0"][i % 5]); oval(c, x, y, .09, .09, i % 5 === 3 ? "#7a4e2a" : "#f2c531"); }
+  } else if (d.kind === "cart") {      // a wooden cart full of hay
+    c.rotate(d.dir * Math.PI / 180); box(-2.1, -1.1, 4.6, 2.9, "#0003", .4);
+    for (const x of [-1.5, .7]) for (const y of [-1.65, 1.2]) box(x, y, 1.1, .45, "#3a2418", .18);
+    c.strokeStyle = "#6d4526"; c.lineWidth = .18; c.beginPath(); c.moveTo(2.1, -.7); c.lineTo(3.3, 0); c.lineTo(2.1, .7); c.stroke();
+    box(-2.2, -1.25, 4.4, 2.5, "#8a5a33", .15); box(-1.95, -1, 3.9, 2, "#d0a544", .3);
+    for (let i = 0; i < 16; i++) { c.strokeStyle = i % 2 ? "#f0d890" : "#b98a2e"; c.lineWidth = .09; const x = -1.6 + i * 1.7 % 3.1, y = -.75 + i * .67 % 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + .45, y + (i % 3 - 1) * .2); c.stroke(); }
+  } else if (d.kind === "sheep") {      // three of them, nibbling the grass
+    [[-1.05, -.85, 3.5], [1.05, -.75, -.5], [.05, 1.05, .35]].forEach(([x, y, a], i) => {
+      const nod = Math.sin(performance.now() / 500 + i * 2 + d.x) * .1;
+      c.save(); c.translate(x, y); c.rotate(a); oval(c, .15, .25, 1.05, .7, "#0003");
+      for (const q of [-.4, .4]) for (const w of [-.42, .42]) oval(c, q, w, .14, .16, "#2b201c");
+      for (const [q, w] of [[-.55, -.2], [-.55, .22], [0, -.32], [0, .32], [.4, -.2], [.4, .2], [-.1, 0]]) oval(c, q, w, .42, .36, "#f7f4ef");
+      oval(c, -.2, -.1, .4, .25, "#e2dce6"); oval(c, .98 + nod, 0, .3, .21, "#2b201c"); oval(c, .85 + nod, -.24, .15, .08, "#2b201c", -.5); oval(c, .85 + nod, .24, .15, .08, "#2b201c", .5); c.restore();
+    });
   } else if (d.kind === "tractor") {      // facing right before it's turned
     c.rotate(d.dir * Math.PI / 180); box(-2.3, -1.3, 5, 3.1, "#0003", .5);
     for (const y of [-1.7, 1]) { box(-2.3, y, 2.1, .75, "#1b1720", .25); c.fillStyle = "#4a4552"; for (let i = 0; i < 5; i++) c.fillRect(-2.15 + i * .4, y, .14, .75); }
