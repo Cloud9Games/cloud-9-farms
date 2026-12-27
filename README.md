@@ -7,6 +7,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Barrel race:** a bonus round, unlocked with 24 faults or fewer
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
 
+- **Ribbons:** every round is a class against 9 made-up pairs. Ribbons use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
 - **Leaderboards:** all-time bests for each event, plus weekly pretend prize money. Every day pays the top 10 in each event, and the biggest total from Monday to Sunday (Toronto time) wins the week
 
 ## Controls
