@@ -8,6 +8,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
+- **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
 
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
 - **Ribbons:** these use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
