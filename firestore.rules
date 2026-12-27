@@ -2,17 +2,48 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Everything not listed here is blocked.
-    match /boards/{board}/scores/{score} {
-      // Anyone can see the top scores, up to 25 at a time.
-      allow list: if request.query.limit <= 25;
-      // Anyone can add a believable score. Nobody can change or delete one from the game.
-      allow create: if believable(board, request.resource.data);
+
+    // Which player owns each name. Once taken, a name can't be taken again.
+    match /names/{key} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/players/$(request.auth.uid)).data.key == key;
     }
 
-    function believable(board, s) {
+    // The player list. Players can only see their own entry. The owner sees them all in Firebase.
+    match /players/{uid} {
+      allow get: if isMe(uid);
+      allow create: if isMe(uid) && newPlayer(uid, request.resource.data);
+      allow update: if isMe(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rounds', 'last'])
+        && request.resource.data.rounds == resource.data.rounds + 1
+        && request.resource.data.last == request.time;
+    }
+
+    // One score per player for each event: their best.
+    match /boards/{board}/scores/{uid} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 25;
+      allow create: if isMe(uid) && believable(board, uid, request.resource.data);
+      allow update: if isMe(uid) && believable(board, uid, request.resource.data)
+        && request.resource.data.rank < resource.data.rank;
+    }
+
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    function newPlayer(uid, p) {
+      return p.keys().hasOnly(['name', 'key', 'rounds', 'joined', 'last'])
+        && p.name is string && p.name.matches('[A-Za-z0-9][A-Za-z0-9 _.-]{1,11}')
+        && p.key == p.name.lower().replace('[^a-z0-9]', '') && p.key.size() >= 2
+        && p.rounds == 0 && p.joined == request.time && p.last == request.time
+        && getAfter(/databases/$(database)/documents/names/$(p.key)).data.uid == uid;
+    }
+
+    function believable(board, uid, s) {
       return s.keys().hasOnly(['name', 'rider', 'horse', 'faults', 'tenths', 'rank', 'at'])
-        && s.keys().hasAll(['name', 'rider', 'horse', 'faults', 'tenths', 'rank', 'at'])
-        && s.name is string && s.name.matches('[A-Za-z0-9][A-Za-z0-9 _.-]{1,11}')
+        && s.name == get(/databases/$(database)/documents/players/$(uid)).data.name
         && s.rider is string && s.rider.matches('[A-Za-z]{2,12}')
         && s.horse is string && s.horse.matches('[A-Za-z]{2,12}')
         && s.faults is int && s.faults >= 0 && s.faults <= 2000

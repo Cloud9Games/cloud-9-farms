@@ -78,10 +78,11 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 @media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick canvas{height:76px}#riders button{gap:4px;font-size:15px;padding:0 2px}#riders i,#riders svg{width:28px;height:28px}}
 #brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}#brand h1{margin:0}#logo{flex:none;width:98px}@media(max-width:600px){#logo{width:84px}}
 #showBoard,#hideBoard{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#showBoard{margin-top:10px}
-#post{background:#ece2f0;border-radius:10px;padding:12px;margin-bottom:12px}#post label{font-weight:700}
-#post div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}#post button{background:var(--plum);color:var(--cream);padding:0 16px;touch-action:manipulation}
-#post input{font:500 17px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
-#post p{margin:8px 0 0}#post p:empty{display:none}
+#post{margin-bottom:12px}#post button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#post p{margin:8px 0 0;font-weight:700}#post p:empty{display:none}
+#playingAs{margin:12px 0 0;overflow-wrap:anywhere}
+#nameCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(460px,100%)}#nameCard label{display:block;font-weight:700;margin-bottom:6px}
+#nameCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
+#nameCard button{width:100%;margin-top:10px;touch-action:manipulation}#saveName{background:#d9332b;color:#fff}#skipName{background:#ece2f0}#nameNote{margin:8px 0 0}#nameNote:empty{display:none}
 #boardCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}
 #boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#boards button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}#boards button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
 #boardNote{margin:10px 0}#boardNote:empty{display:none}#boardList{list-style:none;margin:10px 0 14px;padding:0}
@@ -122,11 +123,10 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
       </svg><h1 id="title">Cloud 9 Jumpers</h1></div>
     <p id="text">Jump 1 to 12 in order, following the red arrow. Press Jump when the horse's nose is in the marked zone. Each mistake costs 4 faults, and each second over the time allowed costs 1. Finishing either course with <span id="under">24</span> faults or fewer unlocks a bonus barrel race. After every three rounds, the stall needs mucking out!</p>
     <div id="chores" hidden><p>Stop right there! After three rounds, the stall is a mess. Clean it before anyone rides again.</p><button id="goMuck">Muck the Stalls</button></div>
-    <form id="post" hidden>
-      <label for="nick">Post this score. Use a nickname, not your real name.</label>
-      <div><input id="nick" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Nickname"><button id="send">Post score</button></div>
+    <div id="post" hidden>
+      <button id="send">Post score</button>
       <p id="postNote" role="status"></p>
-    </form>
+    </div>
     <button id="bonus" hidden>Bonus round: barrel race</button>
     <div id="paused" hidden><button id="resume">Keep riding</button><button id="again">Restart round</button></div>
     <div id="courses" role="group" aria-label="Course">
@@ -142,9 +142,19 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
       <button id="inka"><canvas></canvas>Inka<small id="bestInka"></small></button>
       <button id="jacob"><canvas></canvas>Jacob<small id="bestJacob"></small></button>
     </div>
+    <p id="playingAs" hidden></p>
     <button id="showBoard" hidden>Leaderboard</button>
     <p id="hint" style="margin:14px 0 0">Keyboard: arrow keys to steer and change speed, space to jump. On a phone, use the buttons.</p>
   </div>
+  <form id="nameCard" hidden>
+    <h1>Choose your rider name</h1>
+    <p>This is the name other players see on the leaderboard. Make one up, and don't use your real name.</p>
+    <label for="nick">Rider name</label>
+    <input id="nick" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="StarRider">
+    <p id="nameNote" role="status"></p>
+    <button id="saveName">Start riding</button>
+    <button id="skipName" type="button" hidden>Play without a name for now</button>
+  </form>
   <div id="boardCard" hidden>
     <h1>Leaderboard</h1>
     <div id="boards" role="group" aria-label="Event"><button data-b="jumping">Showjumping</button><button data-b="eventing">Eventing</button><button data-b="barrels">Barrel race</button></div>
@@ -467,7 +477,7 @@ function finish() {
   } else if (bonus) $("text").textContent += " You've unlocked the barrel race!";
   else $("text").textContent += " Get " + BONUS_LIMIT + " faults or fewer to unlock the bonus barrel race.";
   $("bonus").hidden = !bonus && !barrels; $("bonus").textContent = barrels ? "Race the barrels again" : "Bonus round: barrel race";
-  $("paused").hidden = true; $("scene").innerHTML = celebrate(HORSES[S.name], S.name, RIDERS[S.rider], S.rider); showBest(); showChores(); offerPost(); $("panel").hidden = false; $("panel").scrollTop = 0;
+  $("paused").hidden = true; $("scene").innerHTML = celebrate(HORSES[S.name], S.name, RIDERS[S.rider], S.rider); showBest(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function begin(name, bonus) {
   if (stallDirty()) return openMuck();
@@ -954,34 +964,72 @@ $("resume").onclick = () => { setRider(S.rider); S.course === "barrels" ? enterB
 $("again").onclick = () => begin(S.name, courseId === "barrels");
 $("bonus").onclick = () => { setRider(S.rider); begin(S.name, true); };
 
-// ===== LEADERBOARD =====
+// ===== PLAYERS AND LEADERBOARD =====
 const boardOn = Boolean(FIREBASE.projectId && FIREBASE.apiKey);
 const DATABASE = "projects/" + FIREBASE.projectId + "/databases/(default)/documents";
-async function askDatabase(path, body) {
+const STORE = "https://firestore.googleapis.com/v1/", SIGNUP = "https://identitytoolkit.googleapis.com/v1/accounts:signUp", RENEW = "https://securetoken.googleapis.com/v1/token";
+let player = null;      // {uid, renew, name}, remembered on this device
+try { player = JSON.parse(localStorage.getItem("player")); } catch {}
+let pass = null;        // a short-lived pass that proves which player this is
+const remember = () => { try { player ? localStorage.setItem("player", JSON.stringify(player)) : localStorage.removeItem("player"); } catch {} };
+
+async function ask(url, options = {}) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
   try {
-    const answer = await fetch("https://firestore.googleapis.com/v1/" + DATABASE + path + "?key=" + FIREBASE.apiKey, {method:"POST", body:JSON.stringify(body), signal:stop.signal});
-    if (!answer.ok) throw new Error("Database said " + answer.status);
+    const answer = await fetch(url, {...options, signal:stop.signal});
+    if (!answer.ok) throw Object.assign(new Error("Server said " + answer.status), {status:answer.status});
     return await answer.json();
   } finally { clearTimeout(timer); }
 }
-async function topScores(board) {      // the best 25 posts, keeping each nickname's best, then the first 10
-  const rows = await askDatabase("/boards/" + board + ":runQuery", {structuredQuery:{from:[{collectionId:"scores"}], orderBy:[{field:{fieldPath:"rank"}}], limit:25}});
-  const seen = new Set();
-  return rows.filter(r => r.document).map(({document:{fields:f}}) => ({
-    name:f.name.stringValue, rider:f.rider.stringValue, horse:f.horse.stringValue, faults:Number(f.faults.integerValue), tenths:Number(f.tenths.integerValue),
-  })).filter(s => { const key = s.name.toLowerCase(); return !seen.has(key) && seen.add(key); }).slice(0, 10);
+let joining = null;
+function getPass() {      // gives this device its own player number the first time, then renews the pass each hour
+  if (pass && pass.until > Date.now()) return Promise.resolve(pass.token);
+  return joining ||= (async () => {
+    const key = "?key=" + FIREBASE.apiKey;
+    if (player?.renew) {
+      const a = await ask(RENEW + key, {method:"POST", body:new URLSearchParams({grant_type:"refresh_token", refresh_token:player.renew})});
+      player.renew = a.refresh_token; pass = {token:a.id_token, until:Date.now() + (a.expires_in - 120) * 1000};
+    } else {
+      const a = await ask(SIGNUP + key, {method:"POST", headers:{"Content-Type":"application/json"}, body:'{"returnSecureToken":true}'});
+      player = {uid:a.localId, renew:a.refreshToken, name:""}; pass = {token:a.idToken, until:Date.now() + (a.expiresIn - 120) * 1000};
+    }
+    remember(); return pass.token;
+  })().finally(() => { joining = null; });
 }
-function postScore(name, round) {
-  const faults = round.course === "barrels" ? 0 : total(round), tenths = Math.round(round.time * 10);
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), n => n.toString(16).padStart(2, "0")).join("");
-  return askDatabase(":commit", {writes:[{
-    update:{name:DATABASE + "/boards/" + round.course + "/scores/" + id, fields:{
-      name:{stringValue:name}, rider:{stringValue:round.rider}, horse:{stringValue:round.name},
-      faults:{integerValue:String(faults)}, tenths:{integerValue:String(tenths)}, rank:{integerValue:String(faults * 100000 + tenths)},
-    }},
-    updateTransforms:[{fieldPath:"at", setToServerValue:"REQUEST_TIME"}], currentDocument:{exists:false},
-  }]});
+const askDatabase = async (path, body) => ask(STORE + DATABASE + path, {method:body ? "POST" : "GET", body:body && JSON.stringify(body), headers:{Authorization:"Bearer " + await getPass()}});
+const look = path => askDatabase(path).then(d => d.fields, e => { if (e.status === 404) return null; throw e; });      // null means it isn't there
+const text = v => ({stringValue:v}), whole = v => ({integerValue:String(v)}), now = fieldPath => ({fieldPath, setToServerValue:"REQUEST_TIME"});
+
+async function claimName(name) {      // returns the player's name, or "" if someone else has it
+  await getPass();
+  const mine = await look("/players/" + player.uid); if (mine) return mine.name.stringValue;
+  const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");      // so "Star Rider" and "starrider" count as the same name
+  if (await look("/names/" + key)) return "";
+  await askDatabase(":commit", {writes:[
+    {update:{name:DATABASE + "/names/" + key, fields:{uid:text(player.uid)}}, currentDocument:{exists:false}},
+    {update:{name:DATABASE + "/players/" + player.uid, fields:{name:text(name), key:text(key), rounds:whole(0)}}, updateTransforms:[now("joined"), now("last")], currentDocument:{exists:false}},
+  ]});
+  return name;
+}
+function recordRound() {      // keeps the owner's player list up to date
+  if (!boardOn || !player?.name) return;
+  askDatabase(":commit", {writes:[{transform:{document:DATABASE + "/players/" + player.uid, fieldTransforms:[{fieldPath:"rounds", increment:whole(1)}, now("last")]}, currentDocument:{exists:true}}]}).catch(() => {});
+}
+async function postScore(round) {      // each player keeps one score per event: their best
+  const faults = round.course === "barrels" ? 0 : total(round), tenths = Math.round(round.time * 10), rank = faults * 100000 + tenths;
+  await getPass();
+  const path = "/boards/" + round.course + "/scores/" + player.uid, old = await look(path);
+  if (old && Number(old.rank.integerValue) <= rank) return false;
+  await askDatabase(":commit", {writes:[{update:{name:DATABASE + path, fields:{
+    name:text(player.name), rider:text(round.rider), horse:text(round.name), faults:whole(faults), tenths:whole(tenths), rank:whole(rank),
+  }}, updateTransforms:[now("at")]}]});
+  return true;
+}
+async function topScores(board) {
+  const rows = await askDatabase("/boards/" + board + ":runQuery", {structuredQuery:{from:[{collectionId:"scores"}], orderBy:[{field:{fieldPath:"rank"}}], limit:10}});
+  return rows.filter(r => r.document).map(({document:{name:id, fields:f}}) => ({
+    me:id.endsWith("/" + player.uid), name:f.name.stringValue, rider:f.rider.stringValue, horse:f.horse.stringValue, faults:Number(f.faults.integerValue), tenths:Number(f.tenths.integerValue),
+  }));
 }
 let boardShown = "";
 async function openBoard(board) {
@@ -993,28 +1041,50 @@ async function openBoard(board) {
     const rows = await topScores(board); if (boardShown !== board) return;
     $("boardNote").textContent = rows.length ? "" : "No scores yet. Be the first!";
     $("boardList").replaceChildren(...rows.map((s, i) => {
-      const li = document.createElement("li"), add = (tag, text, to = li) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
-      add("span", i + 1); const who = add("div", ""); add("b", s.name, who); add("small", s.rider + " on " + s.horse, who);
+      const li = document.createElement("li"), add = (tag, words, to = li) => { const e = document.createElement(tag); e.textContent = words; to.append(e); return e; };
+      add("span", i + 1); const who = add("div", ""); add("b", s.name + (s.me ? " (you)" : ""), who); add("small", s.rider + " on " + s.horse, who);
       add("span", (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s");
       return li;
     }));
   } catch { if (boardShown === board) $("boardNote").textContent = "The leaderboard can't be reached right now. Try again in a moment."; }
 }
 function offerPost() {      // shown after each finished round
-  $("post").hidden = !boardOn; $("postNote").textContent = ""; $("send").disabled = false; $("post").querySelector("div").hidden = false;
-  try { $("nick").value = localStorage.getItem("nickname") || ""; } catch {}
+  $("post").hidden = !boardOn || !player?.name; $("postNote").textContent = ""; $("send").hidden = $("send").disabled = false;
+  if (player?.name) $("send").textContent = "Post score as " + player.name;
 }
-$("post").onsubmit = async e => {
-  e.preventDefault();
-  const name = $("nick").value.trim().replace(/\s+/g, " "), round = S;
-  if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,11}$/.test(name)) { $("postNote").textContent = "Use 2 to 12 letters or numbers."; return; }
+$("send").onclick = async () => {
+  const round = S;
   $("send").disabled = true; $("postNote").textContent = "Posting…";
   try {
-    await postScore(name, round); round.posted = true;
-    try { localStorage.setItem("nickname", name); } catch {}
-    if (S === round) { $("post").querySelector("div").hidden = true; $("postNote").textContent = "Posted! Open the leaderboard to see how you did."; }
+    const better = await postScore(round);
+    if (S === round) { $("send").hidden = true; $("postNote").textContent = better ? "Posted! Open the leaderboard to see how you did." : "Your best score on the leaderboard still stands."; }
   } catch { if (S === round) { $("send").disabled = false; $("postNote").textContent = "That didn't post. Check your connection and try again."; } }
 };
+function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
+function askName() {
+  if (!boardOn || player?.name || riding()) return;
+  for (const c of ["card", "mapCard", "boardCard"]) $(c).hidden = true;
+  $("nameCard").hidden = false; $("panel").hidden = false;
+}
+function closeName() { $("nameCard").hidden = true; $("card").hidden = false; showPlayer(); portraits(); }
+$("nameCard").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("nick").value.trim().replace(/\s+/g, " "), say = words => { $("nameNote").textContent = words; };
+  if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,11}$/.test(name) || name.replace(/[^A-Za-z0-9]/g, "").length < 2) return say("Use 2 to 12 letters or numbers.");
+  $("saveName").disabled = true; say("Saving your name…");
+  try {
+    const got = await claimName(name);
+    if (got) { player.name = got; remember(); say(""); $("nick").blur(); closeName(); } else say("Someone already has that name. Try another.");
+  } catch { say("That didn't save. Check your connection and try again."); $("skipName").hidden = false; }
+  $("saveName").disabled = false;
+};
+$("skipName").onclick = closeName;
+async function checkPlayer() {      // if the owner has removed this player, ask for a new name
+  if (!boardOn || !player?.name) return;
+  try { if (await look("/players/" + player.uid)) return; player.name = ""; }
+  catch (e) { if (e.status !== 400) return; player = pass = null; }
+  remember(); showPlayer(); $("post").hidden = true; askName();
+}
 $("showBoard").hidden = !boardOn;
 $("showBoard").onclick = () => openBoard(S?.done ? S.course : chosen);
 for (const b of $("boards").children) b.onclick = () => openBoard(b.dataset.b);
@@ -1056,6 +1126,7 @@ function boot(d) {
 hot?.snapshot?.(() => ({S}));
 addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
+showPlayer(); askName(); checkPlayer();
 /*TEST*/
 }
 </script>
