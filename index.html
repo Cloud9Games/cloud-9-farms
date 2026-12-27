@@ -223,8 +223,8 @@ const RIVALS = [["Neigh Sayer", "Olive"], ["Hoof Hearted", "Hugo"], ["Usain Colt
   ["Pony Soprano", "Theo"], ["Mane Attraction", "Ivy"], ["Tater Trot", "Jasper"], ["Thunder Muffin", "Nell"], ["Unstable Genius", "Kofi"], ["Bit of a Nightmare", "Pearl"], ["Hay Fever", "Gus"], ["Whinny the Pooped", "Dot"]];
 // How each group of rivals rides: how many, mistakes made (picked at random), and time as a share of the time allowed (barrels: seconds)
 const FIELD = [
-  {riders:2, mistakes:[0, 0, 0, 1], time:[.86, .97], barrels:[18.5, 21.5]},
-  {riders:4, mistakes:[1, 1, 2, 3, 4], time:[.92, 1.03], barrels:[21, 26]},
+  {riders:2, mistakes:[0, 0, 0, 1], time:[.75, .93], barrels:[17, 20.5]},
+  {riders:4, mistakes:[1, 1, 2, 3, 4], time:[.88, 1.02], barrels:[20, 25]},
   {riders:3, mistakes:[4, 5, 6, 8, 9], time:[.98, 1.1], barrels:[25, 35]},
 ];
 // ===== PRIZE MONEY: pretend dollars for 1st to 10th in each event, paid out every day =====
@@ -243,7 +243,7 @@ const MESS_SLOW = 11;      // mess per second at the start
 const MESS_FAST = 19;      // mess per second by the end
 const SHOVEL = 3;          // mess cleared by each tap
 const TIME_FAULT = 1;      // faults for each second (or part of one) over the time allowed
-const TOP_SPEED = 8;       // metres per second
+const TOP_SPEED = 10;      // metres per second
 const TURN_SPEED = 2;      // how sharply the horse turns
 
 // ===== THE JUMP RULE: the same if / else if / else idea as in Python =====
@@ -320,7 +320,7 @@ const COURSES = {
     ],
   },
   barrels: {      // the bonus round
-    width:64, height:46, time:Infinity, best:"bestBarrels", ground:"#dba876", top:10, hills:[], woods:[], jumps:[],
+    width:64, height:46, time:Infinity, best:"bestBarrels", ground:"#dba876", top:12, hills:[], woods:[], jumps:[],
     start:{x:10, y:23, dir:0, half:19}, finish:{x:10, y:23, dir:180, half:19},
     barrels:[{x:28, y:35}, {x:28, y:11}, {x:50, y:23}],
     track:[[10,23,0], [28,31,0], [32,35,90], [28,39,180], [24,35,270], [32,11,270], [28,7,180], [24,11,90], [28,15,0], [50,27,0], [54,23,270], [50,19,180], [10,23,180]],

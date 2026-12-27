@@ -71,8 +71,8 @@ service cloud.firestore {
         && s.rank == s.faults * 100000 + s.tenths
         && s.at == request.time
         // tenths of a second: too fast is impossible, and too slow must carry time faults
-        && ((board == 'jumping' && s.tenths >= 350 && s.faults * 10 >= s.tenths - 630)
-         || (board == 'eventing' && s.tenths >= 350 && s.faults * 10 >= s.tenths - 660)
+        && ((board == 'jumping' && s.tenths >= 300 && s.faults * 10 >= s.tenths - 630)
+         || (board == 'eventing' && s.tenths >= 300 && s.faults * 10 >= s.tenths - 660)
          || (board == 'barrels' && s.tenths >= 100 && s.faults == 0));
     }
   }
