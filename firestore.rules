@@ -55,7 +55,7 @@ service cloud.firestore {
 
     function newPlayer(uid, p) {
       return p.keys().hasOnly(['name', 'key', 'rounds', 'joined', 'last'])
-        && p.name is string && p.name.matches('[A-Za-z0-9][A-Za-z0-9 _.-]{1,11}')
+        && p.name is string && p.name.matches('[A-Za-z0-9][A-Za-z0-9 _.-]{1,23}')
         && p.key == p.name.lower().replace('[^a-z0-9]', '') && p.key.size() >= 2
         && p.rounds == 0 && p.joined == request.time && p.last == request.time
         && getAfter(/databases/$(database)/documents/names/$(p.key)).data.uid == uid;

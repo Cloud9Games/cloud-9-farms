@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #boardNote{margin:10px 0}#boardNote:empty{display:none}#boardList{list-style:none;margin:10px 0 14px;padding:0}
 #boardList li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #e0d2e8}
 #champions{width:100%;margin-bottom:10px;background:#ece2f0;touch-action:manipulation}#moneyInfo p{margin:0 0 10px}
-#boardList b{font-size:18px}#boardList small{display:block;font-size:14px}#boardList li>:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#boardList b,#send{overflow-wrap:anywhere}#boardList b{font-size:18px}#boardList small{display:block;font-size:14px}#boardList li>:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:600px){#boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -151,7 +151,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <h1>Choose your rider name</h1>
     <p>This is the name other players see on the leaderboard. Make one up, and don't use your real name.</p>
     <label for="nick">Rider name</label>
-    <input id="nick" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="StarRider">
+    <input id="nick" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="StarRider">
     <p id="nameNote" role="status"></p>
     <button id="saveName">Start riding</button>
     <button id="skipName" type="button" hidden>Play without a name for now</button>
@@ -1167,7 +1167,7 @@ function closeName() { $("nameCard").hidden = true; $("card").hidden = false; sh
 $("nameCard").onsubmit = async e => {
   e.preventDefault();
   const name = $("nick").value.trim().replace(/\s+/g, " "), say = words => { $("nameNote").textContent = words; };
-  if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,11}$/.test(name) || name.replace(/[^A-Za-z0-9]/g, "").length < 2) return say("Use 2 to 12 letters or numbers.");
+  if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,23}$/.test(name) || name.replace(/[^A-Za-z0-9]/g, "").length < 2) return say("Use 2 to 24 letters or numbers.");
   $("saveName").disabled = true; say("Saving your name…");
   try {
     const got = await claimName(name);
