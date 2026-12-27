@@ -198,7 +198,7 @@ const TYPES = {
 const FAULTS = 4;          // faults for a knocked pole or a refusal
 // ===== LEADERBOARD CONNECTION: from the Firebase project settings. Leave blank to switch the leaderboard off. =====
 // These two values are meant to be public. The rules in firestore.rules protect the scores.
-const FIREBASE = {projectId:"", apiKey:""};
+const FIREBASE = {projectId:"cloud-9-farms", apiKey:"AIzaSyAbNhseTjeLNuyWypQjaZmm5fSvGJOV_8M"};
 const BONUS_LIMIT = 24;    // finish with this many faults or fewer to unlock the barrel race
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
 const ROUNDS_PER_MUCK = 3; // finished jumping rounds before the stall needs cleaning
@@ -996,7 +996,7 @@ function getPass() {      // gives this device its own player number the first t
     remember(); return pass.token;
   })().finally(() => { joining = null; });
 }
-const askDatabase = async (path, body) => ask(STORE + DATABASE + path, {method:body ? "POST" : "GET", body:body && JSON.stringify(body), headers:{Authorization:"Bearer " + await getPass()}});
+const askDatabase = async (path, body) => ask(STORE + DATABASE + path, {method:body ? "POST" : "GET", body:body && JSON.stringify(body), headers:{Authorization:"Bearer " + await getPass(), ...(body && {"Content-Type":"application/json"})}});
 const look = path => askDatabase(path).then(d => d.fields, e => { if (e.status === 404) return null; throw e; });      // null means it isn't there
 const text = v => ({stringValue:v}), whole = v => ({integerValue:String(v)}), now = fieldPath => ({fieldPath, setToServerValue:"REQUEST_TIME"});
 
