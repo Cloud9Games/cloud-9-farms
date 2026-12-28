@@ -1148,7 +1148,7 @@ function rideOver(name) {
   if (needsCourse()) return;
   begin(name); if (!ARRIVE_SECONDS) return;
   arrived(); const mine = owns("cart"), cart = mine || Math.random() < .5;
-  $("grounds").innerHTML = showGrounds(); $("ride").innerHTML = cart ? golfCart(turnedOut(RIDERS[rider]), dressed(HORSES[name]), mine) : scooter(turnedOut(RIDERS[rider]));
+  $("grounds").innerHTML = showGrounds(); $("ride").innerHTML = mine ? `<svg viewBox="0 0 300 226" role="img" aria-label="The rider arrives in a very expensive golf cart">${luxuryCart(turnedOut(RIDERS[rider]), dressed(HORSES[name]))}</svg>` : cart ? golfCart(turnedOut(RIDERS[rider]), dressed(HORSES[name])) : scooter(turnedOut(RIDERS[rider]));
   $("ride").insertAdjacentHTML("beforeend", nikoRuns()); for (const part of [.53, .75]) yaps.push(setTimeout(yap, ARRIVE_SECONDS * 1000 * part));
   $("arriveText").textContent = riderName(rider) + " is off to ride " + horseName(name) + " at " + (courseId === "royal" ? "the " : "") + COURSES[courseId].name + "!" + (S.stain ? " There's a fresh manure stain, of course." : "");
   $("arrive").style.setProperty("--trip", ARRIVE_SECONDS + "s"); $("arrive").hidden = false;
@@ -1169,7 +1169,7 @@ const puffs = (x, y) => [0, .23, .46].map(wait => `<circle class="puff" cx="${x}
 const sleeve = (d, w) => `<path d="${d}" fill="none" stroke="${w.coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
 const hand = (x, y, w) => `<circle cx="${x}" cy="${y}" r="6" fill="${w.skin}"/>`;
 const helmet = `<path d="M-17 -157Q-18 -182 0 -182Q18 -182 17 -157Q0 -164 -17 -157Z" fill="#1b1720"/><path d="M-15 -160Q0 -167 15 -160L17 -155Q0 -161 -17 -155Z" fill="#3a3344"/><circle cx="0" cy="-182" r="2.500" fill="#3a3344"/>`;
-function golfCart(w, h, mine) {      // the horse's saddle rides in the back
+function golfCart(w, h) {      // the horse's saddle rides in the back
   const art = `<svg viewBox="0 0 300 226" role="img" aria-label="The rider drives a golf cart to the arena"><ellipse cx="150" cy="219" rx="140" ry="6" fill="#0003"/>${puffs(14, 204)}
     <g class="bounce"><path d="M92 28L84 142M214 28L238 134" stroke="#e6e1ea" stroke-width="6"/><path d="M84 88H98V148H78Q76 104 84 88Z" fill="#7a4e2a"/>
       <clipPath id="seat"><rect x="60" y="0" width="150" height="160"/></clipPath><g clip-path="url(#seat)"><g transform="translate(136 218)">${standing(w)}</g></g>
@@ -1181,7 +1181,28 @@ function golfCart(w, h, mine) {      // the horse's saddle rides in the back
       <path d="M28 130H74V142H28Z" fill="#8a5a33"/><path d="M26 122Q50 108 76 122L74 136H28Z" fill="${h.pad}"/><path d="M28 112Q42 122 58 116Q68 114 72 104Q80 116 70 124L66 134H54Q50 124 38 124Q30 122 28 112Z" fill="${h.saddle || "#3a2418"}"/>
       <path d="M70 20Q150 8 232 20Q240 22 238 30H68Q64 24 70 20Z" fill="#fffaf0"/><path d="M68 30H238" stroke="#cfc8d2" stroke-width="3"/></g>
     ${wheel(62, 196, 22)}${wheel(236, 196, 22)}</svg>`;
-  return mine ? art.replaceAll("#7a3fa0", "#c8202a").replaceAll("#54277a", "#8a141c").replaceAll("#a56bc9", "#f0716a") : art;      // your own cart is red
+  return art;
+}
+const bigWheel = (x, y) => `<g class="wheel"><circle cx="${x}" cy="${y}" r="29" fill="#1b1720"/><circle cx="${x}" cy="${y}" r="29.500" fill="none" stroke="#1b1720" stroke-width="6" stroke-dasharray="6.200 3.069"/><circle cx="${x}" cy="${y}" r="24" fill="none" stroke="#3d3846" stroke-width="1.500"/><circle cx="${x}" cy="${y}" r="19" fill="#8f8a99"/><circle cx="${x}" cy="${y}" r="17" fill="#2b2733"/>${[0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a} ${x} ${y})" d="M${x - 5.5} ${y - 17}H${x + 5.5}L${x + 2.5} ${y}H${x - 2.5}Z" fill="#f4f2f7" stroke="#a9a4b3" stroke-width=".8"/>`).join("")}<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#f4f2f7" stroke-width="2.500"/><circle cx="${x}" cy="${y}" r="5.500" fill="#e8b93c" stroke="#9c7415"/></g>`;
+function luxuryCart(w, h) {      // the one from the shop: lifted, with big tires, chrome rims, gold trim and a quilted leather seat. w is the driver, if there is one
+  const stitch = (x0, y0, x1, y1, n) => Array.from({length:n}, (_, i) => { const a = i / n, b = (i + 1) / n, at = (k, q) => (x0 + (x1 - x0) * k + (q ? 9 : 0)).toFixed(1) + " " + (y0 + (y1 - y0) * k).toFixed(1); return `M${at(a, 0)}L${at(b, 1)}M${at(a, 1)}L${at(b, 0)}`; }).join("");
+  return `<ellipse cx="150" cy="218" rx="142" ry="7" fill="#0004"/><ellipse cx="150" cy="212" rx="92" ry="6" fill="#ffd96b66"/>${w ? puffs(10, 204) : ""}
+    <g class="bounce"><path d="M34 178H262L254 192H44Z" fill="#25212c"/><path d="M92 14L82 132M212 14L238 120" stroke="#1b1720" stroke-width="8"/><path d="M90 16L80 130M210 16L235 118" stroke="#8b8595" stroke-width="1.800"/>
+      <path d="M214 22L241 112L236 114L209 24Z" fill="#d9f1fa" opacity=".55"/>
+      <path d="M80 74Q92 68 101 76L103 138H76Q72 96 80 74Z" fill="#f3e3c4" stroke="#b98f5a" stroke-width="1.500"/><path d="${stitch(83, 80, 84, 134, 5)}" stroke="#c9a270" stroke-width="1.200" fill="none"/><path d="M78 134H156Q164 136 162 146H78Z" fill="#f3e3c4" stroke="#b98f5a" stroke-width="1.500"/>
+      ${w ? `<clipPath id="lux"><rect x="60" y="-20" width="150" height="164"/></clipPath><g clip-path="url(#lux)"><g transform="translate(136 204)">${standing(w)}</g></g>` : ""}
+      <path d="M190 134L204 104" stroke="#8b8595" stroke-width="5"/><path d="M193 95L214 112" stroke="#1b1720" stroke-width="8" stroke-linecap="round"/><path d="M200 100L207 106" stroke="#e8b93c" stroke-width="3" stroke-linecap="round"/>
+      ${w ? sleeve("M121 84L142 116L192 102", w) + sleeve("M151 84L176 108L200 104", w) + hand(196, 100, w) + hand(204, 106, w) : ""}
+      <path d="M16 128Q18 120 28 120H94L107 146H194L208 112Q254 106 278 134Q288 146 286 172Q286 178 278 178H22Q12 178 12 166Z" fill="#c1121f"/>
+      <path d="M208 112Q254 106 278 134L270 138Q246 118 205 121Z" fill="#ff7a72"/><path d="M212 116Q240 112 260 122" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".85"/><path d="M18 128H90L93 134H17Z" fill="#ff7a72"/><path d="M24 126H58" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+      <path d="M12 158H286Q287 170 284 178H18Q12 174 12 158Z" fill="#7d0c15"/><path d="M12 157H286" stroke="#e8b93c" stroke-width="3"/><path d="M109 149H193L188 170H116Z" fill="#25212c"/><path d="M104 172H198" stroke="#d9d5de" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22 178Q24 146 58 146Q92 146 96 178H86Q82 156 58 156Q36 156 32 178ZM206 178Q208 146 240 146Q274 146 278 178H268Q264 156 240 156Q218 156 216 178Z" fill="#25212c"/>
+      <path d="M264 132Q279 134 283 148L268 146Z" fill="#fffbe0" stroke="#d9d5de" stroke-width="2"/><path d="M284 138L300 134V150L285 147Z" fill="#fff3a8" opacity=".55"/><path d="M280 152H290V172H280Z" fill="#d9d5de" stroke="#8b8595"/><path d="M12 136H19V152H12Z" fill="#ff5a4f"/>
+      <circle cx="226" cy="133" r="12" fill="#e8b93c" stroke="#fff4cf" stroke-width="2"/><text x="226" y="139" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="16" fill="#7d0c15">9</text>
+      <path d="M26 108H76V120H26Z" fill="#6d4526"/><path d="M26 112H76" stroke="#e8b93c" stroke-width="2"/>${h ? `<path d="M26 102Q50 88 76 102L74 114H28Z" fill="${h.pad}"/><path d="M28 92Q42 102 58 96Q68 94 72 84Q80 96 70 104L66 112H54Q50 104 38 104Q30 102 28 92Z" fill="${h.saddle || "#3a2418"}"/>` : ""}
+      <path d="M62 2Q150 -12 238 2Q250 5 246 16H62Q54 8 62 2Z" fill="#25212c"/><path d="M72 2Q150 -9 226 2" fill="none" stroke="#6f697b" stroke-width="2.500" stroke-linecap="round"/><path d="M60 16H247" stroke="#e8b93c" stroke-width="3"/>
+      <path d="M190 -14H240V-5H190Z" fill="#1b1720"/>${[197, 209, 221, 233].map(x => `<circle cx="${x}" cy="-9.500" r="3.800" fill="#fffbe0"/>`).join("")}</g>
+    ${bigWheel(58, 188)}${bigWheel(242, 188)}${[[250, 114], [34, 128], [150, -4]].map(([x, y]) => `<path d="M${x} ${y - 9}L${x + 2} ${y - 2}L${x + 9} ${y}L${x + 2} ${y + 2}L${x} ${y + 9}L${x - 2} ${y + 2}L${x - 9} ${y}L${x - 2} ${y - 2}Z" fill="#fff"/>`).join("")}`;
 }
 function scooter(w) {
   return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider zips to the arena on a scooter"><ellipse cx="150" cy="219" rx="100" ry="5" fill="#0003"/>${puffs(56, 206)}
@@ -2953,7 +2974,7 @@ const GOODS = {      // what each thing is called, its price, where it goes, how
   "boots-burgundy": ["Burgundy tall boots", 1800, "boots", {boots:"#7d1f35"}, "Take two people to pull off."],
   "carrots": ["Fancy carrots", 50, "other", null, "Gone in nine seconds."],
   "kidney":  ["Your kidney", 2500, "other", null, "Buy it back! Only slightly used."],
-  "cart":    ["Your own golf cart", 10000, "other", null, "Bright red. You'll always arrive in it."],
+  "cart":    ["Your own golf cart", 30000, "other", null, "Big tires, chrome rims, heated leather seat. Costs more than the horse."],
 };
 const goodArt = id => {      // a small picture, 100 across and 90 down
   const [, , slot, look] = GOODS[id], edge = `stroke="#2a163677" stroke-width="1.500" stroke-linejoin="round"`;
@@ -2965,7 +2986,7 @@ const goodArt = id => {      // a small picture, 100 across and 90 down
   if (slot === "boots") return `<path d="M20 6H42V66Q48 74 46 84H14Q18 70 20 60ZM58 6H80V60Q82 70 86 84H54Q52 74 58 66Z" fill="${look.boots}" ${edge}/><path d="M20 14H42M58 14H80" stroke="#ffffff40" stroke-width="3"/><path d="M14 84H46M54 84H86" stroke="#15151c" stroke-width="4"/>`;
   if (id === "carrots") return `${[[34, -14], [50, 4], [64, 18]].map(([x, a]) => `<g transform="rotate(${a} ${x} 40)"><path d="M${x} 30Q${x - 9} 12 ${x - 12} 6M${x} 30Q${x} 12 ${x + 1} 4M${x} 30Q${x + 9} 14 ${x + 13} 8" stroke="#3f8a42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x - 9} 30Q${x} 24 ${x + 9} 30L${x + 1} 80Z" fill="#ef7d22" ${edge}/></g>`).join("")}<path d="M28 48Q50 58 72 48" fill="none" stroke="#7a3fa0" stroke-width="6"/>`;
   if (id === "kidney") return `<rect x="24" y="16" width="52" height="68" rx="10" fill="#d6ecf3" stroke="#7fa9b8" stroke-width="3"/><rect x="27" y="6" width="46" height="13" rx="4" fill="#7a3fa0"/><path d="M46 34Q66 28 68 50Q70 72 52 74Q42 74 44 64Q54 58 46 50Q38 40 46 34Z" fill="#c8554f" stroke="#8d3330" stroke-width="2"/><circle cx="55" cy="47" r="2.300" fill="#2b1216"/><circle cx="63" cy="47" r="2.300" fill="#2b1216"/><path d="M54 55Q59 60 64 55" fill="none" stroke="#2b1216" stroke-width="2" stroke-linecap="round"/>`;
-  return `<path d="M16 14Q48 6 78 14L80 20H14Z" fill="#fffaf0" stroke="#cfc8d2" stroke-width="2"/><path d="M24 20L20 52M72 20L80 50" stroke="#b9b2c0" stroke-width="3"/><path d="M8 50H32L36 58H66L72 46Q90 46 94 60V70H8Z" fill="#c8202a" ${edge}/><path d="M22 34H32V52H18Z" fill="#7a4e2a"/>${[24, 78].map(x => `<circle cx="${x}" cy="72" r="11" fill="#1b1720"/><circle cx="${x}" cy="72" r="5" fill="#d9d5de"/>`).join("")}`;
+  return `<g transform="translate(1 11) scale(.327)">${luxuryCart()}</g>`;
 };
 // The purse is a list of what came in each week and what was bought, so two phones can be added together without losing anything.
 const emptyPurse = () => ({from:"", income:{}, buys:{}, rides:{}, on:{}});
@@ -3029,7 +3050,7 @@ function tackWall() {      // a hook, rack or shelf for everything in the shop
   return `<svg viewBox="0 0 430 372" role="img" aria-label="Your tack room, with ${have} of ${Object.keys(GOODS).length} things in it"><rect width="430" height="372" fill="#a9703f"/>${Array.from({length:14}, (_, i) => `<path d="M${i * 32} 0V372" stroke="#8a5530" stroke-width="2"/>`).join("")}<rect width="430" height="12" fill="#6d4526"/><rect y="348" width="430" height="24" fill="#c9b08a"/>
     ${[88, 172, 256].map(y => `<path d="M0 ${y}H430" stroke="#6d4526" stroke-width="6"/>`).join("")}<path d="M246 372V268H424V372Z" fill="#8fc063"/><path d="M246 268H424V318H246Z" fill="#bfe2ef"/><path d="M246 372V268H424V372" fill="none" stroke="#6d4526" stroke-width="8"/>
     ${rows.map((row, i) => row.map((id, n) => place(id, 10 + n * (i === 2 ? 82 : i === 3 ? 112 : 70), 22 + i * 84 + (i === 3 ? 10 : 0), i === 3 ? .92 : .66)).join("")).join("")}
-    ${owned("cart") ? `<g transform="translate(280 274) scale(1.1)">${goodArt("cart")}</g>` : ""}</svg>`;
+    ${owned("cart") ? `<g transform="translate(274 264) scale(1.2)">${goodArt("cart")}</g>` : ""}</svg>`;
 }
 function drawShop() {
   const inShop = shopTab === "shop", money = cash(), rides = Object.keys(myPurse().rides).length, have = Object.keys(GOODS).filter(owned);
@@ -3500,7 +3521,7 @@ if (new URLSearchParams(location.search).get("try") === "victory") {      // or 
   $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
 }
 if (shopTest) {      // ?try=shop: a pretend payday and plenty to spend
-  $("nameCard").hidden = true; showHome(); myPurse().income[FIRST_DAY] = 20000; payNews = {weeks:[FIRST_DAY], won:2600, rides:8, bills:700}; showPay();
+  $("nameCard").hidden = true; showHome(); myPurse().income[FIRST_DAY] = 50000; payNews = {weeks:[FIRST_DAY], won:2600, rides:8, bills:700}; showPay();
 }
 /*TEST*/
 }
