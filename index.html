@@ -2587,7 +2587,7 @@ function fillMenus() {      // the drop-downs for riding and for the leaderboard
   $("entries").textContent = used >= ENTRIES ? "You've used your " + ENTRIES + " entries here today. You can still ride for fun, and for your all-time best."
     : used === ENTRIES - 1 ? "★ Next ride: entry " + ENTRIES + " of " + ENTRIES + ". Last one. No pressure."
     : used ? "★ Next ride: entry " + (used + 1) + " of " + ENTRIES + ". Your best one counts."
-    : "★ Prize money course! You get " + ENTRIES + " entries today, and your best one counts. Each one starts at the start line, and retiring uses it up. New here? Warm up on another course first.";
+    : "★ Prize money course! You get " + ENTRIES + " entries today, and your best one counts. Scores post by themselves. Each entry starts at the start line, and retiring uses it up. New here? Warm up on another course first.";
 }
 for (const id of ["pickJumper", "pickEventing"]) $(id).onchange = e => { const n = e.target.value; if (!n) return setCourse(chosen, false); if (S && S.course !== n) prints = []; setCourse(n); };
 
@@ -2822,7 +2822,7 @@ async function claimName(name) {      // returns the player's name, or "" if som
 }
 // ===== ENTRIES: on the courses that pay prize money, each player gets a few rides a day =====
 function entryList(day) { try { const kept = JSON.parse(localStorage.getItem("entries")); if (kept?.day === day) return kept; } catch {} return entriesKept.day === day ? entriesKept : {day}; }
-let entriesKept = {}, opening = null;
+let entriesKept = {}, posting = null; const openings = new WeakMap();      // posting is the score being sent now, and openings are the entries being started
 const entriesUsed = (day, course) => Number(entryList(day)[course]) || 0;
 function useEntries(day, course, n) { entriesKept = {...entryList(day), [course]:Math.max(n, entriesUsed(day, course))}; try { localStorage.setItem("entries", JSON.stringify(entriesKept)); } catch {} }
 function enterRound() {      // called as the horse crosses the start line. n is which entry this is, and 0 means it's just for fun
@@ -2830,7 +2830,7 @@ function enterRound() {      // called as the horse crosses the start line. n is
   const day = dayAt(Date.now() + (skew || 0)); if (!boardOn || day < FIRST_DAY || S.course === "barrels" || !payingOn(day).includes(S.course)) return;
   const used = entriesUsed(day, S.course), e = S.entry = {day, n:used < ENTRIES ? used + 1 : 0}; if (!e.n) return;
   useEntries(day, S.course, e.n); if (!S.msg) say("Entry " + e.n + " of " + ENTRIES + (e.n === ENTRIES ? ". No pressure!" : ""), 2);
-  if (player?.name) opening = openEntry(e, S.course).catch(() => {});
+  const course = S.course; if (player?.name) openings.set(e, Promise.resolve(posting).then(() => openEntry(e, course)).catch(() => {}));      // the last score goes in first
 }
 async function openEntry(e, course) {      // tells the database this entry has started. If the signal drops, posting the score tries again
   await getPass(); const path = "/entries/" + e.day + "/" + course + "/" + player.uid;
@@ -2865,9 +2865,10 @@ async function postScore(round) {      // returns what to tell the player
   const best = await keepBest("/boards/" + round.course + "/scores", round);
   let today = false;
   try { const day = await showDay(); const e = round.entry, bars = round.course === "barrels";
-    if (e?.n && e.day === day) { await opening; if (!e.sent) await openEntry(e, round.course); }
+    if (e?.n && e.day === day) { await openings.get(e); if (!e.sent) await openEntry(e, round.course); }
     today = day >= FIRST_DAY && payingOn(day).includes(round.course) && (bars || Boolean(e?.n) && e.day === day) && await keepBest("/days/" + day + "/" + round.course, round, bars ? null : e); }
   catch { return "Your score " + (best ? "is on" : "didn't beat your best on") + " the leaderboard, but it couldn't be entered for today's prize money. Try again in a moment."; }
+  if (round.entry?.n && round.entry.day === await showDay()) return today ? "Posted! That's your best here today, so it's the one that counts for the prize money." + (best ? " It's your all-time best too!" : "") : "Your better score from earlier today still counts for the prize money.";
   if (best) return "Posted! Open the leaderboard to see how you did.";
   return today ? "Entered for today's prize money. Your all-time best still stands." : "Your best score on the leaderboard still stands.";
 }
@@ -2938,7 +2939,7 @@ async function showMoney() {
   const today = await showDay(), monday = mondayOf(today), here = () => boardShown === "money";
   if (!here()) return;
   const pair = day => payingOn(day).slice(0, 2).map(eventName).join(" and ");
-  const prizes = "Each day, one Jumper course and one Eventing course are featured. You get " + ENTRIES + " entries a day on each, and your best one counts. Both pay 1st $1,000, 2nd $600, 3rd $400 and 4th to 10th $100. The barrel race pays half that, every day. It's all pretend money.";
+  const prizes = "Each day, one Jumper course and one Eventing course are featured. You get " + ENTRIES + " entries a day on each. Those scores post by themselves, and your best one counts. Both pay 1st $1,000, 2nd $600, 3rd $400 and 4th to 10th $100. The barrel race pays half that, every day. It's all pretend money.";
   if (today < FIRST_DAY) { $("boardNote").textContent = "The first week of prize money starts Monday, " + niceDay(FIRST_DAY) + ", at " + pair(FIRST_DAY) + "."; info(prizes); return; }
   const week = await weekMoney(monday, today); if (!here()) return;
   $("boardNote").textContent = "Week of " + niceDay(monday) + " to " + niceDay(addDays(monday, 6)) + ". " + (week.rows.length ? "Today's money can change until midnight, Toronto time." : "Nobody has won any money yet. Post a score to be first!");
@@ -2980,10 +2981,20 @@ function offerPost() {      // shown after each finished round
   if (player?.name) $("send").textContent = "Post score as " + player.name;
   const day = dayAt(Date.now() + (skew || 0)); fillMenus();
   if (day < FIRST_DAY || !payingOn(day).includes(S.course)) return;
-  $("postNote").textContent = S.course === "barrels" ? "★ This one pays prize money today. Post your score to enter!" : S.entry?.n ? "★ That was entry " + S.entry.n + " of " + ENTRIES + ". Post your score to enter it for today's prize money!" : "Your " + ENTRIES + " entries for today are used, so that one was for fun. It can still be your all-time best.";
+  $("postNote").textContent = S.course === "barrels" ? "★ This one pays prize money today. Post your score to enter!" : S.entry?.n ? "★ Entry " + S.entry.n + " of " + ENTRIES + "." : "Your " + ENTRIES + " entries for today are used, so that one was for fun. It can still be your all-time best.";
+  if (S.entry?.n && player?.name) posting = sendEntry(S);
+}
+async function sendEntry(round) {      // money rides post themselves, and only the best one each day is kept
+  const lead = "★ Entry " + round.entry.n + " of " + ENTRIES + ". ", show = (words, button) => { if (S !== round) return; $("send").hidden = $("send").disabled = !button; $("postNote").textContent = lead + words; };
+  show("Posting your score…");
+  for (const wait of [0, 3, 8]) {      // if the signal drops, try again twice
+    if (wait) { show("No luck posting yet. Trying again…"); await new Promise(r => setTimeout(r, wait * 1000)); }
+    try { const result = await postScore(round); if (!result.includes("Try again")) return show(result); } catch {}
+  }
+  show("Your score didn't post. Check your connection, then tap Post score before you ride again.", true);
 }
 $("send").onclick = async () => {
-  const round = S;
+  const round = S; if (round.entry?.n) { posting = sendEntry(round); return; }
   $("send").disabled = true; $("postNote").textContent = "Posting…";
   try {
     const result = await postScore(round);
