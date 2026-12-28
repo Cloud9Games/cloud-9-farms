@@ -248,7 +248,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <h1 id="nameTitle"></h1>
     <p id="nameText"></p>
     <div class="in"><label for="nick">Rider name</label><input id="nick" name="username" maxlength="24" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
-    <div class="in" id="codeBox"><label for="code">Help code</label><input id="code" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div class="in" id="codeBox"><label for="code">Help code</label><input id="code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
     <div class="in"><label for="secret" id="secretLabel">Password</label><input id="secret" name="password" type="password" maxlength="64"><p class="tip" id="secretTip"></p>
       <label class="show"><input id="showSecret" type="checkbox">Show password</label></div>
     <p id="nameNote" role="status"></p>
@@ -2862,7 +2862,11 @@ async function rescue(name, code, password) {      // the owner made a one-time 
     await getPass(); const me = player.uid;
     await askDatabase(":commit", {writes:[{update:{name:DATABASE + "/logins/" + uid, fields:{auth:text(me), key:text(key), code:text(code)}}, updateTransforms:[now("at")]}, {delete:DATABASE + "/rescue/" + key}]});
     next = {uid, renew:player.renew, auth:me}; ticket = pass;
-  } catch (e) { throw e.status === 403 ? sorry("That code doesn't match that name. Codes work once, and capital letters matter.") : e; }
+  } catch (e) {
+    if (e.status !== 403) throw e;
+    let ready = true; try { await look("/logins/" + uid); } catch (e) { ready = e.status !== 403; }      // is it the code, or are the database's rules out of date?
+    throw sorry(ready ? "That code didn't work for " + name + ". Codes work once, and capital letters matter. If you run the game, check Firebase has: collection rescue, document " + key + ", field code (a string)." : "Help codes aren't switched on yet. If you run the game, publish the newest rules in Firebase.");
+  }
   finally { [player, pass] = before; remember(); }
   await become(next, ticket);
   await setPassword(password).catch(() => {});      // if this doesn't work, the game asks them to add a password
@@ -3127,7 +3131,7 @@ $("nameCard").onsubmit = async e => {
   const name = $("nick").value.trim().replace(/\s+/g, " "), password = $("secret").value, code = $("code").value.trim(), say = words => { $("nameNote").textContent = words; };
   if (mode === "new" && rude(name)) return say("Let's keep it friendly. Try another name.");
   if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,23}$/.test(name) || keyOf(name).length < 2) return say("Use 2 to 24 letters or numbers for the name.");
-  if (mode === "help" && !code) return say("Type in your help code.");
+  if (mode === "help" && code.length < 8) return say(code ? "Help codes have at least 8 characters. If yours is shorter, a longer one needs to be made in Firebase." : "Type in your help code.");
   if (mode === "login" ? !password : password.length < 8) return say(mode === "login" ? "Type in your password." : "Use at least 8 characters for the password.");
   if (mode !== "login" && keyOf(password) === keyOf(name)) return say("Pick a password that isn't your rider name.");
   const buttons = ["saveName", "otherWay", "lockedOut", "skipName"], busy = on => { for (const b of buttons) $(b).disabled = on; }; busy(true); say("One moment…");
