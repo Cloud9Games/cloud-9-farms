@@ -14,6 +14,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Find the Alfalfa:** takes turns with the car keys. Steer a loose horse through a hay maze that's different every time
 - **Back It Up!:** after every ten rounds, barrel races included, back your truck and trailer into the last spot. It steers like a real trailer
 - **Late for the Ring!:** takes turns with the trailer. Race a golf cart across the showground before the gate closes
+- **Stack the Shavings!:** takes turns with mucking out. Fit falling bags of shavings together until the stall is bedded
 - **Hidden surprises:** a few jokes for horse people are tucked around the game. They never change a score
 
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
