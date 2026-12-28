@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -52,6 +52,8 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #parkHud{position:absolute;inset:6px 8px 8px;pointer-events:none;text-align:center}#honk{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}#honk div{flex:1;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}#honkBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c233,#d8322a)}
 #parkMsg{position:absolute;left:0;bottom:4px;width:max-content;max-width:calc(100% - 72px);margin:0;padding:6px 12px;font-size:15px;line-height:1.3;text-align:left;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;box-shadow:0 2px 6px #0005}#parkMsg.in{left:50%;bottom:auto;top:27%;transform:translateX(-50%);font-size:17px}#parkMsg:empty{display:none}
 .parking header>div,.parking #jump,.parking #retire,.parking #msg{visibility:hidden}.parking #pad{grid-template-columns:1fr 1fr 1fr 1fr}.parking #jump{display:none}
+#mazeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#mazeTips{background:#e4f0d9;border-radius:10px;padding:12px;margin-bottom:14px}#mazeTips ul{margin:0;padding-left:20px}#mazeTips li{margin:4px 0;line-height:1.35}
+.parking canvas{touch-action:none}#mazeHud{position:absolute;inset:0 0 auto;height:54px;display:grid;place-items:center;padding:0 10px;background:var(--ink);color:#fff;pointer-events:none}#mazeMsg{margin:0;font-weight:700;font-size:16px;line-height:1.25;text-align:center}
 #feedCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#feedCard h1{font-size:28px;margin:0}#feedText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#feedScene svg{display:block;width:min(100%,50vh);margin:0 auto;border-radius:10px}
 #slots{display:flex;gap:5px;margin:8px 0}#slots span{flex:1;height:38px;border-radius:7px;background:#ece2f0;color:#6b5a78;font-weight:800;display:grid;place-items:center}#slots svg{width:32px;height:32px}#slots .now{outline:3px solid #7a3fa0}
 #feedWork{display:grid;align-items:center}#feedWork>*{grid-area:1/1}#shelf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:182px}#shelf button{width:calc(25% - 5px);padding:5px 2px;background:#fffdf8;color:var(--ink);border:2px solid #d9c9e2;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;height:88px;touch-action:manipulation}#shelf svg{width:46px;height:46px;flex:none}#shelf .used{opacity:.2}
@@ -154,6 +156,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   <canvas id="view" aria-label="The course seen from above"></canvas>
   <div id="msg" role="status"></div>
   <button id="retire">Retire</button><button id="skipLap" hidden>Skip</button>
+  <div id="mazeHud" hidden><p id="mazeMsg" role="status"></p></div>
   <div id="parkHud" hidden><div id="honk"><b>Angry honking</b><div><i id="honkBar"></i></div></div><p id="parkMsg" role="status"></p></div>
   <div id="arrive" hidden><div id="grounds"></div><div id="lane"></div><p id="arriveText" role="status"></p><div id="ride"></div><button id="skipRide">Skip</button></div>
   <div id="panel"><div id="card">
@@ -270,6 +273,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
     <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
   </div>
+  <div id="mazeCard" hidden>
+    <h1 id="mazeTitle">Find the Alfalfa!</h1>
+    <p id="mazeText"></p>
+    <div id="mazeTips"><ul><li>Steer with <b>Left, Right, Up and Down</b>, or hold your finger where you want to go.</li><li>The hay is tall, so you can only see a little way.</li><li>Watch the alfalfa. It doesn't always stay put!</li></ul></div>
+    <button id="mazeGo">Follow your nose</button>
+  </div>
   <div id="keysCard" hidden>
     <h1>Where Are My Keys?!</h1>
     <p id="keysText" role="status"></p>
@@ -333,6 +342,8 @@ const PRIZES = {
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
+const MAZE_ON = false;       // change to true to have Find the Alfalfa take turns with the car keys
+const MAZE_CELLS = 100, HOP_SECONDS = 10, HOPS = 3, HELP_SECONDS = 45;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
 const FEED_ON = true;        // change to false to take Feed Time! out of the main game
 const ROUNDS_PER_FEED = 4; // finished jumping rounds before the horses need feeding
 const FEED_SIZES = [5, 6, 7], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
@@ -1273,6 +1284,7 @@ function draw() {
   const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
   if (pk) return drawPark(w, h, r);
+  if (mz) return drawMaze(w, h, r);
   const z = Math.max(Math.min(w / W, h / H), Math.min(h / 46, 15));
   const cam = (p, view, size) => view >= size ? (view - size) / 2 : Math.max(view - size, Math.min(0, view / 2 - p));
   const ox = cam((S ? S.x : W / 2) * z, w, W * z), oy = cam((S ? S.y : H / 2) * z, h, H * z);
@@ -1481,11 +1493,14 @@ const stallDirty = () => roundsDone() >= ROUNDS_PER_MUCK;
 let countUnpaid = 0;
 const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
 function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? openMuck() : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? openKeys() : openPark();
+const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? openMuck() : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : openPark();
 let countKeys = 0;
 const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
 function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
 const keysLost = () => keyRounds() >= ROUNDS_PER_KEYS;
+let countHunt = "";      // the car keys and the alfalfa take turns
+const mazeNext = () => { let was = countHunt; try { was = localStorage.getItem("lastHunt"); } catch {} return MAZE_ON && was !== "maze"; };
+function huntDone(which) { setKeyRounds(0); countHunt = which; try { localStorage.setItem("lastHunt", which); } catch {} }
 let countPark = 0;
 const parkRounds = () => { try { return Number(localStorage.getItem("roundsSincePark")) || 0; } catch { return countPark; } };
 function setParkRounds(n) { countPark = n; try { localStorage.setItem("roundsSincePark", n); } catch {} }
@@ -1500,6 +1515,7 @@ function showChores() {      // while the stall is dirty, the bills are due, the
   const [job, go] = stallDirty() ? ["Three rounds done, and the stall is a mess! Clean it before anyone rides again.", "Muck the Stalls"]
     : feedDue() ? ["The horses are banging their buckets! Make their grain before anyone rides again.", "Feed the horses"]
     : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
+    : keysLost() && mazeNext() ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
     : keysLost() ? ["You're late for the show, and your car keys are missing! Find them before anyone rides again.", "Find my keys"]
     : ["You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again.", "Park the trailer"];
   $("choreText").textContent = job; $("goMuck").textContent = go;
@@ -1602,7 +1618,7 @@ let soldLately = []; try { const kept = JSON.parse(localStorage.getItem("soldLat
 const shuffled = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 let settled = false;
 function openBills() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "keysCard", "feedCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "keysCard", "feedCard", "mazeCard"]) $(c).hidden = true;
   $("billCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; settled = false;
   const extras = shuffled(EXTRAS).slice(0, 3), lines = [["Entry fees", 900], ...extras, ["Your lunch", 4]];
   $("billLines").replaceChildren(...[...lines, ["Total due", lines.reduce((sum, x) => sum + x[1], 0)]].map(([what, cost]) => { const li = document.createElement("li"); for (const words of [what, "$" + cost.toLocaleString("en-CA")]) { const e = document.createElement("span"); e.textContent = words; li.append(e); } return li; }));
@@ -1653,7 +1669,7 @@ const JUNK = [      // each is drawn about 60 wide, around its middle, with a li
 const KEYS = `<g class="keys"><circle r="30" fill="#fff3a8" opacity=".8"/><g transform="rotate(16 -3 -8)"><path d="M-6.500 4H-.500V25L-3.500 28L-6.500 25Z" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><path d="M-6.500 11H-11V15H-6.500M-6.500 18H-10V22H-6.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-1" r="8.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-3" r="3" fill="#fff3a8" stroke="#8a6410" stroke-width="1.200"/></g><g transform="rotate(-24 6 -8)"><rect x="1" y="-8" width="15" height="25" rx="6" fill="#25222c"/><circle cx="8.500" cy="0" r="2.600" fill="#d8322a"/><circle cx="8.500" cy="8" r="2.600" fill="#d9d5de"/></g><circle cx="1" cy="-12" r="8.500" fill="none" stroke="#7d8490" stroke-width="3"/></g>`;
 let hunt = null, trying = false;      // trying: opened from the test link, so the round count is left alone
 function openKeys() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "feedCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "feedCard", "mazeCard"]) $(c).hidden = true;
   $("keysCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("keysNext").hidden = true;
   const spots = []; for (const y of [104, 174, 244]) for (const x of [48, 136, 224, 312]) spots.push([x, y]);
   const pile = shuffled(JUNK.flatMap((_, kind) => [kind, kind, kind])), wobble = n => (Math.random() - .5) * n;
@@ -1680,7 +1696,7 @@ function toss(el) {
   const [x, y] = hunt.spots[spot]; $("found").innerHTML = `<g role="button" tabindex="0" aria-label="Your keys" transform="translate(${x} ${y})"><circle r="34" fill="#0000"/>${KEYS}</g>`; $("keysText").textContent += " Wait, there they are! Grab the keys!";
 }
 function endHunt(won) {
-  hunt.over = true; if (!trying) setKeyRounds(0); $("keysNext").hidden = false;
+  hunt.over = true; if (!trying) huntDone("keys"); $("keysNext").hidden = false;
   if (won) { $("found").innerHTML = `<g transform="translate(180 150) scale(2.6)">${KEYS}</g>`; $("keysText").textContent = "Found them with " + hunt.left.toFixed(1) + " seconds to spare! Off to the show. The mess can wait. It always does."; }
   else { $("found").innerHTML = `<g class="trot">${nikoRuns(`<g transform="translate(134 68) scale(.6)">${KEYS}</g>`).replace("<svg ", '<svg x="70" y="110" width="220" height="176" overflow="visible" ')}</g>`; $("keysText").textContent = "Out of time! But look, Niko had your keys all along. Good boy, Niko. Sort of."; }
   $("keysNext").scrollIntoView({block:"nearest"});
@@ -1708,7 +1724,7 @@ const FLIPS = [n => `${n} can tell. ${n} can always tell.`, () => "That was the 
 const YUMS = [n => `Perfect! ${n} says it's acceptable.`, n => `${n} licked the bucket clean, then threw it.`, n => `Exactly right! ${n} left only the $200 powder.`];
 let feed = null;
 function openFeed() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "parkCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "parkCard", "mazeCard"]) $(c).hidden = true;
   $("feedCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
   const mine = S?.name in HORSES ? S.name : "Violet", rest = shuffled(Object.keys(HORSES).filter(n => n !== mine && n !== "Own"));
   feed = {names:[mine, ...rest].slice(0, FEED_SIZES.length), turn:0, helped:0, lines:shuffled(FLIPS)}; nextBucket();
@@ -1764,13 +1780,99 @@ $("feedGo").onclick = () => {
   if (feed.turn < feed.names.length - 1) { feed.turn++; return nextBucket(); }
   feed = null; trying = false; $("feedScene").innerHTML = ""; $("feedCard").hidden = true; afterChores();
 };
+// ===== FIND THE ALFALFA: a loose horse, a new hay maze every time, and a snack that keeps moving =====
+const WAYS = {right:[1, 0], left:[-1, 0], slower:[0, 1], faster:[0, -1]}, BACK = {right:"left", left:"right", slower:"faster", faster:"slower"}, MAZE_TOP = 58;      // the maze starts below the message
+let mz = null;
+function openMaze() {      // the page that explains it
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard"]) $(c).hidden = true;
+  $("mazeCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; const name = horseName(S?.name in HORSES ? S.name : "Violet");
+  $("mazeTitle").textContent = "Find the Alfalfa!"; $("mazeText").textContent = name + " got loose in the hay field and smells alfalfa. Get through the maze and find it!";
+  $("mazeTips").hidden = false; $("mazeGo").textContent = "Follow your nose"; $("mazeGo").onclick = startMaze;
+}
+function growMaze(w, h) {      // every cell can be reached, and a few extra gaps make more than one way round
+  const cells = Array.from({length:w * h}, () => ({})), at = (x, y) => x >= 0 && y >= 0 && x < w && y < h ? y * w + x : -1, beside = (i, d) => at(i % w + WAYS[d][0], Math.floor(i / w) + WAYS[d][1]);
+  const seen = new Set([0]), trail = [0], open = (i, d) => { cells[i][d] = true; cells[beside(i, d)][BACK[d]] = true; };
+  while (trail.length) {
+    const i = trail[trail.length - 1], d = shuffled(Object.keys(WAYS)).find(d => beside(i, d) >= 0 && !seen.has(beside(i, d)));
+    if (d) { open(i, d); seen.add(beside(i, d)); trail.push(beside(i, d)); } else trail.pop();
+  }
+  for (const i of shuffled(cells.map((_, i) => i).filter(i => Object.keys(cells[i]).length === 1)).slice(0, 7)) { const d = shuffled(Object.keys(WAYS)).find(d => beside(i, d) >= 0 && !cells[i][d]); if (d) open(i, d); }
+  return {w, h, cells, beside};
+}
+function distances(from) {      // how many steps every cell is from this one
+  const far = mz.cells.map(() => Infinity), line = [from]; far[from] = 0;
+  for (const i of line) for (const d in mz.cells[i]) { const n = mz.beside(i, d); if (far[n] === Infinity) { far[n] = far[i] + 1; line.push(n); } }
+  return far;
+}
+const spotIn = i => [i % mz.w + .5, Math.floor(i / mz.w) + .5], mazeSay = words => { $("mazeMsg").textContent = words; mz.said = mz.t; };
+function hideSnack(least, most) {      // somewhere a fair walk away
+  const far = distances(mz.at), top = Math.max(...far), ok = far.map((_, i) => i).filter(i => i !== mz.snack && far[i] >= Math.min(least, top) && far[i] <= most);
+  return shuffled(ok.length ? ok : [far.indexOf(top)])[0];
+}
+function startMaze() {
+  const name = S?.name in HORSES ? S.name : "Violet"; $("panel").hidden = true; document.body.classList.add("parking"); $("mazeHud").hidden = false; $("slower").textContent = "Down"; $("faster").textContent = "Up";
+  const w = cv.clientWidth, h = cv.clientHeight - MAZE_TOP, size = Math.sqrt(w * h / MAZE_CELLS), grown = growMaze(Math.max(6, Math.round(w / size)), Math.max(5, Math.round(h / size)));
+  mz = {...grown, name, stage:"roam", t:0, hops:0, hopAt:HOP_SECONDS, beat:0, a:0, said:0, yell:0, way:"", last:"", tap:"", finger:null};
+  mz.at = shuffled([0, mz.w - 1, mz.w * (mz.h - 1), mz.w * mz.h - 1])[0]; mz.to = mz.at; [mz.x, mz.y] = spotIn(mz.at); mz.snack = hideSnack(18, 34); [mz.sx, mz.sy] = spotIn(mz.snack);
+  for (const k in keys) keys[k] = false; mazeSay("Use the buttons, or hold your finger where you want to go."); if (musicOn) startMusic();
+}
+function wayOn() {      // which way to go from the middle of a cell
+  const here = mz.cells[mz.at], tries = [mz.tap, keys[mz.last] && mz.last, ...Object.keys(WAYS).filter(k => keys[k])]; mz.tap = "";
+  if (mz.finger) { const dx = mz.finger[0] - mz.x, dy = mz.finger[1] - mz.y, side = dx > 0 ? "right" : "left", up = dy > 0 ? "slower" : "faster"; if (Math.abs(dx) > .45 || Math.abs(dy) > .45) { const both = Math.abs(dx) > Math.abs(dy) ? [side, up] : [up, side]; tries.push(both[0], ...(Math.min(Math.abs(dx), Math.abs(dy)) > .45 ? [both[1]] : [])); } }
+  return tries.find(d => d && here[d]) || "";
+}
+function mazeStep(dt) {
+  mz.t += dt; if (mz.stage === "found") { mz.beat += dt; if (mz.t - mz.done > 3) endMaze(); return; }
+  const [tx, ty] = spotIn(mz.to), gap = Math.hypot(tx - mz.x, ty - mz.y), step = 3.8 * dt;
+  if (gap > step) { mz.x += (tx - mz.x) / gap * step; mz.y += (ty - mz.y) / gap * step; mz.beat += dt * 9; if (mz.tap === BACK[mz.way] || keys[BACK[mz.way]] && !keys[mz.way]) { [mz.at, mz.to] = [mz.to, mz.at]; mz.way = BACK[mz.way]; mz.tap = ""; } }
+  else { mz.x = tx; mz.y = ty; mz.at = mz.to; const d = wayOn(); if (d) { mz.way = d; mz.to = mz.beside(mz.at, d); } }
+  if (mz.way) { const goal = Math.atan2(WAYS[mz.way][1], WAYS[mz.way][0]), turn = Math.atan2(Math.sin(goal - mz.a), Math.cos(goal - mz.a)); mz.a += turn * Math.min(1, dt * 12); }
+  if (mz.run) {      // Niko is off with it
+    mz.run.t += dt; const k = Math.min(1, mz.run.t / 1.3), [fx, fy] = mz.run.from, [ex, ey] = spotIn(mz.snack); mz.sx = fx + (ex - fx) * k; mz.sy = fy + (ey - fy) * k; if (k === 1) mz.run = null;
+  } else if (Math.hypot(mz.x - mz.sx, mz.y - mz.sy) < .45) { mz.stage = "found"; mz.took = mz.t; mz.done = mz.t; mz.finger = null; letGo(); mazeSay("Found it! Munch, munch, munch..."); if (ac && musicOn && ac.state === "running") for (let i = 0; i < 4; i++) hiss(ac, ac.currentTime + .2 + i * .5, .12, .3, 1500); return; }
+  else if (mz.hops < HOPS && mz.t > mz.hopAt && mz.t < HELP_SECONDS) {
+    if (distances(mz.at)[mz.snack] < 4) mz.hopAt = mz.t + 2;      // no fair moving it from right under a nose
+    else { mz.run = {t:0, from:[mz.sx, mz.sy]}; mz.snack = hideSnack(8, 18); mz.hops++; mz.hopAt = mz.t + HOP_SECONDS; mazeSay(mz.hops === HOPS ? "Niko moved it again! Now he's tired, so it's staying put." : "Hey! Niko grabbed the alfalfa and moved it!"); if (ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); }
+  }
+  if (mz.t > HELP_SECONDS && !mz.help) { mz.help = true; mazeSay("There's a trail of green bits! Follow it."); }
+  if (mz.t - mz.said > 6 && !mz.run) mazeSay(["\"Get back here!\"", "\"That's not even our field!\"", "\"I have a carrot! Look, a carrot!\"", "\"Our class is in ten minutes!\""][mz.yell++ % 4] + " yells " + riderName(S?.rider || rider) + ".");
+}
+function endMaze() {
+  const {name, took, help} = mz; mz = null; for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("mazeHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
+  if (!trying) huntDone("maze");
+  $("mazeTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("mazeTitle").textContent = "Worth it!";
+  $("mazeText").textContent = horseName(name) + " found the alfalfa in " + Math.round(took) + " seconds" + (help ? ", with a little help from the crumbs. " : ". ") + "It's gone now, and so is any chance of being caught before lunch.";
+  $("mazeGo").textContent = "Back to riding"; $("mazeGo").onclick = () => { $("mazeCard").hidden = true; trying = false; afterChores(); };
+}
+function sprig(c) {      // the alfalfa: three green leaves and a purple flower, one across
+  c.strokeStyle = "#1f6b2c"; c.lineWidth = .07; c.lineCap = "round"; c.beginPath(); c.moveTo(0, .45); c.quadraticCurveTo(.05, .2, 0, 0); c.stroke();
+  for (const [x, y, a] of [[-.2, .02, .5], [.2, .02, -.5], [0, -.22, Math.PI / 2]]) { oval(c, x, y, .23, .14, "#1f8a35", a); oval(c, x, y, .14, .06, "#5cc46a", a); }
+  for (const [x, y] of [[-.05, -.42], [.06, -.42], [0, -.5]]) oval(c, x, y, .06, .06, "#7a3fa0");
+}
+const mazeFit = (w, h) => { const z = Math.min(w / (mz.w + .3), (h - MAZE_TOP) / (mz.h + .3)); return {z, ox:(w - mz.w * z) / 2, oy:MAZE_TOP + (h - MAZE_TOP - mz.h * z) / 2}; };
+function drawMaze(w, h, r) {
+  const {z, ox, oy} = mazeFit(w, h), left = -ox / z, top = -oy / z; g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = "#a87d28"; g.fillRect(0, 0, w, h); g.setTransform(r * z, 0, 0, r * z, ox * r, oy * r);
+  g.fillStyle = "#dfc783"; g.fillRect(0, 0, mz.w, mz.h); for (let i = 0; i < 260; i++) oval(g, (i * 7.313) % mz.w, (i * 3.771) % mz.h, .06, .02, "#cdb163", i);
+  g.save(); g.translate(mz.x, mz.y); g.rotate(mz.a); g.scale(.29, .29); oval(g, 0, .2, 1.9, .62, "#5c430f77"); horse(g, HORSES[mz.name], mz.beat, null); g.restore();
+  const hay = () => { g.beginPath(); for (let i = 0; i < mz.cells.length; i++) { const x = i % mz.w, y = Math.floor(i / mz.w); if (!mz.cells[i].right) { g.moveTo(x + 1, y); g.lineTo(x + 1, y + 1); } if (!mz.cells[i].slower) { g.moveTo(x, y + 1); g.lineTo(x + 1, y + 1); } } g.moveTo(0, mz.h); g.lineTo(0, 0); g.lineTo(mz.w, 0); };
+  g.lineCap = "round"; g.lineJoin = "round"; for (const [tone, thick, dash] of [["#7d5a17", .3, []], ["#cf9f38", .24, []], ["#f0cd6c", .16, [.05, .09]], ["#a87d28", .07, [.04, .13]]]) { hay(); g.strokeStyle = tone; g.lineWidth = thick; g.setLineDash(dash); g.lineCap = dash.length ? "butt" : "round"; g.stroke(); } g.setLineDash([]);
+  if (mz.stage === "roam") { const fog = g.createRadialGradient(mz.x, mz.y, 1.9, mz.x, mz.y, 3.9); fog.addColorStop(0, "#b88b3000"); fog.addColorStop(1, "#b88b30f7"); g.fillStyle = fog; g.fillRect(left, top, w / z, h / z); }      // tall hay hides the rest
+  if (mz.help && mz.stage === "roam") { const far = distances(mz.snack); let i = mz.to; for (let n = 0; n < 200 && far[i] > 0; n++) { const [x, y] = spotIn(i); if (n) oval(g, x, y, .1, .06, "#1f8a35", n); i = mz.beside(i, Object.keys(mz.cells[i]).find(d => far[mz.beside(i, d)] < far[i])); } }
+  g.save();
+  if (mz.stage === "found") { const k = Math.max(0, 1 - (mz.t - mz.done) / 2.6); g.translate(mz.x + Math.cos(mz.a) * .5, mz.y + Math.sin(mz.a) * .5); g.scale(k, k); }
+  else { g.translate(mz.sx, mz.sy); const glow = .5 + Math.sin(mz.t * 4) * .05; oval(g, 0, 0, glow, glow, "#e9ffd9cc"); if (mz.run) { g.save(); const [ex, ey] = spotIn(mz.snack); g.rotate(Math.atan2(ey - mz.run.from[1], ex - mz.run.from[0])); g.translate(-.45, 0); g.scale(.5, .5); nikoAbove(g, mz.t * 14); g.restore(); } g.scale(.9, .9); }
+  sprig(g); g.restore();
+}
+const pointAt = e => { if (!mz || mz.stage !== "roam" || !$("panel").hidden) return; e.preventDefault(); const b = cv.getBoundingClientRect(), {z, ox, oy} = mazeFit(b.width, b.height); mz.finger = [(e.clientX - b.left - ox) / z, (e.clientY - b.top - oy) / z]; };
+cv.addEventListener("pointerdown", e => { pointAt(e); if (mz) cv.setPointerCapture(e.pointerId); }); cv.addEventListener("pointermove", e => { if (mz?.finger) pointAt(e); });
+for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { if (mz) mz.finger = null; });
 // ===== BACK IT UP! Reverse a truck and horse trailer into a spot. It steers like the real thing: backing up, the trailer goes the opposite way =====
 const YARD = {w:25.5, h:44, top:7.9, row:31.5, back:40, gap:5.2}, RIG = {base:3.4, hitch:1.1, nose:4.5, tongue:4.6, front:1.2, tail:6.8, truckWide:2.1, wide:2.4};      // metres
 const HONKS = ["ANY DAY NOW!", "My class was at 8!", "Want me to do it for you?", "HOOOONK!", "Is this your first time?", "My horse could park that!", "We're not getting any younger!", "Other way! OTHER WAY!"];
 let pk = null;
-const driving = () => pk && pk.stage === "drive" && $("panel").hidden, up = -Math.PI / 2;
+const driving = () => (pk?.stage === "drive" || mz?.stage === "roam") && $("panel").hidden, up = -Math.PI / 2;
 function openPark() {      // the page that explains the driving
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "mazeCard"]) $(c).hidden = true;
   $("parkCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
   $("parkTitle").textContent = "Back It Up!"; $("parkText").textContent = "You're at the show, and there's one spot left between the trailers. Back your truck and trailer into it and unload your two horses, before the trucks behind you lose their minds.";
   $("parkTips").hidden = false; $("parkGo").textContent = "Start the truck"; $("parkGo").onclick = startPark;
@@ -2419,7 +2521,7 @@ $("send").onclick = async () => {
 function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
 function askName() {
   if (!boardOn || player?.name || riding()) return;
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
   $("nameCard").hidden = false; $("panel").hidden = false;
 }
 function closeName() { $("nameCard").hidden = true; showHome(); showPlayer(); portraits(); }
@@ -2451,7 +2553,7 @@ $("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
 const riding = () => S && !arriving && !S.done && $("panel").hidden;
-const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk) jump(); keys[k] = on; $(k).classList.toggle("on", on); };
+const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk && !mz) jump(); if (on && mz) mz.tap = mz.last = k; keys[k] = on; $(k).classList.toggle("on", on); };
 addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && (riding() || driving())) { e.preventDefault(); if (!e.repeat) press(k, true); } });
 addEventListener("keyup", e => { if (muck && e.key === " ") e.preventDefault(); const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) press(k, false); });
 addEventListener("blur", () => ["left", "right", "faster", "slower", "jump"].forEach(k => press(k, false)));
@@ -2471,7 +2573,7 @@ let last = 0, owed = 0;
 function loop(now) {
   if (muck) muckStep(Math.min(.1, (now - last) / 1000));
   owed = Math.min(.1, owed + (now - last) / 1000); last = now;
-  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
+  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (mz) mazeStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
   draw(); requestAnimationFrame(loop);
 }
 const hot = window.claude?.hot;
@@ -2487,6 +2589,7 @@ addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
+if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
