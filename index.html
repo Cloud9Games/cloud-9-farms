@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #entries,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo,#cubeNext,#cubeStart{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -69,7 +69,10 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #keysCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(620px,100%)}#keysText{font-weight:700;min-height:2.6em;margin:4px 0 8px;line-height:1.3}#car svg{display:block;width:100%;max-height:56vh;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .junk,#found g[role]{cursor:pointer;-webkit-tap-highlight-color:transparent}.junk:focus-visible,#found g:focus-visible{outline:3px solid #ffb84a}.junk.gone{pointer-events:none}.toss{transition:transform .4s ease-in,opacity .4s}.gone .toss{transform:translate(40px,-190px) rotate(200deg);opacity:0}
 .keys{animation:jingle .25s ease-in-out infinite alternate}@keyframes jingle{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.trot{animation:trot 1.1s ease-out}@keyframes trot{from{transform:translateX(-300px)}}
-#keysClock{display:flex;align-items:center;gap:10px;margin:10px 0 0}#keysClock div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#keysBar{display:block;height:100%;background:var(--red)}#keysLeft{min-width:6em;text-align:right;font-variant-numeric:tabular-nums}#keysNext{margin-top:12px}
+#cubeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;width:min(560px,100%)}#cubeCard h1{font-size:28px;margin:0}#cubeText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#cubeScene svg{display:block;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#cubeScene.zip,#cubeScene.zip svg{touch-action:none;cursor:grab}
+.end{cursor:pointer;-webkit-tap-highlight-color:transparent}.end:focus{outline:none}.end:focus-visible{outline:3px solid #ffb84a}.end.twitch .thread{animation:twitch .55s ease-in-out}.end.sway .thread{animation:sway 1s ease-in-out}@keyframes sway{50%{transform:rotate(8deg)}}#sackEnds.wait{opacity:.45}#sackEnds{transition:opacity .15s}.end.gone{pointer-events:none}.end.gone .thread{transition:transform .5s ease-in,opacity .5s}.end.snap .thread,.end.hay .thread{transform:translate(14px,90px) rotate(150deg);opacity:0}.end.knot .thread{transform:scale(.55,.32);transition:transform .15s}@keyframes twitch{0%,100%{transform:none}20%{transform:rotate(15deg)}45%{transform:rotate(-13deg)}70%{transform:rotate(9deg)}}
+#cubeHorse.huff{animation:huff .5s ease-in-out infinite alternate}@keyframes huff{to{transform:translate(3px,-5px)}}#cubeHorse{transition:transform .7s}#cubeHorse.munch{transform:translate(6px,16px)}#cubeNiko[hidden]{display:none}.tug{animation:tug .5s ease-in-out infinite alternate}@keyframes tug{to{transform:translateX(5px)}}#cubeDo{margin-top:12px;min-height:54px}#cubeZip{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}@media(max-width:480px){#cubeCard{padding:12px 10px}#cubeText{font-size:16px}}@media(prefers-reduced-motion:reduce){#cubeHorse.huff,.tug{animation:none}}
+#cubeClock,#keysClock{display:flex;align-items:center;gap:10px;margin:10px 0 0}#cubeClock div,#keysClock div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#cubeBar,#keysBar{display:block;height:100%;background:var(--red)}#cubeLeft,#keysLeft{min-width:6em;text-align:right;font-variant-numeric:tabular-nums}#keysNext{margin-top:12px}
 @media(max-width:600px){#keysCard{padding:14px}#keysCard h1{font-size:28px;margin:0}#keysText{font-size:16px;min-height:3.9em}}@media(prefers-reduced-motion:reduce){.toss{transition:none}.keys,.trot,#keysCard .gallop,#keysCard .leg{animation:none!important}}
 #muckCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}
 #muckCard p{margin-bottom:10px;min-height:3em}
@@ -324,6 +327,13 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
     <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
   </div>
+  <div id="cubeCard" hidden>
+    <h1>Pull the String!</h1>
+    <p id="cubeText" role="status"></p>
+    <div id="cubeScene"></div>
+    <div id="cubeClock"><span>Time</span><div><i id="cubeBar"></i></div><b id="cubeLeft"></b></div>
+    <div id="cubeDo"><button id="cubeStart">Start pulling</button><button id="cubeZip" hidden>Or tap here to pull</button><button id="cubeNext" hidden>Back to riding</button></div>
+  </div>
   <div id="stackCard" hidden>
     <h1 id="stackTitle">Stack the Shavings!</h1>
     <p id="stackText"></p>
@@ -426,6 +436,8 @@ const MAZE_ON = true;        // change to false to stop Find the Alfalfa taking 
 const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
 const FEED_ON = true;        // change to false to take Feed Time! out of the main game
 const ROUNDS_PER_FEED = 10; // finished jumping rounds before the horses need feeding
+const CUBES_ON = false;      // change to true to have Pull the String! (the hay cube bag) take turns with Feed Time. ?try=cubes opens it on its own
+const STRING_SECONDS = 20;   // time to get the bag open
 const FEED_SIZES = [4, 5, 6], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
 const ROUNDS_PER_PARK = 4;  // finished rounds, barrel races included, before the next driving game: the golf cart, the ring or the trailer
 const HONK_SECONDS = 90;   // how long the other trucks will wait while you back in your trailer
@@ -2534,7 +2546,7 @@ function stallDone(which) { setRounds(0); countStall = which; try { localStorage
 let countUnpaid = 0;
 const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
 function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : ({cart:openCart, ring:openRing, park:openPark})[driveNext()]();
+const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? (cubesNext() ? openCubes() : openFeed()) : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : ({cart:openCart, ring:openRing, park:openPark})[driveNext()]();
 let countKeys = 0;
 const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
 function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
@@ -2561,6 +2573,7 @@ function showChores() {      // while the stall is dirty, the bills are due, the
   $("card").classList.toggle("dirty", dirty); $("resultCard").classList.toggle("dirty", dirty); $("chores").hidden = !dirty;
   const [job, go] = stallDirty() && stackNext() ? ["The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again.", "Stack the shavings"]
     : stallDirty() ? ["Three rounds done, and the stall is a mess! Clean it before anyone rides again.", "Muck the Stalls"]
+    : feedDue() && cubesNext() ? ["The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again.", "Open the hay cubes"]
     : feedDue() ? ["The horses are banging their buckets! Make their grain before anyone rides again.", "Feed the horses"]
     : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
     : keysLost() && mazeNext() ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
@@ -2822,7 +2835,7 @@ function addGrain(el) {
 }
 function bucketDone() {
   feed.stage = "done"; const last = feed.turn === feed.names.length - 1; $("feedGo").hidden = false;
-  if (last) { if (!trying) setFeedRounds(0); $("feedText").textContent += feed.helped ? " That's everyone fed, more or less!" : " Everyone's fed, and you didn't even need the chart!"; }
+  if (last) { if (!trying) grubDone("feed"); $("feedText").textContent += feed.helped ? " That's everyone fed, more or less!" : " Everyone's fed, and you didn't even need the chart!"; }
   $("feedGo").textContent = last ? "Back to riding" : "Next: " + horseName(feed.names[feed.turn + 1]) + "'s bucket"; $("shelf").style.visibility = "hidden";
 }
 $("shelf").onclick = e => { const b = e.target.closest("button"); if (b) addGrain(b); };
@@ -2831,6 +2844,100 @@ $("feedGo").onclick = () => {
   if (feed.turn < feed.names.length - 1) { feed.turn++; return nextBucket(); }
   feed = null; trying = false; $("feedScene").innerHTML = ""; $("feedCard").hidden = true; afterChores();
 };
+// ===== PULL THE STRING! A hay cube bag, a dozen loose ends, and only one of them opens it =====
+const CUBE_LINES = {
+  snap:["It came off in your hand. That was the string.", "Snap! It was a perfectly good end a second ago.", "You pulled the wrong side. There is always a wrong side.", "That one was just for decoration."],
+  knot:["Great. Now it's a knot.", "It got tighter. How did it get tighter?", "Knotted! That cost you 3 seconds and some dignity."],
+  hay:["That's not string. That's hay.", "Also hay. It's a hay cube bag. What did you expect?", "Hay again. The horse is judging you."],
+};
+let sack = null, countGrub = "";      // Feed Time and the hay cube bag take turns
+const cubesNext = () => { let was = countGrub; try { was = localStorage.getItem("lastFeed"); } catch {} return CUBES_ON && was !== "cubes"; };
+function grubDone(which) { setFeedRounds(0); countGrub = which; try { localStorage.setItem("lastFeed", which); } catch {} }
+const SEAM = 146, sackX = open => 46 + 268 * open;      // where the stitching runs, and how far along it a part-open bag has got
+function hayCube(x, y, s, a = 0) {      // one hay cube, about s across
+  const q = s / 2, face = (d, t) => `<path d="${d}" fill="${t}"/>`; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(${(q / 10).toFixed(2)})">${face("M-10 -4L0 -10L10 -4L0 2Z", "#c3cb82")}${face("M-10 -4L0 2V12L-10 6Z", "#94a052")}${face("M10 -4L0 2V12L10 6Z", "#67733a")}<path d="M-5 -5l5 -2M1 -3l4 -2M-3 -2l3 -1M-8 0l4 3M-6 4l4 2M3 5l4 -3M4 8l3 -2" stroke="#eef0b6" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M-1 -6l4 1M-8 3l3 1M5 1l3 -1" stroke="#4c5727" stroke-width=".9" stroke-linecap="round" opacity=".7"/></g>`;
+}
+const cubeHeap = (n, seed, x, wide, y, tall) => { const roll = dice(seed); return Array.from({length:n}, () => { const k = roll() * 2 - 1, up = roll() * (1 - k * k); return [x + k * wide, y - up * tall, 15 + roll() * 6, roll() * 70 - 35]; }).sort((a, b) => a[1] - b[1]).map(c => hayCube(...c)).join(""); };
+const threadArt = (d, hay) => hay ? lines(d, "#6d5a1c", 4.200) + lines(d, "#d9c25c", 2.800) + lines(d, "#fff2b0", .9) : lines(d, "#5a4632", 4.600) + lines(d, "#f7efdc", 3.200) + lines(d, "#c9a98a", 1, `stroke-dasharray="1.500 3"`);
+function sackArt(name) {      // the barn, the horse waiting behind the bag, and the bag
+  const body = "M40 142Q180 134 320 142Q330 176 324 226Q330 284 316 326Q180 338 44 326Q30 284 36 226Q30 176 40 142Z", roll = dice(47);
+  return `${barnWall(360, 350, 306, 13)}${beam(0, 4, 360, 13)}<g id="cubeHorse"><g transform="translate(-142 0) scale(1.06)">${sideHorse(HORSES[name])}</g></g>${artShade(180, 330, 168, 12)}
+    ${filled(body, fade(30, 0, 330, 0, "#a98456", ["#e6c896", .16], ["#dcb981", .55], ["#c49c62", .82], "#7a5932"))}${inside(body, lines(Array.from({length:46}, (_, i) => `M${30 + i * 6.600} 134V336`).join(""), "#8a6638", .8, `opacity=".22"`) + lines(Array.from({length:32}, (_, i) => `M28 ${138 + i * 6.200}H332`).join(""), "#fff0d0", .8, `opacity=".25"`) + dotted(9, 47, (_, i) => { const x = 46 + i * 33 + roll() * 12; return lines(`M${x} ${166 + roll() * 6}q${roll() * 12 - 6} 16 ${roll() * 8 - 4} 34`, "#6b4a26", 3, `opacity=".25"`) + lines(`M${x + 3} ${166 + roll() * 6}q${roll() * 12 - 6} 16 ${roll() * 8 - 4} 30`, "#fff3d8", 2, `opacity=".4"`); }) + glow(100, 250, 60, 80, "#ffffff", .3) + glow(180, 334, 170, 26, "#4a2e14", .5))}
+    ${filled("M76 212H284Q292 212 292 220V304Q292 312 284 312H76Q68 312 68 304V220Q68 212 76 212Z", fade(0, 212, 0, 312, "#3f9a5b", "#2f7d47", "#1c5530"), `stroke="#fff6dc" stroke-width="2.500"`)}${label("HAY CUBES", 180, 248, 33, "#fff6dc")}${label("NOW EASY TO OPEN!*", 180, 268, 13.500, "#ffd43b")}${cubeHeap(9, 5, 180, 42, 296, 12)}${label("*It is not.", 252, 305, 8.500, "#d9efd9")}${label("22 KG", 98, 304, 12, "#fff6dc")}
+    <g transform="rotate(-5 74 200)">${label("PULL HERE", 84, 203, 11.500, "#a3211b")}${lines("M118 199Q138 200 146 190M146 190L139 191M146 190L145 197", "#a3211b", 2)}</g>
+    <g id="sackTop"></g><g id="sackEnds"></g><g id="sackTear"></g><g id="cubeNiko" hidden>${niko(286, 340, .62, -2)}</g>`;
+}
+function drawSackTop() {      // the stitched strip on the right, and the open mouth on the left
+  const o = sack.open, X = sackX(o), wide = X - 46, mid = 46 + wide / 2, lift = Math.min(26, wide * .16); let art = "";
+  if (o > 0) art += filled(`M42 ${SEAM + 2}Q${mid} ${SEAM - 14 - lift} ${X} ${SEAM - 2}Q${mid} ${SEAM + 20} 42 ${SEAM + 2}Z`, fade(0, SEAM - 30, 0, SEAM + 14, "#a47c48", "#3a2410", "#1f1208")) + cubeHeap(Math.round(o * 34), 9, mid, Math.max(4, wide / 2 - 24), SEAM + 4, 8 + lift) + filled(`M40 ${SEAM + 1}Q${mid} ${SEAM + 19} ${X} ${SEAM - 2}L${X} ${SEAM + 7}Q${mid} ${SEAM + 30} 40 ${SEAM + 12}Z`, fade(0, SEAM, 0, SEAM + 26, "#f7e3bb", "#c39b61"));
+  if (o < 1) { art += filled(`M${X} ${SEAM - 13}H320V${SEAM + 11}H${X}Z`, fade(0, SEAM - 13, 0, SEAM + 11, "#fffaf0", "#eadcc4", "#b79f7f")) + lines(`M${X} ${SEAM + 11}H320`, "#6b4a26", 1.500, `opacity=".6"`); let up = "", down = ""; for (let x = X + 5; x < 316; x += 11) { up += `M${x} ${SEAM}q2.800 -5.500 8.500 0`; down += `M${x} ${SEAM}q2.800 5 8.500 0`; } art += lines(up + down, "#5a4632", 3.600) + lines(up, "#fffaf0", 2.200) + lines(down, "#e2cfb0", 2.200); }
+  if (sack.stage === "zip" && o < 1) art += `<g class="tug">${glow(X + 6, SEAM - 22, 32, 32, "#ffe27a", .95)}${threadArt(`M${X} ${SEAM}Q${X - 12} ${SEAM - 18} ${X + 6} ${SEAM - 24}`)}<circle cx="${X + 6}" cy="${SEAM - 24}" r="11" fill="none" stroke="#5a4632" stroke-width="5.500"/><circle cx="${X + 6}" cy="${SEAM - 24}" r="11" fill="none" stroke="#f7efdc" stroke-width="3.500"/>${lines(`M${X + 28} ${SEAM - 26}h26m-8 -7l8 7l-8 7`, "#54277a", 8) + lines(`M${X + 28} ${SEAM - 26}h26m-8 -7l8 7l-8 7`, "#ffd43b", 4.500)}</g>`;
+  $("sackTop").innerHTML = art;
+}
+function looseEnds() {      // a fresh set of ends along whatever is still stitched shut: one real, the rest not
+  const from = sack.open ? 4 : 0, n = 12 - from, real = Math.floor(Math.random() * n), kinds = shuffled(["snap", "snap", "knot", "hay", "snap", "knot", "hay", "snap", "knot", "hay", "snap"].slice(0, n - 1)), r = k => (Math.random() - .5) * k;
+  sack.ends = Array.from({length:n}, (_, i) => i === real ? "real" : kinds.pop()); sack.wiggle = 1.4; sack.sway = .7;
+  $("sackEnds").innerHTML = sack.ends.map((kind, i) => {
+    const x = 60 + (i + from) * 21.8, up = (i + from) % 2 ? -1 : 1, s = Math.random() < .5 ? -1 : 1, y = SEAM + up * 4, long = 30 + r(9), bend = 7 + r(5), tipX = x + s * bend * .6 + r(6), tipY = y + up * long, d = `M${x} ${y}C${(x + s * bend).toFixed(1)} ${(y + up * long * .4).toFixed(1)} ${(x - s * bend).toFixed(1)} ${(y + up * long * .7).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`, fray = kind === "hay" ? "" : `M${tipX.toFixed(1)} ${tipY.toFixed(1)}l-3 ${up * 5}M${tipX.toFixed(1)} ${tipY.toFixed(1)}l0 ${up * 6}M${tipX.toFixed(1)} ${tipY.toFixed(1)}l3 ${up * 4.500}`;
+    return `<g class="end" role="button" tabindex="0" aria-label="Loose end ${i + 1}" data-i="${i}" style="transform-origin:${x}px ${y}px"><rect x="${x - 21}" y="${up < 0 ? SEAM - 52 : SEAM}" width="42" height="52" fill="#0000"/><g class="thread" style="transform-origin:${x}px ${y}px">${lines(fray, "#5a4632", 2.600)}${threadArt(d, kind === "hay")}${lines(fray, "#f7efdc", 1.300)}</g></g>`;
+  }).join("");
+}
+const cubeClock = () => { const n = Math.ceil(sack.left); $("cubeLeft").textContent = n + (n === 1 ? " second" : " seconds"); $("cubeBar").style.width = sack.left / STRING_SECONDS * 100 + "%"; };
+function openCubes() {
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
+  $("cubeCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("cubeNext").hidden = $("cubeZip").hidden = true; $("cubeStart").hidden = false;
+  const name = S?.name in HORSES ? S.name : "Violet"; sack = {name:horseName(name), left:STRING_SECONDS, on:false, stage:"find", open:0, busy:0, last:0, lines:Object.fromEntries(Object.entries(CUBE_LINES).map(([k, l]) => [k, shuffled(l)])), hurry:false};
+  $("cubeScene").innerHTML = `<svg viewBox="0 0 360 350" role="group" aria-label="A stitched-up hay cube bag with loose ends of string all along the top, and a hungry horse waiting behind it">${sackArt(name)}</svg>`; $("cubeScene").classList.remove("zip"); drawSackTop(); looseEnds(); cubeClock();
+  $("cubeText").textContent = "One of these ends opens the whole bag. They all sway a little, but the right one gives a quick wiggle. Tap it!";
+}
+function startCubes() { const z = sack; if (!z || z.on) return; z.on = true; z.last = performance.now(); $("cubeStart").hidden = true; if ($("panel").clientHeight < 480) $("cubeScene").scrollIntoView({block:"start"}); setTimeout(() => cubeTick(z), 80); }
+function cubeTick(run) {
+  if (sack !== run || run.stage === "over" || run.stage === "zip") return;
+  const now = performance.now(), dt = Math.min(.5, (now - run.last) / 1000); run.last = now;
+  if (run.stage === "find") {
+    run.left = Math.max(0, run.left - dt); cubeClock(); if (!run.left) return giveUp(); if (run.left < 7 && !run.hurry) { run.hurry = true; $("cubeHorse").classList.add("huff"); $("cubeText").textContent = run.name + " is kicking the door now. Hurry!"; }
+    run.sway -= dt; if (run.sway <= 0) { run.sway = .5 + Math.random() * .5; const rest = [...$("sackEnds").querySelectorAll(".end:not(.gone)")].filter(e => run.ends[+e.dataset.i] !== "real"), e = rest[Math.floor(Math.random() * rest.length)]; if (e) { e.classList.remove("sway"); void e.getBoundingClientRect(); e.classList.add("sway"); } }
+    run.wiggle -= dt; if (run.wiggle <= 0) { run.wiggle = 2 + Math.random() * .9; const el = $("sackEnds").querySelector(`[data-i="${run.ends.indexOf("real")}"]`); if (el) { el.classList.remove("twitch"); void el.getBoundingClientRect(); el.classList.add("twitch"); } }
+  }
+  setTimeout(() => cubeTick(run), 80);
+}
+function tugEnd(el) {
+  const z = sack; if (!z || z.stage !== "find" || el.classList.contains("gone") || performance.now() < z.busy) return;
+  startCubes(); const kind = z.ends[+el.dataset.i], loud = ac && musicOn && ac.state === "running"; el.classList.remove("twitch");
+  if (kind !== "real") {
+    z.busy = performance.now() + 950; $("sackEnds").classList.add("wait"); setTimeout(() => $("sackEnds")?.classList.remove("wait"), 950); el.classList.add("gone", kind); el.removeAttribute("tabindex"); const all = z.lines[kind]; $("cubeText").textContent = all[0]; all.push(all.shift());
+    if (kind === "knot") { z.left = Math.max(.1, z.left - 3); cubeClock(); thud(); } else if (loud) tone(ac, "triangle", kind === "hay" ? 60 : 76, ac.currentTime, .09, .16); return;
+  }
+  if (loud) tone(ac, "triangle", 84, ac.currentTime, .12, .16); $("sackEnds").innerHTML = ""; $("sackEnds").classList.remove("wait");
+  if (!z.open) {      // the first half only gets you part of the way
+    z.stage = "slip"; $("cubeText").textContent = "That's it! It's opening, it's opening..."; zipTo(.32, 650, () => { z.stage = "find"; z.last = performance.now(); looseEnds(); thud(); $("cubeText").textContent = "...and it stopped. It always stops. Find the end again!"; });
+  } else { z.stage = "zip"; $("cubeScene").classList.add("zip"); $("cubeText").textContent = "You found it! Now swipe along the top, left to right. Enjoy this."; drawSackTop(); $("cubeZip").hidden = false; }
+}
+function zipTo(goal, time, then) { const z = sack, from = z.open, t0 = performance.now(); if (ac && musicOn && ac.state === "running") hiss(ac, ac.currentTime + .01, time / 1000, .22, 2600); const go = () => { if (sack !== z) return; const k = Math.min(1, (performance.now() - t0) / time); z.open = from + (goal - from) * k; drawSackTop(); k < 1 ? requestAnimationFrame(go) : then?.(); }; go(); }
+function unzip(by) {
+  const z = sack; if (!z || z.stage !== "zip" || by <= 0) return; z.open = Math.min(1, z.open + by); drawSackTop(); if (ac && musicOn && ac.state === "running") hiss(ac, ac.currentTime + .005, .07, .2, 2200 + z.open * 2600);
+  if (z.open >= 1) cubesOver(true);
+}
+function giveUp() {      // out of time, so out come the tools
+  const [tool, words] = [["pick", "You attacked it with a hoof pick. It's open now. Everywhere."], ["teeth", "You used your teeth. We don't talk about it. It's open."], ["scissors", "You got the scissors. They were in your pocket the whole time."]][Math.floor(Math.random() * 3)]; sack.tool = words; $("sackEnds").innerHTML = ""; thud();
+  const hole = "M96 196L122 182L140 192L168 176L190 190L216 178L238 192L262 184L254 212L270 236L246 246L238 270L208 262L184 280L158 262L128 272L118 246L92 238L106 216Z";
+  $("sackTear").innerHTML = filled(hole, fade(0, 176, 0, 280, "#5a3a1c", "#1f1208"), `stroke="#f7e3bb" stroke-width="5" stroke-linejoin="round"`) + cubeHeap(30, 21, 182, 66, 268, 58) + (tool === "pick" ? `<g transform="translate(266 196) scale(1.500)">${MESS["Hoof pick"]()}</g>` : tool === "scissors" ? `<g transform="translate(264 190) rotate(40)">${lines("M-5 16L6 -30M5 16L-6 -30", "#4b4f5a", 7) + lines("M-5 16L6 -30M5 16L-6 -30", "#dfe3ea", 4)}<circle cy="-4" r="2.500" fill="#4b4f5a"/><ellipse cx="-9" cy="24" rx="7" ry="10" fill="none" stroke="#d8322a" stroke-width="5"/><ellipse cx="9" cy="24" rx="7" ry="10" fill="none" stroke="#d8322a" stroke-width="5"/></g>` : `<g transform="translate(262 184) rotate(14)">${lines("M-22 0Q0 -20 22 0", "#d8577a", 9)}<path d="${[-18, -10, -2, 6, 14].map((x, i) => `M${x} ${-3 - [2, 6, 7, 6, 2][i]}h7v9h-7Z`).join("")}" fill="#fff" stroke="#b9b2c0" stroke-width=".8"/></g>`);
+  cubesOver(false);
+}
+function cubesOver(won) {
+  const z = sack; z.stage = "over"; $("cubeScene").classList.remove("zip"); $("cubeZip").hidden = true; if (!trying) grubDone("cubes"); $("cubeNiko").removeAttribute("hidden"); $("cubeHorse").classList.remove("huff"); $("cubeHorse").classList.add("munch");
+  $("sackTear").insertAdjacentHTML("beforeend", cubeHeap(won ? 7 : 16, 33, won ? 96 : 130, won ? 62 : 104, 340, won ? 9 : 20)); if (won && ac && musicOn && ac.state === "running") [72, 76, 79, 84].forEach((n, i) => tone(ac, "triangle", n, ac.currentTime + .05 + i * .1, .16, .16));
+  $("cubeText").textContent = won ? `The whole thing, in one pull! That never happens. Tell everyone. ${z.name} is already eating, with ${z.left.toFixed(1)} seconds to spare.` : `Out of time! ${z.tool} ${z.name} and Niko are helping you clean up.`;
+  $("cubeNext").hidden = false; $("cubeNext").scrollIntoView({block:"nearest"});
+}
+{ const box = $("cubeScene"); let at = null; const spot = e => { const b = box.firstElementChild.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 360; };
+  box.addEventListener("pointerdown", e => { if (sack?.stage === "zip") { e.preventDefault(); at = spot(e); box.setPointerCapture(e.pointerId); unzip(.04); return; } const el = e.target.closest(".end"); if (el) { e.preventDefault(); tugEnd(el); } });
+  box.addEventListener("pointermove", e => { if (at === null || sack?.stage !== "zip") return; const x = spot(e), by = (x - at) / 268; at = x; unzip(Math.min(.12, by)); }); for (const t of ["pointerup", "pointercancel"]) box.addEventListener(t, () => { at = null; });
+  box.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const el = e.target.closest(".end"); if (el) { e.preventDefault(); if (!e.repeat) tugEnd(el); } }); }
+$("cubeStart").onclick = startCubes;
+$("cubeZip").onclick = () => unzip(.25);
+$("cubeNext").onclick = () => { sack = null; trying = false; $("cubeScene").innerHTML = ""; $("cubeCard").hidden = true; afterChores(); };
+
 // ===== FIND THE ALFALFA: a loose horse, a new hay maze every time, and a snack that keeps moving =====
 const WAYS = {right:[1, 0], left:[-1, 0], slower:[0, 1], faster:[0, -1]}, BACK = {right:"left", left:"right", slower:"faster", faster:"slower"}, MAZE_TOP = 58;      // the maze starts below the message
 let mz = null;
@@ -3569,7 +3676,7 @@ const COACH = {
   bag:["It's just a BAG!", "That horse has seen bags before.", "Nobody panic. Except you. You look panicked."],
   done:["Good. Don't touch anything. Go."],
 };
-const LATE_TEXTS = ["OK, NOW I'm parking.", "Long line for coffee. Keep trotting!", "I can see you! Wait. That's not you.", "Which ring? There's like four.", "2 minutes!", "Do you want a muffin? I got you a muffin.", "Do you remember where I parked?"], COACH_HERE = ["I'm here! Why are you out of breath?", "Sorry! Traffic. Also coffee. Let's go."];
+const LATE_TEXTS = ["OK, NOW I'm parking.", "Long line for coffee. Keep trotting!", "I can see you! Wait. That's not you.", "Which ring? There's like four.", "2 minutes!", "Do you want a muffin? I got you a muffin.", "Do you remember where I parked?", ...CUBES_ON ? ["Running late. Can't get the hay cubes open."] : []], COACH_HERE = ["I'm here! Why are you out of breath?", "Sorry! Traffic. Also coffee. Let's go."];
 // What everyone else says. With more than one line, two people take turns.
 const OVERHEARD = [["He's never done that before."], ["Is this the line for the vertical?"], ["Inside! No, outside! No, YOUR other inside!"], ["How many are ahead of me?", "Four.", "You said four an hour ago."], ["Has anyone seen my number?", "It's on your back."], ["What's the course?", "You're next.", "WHAT'S THE COURSE?"], ["Whose dog is that?"], ["Is it left lead or right lead?", "Yes."], ["I walked it. It's nine strides.", "It's a five."], ["Red ribbon! He kicks!"], ["Can someone hold my coffee?"], ["More leg!", "I have no more leg!"], ["Did they call my number?"], ["He's just fresh!", "He's 22."], ["Smile! Grandma's filming!"], ["Who took my crop?"], ["I'm not nervous. YOU'RE nervous."]];
 const SNIPPY = ["Excuse me! EXCUSE me!", "Left to left! LEFT TO LEFT!", "Eyes UP, please!", "Well. That was rude.", "Do you even have a horn?"], HALTED = ["Sorry! Just fixing my stirrup.", "Hang on, it's my mom calling.", "Wait. Did I lock the truck?", "Why are we stopping?!"], PICKED_UP = ["I'll get it. I always get it.", "Pole's back up! You're welcome."];
@@ -4416,7 +4523,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -4509,6 +4616,7 @@ if (new URLSearchParams(location.search).get("try") === "ring") { trying = true;
 if (new URLSearchParams(location.search).get("try") === "cart") { trying = true; $("nameCard").hidden = true; openCart(); }      // or ?try=cart for the golf cart race
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
+if (new URLSearchParams(location.search).get("try") === "cubes") { trying = true; $("nameCard").hidden = true; openCubes(); }      // or ?try=cubes for the hay cube bag
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
   $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
