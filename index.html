@@ -3028,6 +3028,7 @@ $("under").textContent = BONUS_LIMIT;
 
 // ===== THE WARM-UP RING: practice jumps, a crowd of other riders, and a coach who may be late. Nothing here counts =====
 const WARM_ON = false;      // change to true to put the button on the main page for everyone. ?try=warm on the web address tests it
+const LATE_EVERY = 1;      // how often the coach is late: 1 is every time, 2 is every second warm-up
 const LAPS_FOR_COACH = 2, GOOD_ONES = 3;      // laps to ride while the coach is late, and good jumps before they send you off to your class
 const warmTest = new URLSearchParams(location.search).get("try") === "warm", warmOpen = WARM_ON || warmTest;
 // What the coach says. Add new sayings here, each in quotes with a comma after it.
@@ -3051,7 +3052,7 @@ const CROWD = [["#8a5a34", "#5f3a1c", "#2a1710", "#2c62a8", "Emma", "#a3262e"], 
 function openWarm() { onResults = false; showHome(); $("card").classList.add("warming"); $("panel").scrollTop = 0; portraits(); }
 function startWarm(name) {
   let n = 0; try { n = Number(localStorage.getItem("warmups")) || 0; localStorage.setItem("warmups", n + 1); } catch {}
-  const late = warmTest ? n % 2 === 0 : n % 5 === 1 || n % 5 === 3, before = S; useCourse("warmup"); labels(); const types = ["cross", "vertical", "oxer"];
+  const late = n % LATE_EVERY === 0, before = S; useCourse("warmup"); labels(); const types = ["cross", "vertical", "oxer"];
   COURSE.forEach((f, i) => { f.type = types[i]; aim(f); f.mark = {c:f.c, s:f.s}; f.home = f.a; });
   S = newRound(name); S.next = -1; S.msg = ""; S.stain = false; prints = []; for (const k in keys) keys[k] = false;
   const others = CROWD.map(([coat, shade, mane, pad, who, jacket], i) => ({look:{coat, shade, mane, pad}, who:{...RIDERS[who], coat:jacket}, ...[{x:22, y:31, a:0}, {x:44, y:14, a:-2}, {x:7, y:12, a:1.4}, {x:21, y:5, a:0}, {x:44, y:20, a:1.6}][i], v:4, pace:4.2 + i * .45, stride:i * 2, wait:0, ghost:0, tries:0}));
