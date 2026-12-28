@@ -2161,7 +2161,7 @@ function farAway(w, hor) {      // sky, clouds, hills and a line of trees
 }
 
 // ===== THE SHADED BARN GAMES: the stall, the bills, the car, the feed room, the hay maze and the shavings =====
-let newBarn = false;      // Change to true to turn these on for everyone. ?try=barn on the web address compares them
+let newBarn = true;      // Change to false to go back to the simple ones. ?try=barn on the web address compares them
 const barnTest = new URLSearchParams(location.search).get("try") === "barn"; if (barnTest) newBarn = true;
 const label = (t, x, y, size, fill, more = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${size}" fill="${fill}" ${more}>${t}</text>`;
 const dotted = (n, seed, at) => { const roll = dice(seed); return Array.from({length:n}, (_, i) => at(roll, i)).join(""); };
