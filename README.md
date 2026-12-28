@@ -8,11 +8,11 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
-- **Feed Time!:** after every four rounds, watch each horse's grain recipe, then put the ingredients in the bucket in the same order
+- **Feed Time!:** after every ten rounds, watch each horse's grain recipe, then put the ingredients in the bucket in the same order
 - **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
 - **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
 - **Find the Alfalfa:** takes turns with the car keys. Steer a loose horse through a hay maze that's different every time
-- **Back It Up!:** after every ten rounds, barrel races included, back your truck and trailer into the last spot. It steers like a real trailer
+- **Back It Up!:** every four rounds, barrel races included, it's one of three driving games in turn. In this one, back your truck and trailer into the last spot. It steers like a real trailer
 - **Late for the Ring!:** takes turns with the trailer. Race a golf cart across the showground before the gate closes
 - **Drag the Ring!:** takes turns with the golf cart and the trailer. Clear the jumps, then pull a harrow behind the tractor until the hoofprints are gone
 - **Stack the Shavings!:** takes turns with mucking out. Fit falling bags of shavings together until the stall is bedded
