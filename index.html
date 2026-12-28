@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -48,6 +48,10 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 .sell{background:none;padding:0;aspect-ratio:13/17;perspective:700px;touch-action:manipulation}.sell .flip{position:relative;display:block;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}.sell.up .flip{transform:rotateY(180deg)}
 .sell .back,.sell .front{position:absolute;inset:0;border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 6px #0006;overflow:hidden}.sell .back{background:#54277a}.sell .back svg{width:100%;height:100%}.sell .front{background:#fffaf0;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px}.sell .front svg{width:100%;min-height:0}.sell .front b{font-size:15px;line-height:1.1;overflow-wrap:anywhere}
 .sell.no:not(.up){opacity:.45}.sell.sold .front{outline:4px solid #f0c233;outline-offset:-4px}@media(max-width:600px){#table{grid-template-columns:repeat(2,minmax(0,98px));justify-content:center;gap:8px 14px;padding:8px}#billCard{padding:14px}#billCard h1{font-size:27px}#billText{margin:6px 0}#billLines{font-size:14px}.sell .front b{font-size:14px}}@media(prefers-reduced-motion:reduce){.sell .flip{transition:none}}
+#parkCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#parkTips{background:#ece2f0;border-radius:10px;padding:12px;margin-bottom:14px}#parkTips ul{margin:6px 0 0;padding-left:20px}#parkTips li{margin:4px 0;line-height:1.35}
+#parkHud{position:absolute;inset:6px 8px 8px;pointer-events:none;text-align:center}#honk{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}#honk div{flex:1;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}#honkBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c233,#d8322a)}
+#parkMsg{position:absolute;left:0;bottom:4px;width:max-content;max-width:calc(100% - 72px);margin:0;padding:6px 12px;font-size:15px;line-height:1.3;text-align:left;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;box-shadow:0 2px 6px #0005}#parkMsg.in{left:50%;bottom:auto;top:27%;transform:translateX(-50%);font-size:17px}#parkMsg:empty{display:none}
+.parking header>div,.parking #jump,.parking #retire,.parking #msg{visibility:hidden}.parking #pad{grid-template-columns:1fr 1fr 1fr 1fr}.parking #jump{display:none}
 #keysCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(620px,100%)}#keysText{font-weight:700;min-height:2.6em;margin:4px 0 8px;line-height:1.3}#car svg{display:block;width:100%;max-height:56vh;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .junk,#found g[role]{cursor:pointer;-webkit-tap-highlight-color:transparent}.junk:focus-visible,#found g:focus-visible{outline:3px solid #ffb84a}.junk.gone{pointer-events:none}.toss{transition:transform .4s ease-in,opacity .4s}.gone .toss{transform:translate(40px,-190px) rotate(200deg);opacity:0}
 .keys{animation:jingle .25s ease-in-out infinite alternate}@keyframes jingle{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.trot{animation:trot 1.1s ease-out}@keyframes trot{from{transform:translateX(-300px)}}
@@ -146,6 +150,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   <canvas id="view" aria-label="The course seen from above"></canvas>
   <div id="msg" role="status"></div>
   <button id="retire">Retire</button><button id="skipLap" hidden>Skip</button>
+  <div id="parkHud" hidden><div id="honk"><b>Angry honking</b><div><i id="honkBar"></i></div></div><p id="parkMsg" role="status"></p></div>
   <div id="arrive" hidden><div id="grounds"></div><div id="lane"></div><p id="arriveText" role="status"></p><div id="ride"></div><button id="skipRide">Skip</button></div>
   <div id="panel"><div id="card">
     <div id="brand"><svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 284" role="img" aria-label="Cloud 9 Jumpers logo: a violet horse jumping over a cloud">
@@ -249,6 +254,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <p id="soldText" role="status"></p>
     <button id="billNext" hidden>Back to riding</button>
   </div>
+  <div id="parkCard" hidden>
+    <h1 id="parkTitle">Back It Up!</h1>
+    <p id="parkText"></p>
+    <div id="parkTips"><b>It steers like a real trailer:</b><ul><li>Backing up, the trailer goes the <b>opposite</b> way to the wheel. Press Left and it swings right.</li><li>Use small nudges, not big turns.</li><li>If it bends too far, pull <b>Forward</b> to straighten out and try again.</li><li>Stop for dogs, golf carts and people with horses.</li></ul></div>
+    <button id="parkGo">Start the truck</button>
+  </div>
   <div id="keysCard" hidden>
     <h1>Where Are My Keys?!</h1>
     <p id="keysText" role="status"></p>
@@ -312,6 +323,7 @@ const PRIZES = {
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
+const HONK_SECONDS = 90;   // how long the other trucks will wait while you back in your trailer
 const LAP_SECONDS = 10;    // how long the winner's victory gallop lasts (0 turns it off)
 const ARRIVE_SECONDS = 5;  // how long the ride to the arena lasts (0 turns it off)
 const BONUS_LIMIT = 16;    // finish with this many faults or fewer to unlock the barrel race
@@ -862,12 +874,12 @@ function rosette(c) {      // the red ribbon on the winner's bridle, from above
   c.strokeStyle = "#b51f18"; c.lineWidth = .16; c.lineCap = "round"; c.beginPath(); c.moveTo(1.1, -.35); c.lineTo(.6, -.78); c.moveTo(1.15, -.35); c.lineTo(.85, -.9); c.stroke();
   for (let i = 0; i < 8; i++) oval(c, 1.15 + Math.cos(i * Math.PI / 4) * .2, -.32 + Math.sin(i * Math.PI / 4) * .2, .1, .1, "#d8322a"); oval(c, 1.15, -.32, .16, .16, "#fffaf0");
 }
-function nikoAbove(c, beat) {      // the pup from above, running flat out
+function nikoAbove(c, beat, [coat, back, dark, face, light] = ["#a7a2aa", "#6d6872", "#1d1a20", "#f1e0c2", "#efdcbc"]) {      // the pup from above, running flat out (or another dog, in other colours)
   const kick = Math.sin(beat * 2.4) * .16; oval(c, .1, .2, .85, .4, "#0003");
-  for (const [x, y, m] of [[.42, -.24, 1], [.42, .24, -1], [-.42, -.24, -1], [-.42, .24, 1]]) oval(c, x + kick * m, y, .2, .09, "#efdcbc");
-  oval(c, -.86, Math.sin(beat * 5) * .13, .34, .17, "#8f8a92"); oval(c, -.95, Math.sin(beat * 5) * .15, .17, .08, "#efe0c4");
-  oval(c, -.1, 0, .68, .32, "#a7a2aa"); oval(c, -.15, 0, .5, .17, "#6d6872"); oval(c, .4, 0, .26, .3, "#1d1a20");
-  oval(c, .72, 0, .29, .26, "#1d1a20"); oval(c, .62, -.24, .12, .08, "#1d1a20", -.6); oval(c, .62, .24, .12, .08, "#1d1a20", .6); oval(c, .95, 0, .17, .12, "#f1e0c2"); oval(c, 1.09, 0, .055, .05, "#2b1a14");
+  for (const [x, y, m] of [[.42, -.24, 1], [.42, .24, -1], [-.42, -.24, -1], [-.42, .24, 1]]) oval(c, x + kick * m, y, .2, .09, light);
+  oval(c, -.86, Math.sin(beat * 5) * .13, .34, .17, coat); oval(c, -.95, Math.sin(beat * 5) * .15, .17, .08, light);
+  oval(c, -.1, 0, .68, .32, coat); oval(c, -.15, 0, .5, .17, back); oval(c, .4, 0, .26, .3, dark);
+  oval(c, .72, 0, .29, .26, dark); oval(c, .62, -.24, .12, .08, dark, -.6); oval(c, .62, .24, .12, .08, dark, .6); oval(c, .95, 0, .17, .12, face); oval(c, 1.09, 0, .055, .05, "#2b1a14");
 }
 function confetti(w, h) {
   const tones = ["#d8322a", "#2468b8", "#f2c531", "#7a3fa0", "#ee86ae", "#fffaf0"], fade = Math.min(1, lap.t, LAP_SECONDS - lap.t);
@@ -960,7 +972,8 @@ function horse(c, look, stride, who) {     // facing right, in metres
   oval(c, 1.2, -.2, .12, .06, look.mane, -.5); oval(c, 1.2, .2, .12, .06, look.mane, .5);
   c.lineWidth = .13; c.beginPath(); c.moveTo(.55, 0); c.lineTo(1.3, 0); c.stroke();
   if (look.blaze) oval(c, 1.5, 0, .2, .05, "#fff");
-  if (who.long) oval(c, -.22, 0, .24, .1, who.hair); 
+  if (!who) return;      // no rider: a horse being led
+  if (who.long) oval(c, -.22, 0, .24, .1, who.hair);
   c.fillStyle = look.pad; c.beginPath(); c.roundRect(-.42, -.47, .72, .94, .12); c.fill();
   oval(c, -.08, .43, .28, .11, "#fff"); oval(c, -.08, -.43, .28, .11, "#fff");
   c.strokeStyle = who.coat; c.lineWidth = .15; c.beginPath(); c.moveTo(0, -.28); c.lineTo(.5, -.13); c.moveTo(0, .28); c.lineTo(.5, .13); c.stroke();
@@ -1244,6 +1257,7 @@ function cheer(long) {      // the crowd roars
 function draw() {
   const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  if (pk) return drawPark(w, h, r);
   const z = Math.max(Math.min(w / W, h / H), Math.min(h / 46, 15));
   const cam = (p, view, size) => view >= size ? (view - size) / 2 : Math.max(view - size, Math.min(0, view / 2 - p));
   const ox = cam((S ? S.x : W / 2) * z, w, W * z), oy = cam((S ? S.y : H / 2) * z, h, H * z);
@@ -1646,6 +1660,139 @@ function endHunt(won) {
 }
 const tapCar = e => { const junk = e.target.closest(".junk"); if (junk) toss(junk); else if (hunt && !hunt.over && e.target.closest("#found")) endHunt(true); };
 $("car").onclick = tapCar; $("car").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) tapCar(e); } };
+// ===== BACK IT UP! Reverse a truck and horse trailer into a spot. It steers like the real thing: backing up, the trailer goes the opposite way =====
+const YARD = {w:25.5, h:44, top:7.9, row:31.5, back:40, gap:5.2}, RIG = {base:3.4, hitch:1.1, nose:4.5, tongue:4.6, front:1.2, tail:6.8, truckWide:2.1, wide:2.4};      // metres
+const HONKS = ["ANY DAY NOW!", "My class was at 8!", "Want me to do it for you?", "HOOOONK!", "Is this your first time?", "My horse could park that!", "We're not getting any younger!", "Other way! OTHER WAY!"];
+let pk = null;
+const driving = () => pk && pk.stage === "drive" && $("panel").hidden, up = -Math.PI / 2;
+function openPark() {      // the page that explains the driving
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard"]) $(c).hidden = true;
+  $("parkCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
+  $("parkTitle").textContent = "Back It Up!"; $("parkText").textContent = "You're at the show, and there's one spot left between the trailers. Back your truck and trailer into it and unload your two horses, before the trucks behind you lose their minds.";
+  $("parkTips").hidden = false; $("parkGo").textContent = "Start the truck"; $("parkGo").onclick = startPark;
+}
+function startPark() {
+  const spot = 11 + Math.random() * 3.5, side = Math.random() < .5 ? -1 : 1;
+  pk = {stage:"drive", t:0, spot, x:spot + side * (1.4 + Math.random() * 1.2), y:16, a:up, b:up, steer:0, v:0, honk:0, bumps:0, walkers:[], next:.6, count:0, hush:0, msgT:0, bubble:0, line:0, honkAt:6, colours:shuffled(["#d8dbe2", "#8e2f2a", "#2f5f9a", "#e9e4d6", "#3c6b4a", "#c98a2b", "#6b7280"]), view:[0, YARD.w]};
+  for (const k in keys) keys[k] = false; document.body.classList.add("parking"); $("panel").hidden = true; $("parkHud").hidden = false; $("slower").textContent = "Back up"; $("faster").textContent = "Forward"; parkSay("Hold Back up to reverse"); if (musicOn) startMusic();
+}
+const parkSay = (words, time = 2.6) => { pk.msgT = time; $("parkMsg").textContent = words; $("parkMsg").classList.toggle("in", pk.stage === "unload"); };
+function shapes(p) {      // the truck and the trailer as two tilted boxes: middle, half length, half width and angle
+  const c = Math.cos(p.a), n = Math.sin(p.a), hx = p.x - c * RIG.hitch, hy = p.y - n * RIG.hitch, tm = (RIG.nose - RIG.hitch) / 2, rm = (RIG.front + RIG.tail) / 2;
+  return [{x:p.x + c * tm, y:p.y + n * tm, l:(RIG.nose + RIG.hitch) / 2, w:RIG.truckWide / 2, a:p.a}, {x:hx - Math.cos(p.b) * rm, y:hy - Math.sin(p.b) * rm, l:(RIG.tail - RIG.front) / 2, w:RIG.wide / 2, a:p.b}];
+}
+const corners = o => [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([i, j]) => [o.x + Math.cos(o.a) * o.l * i - Math.sin(o.a) * o.w * j, o.y + Math.sin(o.a) * o.l * i + Math.cos(o.a) * o.w * j]);
+function touching(p, q) {      // do two tilted boxes overlap?
+  const P = corners(p), Q = corners(q);
+  return [p.a, p.a + Math.PI / 2, q.a, q.a + Math.PI / 2].every(t => { const on = list => list.map(([x, y]) => x * Math.cos(t) + y * Math.sin(t)), a = on(P), b = on(Q); return Math.max(...a) > Math.min(...b) && Math.max(...b) > Math.min(...a); });
+}
+const near = (o, x, y, rad) => { const dx = x - o.x, dy = y - o.y, u = Math.abs(dx * Math.cos(o.a) + dy * Math.sin(o.a)) - o.l, v = Math.abs(dy * Math.cos(o.a) - dx * Math.sin(o.a)) - o.w; return Math.hypot(Math.max(0, u), Math.max(0, v)) < rad; };
+const parked = i => ({x:pk.spot + i * YARD.gap, y:35.6, l:2.8, w:1.2, a:up});
+function crunch(p) {      // what the rig would hit: "wall", "trailer" or nothing
+  const both = shapes(p); if (both.flatMap(corners).some(([x, y]) => y < YARD.top || y > YARD.back || x < -7 || x > YARD.w + 7)) return "wall";
+  return [-3, -2, -1, 1, 2, 3].some(i => both.some(o => touching(o, parked(i)))) ? "trailer" : "";
+}
+function angry(points) { pk.honk = Math.min(100, pk.honk + points); }
+function toot(vol = .1) {
+  if (!ac || !musicOn || ac.state !== "running") return;
+  const t = ac.currentTime + .01, base = 330 + Math.random() * 130, v = ac.createGain(); v.connect(out);
+  for (const [at, len] of Math.random() < .5 ? [[0, .5]] : [[0, .14], [.2, .32]]) { v.gain.setValueAtTime(0, t + at); v.gain.linearRampToValueAtTime(vol, t + at + .015); v.gain.setValueAtTime(vol, t + at + len - .03); v.gain.linearRampToValueAtTime(0, t + at + len); }
+  for (const f of [base, base * 1.26]) { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.connect(v); o.start(t); o.stop(t + .6); }
+}
+function parkStep(dt) {
+  pk.t += dt; if (pk.msgT > 0 && (pk.msgT -= dt) <= 0) $("parkMsg").textContent = ""; pk.hush -= dt;
+  walkers(dt);
+  if (pk.stage === "drive") drive(dt); else if (pk.stage === "kid") kid(dt); else if (pk.t > 6.4) endPark();
+}
+function drive(dt) {
+  angry(100 / HONK_SECONDS * dt); const shown = Math.round(pk.honk); if (shown !== pk.shown) { pk.shown = shown; $("honkBar").style.width = shown + "%"; }
+  if ((pk.honkAt -= dt) < 0) { pk.honkAt = 7.5 - pk.honk * .055 + Math.random() * 1.5; pk.line = (pk.line + 1 + Math.floor(Math.random() * 3)) % HONKS.length; pk.bubble = 2.6; pk.who = Math.floor(Math.random() * 2); toot(); }
+  pk.bubble -= dt;
+  if (pk.honk >= 100) { pk.stage = "kid"; pk.t = 0; pk.v = 0; pk.from = {x:pk.x, y:pk.y, a:pk.a, b:pk.b}; letGo(); parkSay("\"Move over. I got this,\" says a 12-year-old.", 9); return; }
+  const turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);      // the steering wheel, which straightens itself when you let go
+  pk.steer = turn ? Math.max(-.6, Math.min(.6, pk.steer + turn * 1.1 * dt)) : Math.abs(pk.steer) < 1.3 * dt ? 0 : pk.steer - Math.sign(pk.steer) * 1.3 * dt;
+  const want = keys.slower === keys.faster ? 0 : keys.slower ? -2 : 2.8, step = (want ? 3.5 : 7) * dt; pk.v += Math.max(-step, Math.min(step, want - pk.v)); if (!pk.v) return;
+  const spin = pk.v / RIG.base * Math.tan(pk.steer), bend = pk.a - pk.b, swing = (pk.v * Math.sin(bend) - RIG.hitch * spin * Math.cos(bend)) / RIG.tongue;
+  const next = {x:pk.x + Math.cos(pk.a) * pk.v * dt, y:pk.y + Math.sin(pk.a) * pk.v * dt, a:pk.a + spin * dt, b:pk.b + swing * dt};
+  if (Math.abs(next.a - next.b) > 1.2 && Math.abs(next.a - next.b) > Math.abs(bend)) { pk.v = 0; if (pk.hush <= 0) { pk.hush = 2.5; parkSay("Jackknifed! Pull forward to straighten out.", 3.5); } return; }
+  const hit = crunch(next); if (hit) { pk.v = 0; if (pk.hush <= 0) { pk.hush = 2; if (hit === "trailer") { pk.bumps++; angry(8); parkSay("CRUNCH! That'll buff out."); thud(); } else parkSay(next.y < 20 ? "That's far enough. The trucks are right there!" : "That's far enough!"); } return; }
+  const both = shapes(next), hurt = pk.walkers.find(w => !w.gone && both.some(o => near(o, w.x, w.y, w.r)));
+  if (hurt) { pk.v = 0; pk.bumps++; angry(8); hurt.gone = true; hurt.wait = 0; hurt.dir = Math.sign(hurt.x - both[1].x) || 1; hurt.speed = hurt.kind === "dog" || hurt.kind === "niko" ? 6 : 3.4; parkSay({dog:"WOOF! The dog is fine. The dog is offended.", niko:"Niko! He's fine. He wants to drive.", cart:"Bonk! \"Hey, watch the golf cart!\"", horse:"\"EXCUSE me, I'm WALKING here!\""}[hurt.kind], 3); if (hurt.speed === 6 && ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); else thud(); return; }
+  Object.assign(pk, next);
+  const [, box] = shapes(pk), low = box.y + Math.cos(box.a - up) * box.l;
+  if (low > 37.9 && Math.abs(box.x - pk.spot) < 1.15 && Math.abs(Math.atan2(Math.sin(pk.b - up), Math.cos(pk.b - up))) < .2) { letGo(); unload("me"); }
+}
+function thud() { if (ac && musicOn && ac.state === "running") hiss(ac, ac.currentTime + .01, .18, .3, 300); }
+function kid(dt) {      // lines it up, then straight back in
+  const f = pk.from, ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, line = ease((pk.t - 1.2) / 1.8), back = ease((pk.t - 3) / 2), turn = a => { const d = Math.atan2(Math.sin(a - up), Math.cos(a - up)); return up + d * (1 - line); }, mid = Math.min(f.y, 16);
+  pk.x = f.x + (pk.spot - f.x) * line; pk.a = turn(f.a); pk.b = turn(f.b); pk.y = f.y + (mid - f.y) * line; if (back) pk.y = mid + (30.6 - mid) * back; pk.steer = 0;
+  if (pk.t > 5.2) unload("kid");
+}
+function unload(by) { pk.stage = "unload"; pk.t = 0; pk.by = by; pk.v = 0; pk.bubble = 0; parkSay(by === "me" ? "You're in! Drop the ramp!" : "One try. Perfectly straight. Of course.", 9); cheerClap(); }
+function cheerClap() { if (ac && musicOn && ac.state === "running") for (let i = 0; i < 5; i++) hiss(ac, ac.currentTime + 1 + i * .8, .07, .35, 900); }      // slow, sarcastic clapping
+function endPark() {
+  const {by, bumps, honk} = pk; pk = null; for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("parkHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
+  $("parkTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("parkTitle").textContent = by === "me" ? "Nailed it!" : "Parked! Not by you.";
+  $("parkText").textContent = by === "me" ? (bumps ? "Only " + bumps + (bumps === 1 ? " bump" : " bumps") + ", and we won't talk about " + (bumps === 1 ? "it." : "them.") : "Not a single bump!") + " The horses are off, the trucks are moving, and the slow clapping has almost stopped. Honking reached " + Math.round(honk) + "%."
+    : "A 12-year-old from the next trailer hopped in and did it in one try. The horses are off, and nobody will ever let you forget this.";
+  $("parkGo").textContent = "Back to riding"; $("parkGo").onclick = () => { $("parkCard").hidden = true; trying = false; afterChores(); };
+}
+function walkers(dt) {      // dogs, golf carts and people leading horses, all crossing behind you
+  const [left, right] = pk.view, both = shapes(pk);
+  if ((pk.next -= dt) < 0 && pk.stage === "drive" && pk.walkers.length < 4 + (right - left > 40 ? 3 : 0)) {
+    pk.next = 1.7 + Math.random() * 1.8; const kind = ["horse", "dog", "cart", "niko", "horse", "cart", "dog"][pk.count++ % 7], dir = Math.random() < .5 ? 1 : -1, r = {horse:1.1, dog:.6, niko:.6, cart:1}[kind], y = 25 + Math.random() * 4.8;
+    pk.walkers.push({kind, dir, r, y, x:dir > 0 ? left - 3 : right + 3, speed:{horse:1.7, dog:3.2, niko:3.6, cart:3.4}[kind], wait:0, beat:Math.random() * 9, tone:shuffled(["#d8322a", "#2468b8", "#2f8a44", "#7a3fa0"])[0], coat:shuffled([["#a9683a", "#7c4722", "#4a2812"], ["#7b4424", "#532a14", "#24130c"], ["#dcae62", "#b38543", "#f4eff2"], ["#a9a9b3", "#7f7f8b", "#5b5b66"]])[0]});
+  }
+  for (const w of pk.walkers) {
+    const blocked = !w.gone && both.some(o => near(o, w.x + w.dir * (w.r + 1.1), w.y, w.r + .25));
+    if (blocked) { if ((w.wait += dt) > 1.6) { w.dir *= -1; w.wait = 0; w.speed *= 1.2; } } else { w.wait = Math.max(0, w.wait - dt * .5); w.x += w.dir * w.speed * dt; w.beat += w.speed * dt * 1.6; if (w.kind === "dog" || w.kind === "niko") w.y += Math.sin(w.beat * .7) * .6 * dt; }
+  }
+  pk.walkers = pk.walkers.filter(w => w.x > left - 5 && w.x < right + 5);
+}
+function box(x, y, l, w, fill, round = .25) { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, l, w, round); g.fill(); }
+function trailerAt(x, y, a, paint, ramp = 0) {      // x and y are the hitch, a is the way it faces
+  g.save(); g.translate(x, y); g.rotate(a); box(-RIG.tail + .3, -.9, 5.6, 2.4, "#0004"); g.strokeStyle = "#6b6872"; g.lineWidth = .16; g.beginPath(); g.moveTo(0, 0); g.lineTo(-1.3, -.7); g.moveTo(0, 0); g.lineTo(-1.3, .7); g.stroke();
+  for (const q of [-1.32, 1.1]) for (const k of [-5.1, -4.1]) box(k, q, .8, .24, "#1b1720", .08);
+  if (ramp) { box(-RIG.tail - 2 * ramp, -1, 2 * ramp, 2, "#8a5a33", .05); g.fillStyle = "#6d4526"; for (let i = 0; i < 4; i++) g.fillRect(-RIG.tail - 2 * ramp + i * .5 * ramp, -1, .08, 2); }
+  box(-RIG.tail, -1.2, 5.6, 2.4, paint, .35); box(-RIG.tail + .3, -.9, 5, 1.8, "#ffffff30", .25); for (const k of [-5.6, -3.4]) for (const q of [-.62, .22]) box(k, q, .9, .4, "#1b1a2499", .1); g.fillStyle = "#ff4a3d"; for (const q of [-1.05, .75]) g.fillRect(-RIG.tail - .05, q, .16, .3); g.restore();
+}
+function truckAt(x, y, a, paint, steer = 0) {      // x and y are the back axle
+  g.save(); g.translate(x, y); g.rotate(a); box(-.8, -.75, 5.6, 2.1, "#0004"); g.fillStyle = "#6b6872"; g.fillRect(-1.2, -.1, .3, .2);
+  for (const q of [-1.02, 1.02]) { box(-.4, q - .13, .8, .26, "#1b1720", .08); g.save(); g.translate(RIG.base, q); g.rotate(steer); box(-.42, -.15, .84, .3, "#1b1720", .08); g.restore(); }
+  box(-1.1, -1.05, 5.6, 2.1, paint, .45); box(-.9, -.85, 1.9, 1.7, "#00000059", .12); box(1.15, -.88, 1.9, 1.76, "#10131f", .3); box(1.45, -.72, 1.05, 1.44, paint, .2); oval(g, 4.35, -.7, .14, .2, "#fff3a8"); oval(g, 4.35, .7, .14, .2, "#fff3a8"); g.restore();
+}
+function drawPark(w, h, r) {
+  const z = Math.min(w / YARD.w, h / YARD.h), ox = (w - YARD.w * z) / 2, x0 = -ox / z, x1 = x0 + w / z; pk.view = [x0, x1];
+  g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = "#76ad4f"; g.fillRect(0, 0, w, h); g.setTransform(r * z, 0, 0, r * z, ox * r, 0);
+  g.fillStyle = "#cdb88f"; g.fillRect(x0, 0, x1 - x0, 40.2); g.fillStyle = "#bda67b"; g.fillRect(x0, 3.4, x1 - x0, 4.2); g.fillRect(x0, 24.4, x1 - x0, 6.3);
+  for (let i = 0; i < 150; i++) { const x = x0 + (i * 7.31) % (x1 - x0), y = (i * 3.77) % 40; oval(g, x, y, .12, .08, "#a8916a"); }
+  for (let k = Math.ceil((x0 - pk.spot) / YARD.gap) - 1; k <= (x1 - pk.spot) / YARD.gap + 1; k++) {
+    const x = pk.spot + k * YARD.gap; g.fillStyle = "#fffaf0aa"; g.fillRect(x - YARD.gap / 2 - .05, YARD.row, .1, 8.4);
+    if (k) trailerAt(x, 31.6, up, pk.colours[Math.abs(k * 3 + (k < 0 ? 1 : 0)) % 7]);
+  }
+  if (pk.stage === "drive") { g.save(); g.setLineDash([.7, .45]); g.strokeStyle = "#f0c233"; g.lineWidth = .2; g.strokeRect(pk.spot - 2.25, YARD.row + .2, 4.5, 8); g.restore(); g.fillStyle = "#8a5a10"; g.font = "800 1.05px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("YOUR", pk.spot, 35); g.fillText("SPOT", pk.spot, 36.2); }
+  for (let k = Math.floor((x0 - 8) / 14.5); k * 14.5 + 8 < x1 + 14; k++) { const x = k * 14.5 + 6, shake = pk.stage === "drive" ? Math.sin(pk.t * 40 + k) * .03 * pk.honk / 50 : 0; trailerAt(x - 1.1, 5.5 + shake, 0, pk.colours[(k + 21) % 7]); truckAt(x, 5.5 + shake, 0, pk.colours[(k + 24) % 7]); }
+  for (const v of pk.walkers) {
+    g.save(); g.translate(v.x, v.y); if (v.dir < 0) g.rotate(Math.PI);
+    if (v.kind === "niko") { g.scale(1.25, 1.25); nikoAbove(g, v.beat); } else if (v.kind === "dog") { g.scale(1.25, 1.25); nikoAbove(g, v.beat, ["#c98a4b", "#b0713a", "#8a5528", "#fff3df", "#fff3df"]); }
+    else if (v.kind === "cart") { box(-1.05, -.55, 2.3, 1.35, "#0003"); for (const [q, k] of [[-.75, -.7], [-.75, .55], [.6, -.7], [.6, .55]]) box(q, k, .4, .18, "#1b1720", .05); box(-1.15, -.62, 2.3, 1.24, v.tone, .3); oval(g, 0, -.25, .2, .2, "#efbd9a"); oval(g, 0, .25, .2, .2, "#8f5c3a"); box(-.75, -.55, 1.1, 1.1, "#fffaf0e0", .15); }
+    else { oval(g, 0, .3, 1.5, .5, "#0003"); const [coat, shade, mane] = v.coat; horse(g, {coat, shade, mane, pad:v.tone}, v.beat, null); g.strokeStyle = "#54277a"; g.lineWidth = .07; g.beginPath(); g.moveTo(1.5, .1); g.lineTo(1.8, .7); g.stroke(); oval(g, 1.8, .85, .22, .34, v.tone); oval(g, 1.8, .85, .2, .2, "#5f3820"); }
+    g.restore();
+  }
+  const out = pk.stage === "unload", c = Math.cos(pk.a), n = Math.sin(pk.a), hx = pk.x - c * RIG.hitch, hy = pk.y - n * RIG.hitch;
+  trailerAt(hx, hy, pk.b, "#7a3fa0", out ? Math.min(1, pk.t / .8) : 0); truckAt(pk.x, pk.y, pk.a, "#fffaf0", pk.steer);
+  if (out) {      // your two horses: the one you ride and a stablemate
+    const [, b] = shapes(pk), mine = S?.name in HORSES ? S.name : "Violet", mate = Object.keys(HORSES).find(k => k !== mine && k !== "Own");
+    [mine, mate].forEach((name, i) => { const gone = (pk.t - .9 - i * 1.5) * 2.1; if (gone < 0) return; const dir = i ? 1 : -1, tail = b.y + b.l, turned = gone > 3.6; g.save(); g.translate(b.x + (turned ? dir * (gone - 3.6) : 0), tail - 1.6 + Math.min(gone, 3.6)); g.rotate(turned ? dir > 0 ? 0 : Math.PI : Math.PI / 2); oval(g, 0, .2, 1.5, .5, "#0003"); horse(g, HORSES[name], gone * 1.6, null); g.restore(); });
+  }
+  g.setTransform(r, 0, 0, r, 0, 0);
+  const say = (words, x, y) => { g.font = "800 14px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; const wide = g.measureText(words).width + 20; x = Math.max(wide / 2 + 6, Math.min(w - wide / 2 - 6, x)); g.fillStyle = "#fffaf0"; g.strokeStyle = "#a3211b"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 6, y - 12); g.lineTo(x, y - 24); g.lineTo(x + 6, y - 12); g.fill(); g.stroke(); g.beginPath(); g.roundRect(x - wide / 2, y - 14, wide, 28, 9); g.fill(); g.stroke(); g.fillStyle = "#a3211b"; g.fillText(words, x, y + 1); };
+  if (pk.bubble > 0 && pk.stage === "drive") say(HONKS[pk.line], w * (pk.who ? .72 : .28), 9.6 * z);
+  if (out) for (let i = 0; i < 4; i++) if (pk.t > 1 + i * .8) say(["clap.", "clap.", "clap...", "(slowly)"][i], w * [.22, .75, .4, .7][i], [9.6, 9.6, 19, 19][i] * z);
+  if (pk.stage === "drive") {      // the steering wheel
+    const x = w - 38, y = h - 40; oval(g, x, y, 30, 30, "#fffaf0dd"); g.save(); g.translate(x, y); g.rotate(pk.steer * 4); g.strokeStyle = "#25222c"; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 21, 0, 7); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); g.moveTo(0, 0); g.lineTo(0, 20); g.stroke(); oval(g, 0, 0, 6, 6, "#7a3fa0"); g.fillStyle = "#d8322a"; g.fillRect(-3, -25, 6, 8); g.restore();
+  }
+}
 $("keysNext").onclick = () => { hunt = null; trying = false; $("car").innerHTML = ""; $("keysCard").hidden = true; afterChores(); };
 
 
@@ -2168,7 +2315,7 @@ $("send").onclick = async () => {
 function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
 function askName() {
   if (!boardOn || player?.name || riding()) return;
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
   $("nameCard").hidden = false; $("panel").hidden = false;
 }
 function closeName() { $("nameCard").hidden = true; showHome(); showPlayer(); portraits(); }
@@ -2200,13 +2347,13 @@ $("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
 const riding = () => S && !arriving && !S.done && $("panel").hidden;
-const press = (k, on) => { if (on && k === "jump" && !keys.jump) jump(); keys[k] = on; $(k).classList.toggle("on", on); };
-addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && riding()) { e.preventDefault(); if (!e.repeat) press(k, true); } });
+const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk) jump(); keys[k] = on; $(k).classList.toggle("on", on); };
+addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && (riding() || driving())) { e.preventDefault(); if (!e.repeat) press(k, true); } });
 addEventListener("keyup", e => { if (muck && e.key === " ") e.preventDefault(); const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) press(k, false); });
 addEventListener("blur", () => ["left", "right", "faster", "slower", "jump"].forEach(k => press(k, false)));
 for (const k of ["left", "right", "slower", "faster", "jump"]) {
   const b = $(k);
-  b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (riding()) press(k, true); });
+  b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (riding() || driving()) press(k, true); });
   for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, () => press(k, false));
   b.addEventListener("contextmenu", e => e.preventDefault());
 }
@@ -2220,7 +2367,7 @@ let last = 0, owed = 0;
 function loop(now) {
   if (muck) muckStep(Math.min(.1, (now - last) / 1000));
   owed = Math.min(.1, owed + (now - last) / 1000); last = now;
-  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
+  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
   draw(); requestAnimationFrame(loop);
 }
 const hot = window.claude?.hot;
@@ -2236,6 +2383,7 @@ addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
+if (new URLSearchParams(location.search).get("try") === "park") { $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game, which isn't in the main game yet
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
   $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
 }
