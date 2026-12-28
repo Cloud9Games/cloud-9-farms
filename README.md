@@ -13,6 +13,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
 - **Find the Alfalfa:** takes turns with the car keys. Steer a loose horse through a hay maze that's different every time
 - **Back It Up!:** after every ten rounds, barrel races included, back your truck and trailer into the last spot. It steers like a real trailer
+- **Hidden surprises:** a few jokes for horse people are tucked around the game. They never change a score
 
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
