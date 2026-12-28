@@ -1223,6 +1223,96 @@ function showGrounds() {      // barns, trees, a tent and flags
 
 // ===== DRAWING =====
 const oval = (c, x, y, rx, ry, fill, r = 0) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, rx, ry, r, 0, 7); c.fill(); };
+// ===== THE NEW LOOK for the jumps, the sand and the grass. Each piece is painted once, kept, and reused =====
+const painted = new Map(); let paintedFor = "";
+const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;      // the same "random" numbers every time
+function keep(name, wide, high, scale, paint) {      // sizes in metres
+  let c = painted.get(name); if (!c) { c = document.createElement("canvas"); c.width = Math.ceil(wide * scale); c.height = Math.ceil(high * scale); const q = c.getContext("2d"); q.scale(c.width / wide, c.height / high); q.lineCap = q.lineJoin = "round"; paint(q); painted.set(name, c); } return c;
+}
+function softSpot(c, x, y, rx, ry, tone, strong) { c.save(); c.translate(x, y); c.scale(rx, ry); const f = c.createRadialGradient(0, 0, 0, 0, 0, 1); f.addColorStop(0, tone + strong); f.addColorStop(1, tone + "00"); c.fillStyle = f; c.fillRect(-1, -1, 2, 2); c.restore(); }
+const TILE = 20;
+function groundTile(grass, scale) {      // a square of sand grains or grass blades that repeats without a seam
+  return keep((grass ? "blades" : "grains") + scale, TILE, TILE, scale, c => {
+    const roll = dice(77), all = (x, y, reach, paint) => { for (const p of [0, TILE, -TILE]) for (const q of [0, TILE, -TILE]) if (x + p > -reach && x + p < TILE + reach && y + q > -reach && y + q < TILE + reach) paint(x + p, y + q); };
+    if (grass) for (let i = 0; i < 5200; i++) { const x = roll() * TILE, y = roll() * TILE, lean = (roll() - .5) * .2, tall = .16 + roll() * .24, tone = ["#2f5f2030", "#d8efa026", "#3f7a2a38", "#eaf7b81c"][i % 4]; all(x, y, .5, (x, y) => { c.strokeStyle = tone; c.lineWidth = .055; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x, y - tall * .6, x + lean, y - tall); c.stroke(); }); }
+    else {
+      for (let i = 0; i < 70; i++) { const x = roll() * TILE, y = roll() * TILE, q = .5 + roll() * 1.1, tone = i % 2 ? "#7a5426" : "#fff6dd"; all(x, y, 2, (x, y) => softSpot(c, x, y, q, q * .6, tone, "16")); }
+      for (let i = 0; i < 5200; i++) { const x = roll() * TILE, y = roll() * TILE, q = .02 + roll() * .035, tone = ["#7a542640", "#fff8e44a", "#a5783c38"][i % 3]; all(x, y, .1, (x, y) => oval(c, x, y, q * 1.3, q, tone)); }
+      for (let i = 0; i < 26; i++) { const x = roll() * TILE, y = roll() * TILE, a = roll() * 6; all(x, y, .4, (x, y) => { oval(c, x + .03, y + .04, .15, .11, "#fff6dd38", a); oval(c, x, y, .14, .1, "#7a54262e", a); }); }      // old hoofprints
+    }
+  });
+}
+function paintGround() {      // the big shapes: patches, mown stripes, hills, and the churned-up spots around the jumps
+  const land = COURSES[courseId], grass = land.grass; return keep("ground", W, H, 12, c => {
+    const roll = dice(W * 31 + H); c.fillStyle = land.forest ? "#5a8b3f" : grass ? "#6fa548" : land.ground || "#e3c48c"; c.fillRect(0, 0, W, H);
+    if (land.lawn) for (let x = 1; x < W; x += 12) { const f = c.createLinearGradient(x, 0, x + 6, 0); f.addColorStop(0, "#c9ee9200"); f.addColorStop(.08, "#c9ee9240"); f.addColorStop(.92, "#c9ee9240"); f.addColorStop(1, "#c9ee9200"); c.fillStyle = f; c.fillRect(x, 0, 6, H); }
+    for (let i = 0; i < W * H / 90; i++) { const q = 3 + roll() * 7; softSpot(c, roll() * W, roll() * H, q, q * (.5 + roll() * .5), grass ? ["#2f6423", "#c4d873", "#4d8a35"][i % 3] : ["#8a5f2c", "#fff3d2", "#a87a3e"][i % 3], i % 3 === 1 ? "24" : "1f"); }
+    if (grass && !land.lawn) { for (const h of land.hills) newHill(c, h); for (const [wide, tone] of [[5.4, "#d9e88a1c"], [4.6, "#d9e88a26"], [3.4, "#e3e6a02c"], [1.3, "#a98a5030"]]) { c.strokeStyle = tone; c.lineWidth = wide; c.beginPath(); c.moveTo(START.x, START.y); for (const p of route()) c.bezierCurveTo(...p[1], ...p[2], ...p[3]); c.stroke(); } }
+    for (const f of COURSE) for (const [x, q] of [[-2.4, 1.7], [2.8, 2]]) { const X = f.x + f.c * x, Y = f.y + f.s * x; softSpot(c, X, Y, q + .6, q + .6, grass ? "#7a5a2c" : "#7a5426", grass ? "50" : "3a"); for (let i = 0; i < 26; i++) { const a = roll() * 7, b = Math.sqrt(roll()) * q; oval(c, X + Math.cos(a) * b, Y + Math.sin(a) * b, .15, .11, i % 3 ? grass ? "#5a42204a" : "#7a542640" : "#fff3d23a", f.a); } }
+    const e = EDGE; c.strokeStyle = grass ? "#2f5a2030" : "#6b441c26"; for (const q of [2.4, 1.4, .7]) { c.lineWidth = q; c.beginPath(); c.roundRect(e, e, W - e * 2, H - e * 2, 3); c.stroke(); }
+  });
+}
+function newHill(c, h) {      // a rounded hill, lit from the top left, with faint rings to show how steep it is
+  softSpot(c, h.x + h.r * .32, h.y + h.r * .4, h.r * 1.05, h.r, "#1f4a1c", "66"); const f = c.createRadialGradient(h.x - h.r * .28, h.y - h.r * .32, h.r * .06, h.x, h.y, h.r * .98); f.addColorStop(0, "#d3eb90f0"); f.addColorStop(.35, "#a3cd66d8"); f.addColorStop(.72, "#79b04dA0"); f.addColorStop(1, "#6fa54800"); c.fillStyle = f; c.beginPath(); c.arc(h.x, h.y, h.r, 0, 7); c.fill();
+  for (const k of [.86, .62, .38, .16]) { c.strokeStyle = "#3d702a48"; c.lineWidth = .3; c.beginPath(); c.ellipse(h.x + .1, h.y + .15, h.r * k, h.r * k * .94, 0, 0, 7); c.stroke(); c.strokeStyle = "#eefabb40"; c.lineWidth = .16; c.beginPath(); c.ellipse(h.x, h.y, h.r * k, h.r * k * .94, 0, 2.6, 5.3); c.stroke(); }
+}
+function newGround(scale) {
+  if (paintedFor !== courseId + "/" + scale) { painted.clear(); paintedFor = courseId + "/" + scale; }
+  g.save(); g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.clip(); g.drawImage(paintGround(), 0, 0, W, H);
+  const tile = groundTile(COURSES[courseId].grass, scale), p = g.createPattern(tile, "repeat"); p.setTransform(new DOMMatrix().scale(TILE / tile.width)); g.fillStyle = p; g.fillRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2); g.restore();
+}
+function newWater(lakes) {
+  for (const [more, tone] of [[1.3, "#8a744640"], [.9, "#bfa76f"], [.3, "#8f7a4c"], [0, "#3c88ad"]]) for (const l of lakes) oval(g, l.x, l.y, l.rx + more, l.ry + more, tone);
+  for (const l of lakes) softSpot(g, l.x, l.y, l.rx, l.ry, "#0f4a78", "a0");
+  const now = performance.now() / 1400; g.lineCap = "round"; for (const l of lakes) for (let i = 0; i < 22; i++) { const a = i * 2.4, k = .12 + (i * 7 % 11) / 14, x = l.x + Math.cos(a) * l.rx * k + Math.sin(now + i) * .5, y = l.y + Math.sin(a) * l.ry * k, q = .5 + i % 4 * .25; g.strokeStyle = i % 3 ? "#d9f1fa66" : "#ffffffa0"; g.lineWidth = i % 3 ? .1 : .07; g.beginPath(); g.moveTo(x - q, y); g.quadraticCurveTo(x, y - .22, x + q, y); g.stroke(); }
+}
+function newPrints(grass) {      // little horseshoes
+  g.lineWidth = .07; g.lineCap = "round"; g.strokeStyle = grass ? "#46391ca0" : "#8a6230"; g.beginPath();
+  for (const [x, y, a] of prints) if (inLake(x, y)) continue; else for (const s of [-.28, .28]) { const X = x - Math.sin(a) * s + Math.cos(a) * s, Y = y + Math.cos(a) * s + Math.sin(a) * s; g.moveTo(X + Math.cos(a + 2.3) * .13, Y + Math.sin(a + 2.3) * .13); g.arc(X, Y, .13, a + 2.3, a - 2.3, true); } g.stroke();
+}
+function newFence(f, i, fallen) {      // centred on the jump, with the way over it pointing right
+  const at = keep(["jump", i, fallen].join(), 9, 9, 40, c => { c.translate(4.5, 4.5); paintFence(c, f, i, fallen, dice(i * 97 + 13)); }); g.drawImage(at, -4.5, -4.5, 9, 9);
+}
+function paintFence(c, f, n, fallen, roll) {
+  const sx = .64 * f.c + .77 * f.s, sy = -.64 * f.s + .77 * f.c, light = -sx, long = HALF * 2;      // where shadows fall, seen from the jump
+  const box = (x, y, w, h, tone, round = .08) => { c.fillStyle = tone; c.beginPath(); c.roundRect(x, y, w, h, round); c.fill(); };
+  const round = (x, y, w, h, tone) => { box(x, y, w, h, tone, w / 2); const q = c.createLinearGradient(x, 0, x + w, 0); q.addColorStop(light < 0 ? 0 : 1, "#ffffff80"); q.addColorStop(light < 0 ? .35 : .65, "#ffffff20"); q.addColorStop(light < 0 ? 1 : 0, "#00000070"); box(x, y, w, h, q, w / 2); };
+  const bloom = (x, y, tone, q = .15) => { for (let k = 0; k < 5; k++) oval(c, x + Math.cos(k * 1.257) * q * .62, y + Math.sin(k * 1.257) * q * .62, q * .52, q * .42, tone, k * 1.257); oval(c, x, y, q * .32, q * .32, "#ffd23f"); };
+  const leaves = (x0, x1, y0, y1, count, size, tones) => { for (let k = 0; k < count; k++) { const x = x0 + roll() * (x1 - x0), y = y0 + roll() * (y1 - y0), up = ((x - (x0 + x1) / 2) / (x1 - x0) * -sx * 2 + roll() - .2), tone = tones[up > .75 ? 2 : up > .2 ? 1 : 0]; oval(c, x, y, size * (.7 + roll() * .6), size * .5, tone, roll() * 7); } };
+  const GREEN = ["#1d4a22", "#2f6f30", "#5a9a43"], chips = (list, tone) => list.forEach(([x, y, a]) => { c.save(); c.translate(x, y); c.rotate(a); box(-.2, -.06, .4, .12, tone, .03); c.restore(); });
+  const waves = (x0, x1) => { for (let k = 0; k < 16; k++) { const x = x0 + roll() * (x1 - x0), y = -HALF + .4 + roll() * (long - .8); c.strokeStyle = k % 3 ? "#cdeaf566" : "#ffffffb0"; c.lineWidth = .045; c.beginPath(); c.moveTo(x, y - .28); c.quadraticCurveTo(x + .12, y, x, y + .28); c.stroke(); } if (fallen) for (const q of [.4, .75, 1.1]) { c.strokeStyle = "#ffffffc0"; c.lineWidth = .09; c.beginPath(); c.arc(.2, 0, q, 0, 7); c.stroke(); } };
+  if (f.type === "log") {
+    box(-.75 + sx * .5, -HALF - .4 + sy * .5, 1.5, long + .8, "#0000003a", .3); leaves(-.95, .95, -HALF - .5, HALF + .5, 90, .13, ["#3d6b28", "#5b8f3a", "#8cb95a"]);
+    for (const [x, tone] of [[.38, "#6b4728"], [-.38, "#7d5430"]]) { round(x - .4, -HALF - .4, .8, long + .8, tone); for (let k = 0; k < 24; k++) { const X = x - .3 + roll() * .6, y = -HALF - .2 + roll() * (long - .5); c.strokeStyle = k % 3 ? "#2e1b0c70" : "#c99f6c60"; c.lineWidth = .035; c.beginPath(); c.moveTo(X, y); c.quadraticCurveTo(X + .05, y + .35, X - .02, y + .5 + roll() * .3); c.stroke(); } for (const y of [-HALF - .33, HALF + .33]) { oval(c, x, y, .37, .16, "#d9b27c"); c.strokeStyle = "#9a6b3a"; c.lineWidth = .03; for (const q of [.26, .16, .06]) { c.beginPath(); c.ellipse(x, y, q, q * .43, 0, 0, 7); c.stroke(); } } }
+    for (let k = 0; k < 5; k++) oval(c, -.4 + roll() * .7, -1.6 + roll() * 3.2, .16, .26, "#6f9a3e8c", roll()); if (fallen) chips([[-.9, -.5, .4], [1.2, .6, 1.2], [1.5, -.3, .2], [1.1, -.9, 2]], "#ecd3a4");
+  } else if (f.type === "hedge") {
+    box(-.95 + sx * 1.1, -HALF - .5 + sy * 1.1, 1.9, long + 1, "#0000003a", .5); for (const y of [-HALF - .78, HALF + .4]) { box(-.95, y, 1.9, .38, "#7a4e2a"); c.strokeStyle = "#4e2f16"; c.lineWidth = .04; for (const q of [.12, .25]) { c.beginPath(); c.moveTo(-.85, y + q); c.lineTo(.85, y + q); c.stroke(); } }
+    box(-.88, -HALF - .4, 1.76, long + .8, "#1a4420", .35); leaves(-.92, .92, -HALF - .4, HALF + .4, 520, .14, GREEN); for (let k = 0; k < 9; k++) bloom(-.7 + roll() * 1.4, -1.9 + roll() * 3.8, "#fff4f8", .1);
+    if (fallen) for (let k = 0; k < 14; k++) oval(c, 1.1 + roll() * 1.5, -1.5 + roll() * 3, .13, .07, GREEN[k % 3], roll() * 7);
+  } else if (f.type === "pond") {
+    oval(c, 0, 0, 2.15, HALF + .95, "#a08650"); oval(c, 0, 0, 1.95, HALF + .75, "#7d6638"); oval(c, .05, 0, 1.8, HALF + .6, "#3c88ad"); for (const k of [.82, .62, .4]) oval(c, .1, 0, 1.8 * k, (HALF + .6) * k, "#14507a38"); waves(-1, 1.3);
+    for (let k = 0; k < 15; k++) { const a = .5 + k * .42; if (Math.abs(Math.sin(a)) > .62) oval(c, Math.cos(a) * 1.9, Math.sin(a) * (HALF + .7), .16 + roll() * .12, .13, ["#8b8f96", "#a7abb2", "#6e7279"][k % 3], a); }
+    box(-2.1 + sx * .3, -HALF - .2 + sy * .3, .5, long + .4, "#0000003a", .25); round(-2.1, -HALF - .3, .5, long + .6, "#8a5f38"); for (const y of [-HALF - .24, HALF + .24]) oval(c, -1.85, y, .22, .1, "#d9b27c");
+  } else {
+    const high = f.type === "high", water = f.type === "water", tall = high ? 1.05 : .62, rails = water ? [-1.7] : high ? [-.45, 0, .45] : [-.3, .3];
+    if (water) { box(-1.85, -HALF - .05, 3.7, long + .1, "#0000002e"); box(-1.75, -HALF, 3.5, long, "#fffaf0"); box(-1.5, -HALF + .2, 3, long - .4, "#3c88ad"); for (const q of [.25, .5, .8]) box(-1.5 + q, -HALF + .2 + q, 3 - q * 2, long - .4 - q * 2, "#14507a30", .3); waves(-1.2, 1.2); }
+    const pole = (x, down) => { c.save(); if (down) { c.translate(x + 1, .3); c.rotate(.4); box(-.05 + sx * .1, -HALF + sy * .1, .2, long, "#0000004d"); } else c.translate(x, 0); for (let k = 0; k < 5; k++) box(-.13, -HALF + k * .8, .26, .8, k % 2 ? "#fdfaf2" : f.colour, 0); round(-.13, -HALF, .26, long, "#ffffff00"); c.strokeStyle = "#0000001f"; c.lineWidth = .018; for (const q of [-.04, .03]) { c.beginPath(); c.moveTo(q, -HALF + .1); c.lineTo(q + .01, HALF - .1); c.stroke(); } c.restore(); };
+    const top = rails.length - 1; rails.forEach((x, k) => { if (!(fallen && !water && k === top)) box(x - .11 + sx * tall, -HALF + sy * tall, .22, long, "#0000003a"); });
+    const wing = water ? 1.75 : high ? 1 : .72, reach = high ? .8 : .62; for (const e of [-1, 1]) { const y = e < 0 ? -HALF - reach : HALF; box(-wing + sx * tall * .8, y + sy * tall * .8, wing * 2, reach, "#00000030"); }
+    if (!water) {      // what's under the poles: a flower box, a brush box, or a plain pole
+      const kind = high ? n % 2 : n % 3, wide = high ? .3 : .14; if (kind === 2) round(-.09, -HALF + .15, .18, long - .3, "#9a7040");      // a plain wooden pole on the ground
+      else { box(-wide - .05, -HALF + .12, wide * 2 + .1, long - .24, "#fffaf0"); box(-wide, -HALF + .18, wide * 2, long - .36, "#3a2415"); leaves(-wide, wide, -HALF + .2, HALF - .2, 170, .09, GREEN); if (!kind) for (let k = 0; k < 17; k++) bloom((k % 2 ? 1 : -1) * wide * .5 + (roll() - .5) * .08, -HALF + .36 + k * .205, ["#f27fae", "#fffaf0", "#e2382f", "#ffcf3f", "#9a5fc4"][k % 5]); }
+    }
+    rails.forEach((x, k) => { if (!(fallen && !water && k === top)) pole(x); });
+    for (const e of [-1, 1]) {      // the standards that hold the poles: feet, a slatted wing, and a cup for each pole
+      c.save(); c.scale(1, e); box(-wing, HALF, wing * 2, reach, f.colour, .1); const q = c.createLinearGradient(-wing, 0, wing, 0); q.addColorStop(sx > 0 ? 0 : 1, "#ffffff50"); q.addColorStop(.5, "#ffffff00"); q.addColorStop(sx > 0 ? 1 : 0, "#00000048"); box(-wing, HALF, wing * 2, reach, q, .1);
+      for (const y of [HALF + reach * .5, HALF + reach - .13]) { box(-wing + .12, y + .035, wing * 2 - .24, .09, "#00000038", .03); box(-wing + .12, y, wing * 2 - .24, .09, "#fffdf6", .03); }
+      for (const x of [-wing + .1, wing - .1]) { oval(c, x, HALF + reach - .1, .13, .13, "#fffdf6"); oval(c, x, HALF + reach - .1, .07, .07, f.colour); }
+      for (const x of rails) { box(x - .14, HALF - .1, .28, .26, "#fffaf0", .05); box(x - .09, HALF - .06, .18, .15, "#5b5f68", .04); } c.restore();
+    }
+    if (fallen && !water) pole(rails[top], true);
+  }
+}
 let newLook = false, neckBend = 0;      // the more realistic horse and rider. For now it only shows with ?try=look on the web address
 function frame(c, points, more) { if (!more) c.beginPath(); c.moveTo(...points[0]); for (const p of points.slice(1)) c.bezierCurveTo(...p); c.closePath(); }
 const TRUNK = [[-1.3, 0], [-1.33, -.2, -1.12, -.42, -.82, -.43], [-.6, -.43, -.5, -.35, -.34, -.35], [-.12, -.36, 0, -.42, .2, -.41], [.42, -.4, .62, -.36, .78, -.26], [.9, -.16, .9, .16, .78, .26], [.62, .36, .42, .4, .2, .41], [0, .42, -.12, .36, -.34, .35], [-.5, .35, -.6, .43, -.82, .43], [-1.12, .42, -1.33, .2, -1.3, 0]];
@@ -1374,7 +1464,7 @@ function fence(f, i) {
     g.strokeStyle = "#3b1d4d"; g.lineWidth = .18; g.lineJoin = "round";
     for (const x of [-f.t.far - 2.6, -f.t.far - 1.8]) { g.beginPath(); g.moveTo(x, -.6); g.lineTo(x + .6, 0); g.lineTo(x, .6); g.stroke(); }
   }
-  if (f.t.natural) natural(f, S && S.down[i]); else {
+  if (newLook) newFence(f, i, Boolean(S && S.down[i])); else if (f.t.natural) natural(f, S && S.down[i]); else {
   const high = f.type === "high", water = f.type === "water", fallen = S && S.down[i];
   if (water) {
     g.fillStyle = "#fffaf0"; g.fillRect(-1.75, -HALF, 3.5, HALF * 2);
@@ -1596,17 +1686,18 @@ function draw() {
   if (land.indoor) beams();
   g.fillStyle = land.forest ? "#5f9443" : grass ? "#76ad4f" : land.ground || "#e6c892"; g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.fill();
   g.strokeStyle = "#0003"; g.lineWidth = .3; g.stroke();
-  if (land.lawn) for (let x = 1; x < W - 1; x += 12) { g.fillStyle = "#86bd5c"; g.fillRect(x, 1, Math.min(6, W - 1 - x), H - 2); }      // mown stripes
+  if (newLook) newGround(Math.round(r * z)); else if (land.lawn) for (let x = 1; x < W - 1; x += 12) { g.fillStyle = "#86bd5c"; g.fillRect(x, 1, Math.min(6, W - 1 - x), H - 2); }      // mown stripes
   else if (grass) {
     land.hills.forEach(hill);
     g.strokeStyle = "#d6eda640"; g.lineWidth = 4.4; g.lineCap = "round"; g.beginPath(); g.moveTo(START.x, START.y);      // the mown track
     for (const p of route()) g.bezierCurveTo(...p[1], ...p[2], ...p[3]);
     g.stroke();
   }
-  water(land.lakes);
+  newLook ? newWater(land.lakes) : water(land.lakes);
   if (land.indoor) indoorLights(); else if (land.stands) floodlights();
-  for (const [x, y] of specks) if (!inLake(x, y)) oval(g, x, y, .14, grass ? .22 : .09, grass ? "#5b953f" : "#cfaa6c");
-  for (const [x, y, a] of prints) if (!inLake(x, y)) for (const s of [-.28, .28]) oval(g, x - Math.sin(a) * s + Math.cos(a) * s, y + Math.cos(a) * s + Math.sin(a) * s, .13, .1, grass ? "#4f7f37" : "#b98f52");
+  if (newLook) newPrints(grass);
+  else for (const [x, y] of specks) if (!inLake(x, y)) oval(g, x, y, .14, grass ? .22 : .09, grass ? "#5b953f" : "#cfaa6c");
+  if (!newLook) for (const [x, y, a] of prints) if (!inLake(x, y)) for (const s of [-.28, .28]) oval(g, x - Math.sin(a) * s + Math.cos(a) * s, y + Math.cos(a) * s + Math.sin(a) * s, .13, .1, grass ? "#4f7f37" : "#b98f52");
   for (const [tone, thick] of land.indoor ? [["#6d4526", .7], ["#b98350", .32]] : [["#fff", .28]]) { g.strokeStyle = tone; g.lineWidth = thick; g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.stroke(); }      // indoors, a wooden kickboard
   if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
   else { line(START.x, START.y, "Start"); line(FINISH.x, FINISH.y, "Finish"); }
