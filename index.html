@@ -1962,7 +1962,7 @@ function logoArt() {      // a violet horse sailing over a cloud
 function faceArt(w) {      // a rider's head and shoulders, for their button
   return `<svg viewBox="-40 -183 80 70" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${artArm("M-16 -121L-25 -92", w, 11)}${artArm("M16 -121L25 -92", w, 11)}${artStanding(w, true)}</svg>`;
 }
-let newHome = false;      // Change to true for the shaded logo and rider portraits on the home page. ?try=home on the web address compares them
+let newHome = true;      // Change to false to go back to the simple logo and rider portraits on the home page. ?try=home on the web address compares them
 const homeTest = new URLSearchParams(location.search).get("try") === "home"; if (homeTest) newHome = true;
 const oldLogo = $("logo").innerHTML;
 function dressHome() { $("logo").innerHTML = newHome ? logoArt() : oldLogo; $("riders").classList.toggle("rich", newHome); for (const n in RIDERS) face(n); }
