@@ -20,6 +20,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
 - **Ribbons:** these use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
+- **Tack shop:** every Monday, last week's prize money, plus $25 for each finished prize ride, less some show bills, goes in the player's purse. They can buy tack and clothes, wear them, and keep them in a tack room. It never changes a score
 - **Logging in:** players make up a name and a password, with no email. Their ribbons, best rounds, and own horse and rider are backed up privately, so they can log in on any phone. A locked-out player can be let back in with a one-time code made in Firebase
 - **Leaderboards:** all-time bests for every course, plus weekly pretend prize money. Each day one Jumper course and one Eventing course are featured. Each player gets 5 entries a day on each of those two, their scores post by themselves, and their best one counts. Those two and the barrel race pay the top 10, and the biggest total from Monday to Sunday (Toronto time) wins the week
 
