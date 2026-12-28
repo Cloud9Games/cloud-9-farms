@@ -41,7 +41,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
 #goMuck,#muckNext,#billNext,#keysNext{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
-#billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billNext{margin-top:12px}
+#billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
 #billPaid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);white-space:nowrap;border:4px solid #c3271f;border-radius:8px;padding:4px 14px;font-size:28px;color:#c3271f;background:#fffc}
 #table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;border-radius:12px;border:6px solid #6d4526;background:#2f6b46}
@@ -246,6 +246,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="bill"><ul id="billLines"></ul><b id="billPaid" hidden>PAID IN FULL</b></div>
     <p id="billText" role="status"></p>
     <div id="table" role="group" aria-label="Four cards on a table"></div>
+    <p id="soldText" role="status"></p>
     <button id="billNext" hidden>Back to riding</button>
   </div>
   <div id="keysCard" hidden>
@@ -1512,7 +1513,7 @@ function openBills() {
   $("billCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; settled = false;
   const extras = shuffled(EXTRAS).slice(0, 3), lines = [["Entry fees", 900], ...extras, ["Your lunch", 4]];
   $("billLines").replaceChildren(...[...lines, ["Total due", lines.reduce((sum, x) => sum + x[1], 0)]].map(([what, cost]) => { const li = document.createElement("li"); for (const words of [what, "$" + cost.toLocaleString("en-CA")]) { const e = document.createElement("span"); e.textContent = words; li.append(e); } return li; }));
-  $("billPaid").hidden = $("billNext").hidden = true; $("billText").textContent = "You're a little short this month. Pick a card to see what you're selling.";
+  $("billPaid").hidden = $("billNext").hidden = true; $("billText").hidden = false; $("soldText").textContent = ""; $("billText").textContent = "You're a little short this month. Pick a card to see what you're selling.";
   const deck = shuffled(["The Horse", ...shuffled(Object.keys(SOLD_WORDS).filter(k => !soldLately.includes(k))).slice(0, 3)]);      // the horse, plus three things not sold in the last three bills
   $("table").replaceChildren(...deck.map((what, i) => {
     const b = document.createElement("button"); b.className = "sell"; b.setAttribute("aria-label", "Card " + (i + 1) + ", face down");
@@ -1532,7 +1533,7 @@ function sell(b, what, i) {
   }
   settled = true; setUnpaid(0); soldLately = [...soldLately, what].slice(-3); try { localStorage.setItem("soldLately", JSON.stringify(soldLately)); } catch {}
   turnUp(b, what); b.classList.add("sold");
-  $("billText").textContent = "Sold: " + SOLD_WORDS[what] + "! " + FOR_SALE[what][0];
+  $("billText").hidden = true; $("soldText").textContent = "Sold: " + SOLD_WORDS[what] + "! " + FOR_SALE[what][0];
   $("billPaid").hidden = $("billNext").hidden = false; $("billNext").scrollIntoView({block:"nearest"});
 }
 $("billNext").onclick = () => { $("billCard").hidden = true; afterChores(); };
