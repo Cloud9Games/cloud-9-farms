@@ -368,7 +368,7 @@ const PRIZES = {
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
 const STACK_ON = true;       // change to false to stop Stack the Shavings! taking turns with Muck the Stalls
-const STACK_ROWS = 5, FALL_SLOW = .8, FALL_FAST = .5;      // full rows needed, and the seconds a bag takes to fall one row at the start and at the end
+const STACK_ROWS = 4, FALL_SLOW = .8, FALL_FAST = .5;      // full rows needed, and the seconds a bag takes to fall one row at the start and at the end
 const CART_ON = true;        // change to false to stop Late for the Ring! taking turns with the trailer
 const LATE_SECONDS = 45, RUN_METRES = 500;      // when the gate closes, and how far the ring is
 const MAZE_ON = true;        // change to false to stop Find the Alfalfa taking turns with the car keys
@@ -2058,7 +2058,7 @@ function drawMaze(w, h, r) {
 const pointAt = e => { if (!mz || mz.stage !== "roam" || !$("panel").hidden) return; e.preventDefault(); const b = cv.getBoundingClientRect(), {z, ox, oy} = mazeFit(b.width, b.height); mz.finger = [(e.clientX - b.left - ox) / z, (e.clientY - b.top - oy) / z]; };
 cv.addEventListener("pointerdown", e => { pointAt(e); if (mz) cv.setPointerCapture(e.pointerId); }); cv.addEventListener("pointermove", e => { if (mz?.finger) pointAt(e); });
 for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { if (mz) mz.finger = null; });
-// ===== STACK THE SHAVINGS! Bags drop into an empty stall. A full row gets opened and spread, and five full rows bed the stall =====
+// ===== STACK THE SHAVINGS! Bags drop into an empty stall. A full row gets opened and spread, and enough full rows bed the stall =====
 const WIDE = 8, HIGH = 12;      // the stall, in bags
 const BUNDLES = [      // bags strapped together, as [across, down]
   {tone:"#f2c531", at:[[0, 0], [1, 0]]}, {tone:"#ee86ae", at:[[0, 0], [1, 0], [2, 0]]}, {tone:"#5fb0d8", at:[[0, 0], [0, 1], [1, 1]]}, {tone:"#8e5bb8", at:[[0, 0], [1, 0], [0, 1], [1, 1]]},
