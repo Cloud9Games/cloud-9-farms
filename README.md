@@ -11,6 +11,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
 - **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
 
+- **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
 - **Ribbons:** these use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
 - **Leaderboards:** all-time bests for every course, plus weekly pretend prize money. Each day one Jumper course and one Eventing course are featured. Those two and the barrel race pay the top 10, and the biggest total from Monday to Sunday (Toronto time) wins the week

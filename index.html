@@ -24,7 +24,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #msg:empty{display:none}
 #panel{position:absolute;inset:0;overflow:auto;display:grid;place-items:safe center;padding:16px;background:#2a1636b8}
 #panel[hidden]{display:none}
-#retire{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;background:var(--plum);color:var(--cream);font-size:15px;touch-action:manipulation}
+#retire,#skipLap{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;background:var(--plum);color:var(--cream);font-size:15px;touch-action:manipulation}
 [hidden]{display:none!important}
 #courses,#boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #courses label,#boards label{font-weight:700;font-size:16px}
@@ -145,7 +145,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 <main>
   <canvas id="view" aria-label="The course seen from above"></canvas>
   <div id="msg" role="status"></div>
-  <button id="retire">Retire</button>
+  <button id="retire">Retire</button><button id="skipLap" hidden>Skip</button>
   <div id="arrive" hidden><div id="grounds"></div><div id="lane"></div><p id="arriveText" role="status"></p><div id="ride"></div><button id="skipRide">Skip</button></div>
   <div id="panel"><div id="card">
     <div id="brand"><svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 284" role="img" aria-label="Cloud 9 Jumpers logo: a violet horse jumping over a cloud">
@@ -312,6 +312,7 @@ const PRIZES = {
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
+const LAP_SECONDS = 10;    // how long the winner's victory gallop lasts (0 turns it off)
 const ARRIVE_SECONDS = 5;  // how long the ride to the arena lasts (0 turns it off)
 const BONUS_LIMIT = 16;    // finish with this many faults or fewer to unlock the barrel race
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
@@ -827,7 +828,55 @@ function finish() {
   $("resultText").textContent = (barrels ? "" : total(S) ? "" : "Clear round! ") + $("resultText").textContent;
   $("resultTitle").textContent = RIBBONS[S.place][0] + " place for " + riderName(S.rider) + " and " + horseName(S.name) + "!";
   $("bonus").hidden = !bonus;      // one go each time it's earned
-  $("scene").innerHTML = celebrate(HORSES[S.name], horseName(S.name), RIDERS[S.rider], riderName(S.rider)); bark(); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound(); $("panel").hidden = false; $("panel").scrollTop = 0;
+  $("scene").innerHTML = celebrate(HORSES[S.name], horseName(S.name), RIDERS[S.rider], riderName(S.rider)); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound();
+  const results = () => { bark(); $("panel").hidden = false; $("panel").scrollTop = 0; };
+  if (S.place === 0 && LAP_SECONDS && !matchMedia("(prefers-reduced-motion:reduce)").matches) startLap(results); else results();
+}
+
+// ===== VICTORY GALLOP: whoever comes 1st gets a lap of the ring, with a red ribbon and Niko behind =====
+let lap = null;
+function startLap(after) {
+  const land = COURSES[courseId], rx = Math.min(W / 2 - EDGE - 5, 27), ry = Math.min(H / 2 - EDGE - 4.5, 17);
+  const things = [...(land.solid || []), ...(land.woods || []).map(([x, y]) => ({x, y, r:2}))], onTrack = (d, cx, cy) => { const far = Math.hypot((d.x - cx) / rx, (d.y - cy) / ry); return Math.abs(far - 1) * Math.min(rx, ry) < (d.r || 2) + 2; };
+  let best = null;      // the clearest loop that isn't far from the finish
+  for (let cx = EDGE + 5 + rx; cx <= W - EDGE - 5 - rx + .01; cx += 3) for (let cy = EDGE + 4.5 + ry; cy <= H - EDGE - 4.5 - ry + .01; cy += 3) {
+    const cost = things.filter(d => onTrack(d, cx, cy)).length * 3 + Math.hypot(cx - S.x, cy - S.y) * .08; if (!best || cost < best.cost) best = {cost, cx, cy};
+  }
+  const {cx, cy} = best, a = Math.atan2((S.y - cy) / ry, (S.x - cx) / rx);
+  let around = 0; for (let i = 0; i < 100; i++) around += Math.hypot(rx * Math.sin(i * Math.PI / 50), ry * Math.cos(i * Math.PI / 50)) * Math.PI / 50;
+  lap = {t:0, a, cx, cy, rx, ry, speed:around / LAP_SECONDS, from:[S.x, S.y], after, inWay:(x, y, r) => onTrack({x, y, r}, cx, cy)};
+  S.air = null; S.msgT = 0; S.msg = "1st place! Victory gallop!"; $("retire").hidden = true; $("skipLap").hidden = false; $("panel").hidden = true; cheer(true);
+}
+function lapStep(dt) {
+  const l = lap, was = l.t; l.t += dt; if (l.t >= LAP_SECONDS) return endLap();
+  if (was < 4 && l.t >= 4) cheer(true);
+  l.a += l.speed * dt / Math.hypot(l.rx * Math.sin(l.a), l.ry * Math.cos(l.a));
+  const k = Math.min(1, l.t / 1.6), mix = k * k * (3 - 2 * k), x = S.x, y = S.y;      // ease from the finish onto the loop
+  S.x = l.from[0] + (l.cx + l.rx * Math.cos(l.a) - l.from[0]) * mix; S.y = l.from[1] + (l.cy + l.ry * Math.sin(l.a) - l.from[1]) * mix;
+  if (Math.hypot(S.x - x, S.y - y) > .001) S.a = Math.atan2(S.y - y, S.x - x);
+  S.stride += 9 * dt; l.trail = [...(l.trail || []), [S.x, S.y, S.a]].slice(-60);
+}
+function endLap() { const {after} = lap; lap = null; S.msg = ""; $("retire").hidden = false; $("skipLap").hidden = true; after(); }
+$("skipLap").onclick = endLap;
+function rosette(c) {      // the red ribbon on the winner's bridle, from above
+  c.strokeStyle = "#b51f18"; c.lineWidth = .16; c.lineCap = "round"; c.beginPath(); c.moveTo(1.1, -.35); c.lineTo(.6, -.78); c.moveTo(1.15, -.35); c.lineTo(.85, -.9); c.stroke();
+  for (let i = 0; i < 8; i++) oval(c, 1.15 + Math.cos(i * Math.PI / 4) * .2, -.32 + Math.sin(i * Math.PI / 4) * .2, .1, .1, "#d8322a"); oval(c, 1.15, -.32, .16, .16, "#fffaf0");
+}
+function nikoAbove(c, beat) {      // the pup from above, running flat out
+  const kick = Math.sin(beat * 2.4) * .16; oval(c, .1, .2, .85, .4, "#0003");
+  for (const [x, y, m] of [[.42, -.24, 1], [.42, .24, -1], [-.42, -.24, -1], [-.42, .24, 1]]) oval(c, x + kick * m, y, .2, .09, "#efdcbc");
+  oval(c, -.86, Math.sin(beat * 5) * .13, .34, .17, "#8f8a92"); oval(c, -.95, Math.sin(beat * 5) * .15, .17, .08, "#efe0c4");
+  oval(c, -.1, 0, .68, .32, "#a7a2aa"); oval(c, -.15, 0, .5, .17, "#6d6872"); oval(c, .4, 0, .26, .3, "#1d1a20");
+  oval(c, .72, 0, .29, .26, "#1d1a20"); oval(c, .62, -.24, .12, .08, "#1d1a20", -.6); oval(c, .62, .24, .12, .08, "#1d1a20", .6); oval(c, .95, 0, .17, .12, "#f1e0c2"); oval(c, 1.09, 0, .055, .05, "#2b1a14");
+}
+function confetti(w, h) {
+  const tones = ["#d8322a", "#2468b8", "#f2c531", "#7a3fa0", "#ee86ae", "#fffaf0"], fade = Math.min(1, lap.t, LAP_SECONDS - lap.t);
+  g.save(); g.globalAlpha = Math.max(0, fade);
+  for (let i = 0; i < 70; i++) {
+    const x = (i * 137.5 + Math.sin(lap.t * 1.6 + i) * 26) % (w + 20), y = (i * 89.3 + lap.t * (70 + i * 7 % 60)) % (h + 20) - 10;
+    g.save(); g.translate(x, y); g.rotate(lap.t * (2 + i % 4) + i); g.fillStyle = tones[i % 6]; g.fillRect(-4, -2.5, 8, 5 * Math.abs(Math.cos(lap.t * 4 + i)) + 1); g.restore();
+  }
+  g.restore();
 }
 function begin(name, bonus) {
   if (choreDue()) return openChore();
@@ -1219,24 +1268,27 @@ function draw() {
   for (const [x, y] of specks) if (!inLake(x, y)) oval(g, x, y, .14, grass ? .22 : .09, grass ? "#5b953f" : "#cfaa6c");
   for (const [x, y, a] of prints) if (!inLake(x, y)) for (const s of [-.28, .28]) oval(g, x - Math.sin(a) * s + Math.cos(a) * s, y + Math.cos(a) * s + Math.sin(a) * s, .13, .1, grass ? "#4f7f37" : "#b98f52");
   for (const [tone, thick] of land.indoor ? [["#6d4526", .7], ["#b98350", .32]] : [["#fff", .28]]) { g.strokeStyle = tone; g.lineWidth = thick; g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.stroke(); }      // indoors, a wooden kickboard
-  if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
+  if (lap) {}      // the jumps are cleared away for the victory gallop
+  else if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
   else { line(START.x, START.y, "Start"); line(FINISH.x, FINISH.y, "Finish"); }
-  land.decor?.forEach(d => decoration(g, d));
-  COURSE.forEach(fence);
+  land.decor?.forEach(d => { if (!lap?.inWay(d.x, d.y, d.r)) decoration(g, d); });
+  if (!lap) COURSE.forEach(fence);
   if (S) {
     const lift = S.air?.fence >= 0 ? COURSE[S.air.fence].t.lift : .25;
     const up = S.air ? Math.sin(Math.PI * Math.min(1, S.air.gone / S.air.length)) : 0;
     g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
     if (!S.air && inLake(S.x, S.y)) for (const q of [0, .5]) { const k = (S.stride * .25 + q) % 1; g.strokeStyle = "#ffffff" + Math.round((1 - k) * 150).toString(16).padStart(2, "0"); g.lineWidth = .2; g.beginPath(); g.ellipse(S.x, S.y, 1.4 + k * 1.6, 1 + k * 1.3, S.a, 0, 7); g.stroke(); }
-    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, HORSES[S.name], S.stride, RIDERS[S.rider]); g.restore();
-    land.woods.map(([x, y]) => tree([x, y, 2.3]));
+    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, HORSES[S.name], S.stride, RIDERS[S.rider]); if (lap) rosette(g); g.restore();
+    if (lap?.trail) { const [x, y, a] = lap.trail[0]; g.save(); g.translate(x, y); g.rotate(a); g.scale(1.25, 1.25); nikoAbove(g, S.stride); g.restore(); }
+    land.woods.map(([x, y]) => lap?.inWay(x, y, 2) || tree([x, y, 2.3]));
+    if (lap) { g.setTransform(r, 0, 0, r, 0, 0); confetti(w, h); }
     const aim = target(), ex = aim.x - S.x, ey = aim.y - S.y;
-    if (Math.hypot(ex, ey) > 11 && !S.done) {      // small arrow beside the horse, pointing to the next jump
+    if (Math.hypot(ex, ey) > 11 && !S.done && !lap) {      // small arrow beside the horse, pointing to the next jump
       g.save(); g.translate(S.x, S.y); g.rotate(Math.atan2(ey, ex)); g.fillStyle = "#d8322a";
       g.beginPath(); g.moveTo(4.2, 0); g.lineTo(3, -.7); g.lineTo(3, .7); g.fill(); g.restore();
     }
     const t = target(), tx = t.x * z + ox, ty = t.y * z + oy;   // arrow when the target is off screen
-    if (tx < 0 || tx > w || ty < 0 || ty > h) {
+    if (!lap && (tx < 0 || tx > w || ty < 0 || ty > h)) {
       g.setTransform(r, 0, 0, r, 0, 0);
       const ax = Math.max(28, Math.min(w - 28, tx)), ay = Math.max(70, Math.min(h - (tx < 120 ? 84 : 30), ty));
       oval(g, ax, ay, 19, 19, "#d8322a"); g.save(); g.translate(ax, ay); g.rotate(Math.atan2(ty - ay, tx - ax));
@@ -2168,7 +2220,7 @@ let last = 0, owed = 0;
 function loop(now) {
   if (muck) muckStep(Math.min(.1, (now - last) / 1000));
   owed = Math.min(.1, owed + (now - last) / 1000); last = now;
-  while (owed >= 1 / 120) { if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
+  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
   draw(); requestAnimationFrame(loop);
 }
 const hot = window.claude?.hot;
@@ -2184,6 +2236,9 @@ addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
+if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
+  $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
+}
 /*TEST*/
 }
 </script>
