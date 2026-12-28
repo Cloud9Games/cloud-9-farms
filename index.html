@@ -896,31 +896,99 @@ function finish() {
 // ===== VICTORY GALLOP: whoever comes 1st gets a lap of the ring, with a red ribbon and Niko behind =====
 let lap = null;
 function startLap(after) {
-  lap = {t:0, after, run:0, frames:lapPictures()};
+  const wide = innerWidth > innerHeight, rx = wide ? 7.5 : 3.9, rz = wide ? 5 : 5.6, far = [0];      // far: metres ridden by each step round the loop
+  for (let i = 1; i <= 500; i++) { const a = i * Math.PI / 200 - Math.PI / 2; far[i] = far[i - 1] + Math.hypot(rx * Math.cos(a), rz * Math.sin(a)) * Math.PI / 200; }
+  lap = {t:0, after, rx, rz, far};
   S.air = null; S.msgT = 0; S.msg = "1st place! Victory gallop!"; $("rail").textContent = ""; $("retire").hidden = true; $("skipLap").hidden = false; $("panel").hidden = true; cheer(true);
 }
 function lapStep(dt) {
   const was = lap.t; lap.t += dt; if (lap.t >= LAP_SECONDS) return endLap();
   for (const k of [.38, .72]) if (was < LAP_SECONDS * k && lap.t >= LAP_SECONDS * k) cheer(true);
 }
-function lapPictures() {      // the horse and rider galloping, from the side, in eight steps and then standing still, and Niko in four
-  const w = RIDERS[S.rider], h = lookOf(), picture = (box, art) => { const [, , wide, tall] = box.split(" "), i = new Image(); i.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${wide * 2}" height="${tall * 2}">${art}</svg>`); return i; };
-  const hair = w.long ? `<path d="M183 8Q160 14 158 44Q172 54 186 34Z" fill="${w.hair}"/>` : w.tail ? `<path d="M182 16Q160 16 152 40Q164 42 184 28Z" fill="${w.hair}"/>` : "";
-  const riding = wave => `<g stroke-linecap="round" stroke-linejoin="round"><path d="M182 54L${158 + wave * .4} 28L${160 + wave} -4" fill="none" stroke="${w.coat}" stroke-width="11"/><circle cx="${160 + wave}" cy="-10" r="7" fill="${w.skin}"/>${hair}
-    <path d="M180 98L212 124" stroke="#fffaf0" stroke-width="20"/><path d="M211 128L196 164L210 168" fill="none" stroke="#1b1720" stroke-width="14"/><path d="M162 104Q158 66 174 42Q190 33 203 45Q207 72 196 104Z" fill="${w.coat}"/><path d="M194 40L206 50L201 58Z" fill="#fff"/><path d="M186 26H201V42H186Z" fill="${w.neck || w.skin}"/><circle cx="196" cy="18" r="15" fill="${w.skin}"/>
-    ${w.beard ? `<path d="M186 24Q190 36 202 33Q211 30 211 22Q202 27 194 20Z" fill="${w.hair}"/>` : ""}<circle cx="203" cy="16" r="2" fill="#2b1a12"/><path d="M199 24Q204 28 208 23" fill="none" stroke="#b4473f" stroke-width="2.4"/><path d="M178 16Q176 -5 196 -6Q213 -5 214 11L222 15H178Z" fill="#1b1720"/><path d="M194 56L212 82L236 78" fill="none" stroke="${w.coat}" stroke-width="11"/><circle cx="238" cy="78" r="6" fill="${w.skin}"/><path d="M240 78Q276 84 316 84" fill="none" stroke="#3a2418" stroke-width="3"/></g>`;
-  const steps = Array.from({length:9}, (_, i) => { const a = i * Math.PI / 4, at = (size, late) => i === 8 ? 0 : (Math.sin(a - late) * size).toFixed(1); return picture("10 -40 350 300", `<g transform="rotate(${at(3.5, 1)} 180 140)">${sideHorse(h, [at(30, .7), at(34, 3.3), at(30, 0), at(34, 2.6)])}${tack(h)}${marks()}${ribbon(0, 281, 62, 16)}${riding(+at(9, 0))}</g>`); });
-  const pup = nikoRuns().replace(/<g class="say">.*?<\/g>/s, "").replace(/<\/?svg[^>]*>/g, ""), dog = Array.from({length:4}, (_, i) => { const k = [-36, -8, 32, 8][i]; return picture("0 -6 150 122", pup.replace(/class="leg (a|b)" style="transform-origin:(\d+)px (\d+)px"/g, (_, which, x, y) => `transform="rotate(${which === "a" ? k : -k} ${x} ${y})"`)); });
-  return {steps, dog};
+function lapPlace(gone) {      // where you are on the loop after riding this far: in from the left, once all the way round, and stop in front
+  const {far, rx, rz} = lap; let i = 0; while (i < 499 && far[i + 1] < gone) i++; const a = (i + Math.min(1, (gone - far[i]) / (far[i + 1] - far[i]))) * Math.PI / 200 - Math.PI / 2;
+  const x = rx * Math.cos(a), z = rz * Math.sin(a), n = Math.hypot(x, z); return {x:rx * Math.sin(a), z:-rz * Math.cos(a), hx:x / n, hz:z / n};
 }
-function ringSide(w, h, r, up) {      // the far side of the ring, drawn once and kept. The crowd bobs between two of these
+function lapView(w, h) {      // looking down from high in the stands
+  const {rx, rz} = lap, tilt = .56, away = rz * 3.4, cos = Math.cos(tilt), sin = Math.sin(tilt), dist = away / cos;
+  const flat = (x, y, z) => { const d = dist + z * cos - y * sin; return [x / d, (y * cos + z * sin) / d, d]; };
+  const low = flat(0, 0, -rz - .9)[1], high = flat(0, 0, rz + 2.2)[1], f = Math.min(w / 2 / flat(rx + .75, 0, 0)[0], h * .62 / (high - low)), cy = h * .86 + low * f;
+  return {to:(x, y, z) => { const [a, b, d] = flat(x, y, z); return [w / 2 + a * f, cy - b * f, f / d, d]; }, wall:cy - high * f, eye:[0, sin, -cos]};
+}
+// Animals and riders for the lap are built from rounded 3D pieces, so they can turn any way
+function solid(view, at, size, lift, pitch) {
+  const groups = [], [ex, ey, ez] = view.eye, place = ([f, y, q]) => { const c = Math.cos(pitch), n = Math.sin(pitch), F = f * c - (y - 1.2) * n, Y = (y - 1.2) * c + f * n + 1.2; return view.to(at.x + (F * at.hx + q * at.hz) * size, Y * size + lift, at.z + (F * at.hz - q * at.hx) * size); };
+  const towards = ([f, y, q]) => (f * at.hx + q * at.hz) * ex + y * ey + (f * at.hz - q * at.hx) * ez;      // over 0 when that side faces you
+  const pill = (a, b, ra, rb, tone, up, thin) => {
+    const [x, y, k] = place(a), [X, Y, K] = place(b), p = ra * k * size * thin, q = rb * K * size * thin, n = Math.atan2(Y - y, X - x), off = up * k * size;
+    g.fillStyle = tone; g.beginPath(); g.arc(x, y - off, p, 0, 7); g.fill(); g.beginPath(); g.arc(X, Y - off, q, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(x + Math.sin(n) * p, y - off - Math.cos(n) * p); g.lineTo(X + Math.sin(n) * q, Y - off - Math.cos(n) * q); g.lineTo(X - Math.sin(n) * q, Y - off + Math.cos(n) * q); g.lineTo(x - Math.sin(n) * p, y - off + Math.cos(n) * p); g.fill();
+  };
+  return {place, towards, scale:size,
+    part(key, pieces, extra, nearer = 0) { groups.push({d:place(key)[3] - nearer, pieces, extra}); },
+    draw() { groups.sort((a, b) => b.d - a.d); for (const {pieces, extra} of groups) { for (const [a, b, ra, rb, tone, dark] of pieces) if (dark) pill(a, b, ra, rb, dark, 0, 1); for (const [a, b, ra, rb, tone, dark] of pieces) pill(a, b, ra, rb, tone, dark ? Math.min(ra, rb) * .16 : 0, dark ? .86 : 1); extra?.(); } },
+    dot(p, r, tone, squash = 1) { const [x, y, k] = place(p); oval(g, x, y, r * k * size, r * k * size * squash, tone); },
+    line(points, wide, tone) { g.strokeStyle = tone; g.lineCap = g.lineJoin = "round"; g.beginPath(); points.forEach((p, i) => { const [x, y, k] = place(p); if (!i) { g.lineWidth = wide * k * size; g.moveTo(x, y); } else g.lineTo(x, y); }); g.stroke(); },
+    band(f1, f2, y, radius, from, to, tone) { g.fillStyle = tone; const n = 12; for (let i = 0; i < n; i++) { const a = from + (to - from) * i / n, b = from + (to - from) * (i + 1.08) / n, m = (a + b) / 2; if (towards([0, Math.cos(m), Math.sin(m)]) < 0) continue; g.beginPath(); for (const [f, t] of [[f1, a], [f2, a], [f2, b], [f1, b]]) { const [X, Y] = place([f, y + Math.cos(t) * radius, Math.sin(t) * radius]); g.lineTo(X, Y); } g.fill(); } }};
+}
+function lapShadow(view, at, long, wide) { g.fillStyle = "#0003"; g.beginPath(); for (let i = 0; i < 20; i++) { const f = Math.cos(i * Math.PI / 10) * long, q = Math.sin(i * Math.PI / 10) * wide, [x, y] = view.to(at.x + f * at.hx + q * at.hz, 0, at.z + f * at.hz - q * at.hx); g.lineTo(x, y); } g.fill(); }
+function lapHorse(view, at, run, go) {
+  const h = lookOf(), w = RIDERS[S.rider], beat = run * 2.1, m = solid(view, at, 1.15, Math.abs(Math.sin(beat / 2)) * .16 * go, Math.sin(beat - .8) * .07 * go), {place, towards} = m;
+  lapShadow(view, at, 1.35, .5);
+  for (const [f, q, late] of [[.62, .2, 0], [.62, -.2, .6], [-.72, .21, 3.3], [-.72, -.21, 2.7]]) {
+    const a = Math.sin(beat - late) * .75 * go, bend = Math.max(0, Math.cos(beat - late)) * 1.1 * go, hip = [f, 1.12, q], knee = [f + Math.sin(a) * .52, 1.12 - Math.cos(a) * .52, q], b = a - bend, end = [knee[0] + Math.sin(b) * .5, knee[1] - Math.cos(b) * .5, q], mid = [knee[0] + Math.sin(b) * .22, knee[1] - Math.cos(b) * .22, q];
+    m.part([f, 1.1, q * 2.2], [[hip, knee, .2, .1, h.coat, h.shade], [knee, end, .095, .07, h.coat, h.shade], ...(h.socks ? [[mid, end, .085, .08, "#ffffff"]] : []), [end, [end[0] + .05, end[1] - .04, q], .085, .1, "#2b201c"]]);
+  }
+  if (S.stain && towards([0, .3, 1]) > 0) m.part([-.7, 1.4, .5], [], () => { m.dot([-.74, 1.42, .4], .15, "#6f7a2c", .7); m.dot([-.58, 1.28, .42], .07, "#59622a"); }, .5);
+  const swish = Math.sin(beat) * .16 * go; m.part([-1.25, 1.2, 0], [[[-1.02, 1.5, 0], [-1.3 - .12 * go, 1.3, swish * .4], .09, .13, h.mane], [[-1.3 - .12 * go, 1.3, swish * .4], [-1.36 - .4 * go, .72 + .2 * go, swish], .13, .05, h.mane]]);
+  m.part([0, 1.25, 0], [[[-.66, 1.3, 0], [.55, 1.27, 0], .43, .41, h.coat, h.shade], [[.55, 1.3, 0], [.85, 1.5, 0], .38, .29, h.coat, h.shade]], () => {
+    m.band(-.42, .3, 1.29, .44, -1.9, 1.9, h.pad); m.band(-.3, .2, 1.31, .47, -1.05, 1.05, "#3a2418");
+  });
+  const nod = Math.sin(beat) * .05 * go, poll = [1.32 + nod, 2.13 - nod, 0], nose = [1.72 + nod, 1.72 - nod, 0], cheek = [1.4 + nod, 2.02 - nod, 0];
+  m.part([1.2, 1.9, 0], [[[.72, 1.5, 0], poll, .31, .19, h.coat, h.shade], [cheek, nose, .2, .125, h.coat, h.shade], [[1.27 + nod, 2.25 - nod, .1], [1.29 + nod, 2.42 - nod, .12], .06, .02, h.coat], [[1.27 + nod, 2.25 - nod, -.1], [1.29 + nod, 2.42 - nod, -.12], .06, .02, h.coat]], () => {
+    m.dot(nose, .115, h.shade); if (h.blaze && towards([.7, .7, 0]) > 0) m.line([[1.5 + nod, 2.12 - nod, 0], [1.79 + nod, 1.82 - nod, 0]], .07, "#fff");
+    for (const q of [1, -1]) { if (towards([.35, .25, q]) > .12) { m.dot([1.47 + nod, 2.09 - nod, q * .17], .04, "#1c1411"); m.dot([1.485 + nod, 2.105 - nod, q * .175], .013, "#fff"); m.line([[1.3 + nod, 2.22 - nod, q * .15], [1.38 + nod, 1.9 - nod, q * .19], [1.62 + nod, 1.8 - nod, q * .14]], .035, "#3a2418"); } if (towards([.8, 0, q * .5]) > 0) m.dot([1.79 + nod, 1.73 - nod, q * .06], .022, "#2b201c"); }
+    m.line([[1.6 + nod, 1.8 - nod, -.13], [1.72 + nod, 1.9 - nod, 0], [1.6 + nod, 1.8 - nod, .13]], .035, "#3a2418");
+  });
+  m.part([.98, 1.95, 0], [[[1.36 + nod, 2.29 - nod, 0], [1.08, 2.08, 0], .07, .11, h.mane], [[1.08, 2.08, 0], [.72, 1.78, 0], .11, .08, h.mane]], null, towards([-1, .3, 0]) > 0 ? .6 : -.02);
+  if (S.unicorn) m.part([1.5, 2.4, 0], [[[1.46 + nod, 2.22 - nod, 0], [1.72 + nod, 2.66 - nod, 0], .06, .012, "#f0c233"]], null, .3);
+  const near = towards([0, 0, 1]) > 0 ? 1 : -1, rose = [1.2 + nod, 2.02 - nod, near * .24];
+  m.part(rose, [], () => { const [x, y, k] = place(rose), u = k * 1.15 * .14; g.strokeStyle = "#b51f18"; g.lineWidth = u * .55; g.lineCap = "butt"; g.beginPath(); g.moveTo(x, y); g.lineTo(x - u * .6, y + u * 2.5); g.moveTo(x, y); g.lineTo(x + u * .5, y + u * 2.4); g.stroke(); for (let i = 0; i < 10; i++) oval(g, x + Math.cos(i * .628) * u * .85, y + Math.sin(i * .628) * u * .85, u * .33, u * .33, "#d8322a"); oval(g, x, y, u * .62, u * .62, "#fffaf0"); g.fillStyle = "#2a1636"; g.font = `800 ${u * 1.05}px Barlow, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("1", x, y + u * .06); }, .5);
+  // the rider, waving
+  const up = Math.abs(Math.sin(beat / 2 + .5)) * .07 * go, seat = [-.1, 1.86 + up, 0], chest = [.02, 2.38 + up, 0], head = [.08, 2.76 + up, 0], wave = Math.sin(lap.t * 9) * .16;
+  for (const q of [1, -1]) m.part([.1, 1.5, q * .55], [[[-.06, 1.82 + up, q * .16], [.3, 1.52, q * .45], .15, .12, "#fffaf0", "#d9d2c6"], [[.3, 1.5, q * .46], [.1, 1.06, q * .5], .1, .075, "#1b1720"], [[.1, 1.04, q * .5], [.26, 1, q * .5], .075, .06, "#1b1720"]], null, .05);
+  const back = towards([-1, .2, 0]) > 0;
+  m.part([0, 2.2, 0], [[seat, chest, .19, .23, w.coat, ""], [[.03, 2.5 + up, 0], head, .09, .09, w.neck || w.skin || "#efbd9a"]], () => { if (towards([1, .1, 0]) > 0) m.line([[.2, 2.5 + up, 0], [.24, 2.3 + up, 0]], .12, "#fff"); });
+  m.part([.2, 2.2, .35], [[[.03, 2.46 + up, .22], [.3, 2.14 + up, .3], .085, .075, w.coat], [[.3, 2.14 + up, .3], [.68, 2.04, .12], .075, .06, w.coat], [[.7, 2.04, .11], [.72, 2.04, .11], .07, .07, w.skin || "#efbd9a"]], () => m.line([[.72, 2.04, .1], [1.62 + nod, 1.8 - nod, .14]], .025, "#3a2418"));
+  m.part([0, 2.6, -.35], [[[.02, 2.46 + up, -.22], [.02, 2.72 + up, -.46], .085, .075, w.coat], [[.02, 2.72 + up, -.46], [.04 + wave, 3.12 + up, -.42], .075, .06, w.coat], [[.04 + wave, 3.17 + up, -.42], [.05 + wave * 1.2, 3.22 + up, -.42], .08, .075, w.skin || "#efbd9a"]]);
+  const fly = Math.sin(beat) * .05 * go; if (w.long) m.part([-.2, 2.6, 0], [[[-.13, 2.74 + up, 0], [-.27 - .1 * go, 2.36 + up + fly, 0], .17, .13, w.hair]], null, back ? .5 : -.1); else if (w.tail) m.part([-.2, 2.6, 0], [[[-.16, 2.76 + up, 0], [-.3 - .1 * go, 2.42 + up + fly, 0], .075, .05, w.hair]], null, back ? .5 : -.1);
+  m.part([.1, 2.78, 0], [[head, head, .225, .225, w.skin || "#efbd9a"], ...(w.beard ? [[[.16, 2.66 + up, 0], [.16, 2.66 + up, 0], .16, .16, w.hair]] : [])], () => {
+    if (w.beard && towards([1, .1, 0]) > 0) m.dot([.2, 2.8 + up, 0], .15, w.skin || "#efbd9a", .8);
+    for (const q of [1, -1]) if (towards([.9, 0, q * .5]) > .1) m.dot([.28, 2.74 + up, q * .09], .027, "#2b1a12"); if (towards([1, 0, 0]) > .15) m.line([[.26, 2.65 + up, -.07], [.28, 2.625 + up, 0], [.26, 2.65 + up, .07]], .025, "#b4473f");
+    const [x, y, k] = place([.07, 2.86 + up, 0]), u = k * .29; if (towards([-1, 0, 0]) > .2) oval(g, x, y + u * .3, u * .88, u * .75, w.hair); g.fillStyle = "#1b1720"; g.beginPath(); g.arc(x, y, u, Math.PI, 0); g.quadraticCurveTo(x, y + u * .45, x - u, y); g.fill(); m.line([[.2, 2.91 + up, -.15], [.36, 2.89 + up, 0], [.2, 2.91 + up, .15]], .05, "#1b1720");
+  }, .15);
+  m.draw();
+}
+function lapNiko(view, at, run, go) {      // Niko in the same rounded style
+  const beat = run * 4, m = solid(view, at, .72, Math.abs(Math.sin(beat / 2)) * .16 * go, Math.sin(beat) * .1 * go), {towards} = m, wag = Math.sin(lap.t * 16) * .16; lapShadow(view, at, .55, .24);
+  for (const [f, q, late] of [[.42, .17, 0], [.42, -.17, .5], [-.45, .17, 3.4], [-.45, -.17, 2.9]]) { const a = Math.sin(beat - late) * .8 * go, end = [f + Math.sin(a) * .5, .58 - Math.cos(a) * .5, q]; m.part([f, .5, q * 2], [[[f, .58, q], end, .13, .09, "#efdcbc", "#cdb995"], [end, [end[0] + .07, end[1], q], .1, .09, "#fbf0dc"]]); }
+  m.part([-.8, 1, 0], [[[-.62, .85, 0], [-.86, 1.12, wag * .6], .13, .19, "#a7a2aa", "#7d7884"], [[-.86, 1.12, wag * .6], [-.66, 1.3, wag], .17, .1, "#efe0c4"]], null, towards([-1, .3, 0]) > 0 ? .3 : 0);
+  m.part([0, .75, 0], [[[-.48, .76, 0], [.42, .78, 0], .29, .3, "#a7a2aa", "#7d7884"]], () => m.band(-.6, .4, .77, .29, -.95, .95, "#6d6872"));
+  m.part([.66, 1.05, 0], [[[.45, .85, 0], [.62, 1.08, 0], .25, .24, "#d3ced3"], [[.68, 1.17, 0], [.68, 1.17, 0], .29, .29, "#1d1a20"], [[.62, 1.38, .17], [.6, 1.68, .2], .1, .035, "#1d1a20"], [[.62, 1.38, -.17], [.6, 1.68, -.2], .1, .035, "#1d1a20"]], () => {
+    if (towards([1, 0, 0]) > -.35) { m.dot([.82, 1.08, 0], .19, "#fbf0dc", .85); m.line([[1, .99, 0], [1.02, .88, .02]], .1, "#e8788a"); }
+    for (const q of [1, -1]) if (towards([.8, .1, q * .6]) > .05) { m.dot([.89, 1.22, q * .13], .05, "#f1dcb8"); m.dot([.9, 1.21, q * .13], .03, "#120c0a"); }
+  }, .1);
+  m.part([.98, 1.08, 0], [[[.8, 1.08, 0], [1.03, 1.06, 0], .15, .1, "#fbf0dc"]], () => { if (towards([1, .3, 0]) > -.2) m.dot([1.13, 1.1, 0], .06, "#2b1a14"); }, towards([1, 0, 0]) > -.35 ? .15 : 0);
+  m.draw();
+}
+function ringSide(w, h, r, up, view) {      // the far side of the ring, drawn once and kept. The crowd bobs between two of these
   const land = COURSES[S.course], c = document.createElement("canvas"); c.width = Math.round(w * r); c.height = Math.round(h * r); const p = c.getContext("2d"); p.scale(r, r);
-  const wall = h * .46, u = Math.min(w / 360, h / 560, 1.7), tops = ["#d8322a", "#2468b8", "#f2c531", "#7a3fa0", "#fffaf0", "#ee86ae", "#2f8a44"], skins = ["#efbd9a", "#c98d66", "#8a5a3c", "#5f3b26"];
+  const wall = view.wall, u = Math.min(w / 360, h / 560, 1.7), tops = ["#d8322a", "#2468b8", "#f2c531", "#7a3fa0", "#fffaf0", "#ee86ae", "#2f8a44"], skins = ["#efbd9a", "#c98d66", "#8a5a3c", "#5f3b26"];
   const fan = (x, y, n, size) => { const hop = (n * 7 % 5 < 2) === up ? size * .35 : 0; if (n * 11 % 7 < 2) { p.strokeStyle = skins[n * 3 % 4]; p.lineWidth = size * .3; p.beginPath(); p.moveTo(x - size * .6, y - hop); p.lineTo(x - size, y - size * 1.9 - hop); p.moveTo(x + size * .6, y - hop); p.lineTo(x + size, y - size * 1.9 - hop); p.stroke(); } oval(p, x, y - hop, size * .85, size, tops[n * 5 % 7]); oval(p, x, y - size * 1.25 - hop, size * .55, size * .6, skins[n * 3 % 4]); };
   if (land.stands) {
     p.fillStyle = land.indoor ? "#2b201d" : "#1b1430"; p.fillRect(0, 0, w, wall); const row = 21 * u;
     for (let k = 0, y = wall - 24 * u - row * 7; k < 7; k++, y += row) { p.fillStyle = k % 2 ? "#3a2c50" : "#2d2142"; p.fillRect(0, y, w, row); for (let i = 0; i * 17 * u < w + 20; i++) fan(i * 17 * u + k % 2 * 8 * u, y + row * .75, i * 13 + k * 29, 7 * u); }
-    for (let x = w / 6; x < w; x += w / 3) { p.fillStyle = "#fff6d818"; p.beginPath(); p.moveTo(x, 30); p.lineTo(x - 110 * u, wall); p.lineTo(x + 110 * u, wall); p.fill(); p.fillStyle = "#0d0a17"; p.fillRect(x - 30 * u, 56 * u, 60 * u, 20 * u); for (const q of [-18, 0, 18]) oval(p, x + q * u, 66 * u, 6 * u, 6 * u, "#fffbe0"); }
+    if (wall > 260 * u) for (let x = w / 6; x < w; x += w / 3) { p.fillStyle = "#fff6d818"; p.beginPath(); p.moveTo(x, 30); p.lineTo(x - 110 * u, wall); p.lineTo(x + 110 * u, wall); p.fill(); p.fillStyle = "#0d0a17"; p.fillRect(x - 30 * u, 56 * u, 60 * u, 20 * u); for (const q of [-18, 0, 18]) oval(p, x + q * u, 66 * u, 6 * u, 6 * u, "#fffbe0"); }
   } else {
     const sky = p.createLinearGradient(0, 0, 0, wall); sky.addColorStop(0, "#7ec3e6"); sky.addColorStop(1, "#dff1f6"); p.fillStyle = sky; p.fillRect(0, 0, w, wall); for (let i = 0; i < 4; i++) for (const [a, b, q] of [[0, 0, 24], [26, 5, 17], [-26, 6, 17]]) oval(p, w * (i + .4) / 3.6 + a * u, (76 + i * 31 % 50 + b) * u, q * 1.4 * u, q * .8 * u, "#ffffffd0");
     for (let i = 0; i * 70 * u < w + 80; i++) oval(p, i * 70 * u, wall - 22 * u, 62 * u, (46 + i * 37 % 26) * u, "#8fbf86"); for (let i = 0; i * 58 * u < w + 60; i++) { const x = i * 58 * u + i * 31 % 20, q = (26 + i * 17 % 12) * u; p.fillStyle = "#7a4e2a"; p.fillRect(x - 4 * u, wall - 46 * u, 8 * u, 40 * u); oval(p, x, wall - 62 * u, q, q, "#3f7f3a"); oval(p, x - q * .3, wall - 70 * u, q * .55, q * .55, "#5d9e55"); }
@@ -928,21 +996,21 @@ function ringSide(w, h, r, up) {      // the far side of the ring, drawn once an
   }
   p.fillStyle = land.stands ? land.indoor ? "#a3211b" : "#54277a" : "#54277a"; p.fillRect(0, wall - 20 * u, w, 24 * u); p.fillStyle = "#fffaf0"; p.font = `800 ${13 * u}px Barlow, sans-serif`; p.textAlign = "center"; p.textBaseline = "middle"; for (let x = w / 2 - Math.ceil(w / 380 / u) * 190 * u; x < w + 100 * u; x += 190 * u) p.fillText("CLOUD 9 JUMPERS", x, wall - 7 * u);
   p.fillStyle = land.grass ? "#76ad4f" : land.ground || "#e6c892"; p.fillRect(0, wall + 4 * u, w, h); for (let k = 0; k < 6; k++) { p.fillStyle = k % 2 ? "#00000009" : "#ffffff12"; p.fillRect(0, wall + 4 * u + (h - wall) * (k * k) / 36, w, (h - wall) * (2 * k + 1) / 36); }
+  // the path they gallop, some flowers in the middle, and the people sitting in front of you
+  const loop = (size, tone, wide) => { p.strokeStyle = tone; p.lineWidth = wide * view.to(0, 0, 0)[2]; p.beginPath(); for (let i = 0; i <= 60; i++) { const [x, y] = view.to(Math.sin(i * Math.PI / 30) * lap.rx * size, 0, -Math.cos(i * Math.PI / 30) * lap.rz * size); p.lineTo(x, y); } p.closePath(); p.stroke(); }; loop(1, "#0000000d", 1.7); loop(1, "#0000000d", .9);
+  for (let i = 0; i < 26; i++) { const a = i * 2.4, q = Math.sqrt(i / 26) * 1.15, [x, y, k] = view.to(Math.cos(a) * q * 1.3, .12, Math.sin(a) * q * .8); oval(p, x, y + k * .1, k * .24, k * .17, "#3f7f3a"); } for (let i = 0; i < 26; i++) { const a = i * 2.4, q = Math.sqrt(i / 26) * 1.15, [x, y, k] = view.to(Math.cos(a) * q * 1.3, .3, Math.sin(a) * q * .8); oval(p, x, y, k * .13, k * .11, ["#d8322a", "#fffaf0", "#7a3fa0", "#f2c531"][i % 4]); }
   for (let i = 0; i < 160; i++) { const d = (i * 37 % 100) / 100; oval(p, (i * 71.3) % w, wall + 12 * u + d * (h - wall), (1.5 + d * 3) * u, (.6 + d * 1.2) * u, "#0000001c"); }
+  for (let i = 0; i * 46 * u < w + 40; i++) { const x = i * 46 * u + 10 * u, y = h + (i * 5 % 3 * 4 - 4) * u - ((i * 7 % 5 < 2) === up ? 6 * u : 0), n = i * 3 % 5; oval(p, x, y + 14 * u, 20 * u, 22 * u, tops[i * 5 % 7]); oval(p, x, y - 12 * u, 11 * u, 12 * u, ["#4a2a18", "#24130c", "#c9a24e", "#8a5a3c", "#fffaf0"][n]); }
   return c;
 }
 function drawLap(w, h, r) {
-  const f = lap.frames, k = lap.t / LAP_SECONDS, key = w + "x" + h + "x" + r; if (lap.key !== key) { lap.key = key; lap.views = [ringSide(w, h, r, true), ringSide(w, h, r, false)]; }
+  const key = w + "x" + h + "x" + r; if (lap.key !== key) { lap.key = key; lap.view = lapView(w, h); lap.views = [ringSide(w, h, r, true, lap.view), ringSide(w, h, r, false, lap.view)]; }
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(lap.views[Math.floor(lap.t * 4) % 2], 0, 0); g.setTransform(r, 0, 0, r, 0, 0);
-  // past the front, round the far side, then back to pull up in the middle
-  const big = Math.min(w * .74, h * .62, 460), turn = k < .36 ? 0 : k < .68 ? 1 : 2, q = turn === 0 ? k / .36 : turn === 1 ? (k - .36) / .32 : Math.min(1, (k - .68) / .24), size = big * [1, .5, 1.12][turn], y = h * [.8, .57, .86][turn], way = turn === 1 ? -1 : 1, off = size * .6, tail = size * 1.05;
-  const along = turn === 2 ? 1 - (1 - q) * (1 - q) : q, start = way > 0 ? -off : w + off, end = turn === 2 ? w * .5 + size * .1 : way > 0 ? w + off + tail : -off - tail, x = start + (end - start) * along, moved = lap.turn === turn ? Math.abs(x - lap.x) / size : 0;
-  lap.turn = turn; lap.x = x; lap.run += moved * 7.5; const still = turn === 2 && q > .93;
-  const put = (i, at, foot, wide, tall) => { if (!i.complete || !i.naturalWidth) return; g.save(); g.translate(at, foot); g.scale(way, 1); g.drawImage(i, -wide / 2, -tall, wide, tall); g.restore(); };
-  const hop = still ? 0 : Math.abs(Math.sin(lap.run / 2)) * size * .035, dogAt = x - way * size * (turn === 2 ? .85 - .5 * along : .85), dogSize = size * .34;
-  for (let i = 1; i < 6 && !still; i++) oval(g, x - way * size * (.2 + i * .11), y - Math.abs(Math.sin(lap.run + i)) * size * .05, size * (.02 + i * .009), size * (.015 + i * .006), COURSES[S.course].grass ? "#5b953f55" : "#b98f5255");
-  oval(g, x, y, size * .36, size * .03, "#0003"); put(f.steps[still ? 8 : Math.floor(lap.run * 4 / Math.PI) % 8], x, y + size * .045 - hop, size, size * 300 / 350);
-  put(f.dog[still ? 1 : Math.floor(lap.run * 1.6) % 4], dogAt, y + size * (turn === 2 ? .04 + .07 * along : .04) - (still ? 0 : Math.abs(Math.cos(lap.run * .8)) * size * .03), dogSize, dogSize * 122 / 150);
+  // steady all the way round, then slow down and stop
+  const view = lap.view, k = lap.t / LAP_SECONDS, all = lap.far[500], a = Math.min(k, .74), b = Math.min(.18, Math.max(0, k - .74)), gone = all * (a + b - b * b / .36) / .83, go = 1 - b / .18, at = lapPlace(gone), dog = lapPlace(gone - 2.8 + .9 * (1 - go));
+  dog.z -= .95 * (1 - go);
+  for (let i = 1; i < 6 && go > .3; i++) { const q = lapPlace(gone - 1.2 - i * .3), [x, y, z] = view.to(q.x, .1 + i * .03, q.z); oval(g, x, y, z * (.1 + i * .035), z * (.07 + i * .02), COURSES[S.course].grass ? "#5b953f55" : "#b98f5255"); }
+  const both = [[at.z, () => lapHorse(view, at, gone, go)], [dog.z, () => lapNiko(view, dog, gone, go)]].sort((x, y) => y[0] - x[0]); both.forEach(q => q[1]());
   confetti(w, h); scoreLine();
 }
 function endLap() { const {after} = lap; lap = null; S.msg = ""; $("retire").hidden = false; $("skipLap").hidden = true; after(); }
@@ -1455,15 +1523,14 @@ function portraits() {
 }
 
 // ===== THE FINISH PICTURE: the rider pats the horse and waves =====
-function sideHorse(h, swing = [0, 0, 0, 0]) {      // the horse from the side, without a saddle
+function sideHorse(h) {      // the horse from the side, without a saddle
   const leg = (d, c) => `<path d="${d}" fill="${c}"/>`;
-  const leap = (n, x, y, art) => +swing[n] ? `<g transform="rotate(${swing[n]} ${x} ${y})">${art}</g>` : art;      // for galloping
   const hoof = x => `<path d="M${x} 230h13l4 11h-19z" fill="#2b201c"/>`;
   const front = c => leg("M226 140H258Q256 172 250 190Q251 210 249 232H238Q238 210 236 192Q228 168 226 140Z", c) + (h.socks ? leg("M237 203H250L249 232H238Z", "#fff") : "") + hoof(237);
   const hind = c => leg("M80 120H132Q130 158 106 178Q98 188 101 200L103 232H91L86 196Q84 186 88 176Q74 150 80 120Z", c) + (h.socks ? leg("M87 203H101L103 232H91Z", "#fff") : "") + hoof(90);
-  return `<g transform="translate(20 -3)">${leap(0, 105, 140, hind(h.shade))}</g><g transform="translate(-17 -3)">${leap(1, 243, 145, front(h.shade))}</g>
+  return `<g transform="translate(20 -3)">${hind(h.shade)}</g><g transform="translate(-17 -3)">${front(h.shade)}</g>
   <path d="M84 106Q56 108 56 150Q56 186 46 204Q72 200 76 164Q78 134 92 122Z" fill="${h.mane}"/>
-  ${leap(2, 105, 140, hind(h.coat))}${leap(3, 243, 145, front(h.coat))}
+  ${hind(h.coat)}${front(h.coat)}
   <path d="M112 95Q80 98 77 128Q78 156 104 164Q160 178 232 166Q270 158 273 132Q278 100 298 78L288 34Q246 48 216 94Q165 110 112 95Z" fill="${h.coat}"/>
   <path d="M84 150Q160 172 262 150Q250 166 232 166Q160 178 104 164Q90 160 84 150Z" fill="${h.shade}"/>
   <path d="M284 38L290 18L300 38Z" fill="${h.coat}"/>
