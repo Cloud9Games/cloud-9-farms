@@ -2012,7 +2012,7 @@ function artGood(id) {      // the shop pictures, 100 across and 90 down
   return "";
 }
 // ===== THE SHADED DRIVING GAMES AND THE UNICORN, in the same places and sizes as the simple ones =====
-let newDrive = false, fancyCart = null, afterTest = null;      // Change newDrive to true to turn these on for everyone. ?try=drive on the web address compares them. fancyCart: only that page sets it
+let newDrive = true, fancyCart = null, afterTest = null;      // Change newDrive to false to go back to the simple ones. ?try=drive on the web address compares them. fancyCart: only that page sets it
 const driveTest = new URLSearchParams(location.search).get("try") === "drive"; if (driveTest) newDrive = true;
 const RAINBOW = ["#ff7fbd", "#ffab6b", "#ffe072", "#7fdba6", "#7cc0ff", "#bd96ff"];
 function star(c, x, y, q, tone = "#ffffff") { c.fillStyle = tone; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, k = i % 2 ? q * .28 : q; c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); } c.closePath(); c.fill(); }
