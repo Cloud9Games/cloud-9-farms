@@ -21,7 +21,7 @@ header span{font-size:14px}#time.late{color:#ffb84a}header div{white-space:nowra
 main{position:relative;overflow:hidden;background:#4d8b45}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #msg{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--ink);padding:8px 16px;border-radius:8px;font-weight:700;text-align:center}
-#msg:empty{display:none}
+#msg:empty{display:none}#compare{position:absolute;left:12px;bottom:66px;background:#fffaf0;color:var(--ink);border:2px solid var(--ink)}.parking #compare{display:none}
 #panel{position:absolute;inset:0;overflow:auto;display:grid;place-items:safe center;padding:16px;background:#2a1636b8}
 #panel[hidden]{display:none}
 #retire,#skipLap{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;background:var(--plum);color:var(--cream);font-size:15px;touch-action:manipulation}
@@ -1223,7 +1223,61 @@ function showGrounds() {      // barns, trees, a tent and flags
 
 // ===== DRAWING =====
 const oval = (c, x, y, rx, ry, fill, r = 0) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, rx, ry, r, 0, 7); c.fill(); };
-function horse(c, look, stride, who) {     // facing right, in metres
+let newLook = false, neckBend = 0;      // the more realistic horse and rider. For now it only shows with ?try=look on the web address
+function frame(c, points, more) { if (!more) c.beginPath(); c.moveTo(...points[0]); for (const p of points.slice(1)) c.bezierCurveTo(...p); c.closePath(); }
+const TRUNK = [[-1.3, 0], [-1.33, -.2, -1.12, -.42, -.82, -.43], [-.6, -.43, -.5, -.35, -.34, -.35], [-.12, -.36, 0, -.42, .2, -.41], [.42, -.4, .62, -.36, .78, -.26], [.9, -.16, .9, .16, .78, .26], [.62, .36, .42, .4, .2, .41], [0, .42, -.12, .36, -.34, .35], [-.5, .35, -.6, .43, -.82, .43], [-1.12, .42, -1.33, .2, -1.3, 0]];
+const NECK = [[.5, -.31], [.78, -.27, .98, -.15, 1.36, -.115], [1.42, -.05, 1.42, .05, 1.36, .115], [.98, .15, .78, .27, .5, .31], [.42, .15, .42, -.15, .5, -.31]];
+const HEAD = [[1.24, 0], [1.24, -.11, 1.34, -.155, 1.46, -.15], [1.58, -.14, 1.64, -.085, 1.76, -.085], [1.88, -.085, 1.92, -.04, 1.92, 0], [1.92, .04, 1.88, .085, 1.76, .085], [1.64, .085, 1.58, .14, 1.46, .15], [1.34, .155, 1.24, .11, 1.24, 0]];
+function horseShadow(c) { c.beginPath(); for (const part of [TRUNK, NECK, HEAD]) frame(c, part, true); c.fill(); }
+function realHorse(c, look, stride, who, {air = -1, go = 1, bend = 0} = {}) {      // the same size and place as the simple one. air runs from 0 to 1 over a jump
+  const beat = stride * 1.9, flying = air >= 0, m = c.getTransform(), turn = Math.atan2(m.b, m.a), lx = -.64 * Math.cos(turn) - .77 * Math.sin(turn), ly = .64 * Math.sin(turn) - .77 * Math.cos(turn), pale = parseInt(look.coat.slice(1, 3), 16) > 200;      // the light always comes from the top left of the screen
+  const line = (tone, wide, ...points) => { c.strokeStyle = tone; c.lineWidth = wide; c.beginPath(); c.moveTo(...points[0]); for (const p of points.slice(1)) p.length === 2 ? c.lineTo(...p) : c.quadraticCurveTo(...p); c.stroke(); };
+  const lit = (points, tone, x, wide, reach) => {      // fills a shape and rounds it off with light on one side and shade on the other
+    frame(c, points); c.fillStyle = tone; c.fill(); const k = wide + (reach - wide) * Math.abs(lx), f = c.createLinearGradient(x + lx * k, ly * k, x - lx * k, -ly * k);
+    f.addColorStop(0, pale ? "#ffffff88" : "#ffdcae5c"); f.addColorStop(.42, pale ? "#ffffff00" : "#ffdcae00"); f.addColorStop(.58, "#00000000"); f.addColorStop(1, pale ? "#3a305066" : "#00000078"); c.fillStyle = f; c.fill();
+  };
+  const soft = (x, y, rx, ry, tone, strong) => { c.save(); c.translate(x, y); c.scale(rx, ry); const f = c.createRadialGradient(0, 0, 0, 0, 0, 1); f.addColorStop(0, tone + strong); f.addColorStop(1, tone + "00"); c.fillStyle = f; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); };
+  c.lineCap = c.lineJoin = "round";
+  // legs, reaching and folding under the body
+  for (const [x, y, when, fore] of [[-.92, .23, 2.5, 0], [-.92, -.23, 3.2, 0], [.68, .2, 0, 1], [.68, -.2, -.75, 1]]) {
+    const reach = !flying ? go * (fore ? .62 : .6) * Math.sin(beat + when) : fore ? (air < .5 ? .3 : .3 + (air - .5) * .8) : air < .55 ? -.66 : -.66 + (air - .55) * 1.6, foot = x + reach, side = y * (flying && fore ? .8 : 1);
+    line(look.shade, .19, [x, y], [x + reach * .55, side]); line(look.shade, .115, [x + reach * .5, side], [foot, side]); line(pale ? "#8f8898" : look.mane, .1, [x + reach * .82, side], [foot, side]); oval(c, foot + .07, side, .1, .075, "#1d1512");
+  }
+  // tail
+  const sway = flying ? .04 : Math.sin(beat * .5) * .16 * go + .03; c.fillStyle = look.mane; c.beginPath(); c.moveTo(-1.2, -.06); c.bezierCurveTo(-1.5, -.17, -1.75, sway - .13, -2.08, sway * 1.5); c.bezierCurveTo(-1.75, sway + .15, -1.5, .15, -1.2, .06); c.fill();
+  for (const q of [-.07, 0, .07]) line(q ? "#00000038" : "#ffffff30", .025, [-1.25, q * .4], [-1.6, q * 1.4 + sway * .4, -1.95, sway * 1.35 + q * .5]);
+  // body
+  lit(TRUNK, look.coat, -.2, .44, 1.15);
+  if (pale) for (const [x, y, q] of [[-1, -.16, .07], [-.86, .2, .08], [-.72, -.26, .07], [-1.08, .1, .055], [-.66, .1, .06], [-.88, -.02, .06], [.5, -.24, .055], [.55, .2, .055], [-.55, .27, .05], [-.56, -.14, .05]]) oval(c, x, y, q, q * .8, "#a9a1b52e");      // dapples
+  for (const y of [-1, 1]) { const near = y * ly > 0; soft(-.86, y * .2, .36, .2, pale ? "#ffffff" : "#ffd7a0", near ? "4c" : "1c"); soft(.5, y * .22, .3, .15, pale ? "#ffffff" : "#ffd7a0", near ? "40" : "14"); soft(-.42, y * .33, .26, .13, "#000000", "30"); line("#0000001f", .03, [.66, y * .3], [.5, y * .2, .42, y * .05]); }
+  line("#00000026", .035, [-1.27, 0], [-.45, 0]);
+  // neck and head, which look where the horse is going
+  const nod = flying ? .05 : go * .05 * Math.sin(beat + .9), at = (x, y) => [.65 + (x + nod - .65) * Math.cos(bend) - y * Math.sin(bend), (x + nod - .65) * Math.sin(bend) + y * Math.cos(bend)];
+  c.save(); c.translate(.65, 0); c.rotate(bend); c.translate(nod - .65, 0); lit(NECK, look.coat, .9, .26, .6);
+  const drift = Math.sin(beat + 1) * .03 * go; c.fillStyle = look.mane; c.beginPath(); c.moveTo(1.38, -.035); c.quadraticCurveTo(.95, -.05, .5, -.02); c.bezierCurveTo(.5, .1, .5, .2 + drift, .6, .23 + drift); c.bezierCurveTo(.8, .2 + drift, 1.1, .13 + drift, 1.38, .05); c.closePath(); c.fill();
+  for (let i = 0; i < 6; i++) line(i % 2 ? "#ffffff30" : "#00000030", .022, [.62 + i * .13, 0], [.55 + i * .13, .08, .58 + i * .125, .18 - i * .018 + drift]);
+  for (const y of [-1, 1]) { c.save(); c.translate(1.3, y * .1); c.rotate(y * (flying ? .25 : .5)); oval(c, .07, 0, .11, .05, look.shade); oval(c, .075, 0, .07, .024, "#2b201c"); c.restore(); }
+  lit(HEAD, look.coat, 1.55, .16, .36); soft(1.8, 0, .16, .1, pale ? "#6b6172" : "#000000", pale ? "88" : "60"); if (look.blaze) { c.fillStyle = "#fffdf8"; c.beginPath(); c.moveTo(1.42, 0); c.quadraticCurveTo(1.5, -.055, 1.72, -.028); c.lineTo(1.84, 0); c.lineTo(1.72, .028); c.quadraticCurveTo(1.5, .055, 1.42, 0); c.fill(); }
+  for (const y of [-1, 1]) { oval(c, 1.5, y * .125, .036, .024, "#120c0a"); oval(c, 1.85, y * .048, .02, .014, "#120c0a"); } if (!look.bonnet || !who) { c.fillStyle = look.mane; c.beginPath(); c.moveTo(1.27, -.05); c.quadraticCurveTo(1.42, -.05, 1.49, .015); c.quadraticCurveTo(1.38, .05, 1.27, .05); c.fill(); }
+  if (look.bonnet && who) { c.fillStyle = look.bonnet; c.beginPath(); c.moveTo(1.24, -.13); c.lineTo(1.36, -.13); c.lineTo(1.6, 0); c.lineTo(1.36, .13); c.lineTo(1.24, .13); c.fill(); for (const y of [-1, 1]) oval(c, 1.36, y * .135, .11, .05, look.bonnet, y * .5); }
+  const strap = who ? look.bridle || "#2a1a12" : "#54277a"; line(strap, .034, [1.67, -.095], [1.67, .095]); line(strap, .034, [1.4, -.15], [1.4, .15]); for (const y of [-1, 1]) line(strap, .026, [1.4, y * .15], [1.68, y * .098]); if (look.sparkle && who) for (const y of [-.1, -.03, .04, .11]) oval(c, 1.4, y, .024, .024, "#ffe27a"); c.restore();
+  if (!who) return;      // no rider: a horse being led
+  // saddle pad and saddle
+  const PAD = [[-.5, -.4], [-.3, -.45, .08, -.46, .26, -.43], [.33, -.3, .33, .3, .26, .43], [.08, .46, -.3, .45, -.5, .4], [-.55, .2, -.55, -.2, -.5, -.4]]; lit(PAD, look.pad, -.1, .5, .8); if (look.trim) { c.strokeStyle = look.trim; c.lineWidth = .05; c.stroke(); } else { c.strokeStyle = "#ffffff70"; c.lineWidth = .025; c.stroke(); }
+  const leather = look.saddle || "#4a2a18"; for (const y of [-1, 1]) oval(c, .02, y * .27, .23, .14, leather, y * .2); oval(c, -.12, 0, .32, .2, leather); oval(c, -.12, 0, .23, .11, "#0000002e"); c.strokeStyle = "#ffffff40"; c.lineWidth = .03; c.beginPath(); c.ellipse(-.12, 0, .3, .18, 0, 2, 4.3); c.stroke();
+  // rider: folds forward and gives with the hands over a jump
+  const fold = flying ? Math.sin(Math.PI * air) : 0, f = fold * .2 + (flying ? 0 : Math.sin(beat + 1.2) * .025 * go), boot = who.boots || "#17141a", hand = .47 + fold * .24 + f * .3;
+  for (const y of [-1, 1]) { line("#fffdf6", .2, [-.17 + f * .3, y * .15], [.17, y * .385]);  line(boot, .115, [.18, y * .43], [-.03, y * .485]); oval(c, .05, y * .515, .12, .045, boot); line("#ffffff45", .02, [.15, y * .44], [.02, y * .475]); }
+  for (const y of [-1, 1]) line("#2a1a12", .024, at(1.68, y * .1), [...at(1.15, y * .24), hand, y * .085]);
+  for (const y of [-1, 1]) { line(who.coat, .15, [-.04 + f, y * .22], [.17 + f, y * .29], [hand - .05, y * .11]); line(y * ly > 0 ? "#ffffff50" : "#00000030", .05, [0 + f, y * .25], [.17 + f, y * .31], [hand - .08, y * .14]); oval(c, hand, y * .085, .065, .05, "#1b1720"); }
+  const back = -.27 + f * .5, TORSO = [[back, -.13], [-.2 + f, -.24, -.14 + f, -.31, -.02 + f, -.29], [.12 + f, -.26, .13 + f, .26, -.02 + f, .29], [-.14 + f, .31, -.2 + f, .24, back, .13], [back - .07, .07, back - .07, -.07, back, -.13]]; lit(TORSO, who.coat, -.08 + f, .3, .3); c.strokeStyle = "#00000055"; c.lineWidth = .025; c.stroke(); line("#00000038", .02, [back, 0], [-.05 + f, 0]);
+  const hx = .07 + f * 1.15; oval(c, hx - .1, 0, .07, .11, "#f6f1e6"); oval(c, hx - .02, 0, .16, .145, who.hair);
+  const flow = flying ? 0 : Math.sin(beat + 2) * .04 * go; if (who.long) { c.fillStyle = who.hair; c.beginPath(); c.moveTo(hx - .1, -.1); c.bezierCurveTo(hx - .28, -.12, hx - .36, flow - .08, hx - .5, flow); c.bezierCurveTo(hx - .36, flow + .1, hx - .28, .12, hx - .1, .1); c.fill(); for (const q of [-.04, .04]) line(who.light, .022, [hx - .16, q], [hx - .32, q + flow * .5, hx - .44, flow]); }
+  else if (who.tail === "Braid") for (let i = 4; i >= 0; i--) oval(c, hx - .17 - i * .07, flow * i * .25, .05, .05 - i * .005, i % 2 ? who.light : who.hair); else if (who.tail) { oval(c, hx - .32, flow * .6, .15, .055, who.hair); line(who.light, .02, [hx - .22, 0], [hx - .43, flow * .8]); oval(c, hx - .18, 0, .03, .05, "#d8322a"); }
+  oval(c, hx + .13, 0, .1, .115, "#0e0e13"); oval(c, hx, 0, .195, .17, "#1c1c25"); line("#6a6a7d", .06, [hx - .13, 0], [hx + .13, 0]); soft(hx + lx * .08, ly * .08, .11, .1, "#ffffff", "c0");
+}
+function horse(c, look, stride, who, pose) {     // facing right, in metres
+  if (newLook) return realHorse(c, look, stride, who, pose);
   const k = Math.sin(stride * 1.9) * 0.28;
   for (const [x, y, m] of [[0.75, .3, 1], [0.75, -.3, -.6], [-.8, .32, -1], [-.8, -.32, .6]]) {
     oval(c, x + k * m, y, .38, .12, look.shade); oval(c, x + k * m + .32, y, .1, .12, "#2b201c");
@@ -1561,9 +1615,10 @@ function draw() {
   if (S) {
     const lift = S.air?.fence >= 0 ? COURSE[S.air.fence].t.lift : .25;
     const up = S.air ? Math.sin(Math.PI * Math.min(1, S.air.gone / S.air.length)) : 0;
-    g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
+    g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); if (newLook) { g.fillStyle = "#0000003a"; g.scale(1 + up * .12, 1 + up * .12); horseShadow(g); } else oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
+    neckBend += (((keys.right ? 1 : 0) - (keys.left ? 1 : 0)) * (S.v > .5 && !S.done ? .3 : 0) - neckBend) * .12;      // only for show
     if (!S.air && inLake(S.x, S.y)) for (const q of [0, .5]) { const k = (S.stride * .25 + q) % 1; g.strokeStyle = "#ffffff" + Math.round((1 - k) * 150).toString(16).padStart(2, "0"); g.lineWidth = .2; g.beginPath(); g.ellipse(S.x, S.y, 1.4 + k * 1.6, 1 + k * 1.3, S.a, 0, 7); g.stroke(); }
-    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, lookOf(), S.stride, turnedOut(RIDERS[S.rider])); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn) horn(g); g.restore();
+    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, lookOf(), S.stride, turnedOut(RIDERS[S.rider]), {air:S.air ? Math.min(1, S.air.gone / S.air.length) : -1, go:Math.min(1, S.v / 3), bend:S.unicorn ? 0 : neckBend}); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn) horn(g); g.restore();
       if (S.bag) bagAt(S.bag);
     land.woods.map(([x, y]) => tree([x, y, 2.3]));
     const aim = target(), ex = aim.x - S.x, ey = aim.y - S.y;
@@ -3518,6 +3573,10 @@ hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer().then(() => backing).then(payUp).catch(() => {}); checkEntries();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
 if (new URLSearchParams(location.search).get("try") === "stack") { trying = true; $("nameCard").hidden = true; openStack(); }      // or ?try=stack for the shavings
+if (new URLSearchParams(location.search).get("try") === "look") {      // or ?try=look for the new horse and rider, with a button to compare them with the old ones
+  newLook = true; const b = document.createElement("button"); b.id = "compare"; b.textContent = "New look"; $("retire").after(b); portraits();
+  b.onclick = () => { newLook = !newLook; b.textContent = newLook ? "New look" : "Old look"; portraits(); b.blur(); };
+}
 if (new URLSearchParams(location.search).get("try") === "ring") { trying = true; $("nameCard").hidden = true; openRing(); }      // or ?try=ring for dragging the ring
 if (new URLSearchParams(location.search).get("try") === "cart") { trying = true; $("nameCard").hidden = true; openCart(); }      // or ?try=cart for the golf cart race
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
