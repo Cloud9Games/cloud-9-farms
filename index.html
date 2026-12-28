@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -52,6 +52,10 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #parkHud{position:absolute;inset:6px 8px 8px;pointer-events:none;text-align:center}#honk{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}#honk div{flex:1;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}#honkBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c233,#d8322a)}
 #parkMsg{position:absolute;left:0;bottom:4px;width:max-content;max-width:calc(100% - 72px);margin:0;padding:6px 12px;font-size:15px;line-height:1.3;text-align:left;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;box-shadow:0 2px 6px #0005}#parkMsg.in{left:50%;bottom:auto;top:27%;transform:translateX(-50%);font-size:17px}#parkMsg:empty{display:none}
 .parking header>div,.parking #jump,.parking #retire,.parking #msg{visibility:hidden}.parking #pad{grid-template-columns:1fr 1fr 1fr 1fr}.parking #jump{display:none}
+#feedCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#feedCard h1{font-size:28px;margin:0}#feedText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#feedScene svg{display:block;width:min(100%,50vh);margin:0 auto;border-radius:10px}
+#slots{display:flex;gap:5px;margin:8px 0}#slots span{flex:1;height:38px;border-radius:7px;background:#ece2f0;color:#6b5a78;font-weight:800;display:grid;place-items:center}#slots svg{width:32px;height:32px}#slots .now{outline:3px solid #7a3fa0}
+#feedWork{display:grid;align-items:center}#feedWork>*{grid-area:1/1}#shelf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:182px}#shelf button{width:calc(25% - 5px);padding:5px 2px;background:#fffdf8;color:var(--ink);border:2px solid #d9c9e2;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;height:88px;touch-action:manipulation}#shelf svg{width:46px;height:46px;flex:none}#shelf .used{opacity:.2}
+#feedGo{z-index:1}#feedHorse{transition:transform .5s}#feedHorse.eat{transform:translate(72px,46px) rotate(4deg)}#bucket{transform:translate(284px,152px);transition:transform .35s}#bucket.flip{transform:translate(284px,146px) rotate(160deg)}#feedNiko[hidden]{display:none}@media(max-width:480px){#feedCard{padding:14px 10px}#shelf{gap:4px}#shelf button{width:calc(25% - 3px);font-size:12px;padding:5px 0}}@media(max-height:700px){#feedText{min-height:2.6em}#feedScene svg{width:min(100%,38vh)}#shelf{min-height:156px}#shelf button{height:76px;gap:0}#shelf svg{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){#feedHorse,#bucket{transition:none}}
 #keysCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(620px,100%)}#keysText{font-weight:700;min-height:2.6em;margin:4px 0 8px;line-height:1.3}#car svg{display:block;width:100%;max-height:56vh;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .junk,#found g[role]{cursor:pointer;-webkit-tap-highlight-color:transparent}.junk:focus-visible,#found g:focus-visible{outline:3px solid #ffb84a}.junk.gone{pointer-events:none}.toss{transition:transform .4s ease-in,opacity .4s}.gone .toss{transform:translate(40px,-190px) rotate(200deg);opacity:0}
 .keys{animation:jingle .25s ease-in-out infinite alternate}@keyframes jingle{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.trot{animation:trot 1.1s ease-out}@keyframes trot{from{transform:translateX(-300px)}}
@@ -260,6 +264,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="parkTips"><b>It steers like a real trailer:</b><ul><li>Backing up, the trailer goes the <b>opposite</b> way to the wheel. Press Left and it swings right.</li><li>Use small nudges, not big turns.</li><li>If it bends too far, pull <b>Forward</b> to straighten out and try again.</li><li>Stop for dogs, golf carts and people with horses.</li></ul></div>
     <button id="parkGo">Start the truck</button>
   </div>
+  <div id="feedCard" hidden>
+    <h1>Feed Time!</h1>
+    <p id="feedText" role="status"></p>
+    <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
+    <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
+  </div>
   <div id="keysCard" hidden>
     <h1>Where Are My Keys?!</h1>
     <p id="keysText" role="status"></p>
@@ -323,6 +333,9 @@ const PRIZES = {
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
+const FEED_ON = false;       // change to true to put Feed Time! in the main game
+const ROUNDS_PER_FEED = 4; // finished jumping rounds before the horses need feeding
+const FEED_SIZES = [5, 6, 7], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
 const ROUNDS_PER_PARK = 10; // finished rounds, barrel races included, before the trailer needs parking
 const HONK_SECONDS = 90;   // how long the other trucks will wait while you back in your trailer
 const LAP_SECONDS = 10;    // how long the winner's victory gallop lasts (0 turns it off)
@@ -829,7 +842,7 @@ function finish() {
   const barrels = S.course === "barrels", old = load(S.name, S.course), best = !old || total(S) < total(old) || (total(S) === total(old) && S.time < old.time);
   if (best) try { localStorage.setItem(COURSES[S.course].best + S.rider + S.name, JSON.stringify({faults:S.faults, time:S.time})); } catch {}
   $("resultText").textContent = "Jumping: " + plural(S.faults) + ". Time: " + S.time.toFixed(1) + " s of " + TIME_ALLOWED + " allowed, " + plural(timeFaults(S.time)) + "." + (best ? " That's your best round for this pair." : "");
-  if (!barrels) { setRounds(roundsDone() + 1); setUnpaid(unpaidRounds() + 1); setKeyRounds(keyRounds() + 1); }
+  if (!barrels) { setRounds(roundsDone() + 1); setUnpaid(unpaidRounds() + 1); setKeyRounds(keyRounds() + 1); if (FEED_ON) setFeedRounds(feedRounds() + 1); }
   setParkRounds(parkRounds() + 1);      // barrel races count for this one
   const bonus = !barrels && total(S) <= BONUS_LIMIT;
   if (barrels) {
@@ -1468,7 +1481,7 @@ const stallDirty = () => roundsDone() >= ROUNDS_PER_MUCK;
 let countUnpaid = 0;
 const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
 function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? openMuck() : billsDue() ? openBills() : keysLost() ? openKeys() : openPark();
+const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? openMuck() : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? openKeys() : openPark();
 let countKeys = 0;
 const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
 function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
@@ -1476,11 +1489,16 @@ const keysLost = () => keyRounds() >= ROUNDS_PER_KEYS;
 let countPark = 0;
 const parkRounds = () => { try { return Number(localStorage.getItem("roundsSincePark")) || 0; } catch { return countPark; } };
 function setParkRounds(n) { countPark = n; try { localStorage.setItem("roundsSincePark", n); } catch {} }
+let countFeed = 0;
+const feedRounds = () => { try { return Number(localStorage.getItem("roundsSinceFeed")) || 0; } catch { return countFeed; } };
+function setFeedRounds(n) { countFeed = n; try { localStorage.setItem("roundsSinceFeed", n); } catch {} }
+const feedDue = () => FEED_ON && feedRounds() >= ROUNDS_PER_FEED;
 const parkDue = () => parkRounds() >= ROUNDS_PER_PARK;
 function showChores() {      // while the stall is dirty, the bills are due, the keys are lost or the trailer needs parking, sorting that out is the only choice
   const dirty = choreDue(), bonus = !$("bonus").hidden;
   $("card").classList.toggle("dirty", dirty); $("resultCard").classList.toggle("dirty", dirty); $("chores").hidden = !dirty;
   const [job, go] = stallDirty() ? ["Three rounds done, and the stall is a mess! Clean it before anyone rides again.", "Muck the Stalls"]
+    : feedDue() ? ["The horses are banging their buckets! Make their grain before anyone rides again.", "Feed the horses"]
     : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
     : keysLost() ? ["You're late for the show, and your car keys are missing! Find them before anyone rides again.", "Find my keys"]
     : ["You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again.", "Park the trailer"];
@@ -1584,7 +1602,7 @@ let soldLately = []; try { const kept = JSON.parse(localStorage.getItem("soldLat
 const shuffled = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 let settled = false;
 function openBills() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "keysCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "keysCard", "feedCard"]) $(c).hidden = true;
   $("billCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; settled = false;
   const extras = shuffled(EXTRAS).slice(0, 3), lines = [["Entry fees", 900], ...extras, ["Your lunch", 4]];
   $("billLines").replaceChildren(...[...lines, ["Total due", lines.reduce((sum, x) => sum + x[1], 0)]].map(([what, cost]) => { const li = document.createElement("li"); for (const words of [what, "$" + cost.toLocaleString("en-CA")]) { const e = document.createElement("span"); e.textContent = words; li.append(e); } return li; }));
@@ -1635,7 +1653,7 @@ const JUNK = [      // each is drawn about 60 wide, around its middle, with a li
 const KEYS = `<g class="keys"><circle r="30" fill="#fff3a8" opacity=".8"/><g transform="rotate(16 -3 -8)"><path d="M-6.500 4H-.500V25L-3.500 28L-6.500 25Z" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><path d="M-6.500 11H-11V15H-6.500M-6.500 18H-10V22H-6.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-1" r="8.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-3" r="3" fill="#fff3a8" stroke="#8a6410" stroke-width="1.200"/></g><g transform="rotate(-24 6 -8)"><rect x="1" y="-8" width="15" height="25" rx="6" fill="#25222c"/><circle cx="8.500" cy="0" r="2.600" fill="#d8322a"/><circle cx="8.500" cy="8" r="2.600" fill="#d9d5de"/></g><circle cx="1" cy="-12" r="8.500" fill="none" stroke="#7d8490" stroke-width="3"/></g>`;
 let hunt = null, trying = false;      // trying: opened from the test link, so the round count is left alone
 function openKeys() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "feedCard"]) $(c).hidden = true;
   $("keysCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("keysNext").hidden = true;
   const spots = []; for (const y of [104, 174, 244]) for (const x of [48, 136, 224, 312]) spots.push([x, y]);
   const pile = shuffled(JUNK.flatMap((_, kind) => [kind, kind, kind])), wobble = n => (Math.random() - .5) * n;
@@ -1669,13 +1687,90 @@ function endHunt(won) {
 }
 const tapCar = e => { const junk = e.target.closest(".junk"); if (junk) toss(junk); else if (hunt && !hunt.over && e.target.closest("#found")) endHunt(true); };
 $("car").onclick = tapCar; $("car").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) tapCar(e); } };
+// ===== FEED TIME! Remember what goes in each horse's bucket, and in what order =====
+const pile = (body, bits) => `<path d="M-29 22Q-24 -4 0 -10Q24 -4 29 22Z" fill="${body}"/>${bits}`, dots = (tones, size, n = 26) => Array.from({length:n}, (_, i) => { const y = -4 + (i * 7) % 25, wide = 6 + (y + 5) * .75, x = ((i * 37) % 100 / 50 - 1) * wide; return `<ellipse cx="${x.toFixed(1)}" cy="${y}" rx="${size}" ry="${size * .7}" fill="${tones[i % tones.length]}"/>`; }).join("");
+const jar = (body, lid, label) => `<path d="M-19 -14H19V26Q19 31 14 31H-14Q-19 31 -19 26Z" fill="${body}"/><path d="M-22 -27H22V-13H-22Z" fill="${lid}"/>${label}`;
+const words = (list, y, size, fill) => list.map((t, i) => `<text y="${y + i * (size + 1)}" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${size}" fill="${fill}">${t}</text>`).join("");
+const GRAIN = [      // each is drawn about 60 wide, around its middle
+  ["Sweet feed", pile("#a9682c", dots(["#e8b04f", "#7c4722", "#d98a3a"], 3.4))],
+  ["Beet pulp", pile("#6d5a4a", dots(["#8f7a66", "#54443a", "#a8937c"], 4.2, 18))],
+  ["Bran mash", `<path d="M-30 0H30Q28 28 0 28T-30 0Z" fill="#2468b8"/><ellipse rx="30" ry="9" fill="#d9b98a"/><path d="M-12 -14Q-18 -21 -12 -28M0 -14Q-6 -21 0 -28M12 -14Q6 -21 12 -28" fill="none" stroke="#a89a8e" stroke-width="3" stroke-linecap="round"/>`],
+  ["Flax", `<path d="M-20 -14Q0 -22 20 -14L24 28H-24Z" fill="#e2cfa6"/><path d="M-20 -14Q0 -6 20 -14Q0 -22 -20 -14Z" fill="#6b3d1c"/>${words(["FLAX"], 13, 13, "#6b3d1c")}`],
+  ["Electrolytes", jar("#35a7c9", "#1f6f8c", `<path d="M4 -10L-9 10H-1L-5 26L10 4H1Z" fill="#fff3a8" stroke="#1f7f86" stroke-width="1.5"/>`)],
+  ["Joint supplement", jar("#2f8a44", "#1d5a2c", `<path d="M-19 -5H19V20H-19Z" fill="#fffaf0"/><path d="M-9 4L9 11" stroke="#8a7a6b" stroke-width="6"/><circle cx="-10" cy="1" r="4" fill="#8a7a6b"/><circle cx="-11" cy="7" r="4" fill="#8a7a6b"/><circle cx="11" cy="8" r="4" fill="#8a7a6b"/><circle cx="9" cy="14" r="4" fill="#8a7a6b"/>`)],
+  ["Apple slices", [[-12, 4, -20], [12, 8, 25], [0, -10, 5]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-17 -6Q0 22 17 -6Z" fill="#cf2f2a"/><path d="M-14 -6Q0 16 14 -6Z" fill="#fff3d6"/><ellipse cx="-3" cy="1" rx="1.5" ry="2.5" fill="#5c3a1e"/><ellipse cx="4" cy="1" rx="1.5" ry="2.5" fill="#5c3a1e"/></g>`).join("")],
+  ["Carrots", JUNK.find(j => j.name === "Carrot").art],
+  ["Molasses", `<path d="M-7 -30H7V-16Q18 -10 18 2V26Q18 31 13 31H-13Q-18 31 -18 26V2Q-18 -10 -7 -16Z" fill="#3a1c10"/><path d="M-9 -33H9V-24H-9Z" fill="#d8322a"/><path d="M-18 4H18V20H-18Z" fill="#f0c233"/>${words(["GOOEY"], 15.5, 9.5, "#3a1c10")}`],
+  ["Peppermint", `<path d="M-19 0L-32 -11V11ZM19 0L32 -11V11Z" fill="#f3d3de" stroke="#d98aa4" stroke-width="1.5"/><circle r="20" fill="#fffaf0"/>${Array.from({length:6}, (_, i) => `<path d="M0 0Q8 -10 4 -19.6A20 20 0 0 1 14 -14.3Q12 -6 0 0Z" fill="#d8322a" transform="rotate(${i * 60})"/>`).join("")}<circle r="20" fill="none" stroke="#d8322a" stroke-width="2"/>`],
+  ["The $200 powder", jar("#7a3fa0", "#f0c233", `<path d="M-19 -6H19V21H-19Z" fill="#fffaf0"/>${words(["$200"], 5, 13, "#7a3fa0")}${words(["may work"], 15, 7.5, "#54277a")}`)],
+];
+const FLIPS = [n => `${n} can tell. ${n} can always tell.`, () => "That was the barn cat's breakfast.", n => `${n} took one sniff and flipped the bucket.`, () => "Wrong order! Now it's touching the other thing.", n => `${n} is telling the whole barn about this.`, () => "Close! But this is a very sensitive horse."];
+const YUMS = [n => `Perfect! ${n} says it's acceptable.`, n => `${n} licked the bucket clean, then threw it.`, n => `Exactly right! ${n} left only the $200 powder.`];
+let feed = null;
+function openFeed() {
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "parkCard"]) $(c).hidden = true;
+  $("feedCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
+  const mine = S?.name in HORSES ? S.name : "Violet", rest = shuffled(Object.keys(HORSES).filter(n => n !== mine && n !== "Own"));
+  feed = {names:[mine, ...rest].slice(0, FEED_SIZES.length), turn:0, helped:0, lines:shuffled(FLIPS)}; nextBucket();
+}
+function nextBucket() {
+  const f = feed, name = f.names[f.turn], size = FEED_SIZES[f.turn], called = horseName(name);
+  Object.assign(f, {order:shuffled(GRAIN.map((_, i) => i)).slice(0, size), got:0, misses:0, stage:"ready"});
+  $("feedScene").innerHTML = `<svg viewBox="0 0 360 190" role="img" aria-label="A hungry horse waiting beside a feed bucket"><rect width="360" height="190" fill="#a9713f"/>${Array.from({length:10}, (_, i) => `<path d="M${i * 40} 0V162" stroke="#8a5a30" stroke-width="3"/>`).join("")}<rect y="160" width="360" height="30" fill="#e3c26a"/><path d="M0 12H360" stroke="#6d4526" stroke-width="9"/>
+    <g id="feedHorse"><g transform="translate(-128 -14) scale(.96)">${sideHorse(HORSES[name])}</g></g>
+    <g id="bucket"><path d="M-40 -28Q0 -74 40 -28" fill="none" stroke="#8a8f9c" stroke-width="4"/><path d="M-44 -28H44L35 30H-35Z" fill="#2468b8"/><ellipse cy="-28" rx="44" ry="9" fill="#174a86"/><g id="grain"></g><path d="M-41 -12H41L38 8H-38Z" fill="#fffaf0"/><text id="bucketName" y="3" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${Math.min(16, 125 / called.length).toFixed(1)}" fill="#25222c"></text></g>
+    <g id="feedNiko" hidden>${niko(196, 184, .5, 2)}</g><g id="flash"></g></svg>`;
+  $("bucketName").textContent = called;
+  $("feedText").textContent = `${called} needs ${size} things, in the right order. Watch closely, then tap them in the same order.`;
+  $("shelf").innerHTML = shuffled(f.order).map(i => `<button data-item="${i}" disabled><svg viewBox="-34 -36 68 70" aria-hidden="true">${GRAIN[i][1]}</svg>${GRAIN[i][0]}</button>`).join(""); $("shelf").style.visibility = "hidden";
+  showSlots(); $("feedGo").hidden = false; $("feedGo").textContent = "Show me the recipe";
+}
+function showSlots(now = -1) {      // one square for each ingredient, filled in as they're tapped
+  $("slots").innerHTML = feed.order.map((i, n) => `<span class="${n === now ? "now" : ""}">${n < feed.got ? `<svg viewBox="-34 -36 68 70" aria-hidden="true">${GRAIN[i][1]}</svg>` : n + 1}</span>`).join("");
+}
+function showRecipe() {      // flash them one at a time, more slowly after each mistake
+  const f = feed, turn = f.turn, each = FLASH_SECONDS * (1 + f.misses * .3) * 1000; f.stage = "watch"; f.got = 0;
+  $("feedGo").hidden = true; $("shelf").style.visibility = "hidden"; $("grain").innerHTML = ""; $("bucket").classList.remove("flip"); showSlots();
+  const show = n => {
+    if (feed !== f || f.turn !== turn) return;
+    if (n === f.order.length) { $("flash").innerHTML = ""; f.stage = "tap"; $("feedText").textContent = "Your turn! What goes in first?"; $("shelf").style.visibility = ""; for (const b of $("shelf").children) { b.disabled = false; b.classList.remove("used"); } return showSlots(0); }
+    const [name, art] = GRAIN[f.order[n]]; showSlots(n); $("feedText").textContent = `${n + 1}. ${name}`;
+    $("flash").innerHTML = `<g transform="translate(284 62)"><circle r="50" fill="#fffaf0" stroke="#7a3fa0" stroke-width="4"/><g transform="scale(1.25)">${art}</g><circle cx="-38" cy="-36" r="14" fill="#7a3fa0"/><text x="-38" y="-30.5" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="17" fill="#fff">${n + 1}</text></g>`;
+    setTimeout(() => { if (feed === f) $("flash").innerHTML = ""; }, each * .85); setTimeout(show, each, n + 1);
+  };
+  $("feedText").textContent = "Watch closely..."; setTimeout(show, 600, 0);
+}
+function addGrain(el) {
+  const f = feed; if (!f || f.stage !== "tap" || el.disabled) return;
+  const item = +el.dataset.item, called = horseName(f.names[f.turn]);
+  if (item !== f.order[f.got]) {
+    f.misses++; f.stage = "oops"; for (const b of $("shelf").children) b.disabled = true; $("grain").innerHTML = ""; $("bucket").classList.add("flip"); thud();
+    if (f.misses < 3) { $("feedText").textContent = f.lines[(f.turn * 2 + f.misses - 1) % f.lines.length](called) + " Watch again..."; setTimeout(() => { if (feed === f) showRecipe(); }, 2600); return; }
+    f.helped++; $("feedNiko").removeAttribute("hidden"); $("feedText").textContent = `Three flipped buckets! Niko ate the evidence, and ${called} is having hay.`; return bucketDone();
+  }
+  el.disabled = true; el.classList.add("used"); f.got++; showSlots(f.got); if (ac && musicOn && ac.state === "running") hiss(ac, ac.currentTime + .01, .12, .25, 1800);
+  $("grain").innerHTML = `<ellipse cy="-28" rx="${36 + f.got}" ry="${5 + f.got * .5}" fill="#b97a3a"/><g transform="translate(0 ${-34 - f.got}) scale(.5)">${GRAIN[item][1]}</g>`;
+  if (f.got < f.order.length) { $("feedText").textContent = `${GRAIN[item][0]}, yes! What's next?`; return; }
+  $("feedHorse").classList.add("eat"); $("feedText").textContent = YUMS[f.order.includes(10) && f.turn === 2 ? 2 : f.turn % 2](called); bucketDone();
+}
+function bucketDone() {
+  feed.stage = "done"; const last = feed.turn === feed.names.length - 1; $("feedGo").hidden = false;
+  if (last) { if (!trying) setFeedRounds(0); $("feedText").textContent += feed.helped ? " That's everyone fed, more or less!" : " Everyone's fed, and you didn't even need the chart!"; }
+  $("feedGo").textContent = last ? "Back to riding" : "Next: " + horseName(feed.names[feed.turn + 1]) + "'s bucket"; $("shelf").style.visibility = "hidden";
+}
+$("shelf").onclick = e => { const b = e.target.closest("button"); if (b) addGrain(b); };
+$("feedGo").onclick = () => {
+  if (feed.stage === "ready") return showRecipe();
+  if (feed.turn < feed.names.length - 1) { feed.turn++; return nextBucket(); }
+  feed = null; trying = false; $("feedScene").innerHTML = ""; $("feedCard").hidden = true; afterChores();
+};
 // ===== BACK IT UP! Reverse a truck and horse trailer into a spot. It steers like the real thing: backing up, the trailer goes the opposite way =====
 const YARD = {w:25.5, h:44, top:7.9, row:31.5, back:40, gap:5.2}, RIG = {base:3.4, hitch:1.1, nose:4.5, tongue:4.6, front:1.2, tail:6.8, truckWide:2.1, wide:2.4};      // metres
 const HONKS = ["ANY DAY NOW!", "My class was at 8!", "Want me to do it for you?", "HOOOONK!", "Is this your first time?", "My horse could park that!", "We're not getting any younger!", "Other way! OTHER WAY!"];
 let pk = null;
 const driving = () => pk && pk.stage === "drive" && $("panel").hidden, up = -Math.PI / 2;
 function openPark() {      // the page that explains the driving
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard"]) $(c).hidden = true;
   $("parkCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
   $("parkTitle").textContent = "Back It Up!"; $("parkText").textContent = "You're at the show, and there's one spot left between the trailers. Back your truck and trailer into it and unload your two horses, before the trucks behind you lose their minds.";
   $("parkTips").hidden = false; $("parkGo").textContent = "Start the truck"; $("parkGo").onclick = startPark;
@@ -2324,7 +2419,7 @@ $("send").onclick = async () => {
 function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
 function askName() {
   if (!boardOn || player?.name || riding()) return;
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
   $("nameCard").hidden = false; $("panel").hidden = false;
 }
 function closeName() { $("nameCard").hidden = true; showHome(); showPlayer(); portraits(); }
@@ -2392,6 +2487,7 @@ addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
+if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
   $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
