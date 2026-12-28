@@ -149,6 +149,9 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #boardList li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #e0d2e8}
 #champions{width:100%;margin-bottom:10px;background:#ece2f0;touch-action:manipulation}#moneyInfo p{margin:0 0 10px}
 #boardList b,#send{overflow-wrap:anywhere}#boardList b{font-size:18px}#boardList small{display:block;font-size:14px}#boardList li>:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#lateBar{position:absolute;inset:0 0 auto;background:#ffcf3f;color:var(--ink);padding:8px 12px 10px;text-align:center;font-size:17px;line-height:1.2;pointer-events:none}#lateBar i{display:block;height:10px;margin-top:6px;border-radius:5px;background:#00000026;overflow:hidden}#lateBar u{display:block;height:100%;width:0;background:var(--plum);border-radius:5px}.lapping #msg{top:auto;bottom:70px}
+#coachText,#lateCard .text{background:#fff;color:#1b1b22;border-radius:16px;padding:10px 14px 12px;text-align:left;box-shadow:0 6px 20px #0006;border-left:8px solid #34b759}#coachText{position:absolute;top:70px;left:50%;width:min(92%,400px);transform:translateX(-50%);pointer-events:none;animation:buzz .5s}#coachText small,#lateCard small{display:block;color:#5d5d68;font-size:13px}#coachText b,#lateCard .text b{display:block;font-size:16px}#coachText span,#lateCard .text span{display:block;font-size:20px;font-weight:700;line-height:1.25}@keyframes buzz{0%{opacity:0;transform:translate(-50%,-30px)}50%{transform:translate(-49%,0)}65%{transform:translate(-51%,0)}80%{transform:translate(-49.5%,0)}}
+#lateCard{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:#1b0d25b8;overflow:auto}#lateCard>div{background:var(--cream);color:var(--ink);border-radius:14px;padding:20px;width:min(100%,400px)}#lateCard h2{margin:0 0 12px;font-size:30px;line-height:1.1}#lateCard p{margin:0 0 14px;font-size:17px;line-height:1.35}#lateGo{width:100%;background:var(--plum);color:var(--cream)}#lateBar[hidden],#coachText[hidden],#lateCard[hidden]{display:none}@media(prefers-reduced-motion:reduce){#coachText{animation:none}}
 #rail.warm{max-width:calc(100% - 184px)}#goWarm,#warmBack{width:100%;margin:12px 0 4px;touch-action:manipulation}#goWarm{background:#ffe3a3;color:var(--ink)}#warmIntro,#warmBack{display:none}#warmIntro h1{margin:0 0 8px}#card.warming>*{display:none}#card.warming>#warmIntro,#card.warming>#warmBack{display:block}#card.warming>#riders,#card.warming>#pick{display:grid}#card.warming #pick small{display:none}#toClass.go{background:#ffcf3f;color:var(--ink);animation:nudge 1s ease-in-out infinite alternate}@keyframes nudge{to{transform:scale(1.07)}}@media(prefers-reduced-motion:reduce){#toClass.go{animation:none}}
 #msg.bad{background:#c22a22;color:#fff}
 </style>
@@ -164,6 +167,9 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 <main>
   <canvas id="view" aria-label="The course seen from above"></canvas>
   <div id="msg" role="status"></div>
+  <div id="lateBar" hidden><b>Your coach is late!</b> <span id="lateLap"></span><i><u id="lateFill"></u></i></div>
+  <div id="coachText" role="status" hidden><small>Text message &middot; now</small><b>Coach</b><span id="coachWords"></span></div>
+  <div id="lateCard" role="dialog" aria-labelledby="lateTitle" hidden><div><h2 id="lateTitle">Your coach is late!</h2><p class="text"><small>Text message &middot; now</small><b>Coach</b><span>Running late! Do 2 laps. Parking now.</span></p><p>Follow the yellow arrows around the ring <b id="lateLaps"></b>. The jumps are closed until your coach gets here.</p><button id="lateGo">Start my laps</button></div></div>
   <div id="rail" aria-hidden="true"></div>
   <button id="retire">Retire</button><button id="skipLap" hidden>Skip</button><button id="toClass" hidden>Go to my class</button>
   <div id="stackHud" hidden><div id="stackTop"><span>Rows <b id="stackCount">0</b></span><div><i id="stackBar"></i></div><span>Next</span><svg id="stackNext" viewBox="0 0 58 28" aria-hidden="true"></svg></div><p id="stackMsg" role="status"></p></div>
@@ -766,6 +772,7 @@ function fromFence(f) {
 }
 
 function jump() {
+  if (wu?.late) { if (!wu.hold) say("Not yet! Finish your laps first", 2); return; }
   if (!S || S.done || S.course === "barrels" || S.air || S.back > 0 || S.v < 0.5) return;
   const f = COURSE[S.next];
   if (f) {
@@ -1620,6 +1627,7 @@ function fence(f, i) {
   g.restore();
   const {c:fc, s:fs} = f.mark || f, nx = f.x + fs * 3.6, ny = f.y - fc * 3.6;
   oval(g, nx, ny, 1, 1, S && i === S.next ? "#d8322a" : "#fff");
+  if (wu?.late) { oval(g, nx, ny, 1, 1, "#d8322a"); g.fillStyle = "#fff"; g.fillRect(nx - .62, ny - .18, 1.24, .36); g.font = "700 1.1px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#a3201a"; g.fillText("Closed", f.x + fs * 5.3 + fs * 1.6, f.y - fc * 5.3); return; }
   g.fillStyle = S && i === S.next ? "#fff" : "#2a1636"; g.font = `800 ${f.n.length > 2 ? .95 : 1.2}px Barlow, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(f.n, nx, ny + .06);
   const o = 5.3 + Math.abs(fs) * (f.mark ? 2.6 : 1.2);
   g.fillStyle = "#3b1d4d"; g.font = "700 1.1px Barlow, sans-serif"; g.fillText(f.t.word, f.x + fs * o, f.y - fc * o);
@@ -1835,6 +1843,7 @@ function draw() {
   if (!old) newRail(land); else for (const [tone, thick] of land.indoor ? [["#6d4526", .7], ["#b98350", .32]] : [["#fff", .28]]) { g.strokeStyle = tone; g.lineWidth = thick; g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.stroke(); }      // indoors, a wooden kickboard
   if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
   else if (!wu) { line(START.x, START.y, "Start"); line(FINISH.x, FINISH.y, "Finish"); }
+  if (wu?.late) lapTrack();
   land.decor?.forEach(d => { decoration(g, d); });
   COURSE.forEach(fence);
   if (S) {
@@ -3032,8 +3041,7 @@ const COACH = {
   bag:["It's just a BAG!", "That horse has seen bags before.", "Nobody panic. Except you. You look panicked."],
   done:["Good. Don't touch anything. Go."],
 };
-const LATE_TEXTS = ["Running late! Do 2 laps. Parking now.", "OK now I'm parking.", "Long line for coffee. Keep trotting!", "I can see you! (That's not you.)"], COACH_HERE = ["I'm here! Why are you out of breath?", "Sorry! Traffic. Also coffee. Let's go."];
-const UNSEEN = ["Lovely jump! Nobody saw it.", "Perfect. No witnesses.", "Your coach missed that one."];
+const LATE_TEXTS = ["OK, NOW I'm parking.", "Long line for coffee. Keep trotting!", "I can see you! Wait. That's not you.", "Which ring? There's like four.", "2 minutes!", "Do you want a muffin? I got you a muffin.", "Do you remember where I parked?"], COACH_HERE = ["I'm here! Why are you out of breath?", "Sorry! Traffic. Also coffee. Let's go."];
 // What everyone else says. With more than one line, two people take turns.
 const OVERHEARD = [["He's never done that before."], ["Is this the line for the vertical?"], ["Inside! No, outside! No, YOUR other inside!"], ["How many are ahead of me?", "Four.", "You said four an hour ago."], ["Has anyone seen my number?", "It's on your back."], ["What's the course?", "You're next.", "WHAT'S THE COURSE?"], ["Whose dog is that?"], ["Is it left lead or right lead?", "Yes."], ["I walked it. It's nine strides.", "It's a five."], ["Red ribbon! He kicks!"], ["Can someone hold my coffee?"], ["More leg!", "I have no more leg!"], ["Did they call my number?"], ["He's just fresh!", "He's 22."], ["Smile! Grandma's filming!"], ["Who took my crop?"], ["I'm not nervous. YOU'RE nervous."]];
 const SNIPPY = ["Excuse me! EXCUSE me!", "Left to left! LEFT TO LEFT!", "Eyes UP, please!", "Well. That was rude.", "Do you even have a horn?"], HALTED = ["Sorry! Just fixing my stirrup.", "Hang on, it's my mom calling.", "Wait. Did I lock the truck?", "Why are we stopping?!"], PICKED_UP = ["I'll get it. I always get it.", "Pole's back up! You're welcome."];
@@ -3047,19 +3055,25 @@ function startWarm(name) {
   COURSE.forEach((f, i) => { f.type = types[i]; aim(f); f.mark = {c:f.c, s:f.s}; f.home = f.a; });
   S = newRound(name); S.next = -1; S.msg = ""; S.stain = false; prints = []; for (const k in keys) keys[k] = false;
   const others = CROWD.map(([coat, shade, mane, pad, who, jacket], i) => ({look:{coat, shade, mane, pad}, who:{...RIDERS[who], coat:jacket}, ...[{x:22, y:31, a:0}, {x:44, y:14, a:-2}, {x:7, y:12, a:1.4}, {x:21, y:5, a:0}, {x:44, y:20, a:1.6}][i], v:4, pace:4.2 + i * .45, stride:i * 2, wait:0, ghost:0, tries:0}));
-  wu = {before, late, others, good:0, laps:0, angle:null, clock:0, coach:late ? null : {x:26, y:18, a:1}, sent:0, talk:[], chatAt:3, cutAt:9, haltAt:15, bagAt:13 + Math.random() * 8, liftAt:20, down:[0, 0, 0], people:[{x:41.5, y:29.3, a:-2.2, tone:"#2c62a8", hat:"#fffaf0"}, {x:22, y:14.6, a:-.9, tone:"#c9362c", hat:"#23232b"}, {x:8, y:22, a:-.5, tone:"#3f7d4e", hat:"#e8a31c"}]};
+  wu = {before, late, others, good:0, laps:0, angle:null, clock:0, coach:late ? null : {x:26, y:18, a:1}, sent:0, talk:[], chatAt:3, cutAt:9, haltAt:15, bagAt:13 + Math.random() * 8, liftAt:20, down:[0, 0, 0], people:[{x:41, y:20.6, a:2.2, tone:"#2c62a8", hat:"#fffaf0"}, {x:22, y:14.6, a:-.9, tone:"#c9362c", hat:"#23232b"}, {x:10.8, y:21.6, a:-.5, tone:"#3f7d4e", hat:"#e8a31c"}]};
   others.forEach(o => newPlan(o)); solidPeople();
   $("retire").hidden = true; $("rail").classList.add("warm"); $("toClass").hidden = false; $("toClass").classList.remove("go"); $("rail").textContent = "";
-  if (late) { say("Your coach is late! Ride 2 laps around the ring", 6); } else { say("Press Faster to go. Jump anything you like!", 5); coachSays("Off you go. Start with the crossrail.", 5); }
-  $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic();
+  wu.hold = late; $("lateCard").hidden = $("lateBar").hidden = !late; $("lateLaps").textContent = LAPS_FOR_COACH === 2 ? "twice" : LAPS_FOR_COACH + " times"; cv.parentElement.classList.toggle("lapping", late); $("coachText").hidden = true; if (!late) { say("Press Faster to go. Jump anything you like!", 5); coachSays("Off you go. Start with the crossrail.", 5); }
+  $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic(); if (late) { lapNews(); $("lateGo").focus({preventScroll:true}); }
 }
+function lapNews() { const done = Math.abs(wu.laps); $("lateLap").textContent = "Lap " + Math.min(LAPS_FOR_COACH, Math.floor(done) + 1) + " of " + LAPS_FOR_COACH; $("lateFill").style.width = Math.min(100, done / LAPS_FOR_COACH * 100) + "%"; }
+function textFromCoach(words) {      // drops in at the top like a text on a phone, with a ding
+  $("coachText").hidden = true; void $("coachText").offsetWidth; $("coachWords").textContent = words; $("coachText").hidden = false; wu.textEnd = wu.clock + 5;
+  if (ac && musicOn && ac.state === "running") for (const [hz, wait] of [[1320, 0], [1760, .13]]) { const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + wait; o.frequency.value = hz; v.gain.setValueAtTime(.16, t); v.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + .4); }
+}
+function endLate() { $("lateCard").hidden = $("lateBar").hidden = $("coachText").hidden = true; cv.parentElement.classList.remove("lapping"); }
 function leaveWarm() {
-  if (!wu) return; letGo(); S = wu.before; wu = null; prints = []; $("rail").textContent = ""; $("msg").textContent = lastMsg = ""; $("toClass").hidden = true; $("rail").classList.remove("warm"); $("retire").hidden = false; $("faults").textContent = "0"; $("next").textContent = "\u2013"; $("time").textContent = "0.0"; $("time").classList.remove("late");
+  if (!wu) return; letGo(); endLate(); S = wu.before; wu = null; prints = []; $("rail").textContent = ""; $("msg").textContent = lastMsg = ""; $("toClass").hidden = true; $("rail").classList.remove("warm"); $("retire").hidden = false; $("faults").textContent = "0"; $("next").textContent = "\u2013"; $("time").textContent = "0.0"; $("time").classList.remove("late");
   if (S?.course === "barrels") enterBarrels(); else setCourse(chosen, picked);
   $("panel").hidden = false; chooseRide();
 }
 const solidPeople = () => { COURSES.warmup.solid = [...COURSES.warmup.decor, ...[...wu.people, ...(wu.coach && !wu.coach.walking ? [wu.coach] : [])].map(p => ({kind:"coach", x:p.x, y:p.y, r:.8}))]; };
-const coachSays = (words, time = 3.4) => { $("rail").textContent = (wu.coach ? "Coach: " : "Text from coach: ") + words; wu.hush = wu.clock + time; };
+const coachSays = (words, time = 3.4) => { $("rail").textContent = "Coach: " + words; wu.hush = wu.clock + time; };
 const speak = (by, words, time = 2.6) => { wu.talk = wu.talk.filter(t => t.by !== by).slice(-1); wu.talk.push({by, words, end:wu.clock + time}); };
 const seen = q => inView(q.x, q.y, -1.5);
 function newPlan(o, f = null) {      // where this rider goes next: a jump, or just wandering
@@ -3088,10 +3102,10 @@ function crowdStep(o, dt) {
   if (!o.air) for (const f of COURSE) if (f !== o.jump || !o.stage) { const dx = o.x - f.x, dy = o.y - f.y, along = dx * Math.cos(f.home) + dy * Math.sin(f.home), side = Math.abs(-dx * Math.sin(f.home) + dy * Math.cos(f.home)); if (Math.abs(along) < 1.7 && side < HALF + 1.2) { const k = (along < 0 ? -1 : 1) * 5 * dt; o.x += Math.cos(f.home) * k; o.y += Math.sin(f.home) * k; } }      // never through a jump
 }
 function warmStep(dt) {
-  const w = wu; w.clock += dt; if (S.msgT > 0 && (S.msgT -= dt) <= 0) S.msg = ""; if (w.hush && w.clock > w.hush) { w.hush = 0; $("rail").textContent = ""; }
+  const w = wu; if (w.hold) return; w.clock += dt; if (w.textEnd && w.clock > w.textEnd) { w.textEnd = 0; $("coachText").hidden = true; } if (S.msgT > 0 && (S.msgT -= dt) <= 0) S.msg = ""; if (w.hush && w.clock > w.hush) { w.hush = 0; $("rail").textContent = ""; }
   w.talk = w.talk.filter(t => t.end > w.clock); w.others.forEach(o => crowdStep(o, dt));
   if (!S.air) {      // which jump is the horse heading for? They can be jumped from either side
-    S.next = -1; let best = 15; COURSE.forEach((f, i) => { if ((S.x - f.x) * f.c + (S.y - f.y) * f.s > 0) { f.a += f.a > f.home ? -Math.PI : Math.PI; f.c = -f.c; f.s = -f.s; } const p = fromFence(f), ahead = -p.along; if (ahead > -.2 && ahead < best && p.straight > .6 && Math.abs(p.side + Math.tan(S.a - f.a) * ahead) < HALF + 1) { best = ahead; S.next = i; } });
+    S.next = -1; let best = 15; COURSE.forEach((f, i) => { if ((S.x - f.x) * f.c + (S.y - f.y) * f.s > 0) { f.a += f.a > f.home ? -Math.PI : Math.PI; f.c = -f.c; f.s = -f.s; } const p = fromFence(f), ahead = -p.along; if (ahead > -.2 && ahead < best && p.straight > .6 && Math.abs(p.side + Math.tan(S.a - f.a) * ahead) < HALF + 1) { best = ahead; S.next = i; } }); if (w.late) S.next = -1;
     w.ahead = best;
   }
   if (S.back > 0) { S.back -= dt; S.x -= Math.cos(S.a) * 5 * dt; S.y -= Math.sin(S.a) * 5 * dt; }
@@ -3102,7 +3116,7 @@ function warmStep(dt) {
     const go = (S.air ? Math.max(S.v, 5) : S.v) * dt; S.x += Math.cos(S.a) * go; S.y += Math.sin(S.a) * go; S.stride += go;
     if (S.air) { const was = S.air.gone; S.air.gone += go; if (S.air.fence >= 0 && was < S.air.at && S.air.gone >= S.air.at) warmJumped(); if (S.air.gone >= S.air.length) S.air = null; }
     else if (S.stride - (prints.last || 0) > 1.1 || S.stride < prints.last) { prints.last = S.stride; prints.push([S.x, S.y, S.a]); if (prints.length > 160) prints.shift(); }
-    if (!S.air || S.air.fence < 0) for (const f of COURSE) { const p = fromFence(f); if (S.back <= 0 && Math.abs(p.along) < f.t.deep && Math.abs(p.side) < HALF + .4) { S.v = 0; S.air = null; S.back = .9; say(horseName(S.name) + " says no thank you", 2.4); if (w.coach) coachSays(deal(COACH.stop)); } }
+    if (!S.air || S.air.fence < 0) for (const f of COURSE) { const p = fromFence(f); if (S.back <= 0 && Math.abs(p.along) < f.t.deep && Math.abs(p.side) < HALF + .4) { S.v = 0; S.air = null; S.back = .9; say(w.late ? "Not yet! Finish your laps first" : horseName(S.name) + " says no thank you", 2.4); if (w.coach) coachSays(deal(COACH.stop)); } }
   }
   goAround(); S.x = Math.max(EDGE + 2, Math.min(W - EDGE - 2, S.x)); S.y = Math.max(EDGE + 2, Math.min(H - EDGE - 2, S.y));
   if (!(S.air?.fence >= 0)) for (const o of w.others) if (o.ghost <= 0 && !o.air) for (const [k, q] of [[1.3, 1], [1.3, -.9], [-.6, .9], [.3, 0], [-.6, -.9]]) {      // bumping into someone
@@ -3115,7 +3129,7 @@ function warmStep(dt) {
 function warmJumped() {
   const j = S.air, f = COURSE[j.fence], d = j.distance, clear = j.result === "clear", part = (d - f.t.near) / (f.t.far - f.t.near); say((clear ? "Clear! Took off " : "Pole down! ") + d.toFixed(1) + " m " + (clear ? "away" : "was " + j.result), 2.6);
   if (clear) cheer(); else { S.down[j.fence] = true; wu.down[j.fence] = wu.clock + 5; }
-  if (!wu.coach || wu.coach.walking) { if (clear) speak(oneOf(wu.people), deal(UNSEEN)); return; }
+  if (!wu.coach) return;
   if (clear && ++wu.good === GOOD_ONES) { coachSays(COACH.done[0], 7); $("toClass").classList.add("go"); }
   else coachSays(deal(COACH[clear ? part < .2 ? "deep" : part > .8 ? "long" : "right" : j.result === "too close" ? "close" : "early"]));
 }
@@ -3123,9 +3137,8 @@ function warmEvents(dt) {
   const w = wu, soon = (a, b) => w.clock + a + Math.random() * b, near = w.others.filter(o => seen(o) && !o.air && o.wait <= 0);
   if (w.late) {      // two laps, either way around, keeping outside the jumps
     const dx = (S.x - W / 2) / W, dy = (S.y - H / 2) / H, angle = Math.atan2(dy, dx); if (Math.hypot(dx, dy) > .24) { if (w.angle !== null) w.laps += bend(angle - w.angle) / (Math.PI * 2); w.angle = angle; } else w.angle = null;
-    const done = Math.abs(w.laps); if (w.sent < LATE_TEXTS.length && done >= w.sent * LAPS_FOR_COACH / LATE_TEXTS.length) coachSays(LATE_TEXTS[w.sent++], 5);
-    if (!S.msg && w.clock > 6) say("Lap " + Math.min(LAPS_FOR_COACH, Math.floor(done) + 1) + " of " + LAPS_FOR_COACH + " while you wait", 1);
-    if (done >= LAPS_FOR_COACH) { w.late = false; w.coach = {x:EDGE + .6, y:26, a:0, walking:true}; say("Your coach is here!", 3); coachSays(deal(COACH_HERE), 4.5); }
+    const done = Math.abs(w.laps); lapNews(); if (w.sent < 3 && done >= [.3, .95, 1.5][w.sent] * LAPS_FOR_COACH / 2) { w.sent++; textFromCoach(deal(LATE_TEXTS)); }
+    if (done >= LAPS_FOR_COACH) { w.late = false; endLate(); w.coach = {x:EDGE + .6, y:26, a:0, walking:true}; say("Your coach is here! Now you can jump", 4.5); coachSays(deal(COACH_HERE), 5); cheer(); }
   }
   if (w.coach?.walking) { const c = w.coach, dx = 26 - c.x, dy = 18 - c.y, d = Math.hypot(dx, dy); if (d < .3) { c.walking = false; solidPeople(); } else { c.a = Math.atan2(dy, dx); c.x += dx / d * 5 * dt; c.y += dy / d * 5 * dt; } }
   else if (w.coach) w.coach.a = Math.atan2(S.y - w.coach.y, S.x - w.coach.x);
@@ -3148,6 +3161,12 @@ function onFoot(q, mine) {      // someone standing in the ring, from above
   oval(g, .46, .29, .07, .07, "#e9b592"); if (mine) { oval(g, .5, -.24, .12, .12, "#fffaf0"); oval(g, .5, -.24, .08, .08, "#5a341b"); }      // the coffee
   oval(g, .02, 0, .22, .21, mine ? "#ffcf3f" : q.hat); oval(g, .2, 0, .14, .16, mine ? "#e0a91c" : q.hat); oval(g, -.02, -.04, .1, .08, "#ffffff50"); g.restore();
 }
+function lapTrack() {      // yellow arrows around the ring, moving the way you're going
+  const q = 5.4, R = 8, long = W - q * 2 - R * 2, high = H - q * 2 - R * 2, arc = R * Math.PI / 2, all = (long + high + arc * 2) * 2, way = wu.laps > .02 ? 1 : wu.laps < -.02 ? -1 : -1;
+  const at = d => { d = (d % all + all) % all; for (const [x, y, a, cx, cy] of [[q + R, q, 0, W - q - R, q + R], [W - q, q + R, 1, W - q - R, H - q - R], [W - q - R, H - q, 2, q + R, H - q - R], [q, H - q - R, 3, q + R, q + R]]) { const t = a * Math.PI / 2, run = a % 2 ? high : long; if (d < run) return [x + Math.cos(t) * d, y + Math.sin(t) * d, t]; d -= run; if (d < arc) { const e = t - Math.PI / 2 + d / R; return [cx + Math.cos(e) * R, cy + Math.sin(e) * R, t + d / R]; } d -= arc; } return [q + R, q, 0]; };
+  const count = Math.round(all / 3.2), gap = all / count, move = wu.clock * 2.5 % gap; g.lineCap = g.lineJoin = "round";
+  for (let i = 0; i < count; i++) { const [x, y, t] = at((i * gap + move) * way); if (!inView(x, y, 1)) continue; g.save(); g.translate(x, y); g.rotate(way < 0 ? t + Math.PI : t); for (const [tone, wide] of [["#5b3a10", .62], ["#ffd23f", .36]]) { g.strokeStyle = tone; g.lineWidth = wide; g.beginPath(); g.moveTo(-.4, -.7); g.lineTo(.4, 0); g.lineTo(-.4, .7); g.stroke(); } g.restore(); }
+}
 function warmOthers() {
   wu.people.forEach(p => onFoot(p)); if (wu.coach) onFoot(wu.coach, true);
   for (const o of wu.others) { if (!inView(o.x, o.y, 4)) continue; const k = o.air ? o.air.gone / o.air.length : -1, up = k >= 0 ? Math.sin(Math.PI * Math.min(1, k)) : 0; g.save(); g.translate(o.x + .25 + up, o.y + .3 + up * 1.2); g.rotate(o.a); if (newLook) { g.fillStyle = "#0000003a"; grow(g); horseShadow(g); } else oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore(); g.save(); g.translate(o.x, o.y); g.rotate(o.a); const size = 1 + up * .35; g.scale(size, size); grow(g); horse(g, o.look, o.stride, o.who, {air:k >= 0 ? Math.min(1, k) : -1, go:Math.min(1, o.v / 3), bend:o.air ? 0 : o.bend || 0}); g.restore(); }
@@ -3166,7 +3185,7 @@ function warmScore() {      // the numbers along the top, and the message
   $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = COURSE[S.next]?.t.word || "\u2013"; $("faults").textContent = wu.good; $("time").classList.toggle("late", wu.late); $("time").textContent = wu.late ? "Late" : "Here";
   if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /^Pole down/.test(S.msg)); }
 }
-$("goWarm").hidden = !warmOpen; $("goWarm").onclick = openWarm; $("warmBack").onclick = () => { $("card").classList.remove("warming"); portraits(); $("panel").scrollTop = 0; }; $("toClass").onclick = leaveWarm;
+$("goWarm").hidden = !warmOpen; $("goWarm").onclick = openWarm; $("warmBack").onclick = () => { $("card").classList.remove("warming"); portraits(); $("panel").scrollTop = 0; }; $("toClass").onclick = leaveWarm; $("lateGo").onclick = () => { if (!wu) return; wu.hold = false; $("lateCard").hidden = true; say("Press Faster to set off", 4); document.activeElement?.blur(); };
 
 // ===== CHOOSING A COURSE =====
 function labels() {
@@ -3914,7 +3933,7 @@ $("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; 
 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
-const riding = () => S && !arriving && !S.done && $("panel").hidden;
+const riding = () => S && !wu?.hold && !arriving && !S.done && $("panel").hidden;
 const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk && !mz && !kt && !heap && !hw) jump(); if (on && hw && !keys[k]) carryNext(); if (on && heap && !keys[k]) stackPress(k); if (on && mz) mz.tap = mz.last = k; keys[k] = on; $(k).classList.toggle("on", on); };
 addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && (riding() || driving())) { e.preventDefault(); if (!e.repeat) press(k, true); } });
 addEventListener("keyup", e => { if (muck && e.key === " ") e.preventDefault(); const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) press(k, false); });
