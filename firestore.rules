@@ -35,9 +35,26 @@ service cloud.firestore {
     match /days/{day}/{board}/{uid} {
       allow get: if request.auth != null;
       allow list: if request.auth != null && request.query.limit <= 25;
-      allow create: if isMe(uid) && isDay(day, request.time) && believable(board, uid, request.resource.data);
-      allow update: if isMe(uid) && isDay(day, request.time) && believable(board, uid, request.resource.data)
+      allow create: if isMe(uid) && isDay(day, request.time) && believable(board, uid, request.resource.data) && usesEntry(day, board, uid);
+      allow update: if isMe(uid) && isDay(day, request.time) && believable(board, uid, request.resource.data) && usesEntry(day, board, uid)
         && request.resource.data.rank < resource.data.rank;
+    }
+
+    // Entries: 5 rides a day on each course that pays prize money. n counts them. An entry opens at the start line,
+    // and closes when its score is posted, so each one can post one score.
+    match /entries/{day}/{board}/{uid} {
+      allow get: if isMe(uid);
+      allow create: if isMe(uid) && isDay(day, request.time) && isEntry(request.resource.data) && request.resource.data.open;
+      allow update: if isMe(uid) && isDay(day, request.time) && isEntry(request.resource.data)
+        && (request.resource.data.open ? request.resource.data.n > resource.data.n
+          : request.resource.data.n == resource.data.n && resource.data.open);
+    }
+    function isEntry(e) {
+      return e.keys().hasOnly(['n', 'open', 'at']) && e.n is int && e.n >= 1 && e.n <= 5 && e.open is bool && e.at == request.time;
+    }
+    function usesEntry(day, board, uid) {      // the barrel race has to be earned instead
+      let entry = /databases/$(database)/documents/entries/$(day)/$(board)/$(uid);
+      return board == 'barrels' || (get(entry).data.open && !getAfter(entry).data.open);
     }
 
     function isDay(day, time) {

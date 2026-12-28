@@ -20,7 +20,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
 - **Ribbons:** these use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
-- **Leaderboards:** all-time bests for every course, plus weekly pretend prize money. Each day one Jumper course and one Eventing course are featured. Those two and the barrel race pay the top 10, and the biggest total from Monday to Sunday (Toronto time) wins the week
+- **Leaderboards:** all-time bests for every course, plus weekly pretend prize money. Each day one Jumper course and one Eventing course are featured. Each player gets 5 entries a day on each of those two, and their best one counts. Those two and the barrel race pay the top 10, and the biggest total from Monday to Sunday (Toronto time) wins the week
 
 The courses are named after famous venues for fun. This game isn't connected with them.
 

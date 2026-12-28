@@ -34,11 +34,11 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #courses button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}
 #courses button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
 #courses #showMap{grid-column:1/-1;background:var(--plum);color:var(--cream)}
-#about,#paysToday{font-size:15px;line-height:1.35;margin:8px 0 12px}#paysToday{font-weight:700}#about.need{background:var(--red);color:#fff;font-weight:700;padding:10px 12px;border-radius:10px}
+#about,#paysToday,#entries{font-size:15px;line-height:1.35;margin:8px 0 12px}#paysToday{font-weight:700}#entries{font-weight:700;background:#fff0c2;padding:10px 12px;border-radius:10px}#about.need{background:var(--red);color:#fff;font-weight:700;padding:10px 12px;border-radius:10px}
 #bonus{width:100%;background:var(--red);color:#fff;font-size:19px;margin-bottom:12px;touch-action:manipulation}
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
-.dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
+.dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #entries,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
 #goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
@@ -194,7 +194,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
       <label>Jumper<select id="pickJumper" data-kind="jumper"></select></label><label>Eventing<select id="pickEventing" data-kind="eventing"></select></label><button id="showMap">Course map</button>
     </div>
     <p id="about"></p>
-    <p id="paysToday"></p>
+    <p id="paysToday"></p><p id="entries" hidden></p>
     <div id="riders" role="group" aria-label="Rider">
       <button id="Bec" aria-pressed="true"><i></i>Bec</button><button id="Yannick" aria-pressed="false"><i></i>Yannick</button><button id="Emma" aria-pressed="false"><i></i>Emma</button><button id="Own" aria-pressed="false" hidden><i></i><span></span></button>
     </div>
@@ -366,6 +366,7 @@ const PRIZES = {
   barrels: [ 500, 300, 200,  50,  50,  50,  50,  50,  50,  50],
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
+const ENTRIES = 5;          // rides each player gets a day on each course that pays prize money. The same number is in firestore.rules
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
 const STACK_ON = true;       // change to false to stop Stack the Shavings! taking turns with Muck the Stalls
 const STACK_ROWS = 4, FALL_SLOW = .8, FALL_FAST = .5;      // full rows needed, and the seconds a bag takes to fall one row at the start and at the end
@@ -808,6 +809,7 @@ function step(dt) {
   if (S.done) return;
   ringside(dt);
   if (S.timing) {
+    enterRound();
     const was = S.time; S.time += dt;
     const hits = t => was < t && S.time >= t;
     if (hits(TIME_ALLOWED - 10) && !S.msg) say("10 seconds left!", 1.8);
@@ -879,7 +881,7 @@ function winRibbon(place) { ribbons[place]++; try { localStorage.setItem("ribbon
 let onResults = false;      // is the results page showing, or the page for choosing a course, rider and horse?
 function showHome() { $("resultCard").hidden = !onResults; $("card").hidden = onResults; }
 function finish() {
-  S.done = true; S.msg = ""; cheer(true);
+  enterRound(); S.done = true; S.msg = ""; cheer(true);
   const barrels = S.course === "barrels", old = load(S.name, S.course), best = !old || total(S) < total(old) || (total(S) === total(old) && S.time < old.time);
   if (best) try { localStorage.setItem(COURSES[S.course].best + S.rider + S.name, JSON.stringify({faults:S.faults, time:S.time})); } catch {}
   $("resultText").textContent = "Jumping: " + plural(S.faults) + ". Time: " + S.time.toFixed(1) + " s of " + TIME_ALLOWED + " allowed, " + plural(timeFaults(S.time)) + "." + (best ? " That's your best round for this pair." : "");
@@ -2581,6 +2583,11 @@ function fillMenus() {      // the drop-downs for riding and for the leaderboard
   }
   const first = payingOn(paying.length ? day : FIRST_DAY).slice(0, 2).map(id => COURSES[id].name).join(", ");
   $("paysToday").hidden = !boardOn; $("paysToday").textContent = paying.length ? "★ Today's prize money: " + first + " and the barrel race." : "Prize money starts " + niceDay(FIRST_DAY) + ": " + first + " and the barrel race.";
+  const pays = boardOn && picked && paying.slice(0, 2).includes(chosen), used = pays ? entriesUsed(day, chosen) : 0; $("entries").hidden = !pays;
+  $("entries").textContent = used >= ENTRIES ? "You've used your " + ENTRIES + " entries here today. You can still ride for fun, and for your all-time best."
+    : used === ENTRIES - 1 ? "★ Next ride: entry " + ENTRIES + " of " + ENTRIES + ". Last one. No pressure."
+    : used ? "★ Next ride: entry " + (used + 1) + " of " + ENTRIES + ". Your best one counts."
+    : "★ Prize money course! You get " + ENTRIES + " entries today, and your best one counts. Each one starts at the start line, and retiring uses it up. New here? Warm up on another course first.";
 }
 for (const id of ["pickJumper", "pickEventing"]) $(id).onchange = e => { const n = e.target.value; if (!n) return setCourse(chosen, false); if (S && S.course !== n) prints = []; setCourse(n); };
 
@@ -2645,7 +2652,7 @@ function pause() {
   if (!riding()) return;
   letGo();
   $("logo").style.display = "none";
-  $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
+  $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : "The clock is paused. Start again, choose a different rider and horse, or keep riding." + (S.entry?.n ? " This is entry " + S.entry.n + " of " + ENTRIES + ", and retiring or starting again uses it up." : "");
   $("again").hidden = S.course === "barrels";
   onResults = false; showHome(); $("paused").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
   portraits(); $("resume").focus({preventScroll:true});
@@ -2813,16 +2820,43 @@ async function claimName(name) {      // returns the player's name, or "" if som
   ]});
   return name;
 }
+// ===== ENTRIES: on the courses that pay prize money, each player gets a few rides a day =====
+function entryList(day) { try { const kept = JSON.parse(localStorage.getItem("entries")); if (kept?.day === day) return kept; } catch {} return entriesKept.day === day ? entriesKept : {day}; }
+let entriesKept = {}, opening = null;
+const entriesUsed = (day, course) => Number(entryList(day)[course]) || 0;
+function useEntries(day, course, n) { entriesKept = {...entryList(day), [course]:Math.max(n, entriesUsed(day, course))}; try { localStorage.setItem("entries", JSON.stringify(entriesKept)); } catch {} }
+function enterRound() {      // called as the horse crosses the start line. n is which entry this is, and 0 means it's just for fun
+  if (S.entered) return; S.entered = true;
+  const day = dayAt(Date.now() + (skew || 0)); if (!boardOn || day < FIRST_DAY || S.course === "barrels" || !payingOn(day).includes(S.course)) return;
+  const used = entriesUsed(day, S.course), e = S.entry = {day, n:used < ENTRIES ? used + 1 : 0}; if (!e.n) return;
+  useEntries(day, S.course, e.n); if (!S.msg) say("Entry " + e.n + " of " + ENTRIES + (e.n === ENTRIES ? ". No pressure!" : ""), 2);
+  if (player?.name) opening = openEntry(e, S.course).catch(() => {});
+}
+async function openEntry(e, course) {      // tells the database this entry has started. If the signal drops, posting the score tries again
+  await getPass(); const path = "/entries/" + e.day + "/" + course + "/" + player.uid;
+  const write = () => askDatabase(":commit", {writes:[{update:{name:DATABASE + path, fields:{n:whole(e.n), open:{booleanValue:true}}}, updateTransforms:[now("at")]}]});
+  try { await write(); e.sent = "yes"; return; } catch (error) { if (error.status !== 403) throw error; }
+  let there; try { there = await look(path); } catch (error) { if (error.status !== 403) throw error; e.sent = "uncounted"; return; }      // the database's rules don't know about entries yet
+  const used = Number(there?.n.integerValue) || 0; useEntries(e.day, course, used);
+  if (used === e.n && there.open.booleanValue) { e.sent = "yes"; return; }
+  if (used >= ENTRIES) { e.n = 0; return; }
+  e.n = used + 1; useEntries(e.day, course, e.n); await write(); e.sent = "yes";
+}
+async function checkEntries() {      // the database remembers, even if this device has forgotten
+  if (!boardOn || !player?.name) return;
+  try { const day = await showDay(); if (day < FIRST_DAY) return; await Promise.all(payingOn(day).slice(0, 2).map(async course => { const there = await look("/entries/" + day + "/" + course + "/" + player.uid); if (there) useEntries(day, course, Number(there.n.integerValue)); })); fillMenus(); } catch {}
+}
 function recordRound() {      // keeps the owner's player list up to date
   if (!boardOn || !player?.name) return;
   askDatabase(":commit", {writes:[{transform:{document:DATABASE + "/players/" + player.uid, fieldTransforms:[{fieldPath:"rounds", increment:whole(1)}, now("last")]}, currentDocument:{exists:true}}]}).catch(() => {});
 }
-async function keepBest(path, round) {      // saves this round if it beats the one already there
+async function keepBest(path, round, entry) {      // saves this round if it beats the one already there
   const faults = round.course === "barrels" ? 0 : total(round), tenths = Math.round(round.time * 10), rank = faults * 100000 + tenths;
   await getPass(); path += "/" + player.uid;
   const old = await look(path);
   if (old && Number(old.rank.integerValue) <= rank) return false;
-  await askDatabase(":commit", {writes:[{update:{name:DATABASE + path, fields:{
+  const used = entry?.sent === "yes" ? [{update:{name:DATABASE + "/entries/" + entry.day + "/" + round.course + "/" + player.uid, fields:{n:whole(entry.n), open:{booleanValue:false}}}, updateTransforms:[now("at")]}] : [];      // each entry can post one score
+  await askDatabase(":commit", {writes:[...used, {update:{name:DATABASE + path, fields:{
     name:text(player.name), rider:text(round.rider), horse:text(round.name), faults:whole(faults), tenths:whole(tenths), rank:whole(rank),
   }}, updateTransforms:[now("at")]}]});
   return true;
@@ -2830,7 +2864,9 @@ async function keepBest(path, round) {      // saves this round if it beats the 
 async function postScore(round) {      // returns what to tell the player
   const best = await keepBest("/boards/" + round.course + "/scores", round);
   let today = false;
-  try { const day = await showDay(); today = day >= FIRST_DAY && payingOn(day).includes(round.course) && await keepBest("/days/" + day + "/" + round.course, round); }
+  try { const day = await showDay(); const e = round.entry, bars = round.course === "barrels";
+    if (e?.n && e.day === day) { await opening; if (!e.sent) await openEntry(e, round.course); }
+    today = day >= FIRST_DAY && payingOn(day).includes(round.course) && (bars || Boolean(e?.n) && e.day === day) && await keepBest("/days/" + day + "/" + round.course, round, bars ? null : e); }
   catch { return "Your score " + (best ? "is on" : "didn't beat your best on") + " the leaderboard, but it couldn't be entered for today's prize money. Try again in a moment."; }
   if (best) return "Posted! Open the leaderboard to see how you did.";
   return today ? "Entered for today's prize money. Your all-time best still stands." : "Your best score on the leaderboard still stands.";
@@ -2902,7 +2938,7 @@ async function showMoney() {
   const today = await showDay(), monday = mondayOf(today), here = () => boardShown === "money";
   if (!here()) return;
   const pair = day => payingOn(day).slice(0, 2).map(eventName).join(" and ");
-  const prizes = "Each day, one Jumper course and one Eventing course are featured. Both pay 1st $1,000, 2nd $600, 3rd $400 and 4th to 10th $100. The barrel race pays half that, every day. It's all pretend money.";
+  const prizes = "Each day, one Jumper course and one Eventing course are featured. You get " + ENTRIES + " entries a day on each, and your best one counts. Both pay 1st $1,000, 2nd $600, 3rd $400 and 4th to 10th $100. The barrel race pays half that, every day. It's all pretend money.";
   if (today < FIRST_DAY) { $("boardNote").textContent = "The first week of prize money starts Monday, " + niceDay(FIRST_DAY) + ", at " + pair(FIRST_DAY) + "."; info(prizes); return; }
   const week = await weekMoney(monday, today); if (!here()) return;
   $("boardNote").textContent = "Week of " + niceDay(monday) + " to " + niceDay(addDays(monday, 6)) + ". " + (week.rows.length ? "Today's money can change until midnight, Toronto time." : "Nobody has won any money yet. Post a score to be first!");
@@ -2943,7 +2979,8 @@ function offerPost() {      // shown after each finished round
   $("post").hidden = !boardOn || !player?.name; $("postNote").textContent = ""; $("send").hidden = $("send").disabled = false;
   if (player?.name) $("send").textContent = "Post score as " + player.name;
   const day = dayAt(Date.now() + (skew || 0)); fillMenus();
-  if (day >= FIRST_DAY && payingOn(day).includes(S.course)) $("postNote").textContent = "★ This one pays prize money today. Post your score to enter!";
+  if (day < FIRST_DAY || !payingOn(day).includes(S.course)) return;
+  $("postNote").textContent = S.course === "barrels" ? "★ This one pays prize money today. Post your score to enter!" : S.entry?.n ? "★ That was entry " + S.entry.n + " of " + ENTRIES + ". Post your score to enter it for today's prize money!" : "Your " + ENTRIES + " entries for today are used, so that one was for fun. It can still be your all-time best.";
 }
 $("send").onclick = async () => {
   const round = S;
@@ -2968,7 +3005,7 @@ $("nameCard").onsubmit = async e => {
   $("saveName").disabled = true; say("Saving your name…");
   try {
     const got = await claimName(name);
-    if (got) { player.name = got; remember(); say(""); $("nick").blur(); closeName(); } else say("Someone already has that name. Try another.");
+    if (got) { player.name = got; remember(); say(""); $("nick").blur(); closeName(); checkEntries(); } else say("Someone already has that name. Try another.");
   } catch { say("That didn't save. Check your connection and try again."); $("skipName").hidden = false; }
   $("saveName").disabled = false;
 };
@@ -3022,7 +3059,7 @@ function boot(d) {
 hot?.snapshot?.(() => ({S}));
 addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
-showPlayer(); askName(); checkPlayer();
+showPlayer(); askName(); checkPlayer(); checkEntries();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
 if (new URLSearchParams(location.search).get("try") === "stack") { trying = true; $("nameCard").hidden = true; openStack(); }      // or ?try=stack for the shavings
 if (new URLSearchParams(location.search).get("try") === "cart") { trying = true; $("nameCard").hidden = true; openCart(); }      // or ?try=cart for the golf cart race
