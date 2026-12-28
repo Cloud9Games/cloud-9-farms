@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #entries,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -52,9 +52,9 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #parkHud{position:absolute;inset:6px 8px 8px;pointer-events:none;text-align:center}#honk{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}#honk div{flex:1;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}#honkBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c233,#d8322a)}
 #parkMsg{position:absolute;left:0;bottom:4px;width:max-content;max-width:calc(100% - 72px);margin:0;padding:6px 12px;font-size:15px;line-height:1.3;text-align:left;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;box-shadow:0 2px 6px #0005}#parkMsg.in{left:50%;bottom:auto;top:27%;transform:translateX(-50%);font-size:17px}#parkMsg:empty{display:none}
 .parking header>div,.parking #jump,.parking #retire,.parking #msg{visibility:hidden}.parking #pad{grid-template-columns:1fr 1fr 1fr 1fr}.parking #jump{display:none}
-#cartCard,#stackCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#cartTips,#stackTips{background:#dff1f6;border-radius:10px;padding:12px;margin-bottom:14px}#cartTips ul,#stackTips ul{margin:0;padding-left:20px}#cartTips li,#stackTips li{margin:4px 0;line-height:1.35}
-#cartHud,#stackHud{position:absolute;inset:6px 8px auto;pointer-events:none;text-align:center}#cartTop,#stackTop{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;white-space:nowrap}#cartTop b,#stackTop b{display:inline-block;min-width:1.4em;font-size:20px;line-height:1.1}#cartTop div,#stackTop div{flex:1;height:10px;border-radius:5px;background:#ffffff33;overflow:hidden}#cartBar,#stackBar{display:block;height:100%;width:0;background:#7bc96f}#cartHud.late #cartTop{background:#a3211b}
-#cartMsg,#stackMsg{display:inline-block;margin:8px 0 0;padding:7px 14px;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;line-height:1.25;box-shadow:0 2px 6px #0005}#cartMsg:empty,#stackMsg:empty{display:none}#stackTop svg{height:28px;width:58px;flex:none}
+#cartCard,#stackCard,#ringCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#cartTips,#stackTips,#ringTips{background:#dff1f6;border-radius:10px;padding:12px;margin-bottom:14px}#cartTips ul,#stackTips ul,#ringTips ul{margin:0;padding-left:20px}#cartTips li,#stackTips li,#ringTips li{margin:4px 0;line-height:1.35}
+#cartHud,#stackHud,#ringHud{position:absolute;inset:6px 8px auto;pointer-events:none;text-align:center}#cartTop,#stackTop,#ringTop{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;white-space:nowrap}#cartTop b,#stackTop b{display:inline-block;min-width:1.4em;font-size:20px;line-height:1.1}#cartTop div,#stackTop div{flex:1;height:10px;border-radius:5px;background:#ffffff33;overflow:hidden}#cartBar,#stackBar{display:block;height:100%;width:0;background:#7bc96f}#cartHud.late #cartTop{background:#a3211b}
+#cartMsg,#stackMsg,#ringMsg{display:inline-block;margin:8px 0 0;padding:7px 14px;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;line-height:1.25;box-shadow:0 2px 6px #0005}#ringTop div{flex:1;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}#ringBar{display:block;height:100%;width:0;background:#f0c233}#cartMsg:empty,#stackMsg:empty,#ringMsg:empty{display:none}#stackTop svg{height:28px;width:58px;flex:none}
 #mazeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#mazeTips{background:#e4f0d9;border-radius:10px;padding:12px;margin-bottom:14px}#mazeTips ul{margin:0;padding-left:20px}#mazeTips li{margin:4px 0;line-height:1.35}
 #rail{position:absolute;right:12px;bottom:18px;max-width:56%;background:#fffaf0;color:var(--ink);border-radius:12px 12px 2px 12px;padding:6px 12px;font-size:15px;font-weight:700;pointer-events:none}#rail:empty,#remark:empty,#barnClock:empty{display:none}
 #remark{font-style:italic;font-weight:700}#fiveMore{background:none;color:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:4px 0;display:block}#barnClock{margin:0;font-weight:700}#scene.nip{animation:nip .4s}@keyframes nip{20%{transform:translateX(12px) rotate(1.5deg)}50%{transform:translateX(-8px)}80%{transform:translateX(4px)}}
@@ -168,6 +168,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   <div id="stackHud" hidden><div id="stackTop"><span>Rows <b id="stackCount">0</b></span><div><i id="stackBar"></i></div><span>Next</span><svg id="stackNext" viewBox="0 0 58 28" aria-hidden="true"></svg></div><p id="stackMsg" role="status"></p></div>
   <div id="cartHud" hidden><div id="cartTop"><span>Gate closes in <b id="cartLeft">45</b></span><div><i id="cartBar"></i></div><span>Ring</span></div><p id="cartMsg" role="status"></p></div>
   <div id="mazeHud" hidden><p id="mazeMsg" role="status"></p></div>
+  <div id="ringHud" hidden><div id="ringTop"><span id="ringJob"></span><div><i id="ringBar"></i></div><span id="ringLeft"></span></div><p id="ringMsg" role="status"></p></div>
   <div id="parkHud" hidden><div id="honk"><b>Angry honking</b><div><i id="honkBar"></i></div></div><p id="parkMsg" role="status"></p></div>
   <div id="arrive" hidden><div id="grounds"></div><div id="lane"></div><p id="arriveText" role="status"></p><div id="ride"></div><button id="skipRide">Skip</button></div>
   <div id="panel"><div id="card">
@@ -316,6 +317,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="stackTips"><ul><li>Move with <b>Left</b> and <b>Right</b>. <b>Turn</b> spins the bags, and <b>Drop</b> lets go.</li><li>Fill a whole row, wall to wall, and those bags get opened and spread on the floor.</li><li>Try not to leave gaps. If the pile reaches the top, it all comes down!</li></ul></div>
     <button id="stackGo">Start stacking</button>
   </div>
+  <div id="ringCard" hidden>
+    <h1 id="ringTitle"></h1>
+    <p id="ringText"></p>
+    <div id="ringTips"><ul><li><b>First, tap each jump</b> and the crew will carry it off. On a keyboard, press an arrow key.</li><li><b>Then drive the tractor.</b> Steer with <b>Left</b> and <b>Right</b>. Hold <b>Faster</b> or <b>Slower</b> to change speed.</li><li>The harrow smooths the sand behind you. It swings wide on turns.</li><li>Stay off the rail, and smooth <b id="ringGoal"></b> of the ring before time runs out.</li></ul></div>
+    <button id="ringGo"></button>
+  </div>
   <div id="cartCard" hidden>
     <h1 id="cartTitle">Late for the Ring!</h1>
     <p id="cartText"></p>
@@ -395,6 +402,8 @@ const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run
 const STACK_ON = true;       // change to false to stop Stack the Shavings! taking turns with Muck the Stalls
 const STACK_ROWS = 4, FALL_SLOW = .8, FALL_FAST = .5;      // full rows needed, and the seconds a bag takes to fall one row at the start and at the end
 const CART_ON = true;        // change to false to stop Late for the Ring! taking turns with the trailer
+const DRAG_ON = false;       // Drag the Ring! false means it only shows with ?try=ring on the web address
+const DRAG_SECONDS = 45, SMOOTH_ENOUGH = 90;      // time on the tractor, and how much of the ring has to be smooth
 const LATE_SECONDS = 45, RUN_METRES = 500;      // when the gate closes, and how far the ring is
 const MAZE_ON = true;        // change to false to stop Find the Alfalfa taking turns with the car keys
 const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
@@ -1498,6 +1507,7 @@ function draw() {
   if (mz) return drawMaze(w, h, r);
   if (kt) return drawCart(w, h, r);
   if (heap) return drawStack(w, h, r);
+  if (hw) return drawRing(w, h, r);
   if (lap) return drawLap(w, h, r);
   const z = Math.max(Math.min(w / W, h / H), Math.min(h / 46, 15));
   const cam = (p, view, size) => view >= size ? (view - size) / 2 : Math.max(view - size, Math.min(0, view / 2 - p));
@@ -1713,7 +1723,7 @@ function stallDone(which) { setRounds(0); countStall = which; try { localStorage
 let countUnpaid = 0;
 const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
 function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : cartNext() ? openCart() : openPark();
+const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : ({cart:openCart, ring:openRing, park:openPark})[driveNext()]();
 let countKeys = 0;
 const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
 function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
@@ -1729,8 +1739,11 @@ const feedRounds = () => { try { return Number(localStorage.getItem("roundsSince
 function setFeedRounds(n) { countFeed = n; try { localStorage.setItem("roundsSinceFeed", n); } catch {} }
 const feedDue = () => FEED_ON && feedRounds() >= ROUNDS_PER_FEED;
 const parkDue = () => parkRounds() >= ROUNDS_PER_PARK;
-let countDrive = "";      // the golf cart and the trailer take turns
-const cartNext = () => { let was = countDrive; try { was = localStorage.getItem("lastDrive"); } catch {} return CART_ON && was !== "cart"; };
+let countDrive = "";      // the golf cart, the tractor and the trailer take turns
+const driveNext = () => {      // "cart", "ring" or "park", whichever comes after the last one
+  let was = countDrive; try { was = localStorage.getItem("lastDrive"); } catch {}
+  const all = ["cart", "ring", "park"], on = {cart:CART_ON, ring:DRAG_ON, park:true}, from = all.indexOf(was); return [1, 2, 3].map(n => all[(from + n) % 3]).find(k => on[k]);
+};
 function driveDone(which) { setParkRounds(0); countDrive = which; try { localStorage.setItem("lastDrive", which); } catch {} }
 function showChores() {      // while the stall is dirty, the bills are due, the keys are lost or the trailer needs parking, sorting that out is the only choice
   const dirty = choreDue(), bonus = !$("bonus").hidden;
@@ -1741,7 +1754,8 @@ function showChores() {      // while the stall is dirty, the bills are due, the
     : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
     : keysLost() && mazeNext() ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
     : keysLost() ? ["You're late for the show, and your car keys are missing! Find them before anyone rides again.", "Find my keys"]
-    : cartNext() ? ["Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again.", "Run for it"]
+    : driveNext() === "ring" ? ["The ring is a mess, and the next class can't start! Drag it before anyone rides again.", "Drag the ring"]
+    : driveNext() === "cart" ? ["Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again.", "Run for it"]
     : ["You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again.", "Park the trailer"];
   $("choreText").textContent = job; $("goMuck").textContent = go;
   $("askAgain").textContent = dirty ? job + (bonus ? " Your barrel race will be waiting." : "") : bonus ? "Or skip the barrel race and ride again?" : "Want to ride again?";
@@ -2334,11 +2348,127 @@ function drawCart(w, h, r) {
   }
   if (kt.stage === "done") { g.fillStyle = `rgba(42,22,54,${Math.min(.35, kt.t * .2)})`; g.fillRect(0, 0, w, h); }
 }
+// ===== DRAG THE RING! Clear the jumps, then pull a harrow behind the tractor until the hoofprints are gone =====
+let hw = null;
+const CELL = .5, HARROW = 5.4, RAIL = 1.2;      // metres: the size of each patch of sand that's checked, the harrow's width, and the grass outside the rail
+const SPOTS = [[.27, .16], [.73, .24], [.3, .4], [.72, .52], [.26, .66], [.7, .8]];
+function openRing() {
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
+  $("ringCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("ringTitle").textContent = "Drag the Ring!"; $("ringTips").hidden = false; $("ringGoal").textContent = SMOOTH_ENOUGH + "%";
+  $("ringText").textContent = "Forty horses have been through the ring today, and it looks like it. Clear the jumps, then drag it smooth for the next class."; $("ringGo").textContent = "Start with the jumps"; $("ringGo").onclick = startRing;
+}
+function startRing() {
+  const shape = Math.max(.55, Math.min(2.1, cv.clientWidth / Math.max(200, cv.clientHeight - 90))), H = Math.sqrt(880 / shape), W = 880 / H, wide = W > H, dot = 16;      // the ring fits the screen, and is always the same size to smooth
+  const sand = document.createElement("canvas"); sand.width = Math.ceil(W * dot); sand.height = Math.ceil(H * dot); const c = sand.getContext("2d"); c.scale(dot, dot);
+  const cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL), smooth = new Uint8Array(cols * rows); let all = 0;
+  for (let i = 0; i < smooth.length; i++) { const x = (i % cols + .5) * CELL, y = (Math.floor(i / cols) + .5) * CELL; if (x < .8 || y < .8 || x > W - .8 || y > H - .8) smooth[i] = 2; else all++; }      // 2: too close to the rail to count
+  c.fillStyle = "#d9b47c"; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 420; i++) oval(c, Math.random() * W, Math.random() * H, .3 + Math.random() * .9, .2 + Math.random() * .4, i % 2 ? "#cda56a66" : "#e6c89266", Math.random() * 3);
+  for (let i = 0; i < 46; i++) { let x = Math.random() * W, y = Math.random() * H, a = Math.random() * 7; const bend = (Math.random() - .5) * .16; for (let n = 0; n < 22; n++) { hoof(c, x, y, a, n); x += Math.cos(a) * .85; y += Math.sin(a) * .85; a += bend; if (x < 1 || y < 1 || x > W - 1 || y > H - 1) a += .6; } }
+  const tones = shuffled(["#d8322a", "#2468b8", "#2f8a44", "#7a3fa0", "#e07b1f", "#1f7f86"]);
+  hw = {stage:"clear", t:0, W, H, dot, sand, c, cols, rows, smooth, all, done:0, clock:DRAG_SECONDS, msgT:0, bumps:0, x:W / 2, y:H - 4.5, a:-Math.PI / 2, v:0, steer:0, back:0, hush:0, hx:W / 2, hy:H - .6, b:-Math.PI / 2, nx:W / 2 + 2, ny:H + 3, na:-Math.PI / 2, beat:0, walk:null, walked:false, paws:0,
+    jumps:SPOTS.map(([p, q], i) => ({x:(wide ? q : p) * W, y:(wide ? p : q) * H, a:(i * 1.1) % 3 - .4, tone:tones[i], go:0}))};
+  for (const k in keys) keys[k] = false; document.body.classList.add("parking"); $("panel").hidden = true; $("ringHud").hidden = false; ringSay("Tap the jumps to clear them", 99); showRing(); if (musicOn) startMusic();
+}
+function hoof(c, x, y, a, n) { const q = n % 2 ? .24 : -.24, X = x - Math.sin(a) * q, Y = y + Math.cos(a) * q; oval(c, X, Y, .23, .19, "#a87d44", a); oval(c, X + Math.cos(a) * .05, Y + Math.sin(a) * .05, .12, .09, "#c79e62", a); }
+const ringSay = (words, time = 2.4) => { hw.msgT = time; $("ringMsg").textContent = words; };
+const ringDone = () => Math.min(100, Math.round(hw.done / hw.all * 100));
+function showRing() {
+  const clear = hw.stage === "clear", left = hw.jumps.filter(j => !j.go).length, part = clear ? 6 - left : ringDone(), key = hw.stage + part + "/" + Math.ceil(hw.clock); if (key === hw.shown) return; hw.shown = key;
+  $("ringJob").textContent = clear ? "Jumps moved: " + part + " of 6" : "Ring: " + part + "% smooth"; $("ringBar").style.width = (clear ? part / 6 * 100 : Math.min(100, part / SMOOTH_ENOUGH * 100)) + "%"; $("ringLeft").textContent = clear ? "" : Math.max(0, Math.ceil(hw.clock)) + " s";
+}
+function carry(j) { if (!j || j.go || hw.stage !== "clear") return; j.go = .001; j.out = j.x < hw.W / 2 ? -1 : 1; pop(1); }
+function carryNext() { if (hw.stage === "clear") carry(hw.jumps.find(j => !j.go)); }
+cv.addEventListener("pointerdown", e => {
+  if (!hw || hw.stage !== "clear" || !hw.view) return; const box = cv.getBoundingClientRect(), {z, ox, oy} = hw.view, x = (e.clientX - box.left - ox) / z, y = (e.clientY - box.top - oy) / z;
+  const near = hw.jumps.filter(j => !j.go).map(j => [Math.hypot(j.x - x, j.y - y), j]).sort((a, b) => a[0] - b[0])[0]; if (near && near[0] < 4.2) carry(near[1]);
+});
+function patch(x, y, value) {      // marks one spot as smooth or messy
+  const i = Math.floor(x / CELL), k = Math.floor(y / CELL); if (i < 0 || k < 0 || i >= hw.cols || k >= hw.rows) return; const n = k * hw.cols + i;
+  if (hw.smooth[n] !== 2 && hw.smooth[n] !== value) { hw.smooth[n] = value; hw.done += value ? 1 : -1; }
+}
+function rake(x, y, b, X, Y, B) {      // the strip the harrow covers between one moment and the next
+  const {c} = hw, half = HARROW / 2, at = (x, y, b, q) => [x - Math.sin(b) * q, y + Math.cos(b) * q], corners = [at(x, y, b, -half), at(X, Y, B, -half), at(X + Math.cos(B) * .08, Y + Math.sin(B) * .08, B, half), at(x - Math.cos(b) * .08, y - Math.sin(b) * .08, b, half)];
+  c.fillStyle = "#e9cf9d"; c.beginPath(); corners.forEach(p => c.lineTo(...p)); c.closePath(); c.fill(); c.strokeStyle = "#d9b97f"; c.lineWidth = .09; c.beginPath();
+  for (let q = -half + .2; q < half; q += .36) { c.moveTo(...at(x, y, b, q)); c.lineTo(...at(X, Y, B, q)); } c.stroke();
+  for (let q = -half; q <= half; q += CELL / 2) patch(...at(X, Y, B, q), 1);
+}
+function ringStep(dt) {
+  hw.t += dt; hw.beat += dt; hw.hush -= dt; if (hw.msgT > 0 && (hw.msgT -= dt) <= 0) $("ringMsg").textContent = "";
+  for (const j of hw.jumps) if (j.go) j.go += dt;
+  if (hw.stage === "clear") {
+    if (hw.t > 15 && hw.jumps.some(j => !j.go)) { hw.jumps.forEach(carry); ringSay("The crew got tired of waiting and took the rest.", 2.6); }
+    if (hw.jumps.every(j => j.go > 1.1)) { hw.stage = "drag"; hw.t = 0; for (const k in keys) press(k, false); ringSay("All clear! Off you go.", 2.4); }
+  } else if (hw.stage === "drag") dragStep(dt); else if (hw.t > 2.4) return endRing();
+  showRing();
+}
+function dragStep(dt) {
+  if ((hw.clock -= dt) <= 0) { hw.stage = "out"; hw.t = 0; hw.clock = 0; letGo(); ringSay("Time! Here comes the next class.", 9); return; }
+  const {W, H} = hw, turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+  if (hw.back > 0) {      // after bumping the rail: back up and turn towards the middle
+    hw.back -= dt; const d = Math.atan2(H / 2 - hw.y, W / 2 - hw.x) - hw.a, e = Math.atan2(Math.sin(d), Math.cos(d)); hw.a += Math.sign(e) * Math.min(Math.abs(e), 1.7 * dt); hw.steer = 0;
+    hw.v = hw.x - Math.cos(hw.a) * 2 > 1.4 && hw.x - Math.cos(hw.a) * 2 < W - 1.4 && hw.y - Math.sin(hw.a) * 2 > 1.4 && hw.y - Math.sin(hw.a) * 2 < H - 1.4 ? -2.6 : 0; if (hw.back <= 0 || hw.back < 1 && Math.abs(e) < .7) hw.back = hw.v = 0;
+  } else {
+    hw.steer = turn ? Math.max(-.52, Math.min(.52, hw.steer + turn * 2.2 * dt)) : Math.abs(hw.steer) < 2.6 * dt ? 0 : hw.steer - Math.sign(hw.steer) * 2.6 * dt;
+    let want = keys.faster && !keys.slower ? 7.6 : keys.slower ? 2.6 : 5.6; const w = hw.walk;
+    if (w && Math.hypot(w.x - hw.x - Math.cos(hw.a) * 2.4, w.y - hw.y - Math.sin(hw.a) * 2.4) < 2.9) { want = 0; hw.v = Math.min(hw.v, 1); if (!w.met) { w.met = true; ringSay("\"Don't mind us!\"", 2.4); } }
+    hw.v += Math.max(-9 * dt, Math.min(6 * dt, want - hw.v)); hw.a += hw.v / 2.3 * Math.tan(hw.steer) * dt;
+  }
+  const x = hw.x + Math.cos(hw.a) * hw.v * dt, y = hw.y + Math.sin(hw.a) * hw.v * dt, fx = x + Math.cos(hw.a) * 2.5, fy = y + Math.sin(hw.a) * 2.5, inside = (p, q, m) => p > m && q > m && p < W - m && q < H - m;
+  if (hw.back <= 0 && (!inside(fx, fy, .25) || !inside(x, y, 1.1))) { hw.back = 1.7; hw.v = 0; hw.bumps++; thud(); if (hw.hush <= 0) { hw.hush = 3; ringSay(["Clang! That was the rail.", "The rail was there yesterday too.", "Mind the paint!"][(hw.bumps - 1) % 3], 2); } }
+  else { hw.x = Math.max(1.1, Math.min(W - 1.1, x)); hw.y = Math.max(1.1, Math.min(H - 1.1, y)); }
+  // the harrow is pulled along behind on a chain, so it swings wide
+  const px = hw.x - Math.cos(hw.a) * 2.1, py = hw.y - Math.sin(hw.a) * 2.1, b = Math.atan2(py - hw.hy, px - hw.hx), X = px - Math.cos(b) * 1.7, Y = py - Math.sin(b) * 1.7;
+  if (hw.back <= 0 && hw.v > .2) rake(hw.hx, hw.hy, hw.b, X, Y, b); hw.hx = X; hw.hy = Y; hw.b = b;
+  // Niko follows, leaving paw prints that don't count
+  const far = Math.hypot(X - hw.nx, Y - hw.ny); if (far > 3.2) { hw.na = Math.atan2(Y - hw.ny, X - hw.nx); const run = Math.min(far - 3.2, 8 * dt); hw.nx += Math.cos(hw.na) * run; hw.ny += Math.sin(hw.na) * run; if ((hw.paws += run) > .8) { hw.paws = 0; hw.odd = !hw.odd; const q = hw.odd ? .2 : -.2, u = hw.nx - Math.sin(hw.na) * q, v = hw.ny + Math.cos(hw.na) * q; oval(hw.c, u, v, .11, .09, "#c79e62"); for (const m of [-.6, 0, .6]) oval(hw.c, u + Math.cos(hw.na + m) * .16, v + Math.sin(hw.na + m) * .16, .045, .045, "#c79e62"); } }
+  // and somebody always walks across it
+  if (!hw.walked && (ringDone() > 45 || hw.clock < DRAG_SECONDS * .45)) {
+    hw.walked = true; const dir = hw.x > W / 2 ? 1 : -1, at = hw.y > H / 2 ? .3 : .7; hw.walk = {x:dir > 0 ? -2 : W + 2, y:H * at, dir, a:(at < .5 ? 1 : -1) * dir * .12, step:0, n:0, look:oneOf(Object.keys(HORSES).filter(k => k !== "Own"))}; ringSay("\"Oh, were you doing the ring?\"", 3.2);
+  }
+  const w = hw.walk; if (w) {
+    const A = w.dir > 0 ? w.a : Math.PI + w.a, go = 3.1 * dt; w.x += Math.cos(A) * go; w.y += Math.sin(A) * go; w.head = A; w.step += go;
+    if (w.step > .7) { w.step = 0; hoof(hw.c, w.x - Math.cos(A), w.y - Math.sin(A), A, w.n++); for (let q = -.75; q <= .75; q += CELL / 2) for (const f of [0, .35]) patch(w.x - Math.cos(A) * (1 + f) - Math.sin(A) * q, w.y - Math.sin(A) * (1 + f) + Math.cos(A) * q, 0); }
+    if (w.x < -3 || w.x > W + 3) hw.walk = null;
+  }
+  if (ringDone() >= SMOOTH_ENOUGH) { hw.stage = "won"; hw.t = 0; letGo(); ringSay("Smooth as butter!", 9); if (S) cheer(true); else pop(1.5); }
+}
+function poleJump(j, crew) {      // a jump from above, and two people carrying it
+  for (const x of [-.34, .34]) for (let n = 0; n < 5; n++) { g.fillStyle = n % 2 ? "#fff" : j.tone; g.fillRect(x - .13, -2 + n * .8, .26, .8); }
+  for (const y of [-2.5, 2]) { g.fillStyle = j.tone; g.beginPath(); g.roundRect(-.95, y, 1.9, .5, .12); g.fill(); g.fillStyle = "#fff"; g.fillRect(-.7, y + .18, 1.4, .14); }
+  if (crew) for (const [y, tone, hair] of [[-3, "#2f5f9a", "#4a2a18"], [3, "#a3482f", "#c9a24e"]]) { oval(g, 0, y, .5, .34, tone, Math.PI / 2); oval(g, 0, y, .27, .27, hair); }
+}
+function drawRing(w, h, r) {
+  const {W, H} = hw, top = 52, z = Math.min(w / (W + RAIL * 2), (h - top) / (H + RAIL * 2)), ox = (w - W * z) / 2, oy = top + (h - top - H * z) / 2; hw.view = {z, ox, oy};
+  g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = "#76ad4f"; g.fillRect(0, 0, w, h); g.setTransform(r * z, 0, 0, r * z, ox * r, oy * r); g.drawImage(hw.sand, 0, 0, W, H);
+  g.strokeStyle = "#00000030"; g.lineWidth = .5; g.strokeRect(.15, .2, W, H); g.strokeStyle = "#fff"; g.lineWidth = .28; g.strokeRect(0, 0, W, H);
+  for (let x = 0; x <= W + .1; x += W / 8) for (const y of [0, H]) oval(g, x, y, .3, .3, "#fff"); for (let y = 0; y <= H + .1; y += H / 10) for (const x of [0, W]) oval(g, x, y, .3, .3, "#fff");
+  for (const j of hw.jumps) {
+    if (j.go > 2.4) continue; const k = Math.max(0, j.go - .15), x = j.x + (j.out || 0) * k * k * 9, lift = j.go ? .35 : 0, wiggle = j.go ? Math.sin(j.go * 16) * .04 : 0;
+    g.save(); g.translate(x + .25 + lift, j.y + .3 + lift); g.rotate(j.a + wiggle); g.fillStyle = "#0000002e"; g.fillRect(-.7, -2.4, 1.4, 4.8); g.restore();
+    if (hw.stage === "clear" && !j.go) { g.strokeStyle = "#7a3fa0"; g.lineWidth = .16; g.setLineDash([.6, .4]); g.beginPath(); g.arc(j.x, j.y, 3.1 + Math.sin(hw.t * 4) * .15, 0, 7); g.stroke(); g.setLineDash([]); }
+    g.save(); g.translate(x, j.y); g.rotate(j.a + wiggle); poleJump(j, j.go > 0); g.restore();
+  }
+  if (hw.stage !== "clear") {
+    g.save(); g.translate(hw.nx, hw.ny); g.rotate(hw.na); nikoAbove(g, hw.stage === "drag" ? hw.beat : 0); g.restore();
+    const px = hw.x - Math.cos(hw.a) * 2.1, py = hw.y - Math.sin(hw.a) * 2.1, half = HARROW / 2 - .15; g.save(); g.translate(hw.hx, hw.hy); g.rotate(hw.b);
+    g.strokeStyle = "#4a4552"; g.lineWidth = .1; g.beginPath(); for (const q of [-half * .7, half * .7]) { g.moveTo(1.7, 0); g.lineTo(.35, q); } g.stroke(); g.fillStyle = "#0003"; g.fillRect(-.5, -half + .2, 1.1, half * 2); g.strokeStyle = "#5b5563"; g.lineWidth = .14; g.strokeRect(-.55, -half, .95, half * 2); g.beginPath(); for (let q = -half; q < half; q += .62) { g.moveTo(-.55, q); g.lineTo(.4, q + .62); g.moveTo(.4, q); g.lineTo(-.55, q + .62); } g.stroke(); g.restore(); oval(g, px, py, .16, .16, "#1b1720");
+    decoration(g, {kind:"tractor", x:hw.x, y:hw.y, r:2, dir:hw.a * 180 / Math.PI}); const who = RIDERS[S?.rider || rider]; g.save(); g.translate(hw.x, hw.y); g.rotate(hw.a); g.translate(-.95, 0); oval(g, 0, 0, .3, .42, who.coat); oval(g, .05, 0, .26, .25, who.light || who.hair); g.restore();
+  }
+  const q = hw.walk; if (q) { g.save(); g.translate(q.x, q.y); g.rotate(q.head || 0); oval(g, .1, .3, 1.6, .5, "#0003"); horse(g, HORSES[q.look], hw.beat * 3, null); g.strokeStyle = "#3a2418"; g.lineWidth = .08; g.beginPath(); g.moveTo(1.6, 0); g.lineTo(1.9, -.75); g.stroke(); oval(g, 1.8, -.85, .25, .4, "#2f8a44"); oval(g, 1.8, -.85, .22, .22, "#c9a24e"); g.restore(); }
+}
+function endRing() {
+  const part = ringDone(), {stage, clock, bumps} = hw, won = stage === "won"; hw = null; if (!trying) driveDone("ring"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("ringHud").hidden = true;
+  $("ringTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("ringTitle").textContent = won ? "What a ring!" : part >= 65 ? "Good enough!" : "Well, it's flatter";
+  $("ringText").textContent = won ? "You had it smooth with " + Math.ceil(clock) + (Math.ceil(clock) === 1 ? " second" : " seconds") + " to spare. " + (bumps ? "The rail has " + bumps + (bumps === 1 ? " new dent" : " new dents") + ", but nobody's looking at the rail." : "Not one bump on the rail, either!") + " It'll stay perfect for about four minutes."
+    : part >= 65 ? "You got " + part + "% of it smooth before the next class came in. The riders who hit the other " + (100 - part) + "% will let you know." : "You got " + part + "% of it smooth. If anyone asks, the footing was weird over there when you got here.";
+  $("ringGo").textContent = "Back to riding"; $("ringGo").onclick = () => { $("ringCard").hidden = true; trying = false; afterChores(); };
+}
 // ===== BACK IT UP! Reverse a truck and horse trailer into a spot. It steers like the real thing: backing up, the trailer goes the opposite way =====
 const YARD = {w:25.5, h:44, top:7.9, row:31.5, back:40, gap:5.2}, RIG = {base:3.4, hitch:1.1, nose:4.5, tongue:4.6, front:1.2, tail:6.8, truckWide:2.1, wide:2.4};      // metres
 const HONKS = ["ANY DAY NOW!", "My class was at 8!", "Want me to do it for you?", "HOOOONK!", "Is this your first time?", "My horse could park that!", "We're not getting any younger!", "Other way! OTHER WAY!"];
 let pk = null;
-const driving = () => (pk?.stage === "drive" || mz?.stage === "roam" || kt && kt.stage !== "done" || heap?.stage === "stack") && $("panel").hidden, up = -Math.PI / 2;
+const driving = () => (pk?.stage === "drive" || mz?.stage === "roam" || kt && kt.stage !== "done" || heap?.stage === "stack" || hw) && $("panel").hidden, up = -Math.PI / 2;
 function openPark() {      // the page that explains the driving
   for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("parkCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
@@ -3276,7 +3406,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -3324,7 +3454,7 @@ $("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
 const riding = () => S && !arriving && !S.done && $("panel").hidden;
-const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk && !mz && !kt && !heap) jump(); if (on && heap && !keys[k]) stackPress(k); if (on && mz) mz.tap = mz.last = k; keys[k] = on; $(k).classList.toggle("on", on); };
+const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk && !mz && !kt && !heap && !hw) jump(); if (on && hw && !keys[k]) carryNext(); if (on && heap && !keys[k]) stackPress(k); if (on && mz) mz.tap = mz.last = k; keys[k] = on; $(k).classList.toggle("on", on); };
 addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && (riding() || driving())) { e.preventDefault(); if (!e.repeat) press(k, true); } });
 addEventListener("keyup", e => { if (muck && e.key === " ") e.preventDefault(); const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) press(k, false); });
 addEventListener("blur", () => ["left", "right", "faster", "slower", "jump"].forEach(k => press(k, false)));
@@ -3344,7 +3474,7 @@ let last = 0, owed = 0;
 function loop(now) {
   if (muck) muckStep(Math.min(.1, (now - last) / 1000));
   owed = Math.min(.1, owed + (now - last) / 1000); last = now;
-  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (mz) mazeStep(1 / 120); else if (kt) cartStep(1 / 120); else if (heap) stackStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
+  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (mz) mazeStep(1 / 120); else if (kt) cartStep(1 / 120); else if (heap) stackStep(1 / 120); else if (hw) ringStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
   draw(); requestAnimationFrame(loop);
 }
 const hot = window.claude?.hot;
@@ -3361,6 +3491,7 @@ hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer().then(() => backing).then(payUp).catch(() => {}); checkEntries();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
 if (new URLSearchParams(location.search).get("try") === "stack") { trying = true; $("nameCard").hidden = true; openStack(); }      // or ?try=stack for the shavings
+if (new URLSearchParams(location.search).get("try") === "ring") { trying = true; $("nameCard").hidden = true; openRing(); }      // or ?try=ring for dragging the ring
 if (new URLSearchParams(location.search).get("try") === "cart") { trying = true; $("nameCard").hidden = true; openCart(); }      // or ?try=cart for the golf cart race
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
