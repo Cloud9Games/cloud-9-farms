@@ -139,9 +139,9 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #nameCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(460px,100%)}#nameCard label{display:block;font-weight:700;margin-bottom:6px}
 #nameCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
 #nameCard .in{margin-bottom:12px}#nameCard .tip{font-size:15px;margin:6px 0 0}#nameCard label.show{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px;margin:0}#nameCard label.show input{width:22px;min-height:22px;height:22px;margin:0;flex:none}#nameCard .plain{background:#ece2f0}#safe{background:#fff0c2;padding:12px 14px;border-radius:10px;margin:0 0 14px}#safe p{margin:0 0 10px}#safe button{width:100%;touch-action:manipulation}.dirty #safe,.dirty #switch{display:none!important}#nameCard button{width:100%;margin-top:10px;touch-action:manipulation}#saveName{background:#d9332b;color:#fff}#nameNote{margin:8px 0 0}#nameNote:empty{display:none}
-#showRibbons,#hideRibbons{width:100%;touch-action:manipulation}#showRibbons{margin-top:12px;background:#ece2f0}#hideRibbons{background:var(--plum);color:var(--cream)}
+#showRibbons,#showShop,#hideRibbons{width:100%;touch-action:manipulation}#showRibbons,#showShop{margin-top:12px;background:#ece2f0}#hideRibbons{background:var(--plum);color:var(--cream)}
 #ribbonCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#ribbonWall svg{display:block;width:min(100%,66vh);margin:10px auto;border-radius:10px}#ribbonNote{margin:0 0 10px}
-#ribbonCounts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;padding:0;font-weight:700}#ribbonCounts li{display:flex;align-items:center;gap:6px}#ribbonCounts i{width:16px;height:16px;border-radius:50%;border:1px solid #2a163688}
+#shopCard,#payCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#payCard{width:min(460px,100%)}#shopTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}#shopTabs button{background:#ece2f0;touch-action:manipulation}#shopTabs button[aria-pressed=true]{background:#3b1d4d;color:#fff}#purse{font-weight:700;font-size:20px;margin:0 0 4px}#purseNote,#shopNote{font-size:15px;line-height:1.35;margin:0 0 12px}#shopNote{font-weight:700}#shopNote:empty{display:none}#tryOn svg,#tackWall svg{display:block;width:100%;border-radius:10px;margin:0 0 12px}#shopItems h2{font-size:18px;margin:14px 0 8px}#shopItems .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.tile{background:#fff;border:2px solid #e3d8ea;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px;text-align:center}.tile.on{border-color:#7a3fa0;background:#f7f0fb}.tile svg{height:72px;width:100%}.tile b{font-size:15px;line-height:1.2}.tile small{font-size:13px;line-height:1.25;flex:1}.tile button{min-height:44px;padding:0 6px;font-size:15px;width:100%;touch-action:manipulation}.tile .buy{background:var(--red);color:#fff}.tile button:disabled{background:#e6e1ea;color:#5b5165;opacity:1}#payLines{list-style:none;padding:0;margin:0 0 12px}#payLines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #2a163622}#payLines li:last-child{font-weight:800;border:0;font-size:19px}#hideShop,#payLater,#goShop{width:100%;margin-top:10px}#goShop{background:var(--red);color:#fff}#ribbonCounts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;padding:0;font-weight:700}#ribbonCounts li{display:flex;align-items:center;gap:6px}#ribbonCounts i{width:16px;height:16px;border-radius:50%;border:1px solid #2a163688}
 #classList{list-style:none;margin:0;padding:6px;background:#ece2f0;border-radius:10px}#classList li{display:grid;grid-template-columns:16px 34px minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px;font-size:15px;line-height:1.25;border-top:1px solid #d3c1de}#classList li:first-child{border:0}#classList i{width:15px;height:15px;border-radius:50%;border:1px solid #2a163688}#classList li>:last-child{text-align:right}#classList .you{background:var(--plum);color:var(--cream);border-radius:6px;font-weight:700}
 #boardCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}
 #boards button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}#boards button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
@@ -211,6 +211,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <p id="playingAs" hidden></p>
     <button id="switch" type="button" hidden>Log in as someone else</button>
     <button id="showRibbons">My ribbons</button>
+    <button id="showShop" hidden>Tack room and shop</button>
     <button id="showBoard" hidden>Leaderboard</button>
     <button id="fiveMore">Just 5 more minutes at the barn</button><p id="barnClock" role="status"></p>
     <p id="hint" style="margin:14px 0 0">Keyboard: arrow keys to steer and change speed, space to jump. On a phone, use the buttons.</p>
@@ -257,6 +258,22 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <button id="lockedOut" class="plain" type="button">I can't log in</button>
     <button id="skipName" class="plain" type="button" hidden></button>
   </form>
+  <div id="payCard" hidden>
+    <h1>It's payday!</h1>
+    <p id="payText"></p>
+    <ul id="payLines"></ul>
+    <button id="goShop">Go shopping</button>
+    <button id="payLater">Save it for later</button>
+  </div>
+  <div id="shopCard" hidden>
+    <h1 id="shopTitle"></h1>
+    <div id="shopTabs"><button id="tabTack" type="button">Tack room</button><button id="tabShop" type="button">Shop</button></div>
+    <p id="purse"></p><p id="purseNote"></p>
+    <p id="shopNote" role="status"></p>
+    <div id="tryOn"></div><div id="tackWall"></div>
+    <div id="shopItems"></div>
+    <button id="hideShop">Back</button>
+  </div>
   <div id="ribbonCard" hidden>
     <h1>My ribbons</h1>
     <div id="ribbonWall"></div>
@@ -392,6 +409,9 @@ const BONUS_LIMIT = 16;    // finish with this many faults or fewer to unlock th
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
 const ROUNDS_PER_KEYS = 7; // finished jumping rounds before the car keys go missing
 const KEY_SECONDS = 20;     // time to find them
+const SHOP_ON = false;     // the tack shop. false means it only shows with ?try=shop on the web address
+const RIDE_PAY = 25;       // pretend dollars for each prize ride finished
+const BILL_SHARE = .25;    // how much of a week's money goes on show bills
 const ROUNDS_PER_BILL = 5; // finished jumping rounds before the show bills are due
 const ROUNDS_PER_MUCK = 3; // finished jumping rounds before the stall needs cleaning
 const MUCK_SECONDS = 20;   // how long the stall cleaning lasts
@@ -888,7 +908,7 @@ function winRibbon(place) { ribbons[place]++; try { localStorage.setItem("ribbon
 let onResults = false;      // is the results page showing, or the page for choosing a course, rider and horse?
 function showHome() { $("resultCard").hidden = !onResults; $("card").hidden = onResults; }
 function finish() {
-  enterRound(); S.done = true; S.msg = ""; cheer(true);
+  enterRound(); S.done = true; S.msg = ""; cheer(true); countRide();
   const barrels = S.course === "barrels", old = load(S.name, S.course), best = !old || total(S) < total(old) || (total(S) === total(old) && S.time < old.time);
   if (best) try { localStorage.setItem(COURSES[S.course].best + S.rider + S.name, JSON.stringify({faults:S.faults, time:S.time})); } catch {}
   $("resultText").textContent = "Jumping: " + plural(S.faults) + ". Time: " + S.time.toFixed(1) + " s of " + TIME_ALLOWED + " allowed, " + plural(timeFaults(S.time)) + "." + (best ? " That's your best round for this pair." : "");
@@ -906,7 +926,7 @@ function finish() {
   $("resultTitle").textContent = RIBBONS[S.place][0] + " place for " + riderName(S.rider) + " and " + horseName(S.name) + "!";
   $("remark").textContent = remark(); pokes = 0; $("rail").textContent = "";
   $("bonus").hidden = !bonus;      // one go each time it's earned
-  $("scene").innerHTML = celebrate(lookOf(), horseName(S.name), RIDERS[S.rider], riderName(S.rider)); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound();
+  $("scene").innerHTML = celebrate(lookOf(), horseName(S.name), turnedOut(RIDERS[S.rider]), riderName(S.rider)); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound();
   const results = () => { bark(); $("panel").hidden = false; $("panel").scrollTop = 0; };
   if (S.place === 0 && LAP_SECONDS && !matchMedia("(prefers-reduced-motion:reduce)").matches) startLap(results); else results();
 }
@@ -951,7 +971,7 @@ function solid(view, at, size, lift, pitch) {
 }
 function lapShadow(view, at, long, wide) { g.fillStyle = "#0003"; g.beginPath(); for (let i = 0; i < 20; i++) { const f = Math.cos(i * Math.PI / 10) * long, q = Math.sin(i * Math.PI / 10) * wide, [x, y] = view.to(at.x + f * at.hx + q * at.hz, 0, at.z + f * at.hz - q * at.hx); g.lineTo(x, y); } g.fill(); }
 function lapHorse(view, at, run, go) {
-  const h = lookOf(), w = RIDERS[S.rider], beat = run * 2.1, m = solid(view, at, 1.15, Math.abs(Math.sin(beat / 2)) * .16 * go, Math.sin(beat - .8) * .07 * go), {place, towards} = m;
+  const h = lookOf(), w = turnedOut(RIDERS[S.rider]), beat = run * 2.1, m = solid(view, at, 1.15, Math.abs(Math.sin(beat / 2)) * .16 * go, Math.sin(beat - .8) * .07 * go), {place, towards} = m;
   lapShadow(view, at, 1.35, .5);
   for (const [f, q, late] of [[.62, .2, 0], [.62, -.2, .6], [-.72, .21, 3.3], [-.72, -.21, 2.7]]) {
     const a = Math.sin(beat - late) * .75 * go, bend = Math.max(0, Math.cos(beat - late)) * 1.1 * go, hip = [f, 1.12, q], knee = [f + Math.sin(a) * .52, 1.12 - Math.cos(a) * .52, q], b = a - bend, end = [knee[0] + Math.sin(b) * .5, knee[1] - Math.cos(b) * .5, q], mid = [knee[0] + Math.sin(b) * .22, knee[1] - Math.cos(b) * .22, q];
@@ -960,13 +980,13 @@ function lapHorse(view, at, run, go) {
   if (S.stain && towards([0, .3, 1]) > 0) m.part([-.7, 1.4, .5], [], () => { m.dot([-.74, 1.42, .4], .15, "#6f7a2c", .7); m.dot([-.58, 1.28, .42], .07, "#59622a"); }, .5);
   const swish = Math.sin(beat) * .16 * go; m.part([-1.25, 1.2, 0], [[[-1.02, 1.5, 0], [-1.3 - .12 * go, 1.3, swish * .4], .09, .13, h.mane], [[-1.3 - .12 * go, 1.3, swish * .4], [-1.36 - .4 * go, .72 + .2 * go, swish], .13, .05, h.mane]]);
   m.part([0, 1.25, 0], [[[-.66, 1.3, 0], [.55, 1.27, 0], .43, .41, h.coat, h.shade], [[.55, 1.3, 0], [.85, 1.5, 0], .38, .29, h.coat, h.shade]], () => {
-    m.band(-.42, .3, 1.29, .44, -1.9, 1.9, h.pad); m.band(-.3, .2, 1.31, .47, -1.05, 1.05, "#3a2418");
+    if (h.trim) m.band(-.47, .35, 1.29, .435, -1.98, 1.98, h.trim); m.band(-.42, .3, 1.29, .44, -1.9, 1.9, h.pad); m.band(-.3, .2, 1.31, .47, -1.05, 1.05, h.saddle || "#3a2418");
   });
   const nod = Math.sin(beat) * .05 * go, poll = [1.32 + nod, 2.13 - nod, 0], nose = [1.72 + nod, 1.72 - nod, 0], cheek = [1.4 + nod, 2.02 - nod, 0];
-  m.part([1.2, 1.9, 0], [[[.72, 1.5, 0], poll, .31, .19, h.coat, h.shade], [cheek, nose, .2, .125, h.coat, h.shade], [[1.27 + nod, 2.25 - nod, .1], [1.29 + nod, 2.42 - nod, .12], .06, .02, h.coat], [[1.27 + nod, 2.25 - nod, -.1], [1.29 + nod, 2.42 - nod, -.12], .06, .02, h.coat]], () => {
-    m.dot(nose, .115, h.shade); if (h.blaze && towards([.7, .7, 0]) > 0) m.line([[1.5 + nod, 2.12 - nod, 0], [1.79 + nod, 1.82 - nod, 0]], .07, "#fff");
-    for (const q of [1, -1]) { if (towards([.35, .25, q]) > .12) { m.dot([1.47 + nod, 2.09 - nod, q * .17], .04, "#1c1411"); m.dot([1.485 + nod, 2.105 - nod, q * .175], .013, "#fff"); m.line([[1.3 + nod, 2.22 - nod, q * .15], [1.38 + nod, 1.9 - nod, q * .19], [1.62 + nod, 1.8 - nod, q * .14]], .035, "#3a2418"); } if (towards([.8, 0, q * .5]) > 0) m.dot([1.79 + nod, 1.73 - nod, q * .06], .022, "#2b201c"); }
-    m.line([[1.6 + nod, 1.8 - nod, -.13], [1.72 + nod, 1.9 - nod, 0], [1.6 + nod, 1.8 - nod, .13]], .035, "#3a2418");
+  m.part([1.2, 1.9, 0], [[[.72, 1.5, 0], poll, .31, .19, h.coat, h.shade], [cheek, nose, .2, .125, h.coat, h.shade], [[1.27 + nod, 2.25 - nod, .1], [1.29 + nod, 2.42 - nod, .12], .06, .02, h.bonnet || h.coat], [[1.27 + nod, 2.25 - nod, -.1], [1.29 + nod, 2.42 - nod, -.12], .06, .02, h.bonnet || h.coat]], () => {
+    m.dot(nose, .115, h.shade); if (h.bonnet && towards([.6, .8, 0]) > 0) m.dot([1.42 + nod, 2.2 - nod, 0], .13, h.bonnet); if (h.blaze && towards([.7, .7, 0]) > 0) m.line([[1.5 + nod, 2.12 - nod, 0], [1.79 + nod, 1.82 - nod, 0]], .07, "#fff");
+    for (const q of [1, -1]) { if (towards([.35, .25, q]) > .12) { m.dot([1.47 + nod, 2.09 - nod, q * .17], .04, "#1c1411"); m.dot([1.485 + nod, 2.105 - nod, q * .175], .013, "#fff"); m.line([[1.3 + nod, 2.22 - nod, q * .15], [1.38 + nod, 1.9 - nod, q * .19], [1.62 + nod, 1.8 - nod, q * .14]], .035, h.bridle || "#3a2418"); } if (towards([.8, 0, q * .5]) > 0) m.dot([1.79 + nod, 1.73 - nod, q * .06], .022, "#2b201c"); }
+    m.line([[1.6 + nod, 1.8 - nod, -.13], [1.72 + nod, 1.9 - nod, 0], [1.6 + nod, 1.8 - nod, .13]], .035, h.bridle || "#3a2418");
   });
   m.part([.98, 1.95, 0], [[[1.36 + nod, 2.29 - nod, 0], [1.08, 2.08, 0], .07, .11, h.mane], [[1.08, 2.08, 0], [.72, 1.78, 0], .11, .08, h.mane]], null, towards([-1, .3, 0]) > 0 ? .6 : -.02);
   if (S.unicorn) m.part([1.5, 2.4, 0], [[[1.46 + nod, 2.22 - nod, 0], [1.72 + nod, 2.66 - nod, 0], .06, .012, "#f0c233"]], null, .3);
@@ -974,10 +994,10 @@ function lapHorse(view, at, run, go) {
   m.part(rose, [], () => { const [x, y, k] = place(rose), u = k * 1.15 * .14; g.strokeStyle = "#b51f18"; g.lineWidth = u * .55; g.lineCap = "butt"; g.beginPath(); g.moveTo(x, y); g.lineTo(x - u * .6, y + u * 2.5); g.moveTo(x, y); g.lineTo(x + u * .5, y + u * 2.4); g.stroke(); for (let i = 0; i < 10; i++) oval(g, x + Math.cos(i * .628) * u * .85, y + Math.sin(i * .628) * u * .85, u * .33, u * .33, "#d8322a"); oval(g, x, y, u * .62, u * .62, "#fffaf0"); g.fillStyle = "#2a1636"; g.font = `800 ${u * 1.05}px Barlow, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("1", x, y + u * .06); }, .5);
   // the rider, waving
   const up = Math.abs(Math.sin(beat / 2 + .5)) * .07 * go, seat = [-.1, 1.86 + up, 0], chest = [.02, 2.38 + up, 0], head = [.08, 2.76 + up, 0], wave = Math.sin(lap.t * 9) * .16;
-  for (const q of [1, -1]) m.part([.1, 1.5, q * .55], [[[-.06, 1.82 + up, q * .16], [.3, 1.52, q * .45], .15, .12, "#fffaf0", "#d9d2c6"], [[.3, 1.5, q * .46], [.1, 1.06, q * .5], .1, .075, "#1b1720"], [[.1, 1.04, q * .5], [.26, 1, q * .5], .075, .06, "#1b1720"]], null, .05);
+  for (const q of [1, -1]) m.part([.1, 1.5, q * .55], [[[-.06, 1.82 + up, q * .16], [.3, 1.52, q * .45], .15, .12, "#fffaf0", "#d9d2c6"], [[.3, 1.5, q * .46], [.1, 1.06, q * .5], .1, .075, w.boots || "#1b1720"], [[.1, 1.04, q * .5], [.26, 1, q * .5], .075, .06, w.boots || "#1b1720"]], null, .05);
   const back = towards([-1, .2, 0]) > 0;
   m.part([0, 2.2, 0], [[seat, chest, .19, .23, w.coat, ""], [[.03, 2.5 + up, 0], head, .09, .09, w.neck || w.skin || "#efbd9a"]], () => { if (towards([1, .1, 0]) > 0) m.line([[.2, 2.5 + up, 0], [.24, 2.3 + up, 0]], .12, "#fff"); });
-  m.part([.2, 2.2, .35], [[[.03, 2.46 + up, .22], [.3, 2.14 + up, .3], .085, .075, w.coat], [[.3, 2.14 + up, .3], [.68, 2.04, .12], .075, .06, w.coat], [[.7, 2.04, .11], [.72, 2.04, .11], .07, .07, w.skin || "#efbd9a"]], () => m.line([[.72, 2.04, .1], [1.62 + nod, 1.8 - nod, .14]], .025, "#3a2418"));
+  m.part([.2, 2.2, .35], [[[.03, 2.46 + up, .22], [.3, 2.14 + up, .3], .085, .075, w.coat], [[.3, 2.14 + up, .3], [.68, 2.04, .12], .075, .06, w.coat], [[.7, 2.04, .11], [.72, 2.04, .11], .07, .07, w.skin || "#efbd9a"]], () => m.line([[.72, 2.04, .1], [1.62 + nod, 1.8 - nod, .14]], .025, h.bridle || "#3a2418"));
   m.part([0, 2.6, -.35], [[[.02, 2.46 + up, -.22], [.02, 2.72 + up, -.46], .085, .075, w.coat], [[.02, 2.72 + up, -.46], [.04 + wave, 3.12 + up, -.42], .075, .06, w.coat], [[.04 + wave, 3.17 + up, -.42], [.05 + wave * 1.2, 3.22 + up, -.42], .08, .075, w.skin || "#efbd9a"]]);
   const fly = Math.sin(beat) * .05 * go; if (w.long) m.part([-.2, 2.6, 0], [[[-.13, 2.74 + up, 0], [-.27 - .1 * go, 2.36 + up + fly, 0], .17, .13, w.hair]], null, back ? .5 : -.1); else if (w.tail) m.part([-.2, 2.6, 0], [[[-.16, 2.76 + up, 0], [-.3 - .1 * go, 2.42 + up + fly, 0], .075, .05, w.hair]], null, back ? .5 : -.1);
   m.part([.1, 2.78, 0], [[head, head, .225, .225, w.skin || "#efbd9a"], ...(w.beard ? [[[.16, 2.66 + up, 0], [.16, 2.66 + up, 0], .16, .16, w.hair]] : [])], () => {
@@ -1081,7 +1101,7 @@ function bagAt(b) {
   g.fillStyle = "#fffffff0"; g.strokeStyle = "#8f97a8"; g.lineWidth = .06; g.beginPath(); g.moveTo(-.4, .45); g.quadraticCurveTo(-.65, 0, -.36, -.3); g.lineTo(-.3, -.62); g.lineTo(-.14, -.3); g.lineTo(.14, -.3); g.lineTo(.3, -.62); g.lineTo(.36, -.3); g.quadraticCurveTo(.65, 0, .4, .45); g.closePath(); g.fill(); g.stroke(); oval(g, 0, .08, .16, .16, "#d8322a"); g.restore();
   if (Math.hypot(b.x - S.x, b.y - S.y) < 11) { g.fillStyle = "#d8322a"; g.font = "800 1.7px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("!!", S.x, S.y - 2.3); }      // the hard stare
 }
-const lookOf = () => S.unicorn ? {...HORSES[S.name], mane:"#ee6fa8"} : HORSES[S.name];
+const lookOf = () => dressed(S.unicorn ? {...HORSES[S.name], mane:"#ee6fa8"} : HORSES[S.name]);
 function horn(c) { c.fillStyle = "#f0c233"; c.strokeStyle = "#8a6410"; c.lineWidth = .05; c.beginPath(); c.moveTo(1.4, -.11); c.lineTo(2.35, 0); c.lineTo(1.4, .11); c.closePath(); c.fill(); c.stroke(); for (const [i, tone] of ["#d8322a", "#f0c233", "#2f8a44", "#2468b8", "#7a3fa0"].entries()) oval(c, -2.3 - i * .45, Math.sin(S.stride + i) * .35, .16, .16, tone); }
 function remark() {
   const n = horseName(S.name); if (S.unicorn) return "Judge's comment: \"Is that allowed?\"";
@@ -1118,8 +1138,8 @@ function rideOver(name) {
   if (choreDue()) return openChore();
   if (needsCourse()) return;
   begin(name); if (!ARRIVE_SECONDS) return;
-  arrived(); const cart = Math.random() < .5;
-  $("grounds").innerHTML = showGrounds(); $("ride").innerHTML = cart ? golfCart(RIDERS[rider], HORSES[name]) : scooter(RIDERS[rider]);
+  arrived(); const mine = owns("cart"), cart = mine || Math.random() < .5;
+  $("grounds").innerHTML = showGrounds(); $("ride").innerHTML = cart ? golfCart(turnedOut(RIDERS[rider]), dressed(HORSES[name]), mine) : scooter(turnedOut(RIDERS[rider]));
   $("ride").insertAdjacentHTML("beforeend", nikoRuns()); for (const part of [.53, .75]) yaps.push(setTimeout(yap, ARRIVE_SECONDS * 1000 * part));
   $("arriveText").textContent = riderName(rider) + " is off to ride " + horseName(name) + " at " + (courseId === "royal" ? "the " : "") + COURSES[courseId].name + "!" + (S.stain ? " There's a fresh manure stain, of course." : "");
   $("arrive").style.setProperty("--trip", ARRIVE_SECONDS + "s"); $("arrive").hidden = false;
@@ -1140,8 +1160,8 @@ const puffs = (x, y) => [0, .23, .46].map(wait => `<circle class="puff" cx="${x}
 const sleeve = (d, w) => `<path d="${d}" fill="none" stroke="${w.coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
 const hand = (x, y, w) => `<circle cx="${x}" cy="${y}" r="6" fill="${w.skin}"/>`;
 const helmet = `<path d="M-17 -157Q-18 -182 0 -182Q18 -182 17 -157Q0 -164 -17 -157Z" fill="#1b1720"/><path d="M-15 -160Q0 -167 15 -160L17 -155Q0 -161 -17 -155Z" fill="#3a3344"/><circle cx="0" cy="-182" r="2.500" fill="#3a3344"/>`;
-function golfCart(w, h) {      // the horse's saddle rides in the back
-  return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider drives a golf cart to the arena"><ellipse cx="150" cy="219" rx="140" ry="6" fill="#0003"/>${puffs(14, 204)}
+function golfCart(w, h, mine) {      // the horse's saddle rides in the back
+  const art = `<svg viewBox="0 0 300 226" role="img" aria-label="The rider drives a golf cart to the arena"><ellipse cx="150" cy="219" rx="140" ry="6" fill="#0003"/>${puffs(14, 204)}
     <g class="bounce"><path d="M92 28L84 142M214 28L238 134" stroke="#e6e1ea" stroke-width="6"/><path d="M84 88H98V148H78Q76 104 84 88Z" fill="#7a4e2a"/>
       <clipPath id="seat"><rect x="60" y="0" width="150" height="160"/></clipPath><g clip-path="url(#seat)"><g transform="translate(136 218)">${standing(w)}</g></g>
       <path d="M190 146L204 116" stroke="#3a3344" stroke-width="5"/><path d="M194 108L213 124" stroke="#1b1720" stroke-width="7" stroke-linecap="round"/>
@@ -1149,9 +1169,10 @@ function golfCart(w, h) {      // the horse's saddle rides in the back
       <path d="M22 142H92L104 160H196L210 128Q250 126 270 150Q278 160 276 188H22Q16 164 22 142Z" fill="#7a3fa0"/><path d="M104 160H196L190 180H110Z" fill="#54277a"/><path d="M210 128Q250 126 270 150L262 152Q240 136 207 137Z" fill="#a56bc9"/>
       <circle cx="268" cy="164" r="6" fill="#fff3a8"/><path d="M22 176H276" stroke="#54277a" stroke-width="4"/>
       <circle cx="236" cy="156" r="13" fill="#fffaf0"/><text x="236" y="162" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="17" fill="#54277a">9</text>
-      <path d="M28 130H74V142H28Z" fill="#8a5a33"/><path d="M26 122Q50 108 76 122L74 136H28Z" fill="${h.pad}"/><path d="M28 112Q42 122 58 116Q68 114 72 104Q80 116 70 124L66 134H54Q50 124 38 124Q30 122 28 112Z" fill="#3a2418"/>
+      <path d="M28 130H74V142H28Z" fill="#8a5a33"/><path d="M26 122Q50 108 76 122L74 136H28Z" fill="${h.pad}"/><path d="M28 112Q42 122 58 116Q68 114 72 104Q80 116 70 124L66 134H54Q50 124 38 124Q30 122 28 112Z" fill="${h.saddle || "#3a2418"}"/>
       <path d="M70 20Q150 8 232 20Q240 22 238 30H68Q64 24 70 20Z" fill="#fffaf0"/><path d="M68 30H238" stroke="#cfc8d2" stroke-width="3"/></g>
     ${wheel(62, 196, 22)}${wheel(236, 196, 22)}</svg>`;
+  return mine ? art.replaceAll("#7a3fa0", "#c8202a").replaceAll("#54277a", "#8a141c").replaceAll("#a56bc9", "#f0716a") : art;      // your own cart is red
 }
 function scooter(w) {
   return `<svg viewBox="0 0 300 226" role="img" aria-label="The rider zips to the arena on a scooter"><ellipse cx="150" cy="219" rx="100" ry="5" fill="#0003"/>${puffs(56, 206)}
@@ -1187,9 +1208,11 @@ function horse(c, look, stride, who) {     // facing right, in metres
   c.lineWidth = .13; c.beginPath(); c.moveTo(.55, 0); c.lineTo(1.3, 0); c.stroke();
   if (look.blaze) oval(c, 1.5, 0, .2, .05, "#fff");
   if (!who) return;      // no rider: a horse being led
+  if (look.bonnet) { oval(c, 1.2, -.2, .14, .08, look.bonnet, -.5); oval(c, 1.2, .2, .14, .08, look.bonnet, .5); oval(c, 1.27, 0, .15, .15, look.bonnet); }
+  if (look.bridle) { c.strokeStyle = look.bridle; c.lineWidth = .05; c.beginPath(); c.moveTo(1.56, -.15); c.lineTo(1.56, .15); c.moveTo(1.36, -.19); c.lineTo(1.36, .19); c.stroke(); if (look.sparkle) for (const y of [-.12, 0, .12]) oval(c, 1.36, y, .035, .035, "#ffe27a"); }
   if (who.long) oval(c, -.22, 0, .24, .1, who.hair);
-  c.fillStyle = look.pad; c.beginPath(); c.roundRect(-.42, -.47, .72, .94, .12); c.fill();
-  oval(c, -.08, .43, .28, .11, "#fff"); oval(c, -.08, -.43, .28, .11, "#fff");
+  c.fillStyle = look.pad; c.beginPath(); c.roundRect(-.42, -.47, .72, .94, .12); c.fill(); if (look.trim) { c.strokeStyle = look.trim; c.lineWidth = .06; c.stroke(); } if (look.saddle) oval(c, -.12, 0, .29, .29, look.saddle);
+  oval(c, -.08, .43, .28, .11, "#fff"); oval(c, -.08, -.43, .28, .11, "#fff"); if (who.boots) for (const y of [-.46, .46]) oval(c, .1, y, .15, .08, who.boots);
   c.strokeStyle = who.coat; c.lineWidth = .15; c.beginPath(); c.moveTo(0, -.28); c.lineTo(.5, -.13); c.moveTo(0, .28); c.lineTo(.5, .13); c.stroke();
   oval(c, -.05, 0, .25, .36, who.coat); if (who.long) oval(c, -.2, 0, .2, .09, who.hair); else if (who.tail === "Braid") for (const i of [2, 1, 0]) oval(c, -.17 - i * .1, 0, .07, .065 - i * .01, i % 2 ? who.light : who.hair); else if (who.tail) { oval(c, -.3, 0, .17, .06, who.hair); oval(c, -.16, 0, .035, .06, "#d8322a"); } else oval(c, .03, 0, .23, .22, who.light); oval(c, .1, 0, .22, .2, "#15151c"); oval(c, .05, -.06, .08, .06, "#5b5b6d");
 }
@@ -1509,7 +1532,7 @@ function draw() {
     const up = S.air ? Math.sin(Math.PI * Math.min(1, S.air.gone / S.air.length)) : 0;
     g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
     if (!S.air && inLake(S.x, S.y)) for (const q of [0, .5]) { const k = (S.stride * .25 + q) % 1; g.strokeStyle = "#ffffff" + Math.round((1 - k) * 150).toString(16).padStart(2, "0"); g.lineWidth = .2; g.beginPath(); g.ellipse(S.x, S.y, 1.4 + k * 1.6, 1 + k * 1.3, S.a, 0, 7); g.stroke(); }
-    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, lookOf(), S.stride, RIDERS[S.rider]); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn) horn(g); g.restore();
+    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, lookOf(), S.stride, turnedOut(RIDERS[S.rider])); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn) horn(g); g.restore();
       if (S.bag) bagAt(S.bag);
     land.woods.map(([x, y]) => tree([x, y, 2.3]));
     const aim = target(), ex = aim.x - S.x, ey = aim.y - S.y;
@@ -1537,7 +1560,7 @@ function portraits() {
   for (const n in HORSES) {
     const c = $(n.toLowerCase()).querySelector("canvas"), w = c.clientWidth, q = c.getContext("2d"); if (!w) continue;
     c.width = w * 2; c.height = c.clientHeight * 2; const s = Math.min(w / 4.4, c.clientHeight / 2.4) * 2;
-    q.translate(w, c.height * .52); q.scale(s, s); q.rotate(-.2); oval(q, .1, .25, 1.6, .5, "#0000002e"); horse(q, HORSES[n], .8, RIDERS[rider]);
+    q.translate(w, c.height * .52); q.scale(s, s); q.rotate(-.2); oval(q, .1, .25, 1.6, .5, "#0000002e"); horse(q, dressed(HORSES[n]), .8, turnedOut(RIDERS[rider]));
   }
 }
 
@@ -1559,10 +1582,11 @@ function sideHorse(h) {      // the horse from the side, without a saddle
   ${h.blaze ? `<path d="M309 46L334 81L330 84L306 49Z" fill="#fff"/>` : ""}
   <circle cx="305" cy="55" r="3.6" fill="#1c1411"/><circle cx="306" cy="54" r="1.1" fill="#fff"/><circle cx="333" cy="91" r="2" fill="#2b201c"/>`;
 }
-const tack = h => `<path d="M286 42L298 86M286 44L312 47M318 94L332 77M298 86L325 86" fill="none" stroke="#3a2418" stroke-width="3"/>
-  <path d="M150 98Q182 108 214 95L216 138Q184 146 152 138Z" fill="${h.pad}"/>
-  <path d="M154 92Q168 104 190 100Q202 98 210 86Q216 96 208 108L202 128Q184 132 176 112Q160 110 154 92Z" fill="#3a2418"/>
-  <path d="M184 118V148" stroke="#3a2418" stroke-width="3"/><path d="M178 148H190V158H178Z" fill="none" stroke="#8a8a94" stroke-width="3"/>`;
+const tack = h => `<path d="M286 42L298 86M286 44L312 47M318 94L332 77M298 86L325 86" fill="none" stroke="${h.bridle || "#3a2418"}" stroke-width="3"/>${h.sparkle ? [[290, 45], [297, 45.5], [304, 46], [311, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.400" fill="#ffe27a"/>`).join("") : ""}
+  ${h.bonnet ? `<path d="M283 39L290 17L301 39Z" fill="${h.bonnet}" stroke="#2a163655"/><path d="M280 41Q293 30 309 43L312 52Q296 47 283 53Z" fill="${h.bonnet}" stroke="#2a163655"/>` : ""}
+  <path d="M150 98Q182 108 214 95L216 138Q184 146 152 138Z" fill="${h.pad}"${h.trim ? ` stroke="${h.trim}" stroke-width="4" stroke-linejoin="round"` : ""}/>
+  <path d="M154 92Q168 104 190 100Q202 98 210 86Q216 96 208 108L202 128Q184 132 176 112Q160 110 154 92Z" fill="${h.saddle || "#3a2418"}"/>
+  <path d="M184 118V148" stroke="${h.saddle || "#3a2418"}" stroke-width="3"/><path d="M178 148H190V158H178Z" fill="none" stroke="#8a8a94" stroke-width="3"/>`;
 function standing(w) {      // a rider facing you, without arms
   const backHair = w.long ? `<path d="M-17 -152Q-24 -126 -19 -112Q0 -102 19 -112Q25 -128 17 -152Z" fill="${w.hair}"/>`
     : w.tail === "Ponytail" ? `<path d="M10 -160Q31 -164 31 -139Q30 -117 20 -106Q23 -126 11 -140Z" fill="${w.hair}"/><path d="M17 -154Q26 -152 26 -137Q26 -126 23 -118" fill="none" stroke="${w.light}" stroke-width="2.500" stroke-linecap="round"/><path d="M14 -158L18 -145" stroke="#d8322a" stroke-width="4" stroke-linecap="round"/>` : "";
@@ -1573,7 +1597,7 @@ function standing(w) {      // a rider facing you, without arms
     : `<path d="M-15 -146Q-19 -164 -11 -171Q0 -181 12 -172Q19 -164 15 -146L12 -158Q2 -160 -4 -165Q-7 -159 -12 -157Z" fill="${w.hair}"/><path d="M-15 -146Q-17 -156 -14 -161L-11 -157L-13 -145ZM15 -146Q17 -156 14 -161L11 -157L13 -145Z" fill="${w.light}"/><path d="M-6 -173Q2 -177 9 -170M-9 -168Q-2 -174 4 -170" fill="none" stroke="${w.light}" stroke-width="2"/>`;
   return `${backHair}
     <path d="M-15 -82H15L14 -40H3L0 -66L-3 -40H-14Z" fill="#fffaf0"/>
-    <path d="M-14 -42H-2V0H-19Q-19 -6 -13 -8ZM14 -42H2V0H19Q19 -6 13 -8Z" fill="#1b1720"/>
+    <path d="M-14 -42H-2V0H-19Q-19 -6 -13 -8ZM14 -42H2V0H19Q19 -6 13 -8Z" fill="${w.boots || "#1b1720"}"/>
     <path d="M-6 -144H6V-126H-6Z" fill="${w.neck}"/>
     <path d="M-19 -126Q0 -136 19 -126Q17 -104 14 -96L18 -72Q0 -66 -18 -72L-14 -96Q-17 -104 -19 -126Z" fill="${w.coat}"/>
     <path d="M-7 -131L0 -112L7 -131Z" fill="#fff"/><circle cx="0" cy="-100" r="1.6" fill="#e8c65a"/><circle cx="0" cy="-90" r="1.6" fill="#e8c65a"/>
@@ -2771,10 +2795,141 @@ $("again").onclick = () => begin(S.name);
 function chooseRide() {      // from the results to choosing a course, rider and horse
   onResults = false; showHome(); $("paused").hidden = $("warn").hidden = true; $("logo").style.display = "";
   $("title").textContent = S ? "Choose your next ride" : "Cloud 9 Jumpers"; if (S) $("text").textContent = "Pick your course and rider, then tap a horse to set off.";
-  fillMenus(); showBest(); portraits(); $("panel").scrollTop = 0;
+  fillMenus(); showBest(); portraits(); $("panel").scrollTop = 0; showPay();
 }
 $("rideAgain").onclick = () => choreDue() ? openChore() : chooseRide();
 $("bonus").onclick = () => { setRider(S.rider); begin(S.name, true); };
+
+// ===== THE TACK SHOP: spend prize money on things to wear, and keep them in the tack room. It never changes a score =====
+const shopTest = new URLSearchParams(location.search).get("try") === "shop", shopOpen = SHOP_ON || shopTest;
+const SLOTS = {pad:"Saddle pads", bonnet:"Fly bonnets", bridle:"Bridles", saddle:"Saddles", coat:"Show jackets", boots:"Tall boots", other:"Everything else"};
+const GOODS = {      // what each thing is called, its price, where it goes, how it looks, and a few words
+  "pad-white": ["White saddle pad", 150, "pad", {pad:"#fffaf0"}, "It'll be white for about four minutes."],
+  "pad-navy":  ["Navy saddle pad", 150, "pad", {pad:"#1d3a78"}, "Goes with everything."],
+  "pad-pink":  ["Hot pink saddle pad", 150, "pad", {pad:"#ee4f9b"}, "The judge will remember you."],
+  "pad-green": ["Forest green saddle pad", 150, "pad", {pad:"#1f6a3c"}, "Yes, you needed another one."],
+  "pad-cloud": ["Cloud 9 pad, gold trim", 300, "pad", {pad:"#7a3fa0", trim:"#f0c233"}, "Very fancy. Very purple."],
+  "bonnet-navy":   ["Navy fly bonnet", 200, "bonnet", {bonnet:"#1d3a78"}, "A little hat for a big horse."],
+  "bonnet-white":  ["White fly bonnet", 200, "bonnet", {bonnet:"#fffaf0"}, "Hand wash only. Good luck."],
+  "bonnet-purple": ["Purple fly bonnet", 200, "bonnet", {bonnet:"#8a4fb5"}, "The flies are impressed."],
+  "bridle-black":  ["Black bridle", 600, "bridle", {bridle:"#15151c"}, "Comes with 14 straps to clean."],
+  "bridle-sparkle":["Sparkly bridle", 850, "bridle", {bridle:"#15151c", sparkle:true}, "You can see it from the parking lot."],
+  "saddle-black":  ["Black French saddle", 4000, "saddle", {saddle:"#15151c"}, "Don't tell your spouse/partner."],
+  "saddle-tan":    ["Custom tan saddle", 4500, "saddle", {saddle:"#b5703a"}, "Fits perfectly until the horse changes shape."],
+  "coat-red":   ["Red show jacket", 900, "coat", {coat:"#c8202a"}, "Oh, Canada!"],
+  "coat-black": ["Black show jacket", 900, "coat", {coat:"#24212b"}, "Slimming. Shows every hair."],
+  "coat-sky":   ["Sky blue show jacket", 900, "coat", {coat:"#4f8fc0"}, "Matches your horse's fly mask."],
+  "boots-brown":    ["Brown tall boots", 1500, "boots", {boots:"#7a4522"}, "They'll stop hurting in a month."],
+  "boots-burgundy": ["Burgundy tall boots", 1800, "boots", {boots:"#7d1f35"}, "Take two people to pull off."],
+  "carrots": ["Fancy carrots", 50, "other", null, "Gone in nine seconds."],
+  "kidney":  ["Your kidney", 2500, "other", null, "Buy it back! Only slightly used."],
+  "cart":    ["Your own golf cart", 10000, "other", null, "Bright red. You'll always arrive in it."],
+};
+const goodArt = id => {      // a small picture, 100 across and 90 down
+  const [, , slot, look] = GOODS[id], edge = `stroke="#2a163677" stroke-width="1.500" stroke-linejoin="round"`;
+  if (slot === "pad") return `<path d="M12 20Q50 32 88 16L92 72Q50 84 10 74Z" fill="${look.pad}" ${look.trim ? `stroke="${look.trim}" stroke-width="5" stroke-linejoin="round"` : edge}/><path d="M30 27L28 76M50 29V79M70 24L74 76M12 46Q50 56 90 44" fill="none" stroke="#00000026" stroke-width="1.500"/>${look.trim ? `<text x="72" y="68" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="17" fill="${look.trim}">9</text>` : ""}`;
+  if (slot === "bonnet") return `<path d="M22 44L18 6Q34 14 38 38ZM78 44L82 6Q66 14 62 38Z" fill="${look.bonnet}" ${edge}/><path d="M20 40Q50 26 80 40Q80 58 66 62L50 84L34 62Q20 58 20 40Z" fill="${look.bonnet}" ${edge}/><path d="M26 44Q50 34 74 44M34 54Q50 46 66 54" fill="none" stroke="#00000033" stroke-width="2" stroke-dasharray="3 3"/>`;
+  if (slot === "bridle") return `<g fill="none" stroke="${look.bridle}" stroke-width="5" stroke-linecap="round"><path d="M30 24Q50 4 70 24L66 62M30 24L34 62M29 30Q50 38 71 30M33 54Q50 62 67 54"/><path d="M34 66Q8 96 50 82Q92 96 66 66" stroke-width="3"/></g><circle cx="34" cy="66" r="5" fill="none" stroke="#9a96a3" stroke-width="3"/><circle cx="66" cy="66" r="5" fill="none" stroke="#9a96a3" stroke-width="3"/>${look.sparkle ? [32, 41, 50, 59, 68].map((x, i) => `<circle cx="${x}" cy="${[32, 34, 35, 34, 32][i]}" r="3.200" fill="#ffe27a" stroke="#a87f16" stroke-width=".8"/>`).join("") : ""}`;
+  if (slot === "saddle") return `<path d="M10 22Q28 38 56 34Q74 31 84 12Q94 20 84 38Q88 58 74 72Q54 72 46 48Q20 46 10 22Z" fill="${look.saddle}" ${edge}/><path d="M56 38Q58 56 72 66" fill="none" stroke="#ffffff40" stroke-width="2"/><path d="M58 40V70" stroke="#15151c" stroke-width="3"/><path d="M51 70H65V84H51Z" fill="none" stroke="#9a96a3" stroke-width="4"/>`;
+  if (slot === "coat") return `<path d="M50 4V12" stroke="#9a96a3" stroke-width="3"/><path d="M32 14Q50 8 68 14L88 58L76 63L68 42L74 84H26L32 42L24 63L12 58Z" fill="${look.coat}" ${edge}/><path d="M40 12L50 36L60 12Z" fill="#fff"/><path d="M50 36V84" stroke="#0000004d" stroke-width="1.500"/>${[46, 58, 70].map(y => `<circle cx="54" cy="${y}" r="2.400" fill="#e8c65a"/>`).join("")}`;
+  if (slot === "boots") return `<path d="M20 6H42V66Q48 74 46 84H14Q18 70 20 60ZM58 6H80V60Q82 70 86 84H54Q52 74 58 66Z" fill="${look.boots}" ${edge}/><path d="M20 14H42M58 14H80" stroke="#ffffff40" stroke-width="3"/><path d="M14 84H46M54 84H86" stroke="#15151c" stroke-width="4"/>`;
+  if (id === "carrots") return `${[[34, -14], [50, 4], [64, 18]].map(([x, a]) => `<g transform="rotate(${a} ${x} 40)"><path d="M${x} 30Q${x - 9} 12 ${x - 12} 6M${x} 30Q${x} 12 ${x + 1} 4M${x} 30Q${x + 9} 14 ${x + 13} 8" stroke="#3f8a42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x - 9} 30Q${x} 24 ${x + 9} 30L${x + 1} 80Z" fill="#ef7d22" ${edge}/></g>`).join("")}<path d="M28 48Q50 58 72 48" fill="none" stroke="#7a3fa0" stroke-width="6"/>`;
+  if (id === "kidney") return `<rect x="24" y="16" width="52" height="68" rx="10" fill="#d6ecf3" stroke="#7fa9b8" stroke-width="3"/><rect x="27" y="6" width="46" height="13" rx="4" fill="#7a3fa0"/><path d="M46 34Q66 28 68 50Q70 72 52 74Q42 74 44 64Q54 58 46 50Q38 40 46 34Z" fill="#c8554f" stroke="#8d3330" stroke-width="2"/><circle cx="55" cy="47" r="2.300" fill="#2b1216"/><circle cx="63" cy="47" r="2.300" fill="#2b1216"/><path d="M54 55Q59 60 64 55" fill="none" stroke="#2b1216" stroke-width="2" stroke-linecap="round"/>`;
+  return `<path d="M16 14Q48 6 78 14L80 20H14Z" fill="#fffaf0" stroke="#cfc8d2" stroke-width="2"/><path d="M24 20L20 52M72 20L80 50" stroke="#b9b2c0" stroke-width="3"/><path d="M8 50H32L36 58H66L72 46Q90 46 94 60V70H8Z" fill="#c8202a" ${edge}/><path d="M22 34H32V52H18Z" fill="#7a4e2a"/>${[24, 78].map(x => `<circle cx="${x}" cy="72" r="11" fill="#1b1720"/><circle cx="${x}" cy="72" r="5" fill="#d9d5de"/>`).join("")}`;
+};
+// The purse is a list of what came in each week and what was bought, so two phones can be added together without losing anything.
+const emptyPurse = () => ({from:"", income:{}, buys:{}, rides:{}, on:{}});
+const inOrder = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1)), goodOf = key => key.split("@")[0];
+function tidyPurse(p) {      // ignore anything damaged
+  const out = emptyPurse(); if (!p || typeof p !== "object") return out; const day = /^\d{4}-\d\d-\d\d$/;
+  if (day.test(p.from)) out.from = p.from;
+  for (const [k, n] of Object.entries(p.income || {})) if (day.test(k) && n >= 0) out.income[k] = Math.round(n);
+  for (const [k, n] of Object.entries(p.buys || {})) if (goodOf(k) in GOODS && n >= 0) out.buys[k] = Math.round(n);
+  for (const k of Object.keys(p.rides || {})) if (day.test(k.slice(0, 10)) && !(mondayOf(k.slice(0, 10)) in out.income)) out.rides[k] = 1;
+  for (const k of ["income", "buys", "rides"]) out[k] = inOrder(out[k]);
+  for (const slot in SLOTS) { const id = p.on?.[slot]; if (GOODS[id]?.[2] === slot && id in out.buys) out.on[slot] = id; }
+  return out;
+}
+let purse = null;
+const myPurse = () => { if (!purse) { let p = null; if (!shopTest) try { p = JSON.parse(localStorage.getItem("purse")); } catch {} purse = tidyPurse(p); } return purse; };
+function keepPurse() { purse = tidyPurse(purse); if (!shopTest) try { localStorage.setItem("purse", JSON.stringify(purse)); } catch {} }
+const cash = () => { const p = myPurse(), sum = o => Object.values(o).reduce((a, b) => a + b, 0); return Math.max(0, sum(p.income) - sum(p.buys)); };
+const owned = id => Object.keys(myPurse().buys).filter(k => goodOf(k) === id).length, owns = id => shopOpen && owned(id) > 0;
+const wearing = slots => shopOpen ? Object.assign({}, ...slots.map(slot => GOODS[myPurse().on[slot]]?.[3] || {})) : {};
+const dressed = h => ({...h, ...wearing(["pad", "bonnet", "bridle", "saddle"])}), turnedOut = w => ({...w, ...wearing(["coat", "boots"])});
+function countRide() { if (!S.entry?.n || !player?.name || shopTest) return; myPurse().rides[S.entry.day + "/" + S.course + "/" + S.entry.n] = 1; keepPurse(); }
+function mergePurse(kept, theirs) {      // theirs: another phone changed the clothes last
+  const mine = myPurse(), k = tidyPurse(kept); if (shopTest) return;
+  purse = {from:[mine.from, k.from].filter(Boolean).sort()[0] || "", income:{...mine.income, ...k.income}, buys:{...mine.buys, ...k.buys}, rides:{...mine.rides, ...k.rides}, on:theirs ? k.on : mine.on}; keepPurse();
+}
+let payNews = null;      // the payday page waiting to be shown
+let payingUp = Promise.resolve();
+const payUp = () => payingUp = payingUp.catch(() => {}).then(payWeeks);      // one at a time, so nobody is paid twice
+async function payWeeks() {      // every Monday: last week's prize money and rides, less the show bills
+  if (!shopOpen || shopTest || !boardOn || !player?.name) return;
+  const me = player, today = await showDay(), first = mondayOf(FIRST_DAY);
+  if (!myPurse().from) { const there = await look("/players/" + me.uid), joined = there?.joined?.timestampValue; if (player !== me) return; const from = mondayOf(joined ? dayAt(Date.parse(joined)) : today); purse.from = from < first ? first : from; keepPurse(); }
+  const weeks = [4, 3, 2, 1].map(n => addDays(mondayOf(today), -7 * n)).filter(m => m >= purse.from && !(m in purse.income)), paid = [];
+  for (const m of weeks) {
+    const won = (await weekMoney(m, today)).rows.find(x => x.uid === me.uid)?.money || 0; if (player !== me) return;
+    paid.push([m, won, Object.keys(purse.rides).filter(k => mondayOf(k.slice(0, 10)) === m).length]);
+  }
+  if (!paid.length) return;
+  let won = 0, rides = 0, bills = 0; for (const [m, w, n] of paid) { const all = w + n * RIDE_PAY, bill = Math.round(all * BILL_SHARE); purse.income[m] = all - bill; won += w; rides += n; bills += bill; }
+  keepPurse(); changedMade(); if (won || rides) { payNews = {weeks:paid.filter(p => p[1] || p[2]).map(p => p[0]), won, rides, bills}; showPay(); }
+}
+function showPay() {      // only while the start page is showing
+  if (!payNews || riding() || arriving || $("panel").hidden || $("card").hidden || $("card").classList.contains("dirty") || S && !S.done) return;
+  const {weeks, won, rides, bills} = payNews, names = shuffled(EXTRAS.map(x => x[0])).slice(0, 2), a = Math.round(bills * .5), b = Math.round(bills * .3); payNews = null;
+  $("payText").textContent = (weeks.length > 1 ? "Here's what you earned over " + weeks.length + " weeks" : "Here's what you earned in the week of " + niceDay(weeks[0])) + ", after a few show bills. There are always show bills.";
+  const lines = [["Prize money", won], [rides + (rides === 1 ? " finished prize ride" : " finished prize rides"), rides * RIDE_PAY], ["Entry fees", -a], [names[0], -b], [names[1], a + b - bills], ["In your purse now", cash()]].filter(([, n], i) => n || i === 5);
+  $("payLines").replaceChildren(...lines.map(([what, n]) => { const li = document.createElement("li"); for (const words of [what, (n < 0 ? "\u2212" : "") + dollars(Math.abs(n))]) { const e = document.createElement("span"); e.textContent = words; li.append(e); } return li; }));
+  $("card").hidden = true; $("payCard").hidden = false; $("panel").scrollTop = 0;
+}
+let shopTab = "tack";
+function openShop(tab) { $("card").hidden = $("payCard").hidden = true; $("shopCard").hidden = false; $("shopNote").textContent = ""; $("panel").scrollTop = 0; shopTab = tab; drawShop(); payUp().then(() => { if (!$("shopCard").hidden) drawShop(); }).catch(() => {}); }
+function closeShop() { $("shopCard").hidden = $("payCard").hidden = true; showHome(); portraits(); $("panel").scrollTop = 0; showPay(); }
+function tryOn() {      // your horse and rider in what they're wearing now
+  const h = dressed(HORSES[S?.name in HORSES ? S.name : made.horse ? "Own" : "Violet"]), w = turnedOut(RIDERS[rider]);
+  return `<svg viewBox="30 8 400 246" role="img" aria-label="Your horse and rider in what they're wearing"><rect x="20" width="420" height="260" fill="#bfe2ef"/><path d="M20 160H440M20 184H440" stroke="#fff" stroke-width="7"/>${[60, 160, 310, 415].map(x => `<path d="M${x} 150V212" stroke="#fff" stroke-width="9"/>`).join("")}<rect x="20" y="208" width="420" height="62" fill="#8fc063"/><ellipse cx="190" cy="242" rx="140" ry="8" fill="#5f9440"/><ellipse cx="386" cy="242" rx="30" ry="6" fill="#5f9440"/>${sideHorse(h)}${tack(h)}<g transform="translate(386 242) scale(.9)">${standing(w)}${sleeve("M-15 -120L-27 -98L-25 -78", w)}${sleeve("M15 -120L27 -98L25 -78", w)}${hand(-25, -72, w)}${hand(25, -72, w)}</g></svg>`;
+}
+function tackWall() {      // a hook, rack or shelf for everything in the shop
+  const rows = [["bonnet-navy", "bonnet-white", "bonnet-purple", "bridle-black", "bridle-sparkle", "kidney"], ["pad-white", "pad-navy", "pad-pink", "pad-green", "pad-cloud", "carrots"], ["coat-red", "coat-black", "coat-sky", "boots-brown", "boots-burgundy"], ["saddle-black", "saddle-tan"]], have = Object.keys(GOODS).filter(owned).length;
+  const place = (id, x, y, size) => `<circle cx="${x + 50 * size}" cy="${y - 1}" r="3" fill="#e8c65a"/>` + (owned(id) ? `<g transform="translate(${x} ${y}) scale(${size})">${goodArt(id)}</g>${owned(id) > 1 ? `<circle cx="${x + 82 * size}" cy="${y + 70 * size}" r="10" fill="#3b1d4d"/><text x="${x + 82 * size}" y="${y + 70 * size + 4}" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="12" fill="#fff">${owned(id)}</text>` : ""}` : "");
+  return `<svg viewBox="0 0 430 372" role="img" aria-label="Your tack room, with ${have} of ${Object.keys(GOODS).length} things in it"><rect width="430" height="372" fill="#a9703f"/>${Array.from({length:14}, (_, i) => `<path d="M${i * 32} 0V372" stroke="#8a5530" stroke-width="2"/>`).join("")}<rect width="430" height="12" fill="#6d4526"/><rect y="348" width="430" height="24" fill="#c9b08a"/>
+    ${[88, 172, 256].map(y => `<path d="M0 ${y}H430" stroke="#6d4526" stroke-width="6"/>`).join("")}<path d="M246 372V268H424V372Z" fill="#8fc063"/><path d="M246 268H424V318H246Z" fill="#bfe2ef"/><path d="M246 372V268H424V372" fill="none" stroke="#6d4526" stroke-width="8"/>
+    ${rows.map((row, i) => row.map((id, n) => place(id, 10 + n * (i === 2 ? 82 : i === 3 ? 112 : 70), 22 + i * 84 + (i === 3 ? 10 : 0), i === 3 ? .92 : .66)).join("")).join("")}
+    ${owned("cart") ? `<g transform="translate(280 274) scale(1.1)">${goodArt("cart")}</g>` : ""}</svg>`;
+}
+function drawShop() {
+  const inShop = shopTab === "shop", money = cash(), rides = Object.keys(myPurse().rides).length, have = Object.keys(GOODS).filter(owned);
+  $("shopTitle").textContent = inShop ? "The tack shop" : "My tack room"; $("tabTack").setAttribute("aria-pressed", !inShop); $("tabShop").setAttribute("aria-pressed", inShop);
+  $("purse").textContent = "In your purse: " + dollars(money);
+  $("purseNote").textContent = shopTest ? "This is a test. The money is just for trying things out, and nothing here is kept." : !player?.name ? "You need a player name to earn prize money." : "Payday is every Monday: your prize money, plus $" + RIDE_PAY + " for each prize ride you finish, less some show bills." + (rides ? " Finished since payday: " + rides + "." : "") + (player.locked ? "" : " Add a password on the start page to keep your things safe.");
+  $("tryOn").innerHTML = tryOn(); $("tackWall").innerHTML = inShop ? "" : tackWall();
+  const list = inShop ? Object.keys(GOODS) : have, make = (tag, words, to, type = "") => { const e = document.createElement(tag); if (words) e.textContent = words; if (type) e.className = type; to.append(e); return e; };
+  $("shopItems").replaceChildren(); if (!list.length) make("p", "It's empty! Visit the shop to buy your first thing.", $("shopItems"));
+  const shelf = inShop ? null : make("div", "", $("shopItems"), "tiles");      // the tack room keeps everything together
+  for (const part in SLOTS) {
+    const here = list.filter(id => GOODS[id][2] === part); if (!here.length) continue;
+    if (inShop) make("h2", SLOTS[part], $("shopItems")); const box = shelf || make("div", "", $("shopItems"), "tiles");
+    for (const id of here) {
+      const [name, price, slot, look, words] = GOODS[id], worn = purse.on[slot] === id, count = owned(id), tile = make("div", "", box, worn ? "tile on" : "tile"), again = id === "carrots";
+      tile.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 100 90" aria-hidden="true">${goodArt(id)}</svg>`); make("b", name + (count > 1 ? " \u00d7 " + count : ""), tile);
+      if (inShop) make("small", words, tile);
+      if (inShop && (!count || again)) { const b = make("button", (money < price ? "" : "Buy: ") + dollars(price), tile, money < price ? "" : "buy"); b.disabled = money < price; b.setAttribute("aria-label", (money < price ? "Not enough money yet for " : "Buy ") + name + ", " + dollars(price)); b.onclick = () => buy(id); }
+      else if (look) { const b = make("button", worn ? "Take off" : "Put on", tile); b.setAttribute("aria-label", (worn ? "Take off " : "Put on ") + name); b.onclick = () => { worn ? delete purse.on[slot] : purse.on[slot] = id; keepPurse(); changedMade(); $("shopNote").textContent = name + (worn ? " is back on its hook." : " is on!"); drawShop(); }; }
+      else if (inShop) { const b = make("button", "It's yours", tile); b.disabled = true; }
+    }
+  }
+}
+function buy(id) {
+  const [name, price, slot, look] = GOODS[id], again = id === "carrots"; if (cash() < price || owned(id) && !again) return;
+  purse.buys[again ? id + "@" + Date.now() : id] = price; if (look) purse.on[slot] = id; keepPurse(); changedMade();
+  $("shopNote").textContent = again ? "Crunch, crunch, crunch. Your horse would like more." : id === "kidney" ? "Welcome home, kidney!" : name + ": sold! " + (look ? "You're wearing it now." : "It's parked at your tack room."); drawShop();
+}
+$("showShop").hidden = !shopOpen; $("showShop").onclick = () => openShop("tack"); $("tabTack").onclick = () => { shopTab = "tack"; $("shopNote").textContent = ""; drawShop(); }; $("tabShop").onclick = () => { shopTab = "shop"; $("shopNote").textContent = ""; drawShop(); };
+$("hideShop").onclick = $("payLater").onclick = closeShop; $("goShop").onclick = () => openShop("shop");
 
 // ===== PLAYERS AND LEADERBOARD =====
 const boardOn = Boolean(FIREBASE.projectId && FIREBASE.apiKey);
@@ -2877,18 +3032,20 @@ async function become(next, ticket) {      // swap this device over to another p
   try { const there = await look("/players/" + next.uid); if (!there) throw sorry("That name isn't in use any more."); next.name = there.name.stringValue; }
   catch (e) { [player, pass] = before; throw e; }
   S = null; entriesKept = {}; try { localStorage.removeItem("entries"); } catch {}
-  remember(); await backUp(); await checkEntries();
+  remember(); await backUp(); await checkEntries(); payUp().catch(() => {});
 }
 // A player's ribbons, best rounds, and own horse and rider are backed up where only they can read them.
 const bestKeys = () => Object.keys(COURSES).flatMap(c => [...Object.keys(RIDERS), "Own"].flatMap(p => [...Object.keys(HORSES), "Own"].map(h => [COURSES[c].best + p + h, p, h, COURSES[c].time])));
 function forget() {
-  ribbons = Array(10).fill(0); try { for (const [k] of bestKeys()) localStorage.removeItem(k); for (const k of ["ribbons", "own-horse", "own-rider"]) localStorage.removeItem(k); } catch {}
+  ribbons = Array(10).fill(0); try { for (const [k] of bestKeys()) localStorage.removeItem(k); for (const k of ["ribbons", "own-horse", "own-rider", "purse"]) localStorage.removeItem(k); } catch {}
+  purse = payNews = null;
   made.horse = made.rider = null; showMade(); if (rider === "Own") setRider("Bec");
 }
 function myThings() {
   const best = {}; for (const [k] of bestKeys()) try { const b = JSON.parse(localStorage.getItem(k)); if (b) best[k] = b; } catch {}
-  return {stamp:player.stamp || 0, ribbons, horse:made.horse, rider:made.rider, best};
+  return {stamp:player.stamp || 0, ribbons, horse:made.horse, rider:made.rider, best, purse:shopTest ? sparePurse : myPurse()};
 }
+let sparePurse;      // while testing the shop, the real purse is left alone
 function mergeThings(kept) {      // put the backup together with what's on this device, keeping the best of both
   if (Array.isArray(kept.ribbons)) ribbons = ribbons.map((n, i) => Math.max(n, Math.floor(Number(kept.ribbons[i])) || 0));
   try { localStorage.setItem("ribbons", JSON.stringify(ribbons)); } catch {}
@@ -2897,6 +3054,7 @@ function mergeThings(kept) {      // put the backup together with what's on this
     try { kept[kind] ? localStorage.setItem("own-" + kind, JSON.stringify(kept[kind])) : localStorage.removeItem("own-" + kind); made[kind] = readMade(kind); } catch {}
     if (kind === "rider" && !made.rider && rider === "Own") setRider("Bec");
   }
+  if (shopTest) sparePurse = kept.purse; else if (kept.purse) mergePurse(kept.purse, kept.stamp !== player.stamp && !player.changed);
   for (const [k, p, h, limit] of bestKeys()) { const sum = r => r.faults + Math.max(0, Math.ceil(Math.round(r.time * 10) / 10 - limit) || 0) * TIME_FAULT, b = kept.best?.[k]; if (!b || !(b.faults >= 0 && b.time > 0) || p === "Own" && !made.rider || h === "Own" && !made.horse) continue;
     try { const old = JSON.parse(localStorage.getItem(k)); if (!old || sum(b) < sum(old) || sum(b) === sum(old) && b.time < old.time) localStorage.setItem(k, JSON.stringify({faults:b.faults, time:b.time})); } catch {} }
   player.stamp = kept.stamp; showMade(); showBest(); portraits();
@@ -3117,7 +3275,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -3138,7 +3296,7 @@ $("nameCard").onsubmit = async e => {
   try {
     if (mode === "new") {
       const got = await claimName(name); if (!got) throw sorry("Someone already has that name. If it's yours, tap log in below. If not, try another.");
-      player.name = got; remember(); await setPassword(password).catch(() => {}); checkEntries();      // if the password doesn't save, the game asks them to add one
+      player.name = got; remember(); await setPassword(password).catch(() => {}); checkEntries(); payUp().catch(() => {});      // if the password doesn't save, the game asks them to add one
     } else if (mode === "add") await setPassword(password);
     else if (mode === "login") await signIn(name, password);
     else await rescue(name, code, password);
@@ -3152,7 +3310,7 @@ $("nameCard").onsubmit = async e => {
 $("skipName").onclick = closeName;
 async function checkPlayer() {      // if the owner has removed this player, ask for a new name
   if (!boardOn || !player?.name) return;
-  try { if (await look("/players/" + player.uid)) return backUp(); if (player.locked) player = pass = null; else player.name = ""; }
+  try { if (await look("/players/" + player.uid)) { backUp(); return; } if (player.locked) player = pass = null; else player.name = ""; }
   catch (e) { if (e.status !== 400) return; player = pass = null; }
   remember(); showPlayer(); $("post").hidden = true; askName();
 }
@@ -3199,7 +3357,7 @@ function boot(d) {
 hot?.snapshot?.(() => ({S}));
 addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
-showPlayer(); askName(); checkPlayer(); checkEntries();
+showPlayer(); askName(); checkPlayer().then(() => backing).then(payUp).catch(() => {}); checkEntries();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
 if (new URLSearchParams(location.search).get("try") === "stack") { trying = true; $("nameCard").hidden = true; openStack(); }      // or ?try=stack for the shavings
 if (new URLSearchParams(location.search).get("try") === "cart") { trying = true; $("nameCard").hidden = true; openCart(); }      // or ?try=cart for the golf cart race
@@ -3208,6 +3366,9 @@ if (new URLSearchParams(location.search).get("try") === "feed") { trying = true;
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
   $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
+}
+if (shopTest) {      // ?try=shop: a pretend payday and plenty to spend
+  $("nameCard").hidden = true; showHome(); myPurse().income[FIRST_DAY] = 20000; payNews = {weeks:[FIRST_DAY], won:2600, rides:8, bills:700}; showPay();
 }
 /*TEST*/
 }
