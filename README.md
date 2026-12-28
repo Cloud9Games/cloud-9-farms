@@ -8,6 +8,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
+- **Feed Time!:** after every four rounds, watch each horse's grain recipe, then put the ingredients in the bucket in the same order
 - **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
 - **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
 - **Back It Up!:** after every ten rounds, barrel races included, back your truck and trailer into the last spot. It steers like a real trailer
