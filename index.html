@@ -1082,7 +1082,7 @@ function begin(name, bonus) {
   if (choreDue()) return openChore();
   if (bonus) enterBarrels(); else if (courseId === "barrels") setCourse(chosen);
   onResults = false; showHome(); $("bonus").hidden = true;
-  const magic = unicorn || (S && !S.done && S.unicorn); unicorn = false; S = newRound(name); funNote(); prints = []; for (const k in keys) keys[k] = false;
+  const magic = unicorn || (S && !S.done && S.unicorn); unicorn = false; S = newRound(name); rideNote(); prints = []; for (const k in keys) keys[k] = false;
   surprises(magic);
   $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic();
 }
@@ -3230,15 +3230,16 @@ let entriesKept = {}, posting = null; const openings = new WeakMap();      // po
 const entriesUsed = (day, course) => Number(entryList(day)[course]) || 0;
 function useEntries(day, course, n) { entriesKept = {...entryList(day), [course]:Math.max(n, entriesUsed(day, course))}; try { localStorage.setItem("entries", JSON.stringify(entriesKept)); } catch {} }
 const prizeDay = course => { const day = dayAt(Date.now() + (skew || 0)); return boardOn && day >= FIRST_DAY && course !== "barrels" && payingOn(day).includes(course) ? day : ""; };      // today's date if this course has prize rides today
-function funNote() {      // shown while the horse is still standing, if today's prize rides here are used up
-  const day = prizeDay(S.course); if (!day || entriesUsed(day, S.course) < ENTRIES) return;
-  S.told = true; S.msg = "Just for fun: your " + ENTRIES + " prize rides here are used up today. Press Faster (up arrow) to set off";
+function rideNote() {      // shown while the horse is still standing: which prize ride this will be, or that they're used up
+  const day = prizeDay(S.course); if (!day) return;
+  const used = entriesUsed(day, S.course); S.told = used < ENTRIES ? used + 1 : 0;
+  S.msg = (S.told ? "This will be prize ride " + S.told + " of " + ENTRIES + "." + (S.told === ENTRIES ? " No pressure!" : "") : "Just for fun: your " + ENTRIES + " prize rides here are used up today.") + " Press Faster (up arrow) to set off";
 }
 function enterRound() {      // called as the horse crosses the start line. n is which entry this is, and 0 means it's just for fun
   if (S.entered) return; S.entered = true;
   const day = prizeDay(S.course); if (!day) return;
-  const used = entriesUsed(day, S.course), e = S.entry = {day, n:used < ENTRIES ? used + 1 : 0}; if (!e.n) { if (!S.msg && !S.told) say("Just for fun: your prize rides are used up", 2.5); return; }
-  useEntries(day, S.course, e.n); if (!S.msg) say("Prize ride " + e.n + " of " + ENTRIES + (e.n === ENTRIES ? ". No pressure!" : ""), 2.5);
+  const used = entriesUsed(day, S.course), e = S.entry = {day, n:used < ENTRIES ? used + 1 : 0}; if (!e.n) { if (!S.msg && S.told !== 0) say("Just for fun: your prize rides are used up", 2.5); return; }
+  useEntries(day, S.course, e.n); if (!S.msg && S.told !== e.n) say("Prize ride " + e.n + " of " + ENTRIES + (e.n === ENTRIES ? ". No pressure!" : ""), 2.5);
   const course = S.course; if (player?.name) openings.set(e, Promise.resolve(posting).then(() => openEntry(e, course)).catch(() => {}));      // the last score goes in first
 }
 async function openEntry(e, course) {      // tells the database this entry has started. If the signal drops, posting the score tries again
