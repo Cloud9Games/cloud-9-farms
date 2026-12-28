@@ -138,7 +138,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #makerSave,#makerBack,#makerDelete{width:100%;margin-top:10px;touch-action:manipulation}#makerSave{background:var(--red);color:#fff}#makerBack{background:#ece2f0}#makerDelete{background:none;color:#a3211b}#makerNote{margin:0;font-weight:700;color:#a3211b}#makerNote:empty{display:none}
 #nameCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(460px,100%)}#nameCard label{display:block;font-weight:700;margin-bottom:6px}
 #nameCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
-#nameCard button{width:100%;margin-top:10px;touch-action:manipulation}#saveName{background:#d9332b;color:#fff}#skipName{background:#ece2f0}#nameNote{margin:8px 0 0}#nameNote:empty{display:none}
+#nameCard .in{margin-bottom:12px}#nameCard .tip{font-size:15px;margin:6px 0 0}#nameCard label.show{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px;margin:0}#nameCard label.show input{width:22px;min-height:22px;height:22px;margin:0;flex:none}#nameCard .plain{background:#ece2f0}#safe{background:#fff0c2;padding:12px 14px;border-radius:10px;margin:0 0 14px}#safe p{margin:0 0 10px}#safe button{width:100%;touch-action:manipulation}.dirty #safe,.dirty #switch{display:none!important}#nameCard button{width:100%;margin-top:10px;touch-action:manipulation}#saveName{background:#d9332b;color:#fff}#nameNote{margin:8px 0 0}#nameNote:empty{display:none}
 #showRibbons,#hideRibbons{width:100%;touch-action:manipulation}#showRibbons{margin-top:12px;background:#ece2f0}#hideRibbons{background:var(--plum);color:var(--cream)}
 #ribbonCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#ribbonWall svg{display:block;width:min(100%,66vh);margin:10px auto;border-radius:10px}#ribbonNote{margin:0 0 10px}
 #ribbonCounts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;padding:0;font-weight:700}#ribbonCounts li{display:flex;align-items:center;gap:6px}#ribbonCounts i{width:16px;height:16px;border-radius:50%;border:1px solid #2a163688}
@@ -189,6 +189,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
       </svg><h1 id="title">Cloud 9 Jumpers</h1></div>
     <p id="text">Choose a course, then jump the numbered fences in order, following the red arrow. Press Jump when the horse's nose is in the marked zone. Each knockdown, refusal or run past a jump costs 4 faults, and each second over the time allowed costs 1. Finishing any course with <span id="under">16</span> faults or fewer unlocks one go at the bonus barrel race. Every round, you ride against 9 made-up pairs for a ribbon. After every three rounds, the stall needs mucking out, after every five, the show bills are due, and after every seven, you lose your car keys!</p>
     <div id="chores" hidden><p id="choreText"></p><button id="goMuck">Muck the Stalls</button></div>
+    <div id="safe" hidden><p><b id="safeTitle"></b> Add a password, so you can get back in if your browser is cleared or you change phones.</p><button id="addPassword" type="button">Add a password</button></div>
     <p id="warn" hidden></p>
     <div id="paused" hidden><button id="resume">Keep riding</button><button id="again">Restart round</button></div>
     <div id="courses" role="group" aria-label="Course">
@@ -208,6 +209,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     </div>
     <div id="makers"><button id="makeHorse">Create my horse</button><button id="makeRider">Create my rider</button></div>
     <p id="playingAs" hidden></p>
+    <button id="switch" type="button" hidden>Log in as someone else</button>
     <button id="showRibbons">My ribbons</button>
     <button id="showBoard" hidden>Leaderboard</button>
     <button id="fiveMore">Just 5 more minutes at the barn</button><p id="barnClock" role="status"></p>
@@ -243,13 +245,17 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <button id="makerDelete" type="button">Delete</button>
   </form>
   <form id="nameCard" hidden>
-    <h1>Choose your rider name</h1>
-    <p>This is the name other players see on the leaderboard. Make one up, and don't use your real name.</p>
-    <label for="nick">Rider name</label>
-    <input id="nick" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="StarRider">
+    <h1 id="nameTitle"></h1>
+    <p id="nameText"></p>
+    <div class="in"><label for="nick">Rider name</label><input id="nick" name="username" maxlength="24" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
+    <div class="in" id="codeBox"><label for="code">Help code</label><input id="code" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div class="in"><label for="secret" id="secretLabel">Password</label><input id="secret" name="password" type="password" maxlength="64"><p class="tip" id="secretTip"></p>
+      <label class="show"><input id="showSecret" type="checkbox">Show password</label></div>
     <p id="nameNote" role="status"></p>
-    <button id="saveName">Start riding</button>
-    <button id="skipName" type="button" hidden>Play without a name for now</button>
+    <button id="saveName"></button>
+    <button id="otherWay" class="plain" type="button"></button>
+    <button id="lockedOut" class="plain" type="button">I can't log in</button>
+    <button id="skipName" class="plain" type="button" hidden></button>
   </form>
   <div id="ribbonCard" hidden>
     <h1>My ribbons</h1>
@@ -670,7 +676,7 @@ const RIDERS = {
   Emma:    {hair:"#7d4a28", light:"#96613a", coat:"#1f5a3c", long:true},
 };
 for (const n in RIDERS) Object.assign(RIDERS[n], {skin:"#efbd9a", neck:"#d99f7c"});
-// A player's own horse and rider are both filed under "Own". Their made-up names stay on this device.
+// A player's own horse and rider are both filed under "Own". Other players never see their made-up names.
 const horseName = n => HORSES[n]?.called || n, riderName = n => RIDERS[n]?.called || n;
 const HALF = 2, NOSE = 1.6;
 const CHOICES = Object.keys(COURSES).filter(id => COURSES[id].kind), ROUND = 200 * Math.PI / 180;      // how far around a barrel counts
@@ -1594,7 +1600,7 @@ function drawRibbons() {      // the stall wall, best ribbons first
     <path d="M15 286V37H175V286" fill="none" stroke="#6d4526" stroke-width="10"/><rect x="52" y="215" width="86" height="28" rx="4" fill="#e8c65a" stroke="#7a5a1c" stroke-width="2"/><text x="95" y="235" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${Math.min(18, 135 / name.length).toFixed(1)}" fill="#2a1636">${name}</text>
     ${[42, 124, 206].map(y => `<path d="M188 ${y - 8}Q305 ${y + 2} 422 ${y - 8}" fill="none" stroke="#f1dcb8" stroke-width="2.500"/>`).join("")}
     ${all.map((place, i) => ribbon(place, 206 + i % 7 * 33, 48 + Math.floor(i / 7) * 82, 14)).join("")}</svg>`;
-  $("ribbonNote").textContent = sum ? sum + (sum === 1 ? " ribbon" : " ribbons") + " won on this device." + (sum > 21 ? " Your best 21 are on the wall." : "") : "No ribbons yet. Finish a round to win your first!";
+  $("ribbonNote").textContent = sum ? sum + (sum === 1 ? " ribbon" : " ribbons") + " won." + (sum > 21 ? " Your best 21 are on the wall." : "") : "No ribbons yet. Finish a round to win your first!";
   $("ribbonCounts").replaceChildren(...ribbons.flatMap((n, i) => { if (!n) return []; const li = document.createElement("li"), dot = document.createElement("i"); dot.style.background = RIBBONS[i][2]; li.append(dot, RIBBONS[i][0] + " × " + n); return [li]; }));
 }
 const showRibbons = on => { $("card").hidden = on; $("ribbonCard").hidden = !on; $("panel").scrollTop = 0; on ? drawRibbons() : portraits(); };
@@ -2660,7 +2666,7 @@ function pause() {
   portraits(); $("resume").focus({preventScroll:true});
 }
 $("retire").onclick = pause;
-// ===== MAKE YOUR OWN horse and rider: one of each, kept on this device =====
+// ===== MAKE YOUR OWN horse and rider: one of each, kept on this device and in the player's private backup =====
 const PARTS = {
   horse: {
     coat:["Coat", {White:["#f7f4ef", "#cfc8d2"], Grey:["#a9a9b3", "#7f7f8b"], Palomino:["#dcae62", "#b38543"], Buckskin:["#cba878", "#9c7d51"], Chestnut:["#a9552c", "#7c3a1b"], Bay:["#7b4424", "#532a14"], "Dark brown":["#4c2e20", "#331d13"], Black:["#34343d", "#1e1e25"]}],
@@ -2745,6 +2751,7 @@ $("makerCard").onsubmit = e => {
   if (rude(name)) return say("Let's keep it friendly. Try another name.");
   if (Object.keys(kind === "horse" ? HORSES : RIDERS).some(n => n !== "Own" && n.toLowerCase() === name.toLowerCase())) return say("There's already a " + name + " in the game. Try another name.");
   look.called = name; made[kind] = look; try { localStorage.setItem("own-" + kind, JSON.stringify(look)); } catch {}
+  changedMade();
   showMade(); if (kind === "rider") setRider("Own"); closeMaker();
 };
 $("makerDelete").onclick = () => {
@@ -2756,7 +2763,7 @@ $("makerDelete").onclick = () => {
     for (const c in COURSES) for (const n in kind === "horse" ? RIDERS : HORSES) localStorage.removeItem(COURSES[c].best + (kind === "horse" ? n + "Own" : "Own" + n));
   } catch {}
   if (inUse(kind)) S = null;
-  made[kind] = null; showMade(); if (kind === "rider" && rider === "Own") setRider("Bec"); closeMaker();
+  made[kind] = null; changedMade(); showMade(); if (kind === "rider" && rider === "Own") setRider("Bec"); closeMaker();
 };
 showMade();
 $("resume").onclick = () => { setRider(S.rider); S.course === "barrels" ? enterBarrels() : setCourse(S.course); $("panel").hidden = true; document.activeElement?.blur(); };
@@ -2773,7 +2780,7 @@ $("bonus").onclick = () => { setRider(S.rider); begin(S.name, true); };
 const boardOn = Boolean(FIREBASE.projectId && FIREBASE.apiKey);
 const DATABASE = "projects/" + FIREBASE.projectId + "/databases/(default)/documents";
 const STORE = "https://firestore.googleapis.com/v1/", SIGNUP = "https://identitytoolkit.googleapis.com/v1/accounts:signUp", RENEW = "https://securetoken.googleapis.com/v1/token";
-let player = null;      // {uid, renew, name}, remembered on this device
+let player = null;      // {uid, renew, name}, remembered on this device. locked means there is a password, and auth is the login's own number if it was replaced
 try { player = JSON.parse(localStorage.getItem("player")); } catch {}
 let pass = null;        // a short-lived pass that proves which player this is
 const remember = () => { try { player ? localStorage.setItem("player", JSON.stringify(player)) : localStorage.removeItem("player"); } catch {} };
@@ -2782,7 +2789,7 @@ async function ask(url, options = {}) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
   try {
     const answer = await fetch(url, {...options, signal:stop.signal});
-    if (!answer.ok) throw Object.assign(new Error("Server said " + answer.status), {status:answer.status});
+    if (!answer.ok) { let why = ""; try { why = (await answer.json()).error.message; } catch {} throw Object.assign(new Error("Server said " + answer.status), {status:answer.status, why:String(why)}); }
     return await answer.json();
   } finally { clearTimeout(timer); }
 }
@@ -2822,6 +2829,87 @@ async function claimName(name) {      // returns the player's name, or "" if som
   ]});
   return name;
 }
+// ===== PASSWORDS AND BACKUPS =====
+// Firebase logs people in with an email address, so each player gets a made-up one that nobody ever sees. No real email is asked for.
+const loginEmail = id => id.toLowerCase() + "@" + FIREBASE.projectId + ".firebaseapp.com", keyOf = name => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+const logIn = (kind, body) => ask(SIGNUP.replace("signUp", kind) + "?key=" + FIREBASE.apiKey, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...body, returnSecureToken:true})});
+const passFrom = a => ({token:a.idToken, until:Date.now() + (a.expiresIn - 120) * 1000});
+const sorry = words => Object.assign(new Error(words), {words});      // a problem to explain to the player
+async function setPassword(password) {      // the player keeps the same number, so their scores stay theirs
+  const token = await getPass(), me = player.auth || player.uid, email = loginEmail(me); let a;
+  try { a = await logIn("signUp", {idToken:token, email, password}); }
+  catch (e) {
+    if (!/EMAIL_EXISTS/.test(e.why)) throw e;
+    try { a = await logIn("signInWithPassword", {email, password}); } catch { throw sorry("This name already has a password. Log in with it instead."); }      // it may have worked last time, before the signal dropped
+  }
+  if (a.localId !== me) throw new Error("Wrong player");
+  player.renew = a.refreshToken; player.locked = true; pass = passFrom(a); remember(); backUp();
+}
+async function whoOwns(key) { await getPass(); const there = await look("/names/" + key); if (!there) throw sorry("No rider has that name yet. Check the spelling."); return there.uid.stringValue; }
+async function signIn(name, password) {
+  const uid = await whoOwns(keyOf(name)); let login = null; try { login = await look("/logins/" + uid); } catch (e) { if (e.status !== 403) throw e; }
+  const me = login?.auth.stringValue || uid; let a;
+  try { a = await logIn("signInWithPassword", {email:loginEmail(me), password}); }
+  catch (e) { if (/INVALID|NOT_FOUND/.test(e.why)) throw sorry("That name and password don't match. If this name never had a password, tap I can't log in."); throw e; }
+  if (a.localId !== me) throw sorry("That name and password don't match.");
+  await become({uid, renew:a.refreshToken, locked:true, ...(me !== uid && {auth:me})}, passFrom(a));
+}
+async function rescue(name, code, password) {      // the owner made a one-time code for this name, which moves it to a new login
+  const key = keyOf(name), uid = await whoOwns(key), before = [player, pass];
+  if (player.name) player = pass = null;
+  let next, ticket;
+  try {
+    await getPass(); const me = player.uid;
+    await askDatabase(":commit", {writes:[{update:{name:DATABASE + "/logins/" + uid, fields:{auth:text(me), key:text(key), code:text(code)}}, updateTransforms:[now("at")]}, {delete:DATABASE + "/rescue/" + key}]});
+    next = {uid, renew:player.renew, auth:me}; ticket = pass;
+  } catch (e) { throw e.status === 403 ? sorry("That code doesn't match that name. Codes work once, and capital letters matter.") : e; }
+  finally { [player, pass] = before; remember(); }
+  await become(next, ticket);
+  await setPassword(password).catch(() => {});      // if this doesn't work, the game asks them to add a password
+}
+async function become(next, ticket) {      // swap this device over to another player
+  await posting?.catch(() => {}); if (player?.name && player.locked) { await backUp(); forget(); }      // the last player's things are safe in their own backup
+  const before = [player, pass]; player = next; pass = ticket;
+  try { const there = await look("/players/" + next.uid); if (!there) throw sorry("That name isn't in use any more."); next.name = there.name.stringValue; }
+  catch (e) { [player, pass] = before; throw e; }
+  S = null; entriesKept = {}; try { localStorage.removeItem("entries"); } catch {}
+  remember(); await backUp(); await checkEntries();
+}
+// A player's ribbons, best rounds, and own horse and rider are backed up where only they can read them.
+const bestKeys = () => Object.keys(COURSES).flatMap(c => [...Object.keys(RIDERS), "Own"].flatMap(p => [...Object.keys(HORSES), "Own"].map(h => [COURSES[c].best + p + h, p, h, COURSES[c].time])));
+function forget() {
+  ribbons = Array(10).fill(0); try { for (const [k] of bestKeys()) localStorage.removeItem(k); for (const k of ["ribbons", "own-horse", "own-rider"]) localStorage.removeItem(k); } catch {}
+  made.horse = made.rider = null; showMade(); if (rider === "Own") setRider("Bec");
+}
+function myThings() {
+  const best = {}; for (const [k] of bestKeys()) try { const b = JSON.parse(localStorage.getItem(k)); if (b) best[k] = b; } catch {}
+  return {stamp:player.stamp || 0, ribbons, horse:made.horse, rider:made.rider, best};
+}
+function mergeThings(kept) {      // put the backup together with what's on this device, keeping the best of both
+  if (Array.isArray(kept.ribbons)) ribbons = ribbons.map((n, i) => Math.max(n, Math.floor(Number(kept.ribbons[i])) || 0));
+  try { localStorage.setItem("ribbons", JSON.stringify(ribbons)); } catch {}
+  if (kept.stamp !== player.stamp && !player.changed) for (const kind of ["horse", "rider"]) {      // another device saved last, so use its horse and rider
+    if (inUse(kind) || !kept[kind] && !player.stamp) continue;
+    try { kept[kind] ? localStorage.setItem("own-" + kind, JSON.stringify(kept[kind])) : localStorage.removeItem("own-" + kind); made[kind] = readMade(kind); } catch {}
+    if (kind === "rider" && !made.rider && rider === "Own") setRider("Bec");
+  }
+  for (const [k, p, h, limit] of bestKeys()) { const sum = r => r.faults + Math.max(0, Math.ceil(Math.round(r.time * 10) / 10 - limit) || 0) * TIME_FAULT, b = kept.best?.[k]; if (!b || !(b.faults >= 0 && b.time > 0) || p === "Own" && !made.rider || h === "Own" && !made.horse) continue;
+    try { const old = JSON.parse(localStorage.getItem(k)); if (!old || sum(b) < sum(old) || sum(b) === sum(old) && b.time < old.time) localStorage.setItem(k, JSON.stringify({faults:b.faults, time:b.time})); } catch {} }
+  player.stamp = kept.stamp; showMade(); showBest(); portraits();
+}
+let backing = Promise.resolve();
+function backUp() { return backing = backing.then(saveThings).catch(() => {}); }      // one at a time. If the signal drops, the next round saves everything
+async function saveThings() {
+  if (!boardOn || !player?.name || !player.locked) return;
+  const me = player, path = "/saves/" + me.uid, there = await look(path); if (player !== me) return;
+  if (there) try { mergeThings(JSON.parse(there.data.stringValue)); } catch {}
+  const same = JSON.stringify(myThings()); if (there?.data.stringValue === same) { me.changed = false; return remember(); }
+  const changed = me.changed, stamp = Date.now(); me.changed = false;
+  try { await askDatabase(":commit", {writes:[{update:{name:DATABASE + path, fields:{data:text(JSON.stringify({...myThings(), stamp}))}}, updateTransforms:[now("at")]}]}); me.stamp = stamp; }
+  catch (e) { me.changed ||= changed; throw e; }
+  finally { if (player === me) remember(); }
+}
+function changedMade() { if (player?.locked) { player.changed = true; remember(); backUp(); } }
 // ===== ENTRIES: on the courses that pay prize money, each player gets a few rides a day =====
 function entryList(day) { try { const kept = JSON.parse(localStorage.getItem("entries")); if (kept?.day === day) return kept; } catch {} return entriesKept.day === day ? entriesKept : {day}; }
 let entriesKept = {}, posting = null; const openings = new WeakMap();      // posting is the score being sent now, and openings are the entries being started
@@ -2850,6 +2938,7 @@ async function checkEntries() {      // the database remembers, even if this dev
 }
 function recordRound() {      // keeps the owner's player list up to date
   if (!boardOn || !player?.name) return;
+  backUp();
   askDatabase(":commit", {writes:[{transform:{document:DATABASE + "/players/" + player.uid, fieldTransforms:[{fieldPath:"rounds", increment:whole(1)}, now("last")]}, currentDocument:{exists:true}}]}).catch(() => {});
 }
 async function keepBest(path, round, entry) {      // saves this round if it beats the one already there
@@ -3003,29 +3092,63 @@ $("send").onclick = async () => {
     if (S === round) { const again = result.includes("Try again"); $("send").disabled = !again; $("send").hidden = !again; $("postNote").textContent = result; }
   } catch { if (S === round) { $("send").disabled = false; $("postNote").textContent = "That didn't post. Check your connection and try again."; } }
 };
-function showPlayer() { $("playingAs").hidden = !boardOn || !player?.name; if (player?.name) $("playingAs").textContent = "Playing as " + player.name; }
-function askName() {
-  if (!boardOn || player?.name || riding()) return;
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
-  $("nameCard").hidden = false; $("panel").hidden = false;
+function showPlayer() {
+  const on = boardOn && Boolean(player?.name); $("playingAs").hidden = $("switch").hidden = !on; $("safe").hidden = !on || Boolean(player.locked); if (!on) return;
+  $("playingAs").textContent = "Playing as " + player.name; $("safeTitle").textContent = "Keep " + player.name + " safe!";
 }
-function closeName() { $("nameCard").hidden = true; showHome(); showPlayer(); portraits(); }
+let nameMode = "new";      // which page the name card is showing: new, login, help or add
+const NAME_PAGES = {
+  new:["Create your rider", "Pick a name and a password. The name is what other players see, so make one up and don't use your real name.", "Start riding", "I already have a rider: log in"],
+  login:["Welcome back!", "Log in with your rider name and password.", "Log in", "I'm new: create a rider"],
+  help:["Can't log in?", "Ask whoever runs the game for a help code. It gives you your name and scores back, and you can choose a new password.", "Get my rider back", "Back to log in"],
+  add:["Add a password", "You'll keep your name and all your scores.", "Save password", "Not now"]
+};
+function namePage(mode) {
+  nameMode = mode; const [title, words, go, other] = NAME_PAGES[mode], making = mode !== "login";
+  $("nameTitle").textContent = title; $("nameText").textContent = words + (player?.name && !player.locked && mode !== "add" ? " Careful: " + player.name + " has no password yet, so you won't be able to come back to it." : ""); $("saveName").textContent = go; $("otherWay").textContent = other;
+  $("codeBox").hidden = mode !== "help"; $("lockedOut").hidden = mode !== "login"; $("nick").readOnly = mode === "add"; if (mode === "add") $("nick").value = player.name;
+  $("otherWay").hidden = mode === "login" && Boolean(player?.name);
+  $("secretLabel").textContent = mode === "help" ? "New password" : "Password"; $("secret").autocomplete = making ? "new-password" : "current-password"; $("secret").value = $("code").value = $("nameNote").textContent = "";
+  $("secretTip").hidden = !making; $("secretTip").textContent = "At least 8 characters. Don't use one from your email or bank, and let your phone save it or write it down.";
+  $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
+}
+function openNameCard(mode) {
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "mazeCard", "cartCard", "mapCard", "boardCard", "ribbonCard"]) $(c).hidden = true;
+  $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
+}
+function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
+function closeName() { $("secret").value = $("code").value = ""; $("nameCard").hidden = true; showHome(); showPlayer(); fillMenus(); showBest(); portraits(); }
+$("showSecret").onchange = e => { $("secret").type = e.target.checked ? "text" : "password"; };
+$("addPassword").onclick = () => openNameCard("add"); $("switch").onclick = () => openNameCard("login");
+$("otherWay").onclick = () => nameMode === "add" ? closeName() : namePage(nameMode === "new" || nameMode === "help" ? "login" : "new");
+$("lockedOut").onclick = () => namePage("help");
 $("nameCard").onsubmit = async e => {
-  e.preventDefault();
-  const name = $("nick").value.trim().replace(/\s+/g, " "), say = words => { $("nameNote").textContent = words; };
-  if (rude(name)) return say("Let's keep it friendly. Try another name.");
-  if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,23}$/.test(name) || name.replace(/[^A-Za-z0-9]/g, "").length < 2) return say("Use 2 to 24 letters or numbers.");
-  $("saveName").disabled = true; say("Saving your name…");
+  e.preventDefault(); const mode = nameMode;
+  const name = $("nick").value.trim().replace(/\s+/g, " "), password = $("secret").value, code = $("code").value.trim(), say = words => { $("nameNote").textContent = words; };
+  if (mode === "new" && rude(name)) return say("Let's keep it friendly. Try another name.");
+  if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{1,23}$/.test(name) || keyOf(name).length < 2) return say("Use 2 to 24 letters or numbers for the name.");
+  if (mode === "help" && !code) return say("Type in your help code.");
+  if (mode === "login" ? !password : password.length < 8) return say(mode === "login" ? "Type in your password." : "Use at least 8 characters for the password.");
+  if (mode !== "login" && keyOf(password) === keyOf(name)) return say("Pick a password that isn't your rider name.");
+  const buttons = ["saveName", "otherWay", "lockedOut", "skipName"], busy = on => { for (const b of buttons) $(b).disabled = on; }; busy(true); say("One moment…");
   try {
-    const got = await claimName(name);
-    if (got) { player.name = got; remember(); say(""); $("nick").blur(); closeName(); checkEntries(); } else say("Someone already has that name. Try another.");
-  } catch { say("That didn't save. Check your connection and try again."); $("skipName").hidden = false; }
-  $("saveName").disabled = false;
+    if (mode === "new") {
+      const got = await claimName(name); if (!got) throw sorry("Someone already has that name. If it's yours, tap log in below. If not, try another.");
+      player.name = got; remember(); await setPassword(password).catch(() => {}); checkEntries();      // if the password doesn't save, the game asks them to add one
+    } else if (mode === "add") await setPassword(password);
+    else if (mode === "login") await signIn(name, password);
+    else await rescue(name, code, password);
+    say(""); document.activeElement?.blur(); if (mode === "login" || mode === "help") { closeName(); chooseRide(); } else closeName();
+  } catch (e) {
+    say(e.words || (/NOT_ALLOWED|DISABLED/.test(e.why) ? "Passwords aren't switched on yet. Try again soon." : /TOO_MANY/.test(e.why) ? "Too many tries. Wait a few minutes, then try again." : /TOO_OLD|EXPIRED/.test(e.why) ? "That didn't work. Refresh the page and try again." : "That didn't work. Check your connection and try again."));
+    if (mode === "new") $("skipName").hidden = false;
+  }
+  busy(false);
 };
 $("skipName").onclick = closeName;
 async function checkPlayer() {      // if the owner has removed this player, ask for a new name
   if (!boardOn || !player?.name) return;
-  try { if (await look("/players/" + player.uid)) return; player.name = ""; }
+  try { if (await look("/players/" + player.uid)) return backUp(); if (player.locked) player = pass = null; else player.name = ""; }
   catch (e) { if (e.status !== 400) return; player = pass = null; }
   remember(); showPlayer(); $("post").hidden = true; askName();
 }

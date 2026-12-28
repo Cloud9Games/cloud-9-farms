@@ -22,6 +22,32 @@ service cloud.firestore {
         && request.resource.data.last == request.time;
     }
 
+    // Each player's private backup: ribbons, best rounds, and their own horse and rider.
+    match /saves/{uid} {
+      allow get: if isMe(uid);
+      allow create, update: if isMe(uid) && exists(/databases/$(database)/documents/players/$(uid))
+        && request.resource.data.keys().hasOnly(['data', 'at']) && request.resource.data.at == request.time
+        && request.resource.data.data is string && request.resource.data.data.size() <= 40000;
+    }
+
+    // Help for players who are locked out. The owner makes a one-time code in Firebase: rescue/{name}, with a field called code.
+    // Nobody can read the codes. Using one moves the name to a new login and deletes the code.
+    match /logins/{uid} {
+      allow get: if request.auth != null;
+      allow create, update: if request.auth != null && rescued(uid, request.resource.data);
+    }
+    match /rescue/{key} {
+      allow delete: if request.auth != null && usedCode(getAfter(/databases/$(database)/documents/logins/$(get(/databases/$(database)/documents/names/$(key)).data.uid)).data);
+      function usedCode(login) { return login.auth == request.auth.uid && login.code == resource.data.code && login.at == request.time; }
+    }
+    function rescued(uid, l) {
+      return l.keys().hasOnly(['auth', 'key', 'code', 'at']) && l.auth == request.auth.uid && l.at == request.time
+        && l.key is string && l.key.matches('[a-z0-9]{2,24}') && l.code is string && l.code.size() >= 8
+        && get(/databases/$(database)/documents/names/$(l.key)).data.uid == uid
+        && get(/databases/$(database)/documents/rescue/$(l.key)).data.code == l.code
+        && !existsAfter(/databases/$(database)/documents/rescue/$(l.key));
+    }
+
     // One score per player for each event: their best.
     match /boards/{board}/scores/{uid} {
       allow get: if request.auth != null;
@@ -68,7 +94,11 @@ service cloud.firestore {
       return (month > 3 && month < 11) || (month == 3 && lastSunday >= 8) || (month == 11 && lastSunday < 1);
     }
 
-    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+    // A player's own login, or the one that replaced it when they were locked out.
+    function isMe(uid) {
+      return request.auth != null
+        && (request.auth.uid == uid || get(/databases/$(database)/documents/logins/$(uid)).data.auth == request.auth.uid);
+    }
 
     function newPlayer(uid, p) {
       return p.keys().hasOnly(['name', 'key', 'rounds', 'joined', 'last'])
