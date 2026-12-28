@@ -343,7 +343,7 @@ const PRIZES = {
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
 const MAZE_ON = false;       // change to true to have Find the Alfalfa take turns with the car keys
-const MAZE_CELLS = 100, HOP_SECONDS = 10, HOPS = 3, HELP_SECONDS = 45;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
+const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
 const FEED_ON = true;        // change to false to take Feed Time! out of the main game
 const ROUNDS_PER_FEED = 4; // finished jumping rounds before the horses need feeding
 const FEED_SIZES = [5, 6, 7], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
@@ -1796,7 +1796,7 @@ function growMaze(w, h) {      // every cell can be reached, and a few extra gap
     const i = trail[trail.length - 1], d = shuffled(Object.keys(WAYS)).find(d => beside(i, d) >= 0 && !seen.has(beside(i, d)));
     if (d) { open(i, d); seen.add(beside(i, d)); trail.push(beside(i, d)); } else trail.pop();
   }
-  for (const i of shuffled(cells.map((_, i) => i).filter(i => Object.keys(cells[i]).length === 1)).slice(0, 7)) { const d = shuffled(Object.keys(WAYS)).find(d => beside(i, d) >= 0 && !cells[i][d]); if (d) open(i, d); }
+  for (const i of shuffled(cells.map((_, i) => i).filter(i => Object.keys(cells[i]).length === 1)).slice(0, 4)) { const d = shuffled(Object.keys(WAYS)).find(d => beside(i, d) >= 0 && !cells[i][d]); if (d) open(i, d); }
   return {w, h, cells, beside};
 }
 function distances(from) {      // how many steps every cell is from this one
@@ -1813,7 +1813,7 @@ function startMaze() {
   const name = S?.name in HORSES ? S.name : "Violet"; $("panel").hidden = true; document.body.classList.add("parking"); $("mazeHud").hidden = false; $("slower").textContent = "Down"; $("faster").textContent = "Up";
   const w = cv.clientWidth, h = cv.clientHeight - MAZE_TOP, size = Math.sqrt(w * h / MAZE_CELLS), grown = growMaze(Math.max(6, Math.round(w / size)), Math.max(5, Math.round(h / size)));
   mz = {...grown, name, stage:"roam", t:0, hops:0, hopAt:HOP_SECONDS, beat:0, a:0, said:0, yell:0, way:"", last:"", tap:"", finger:null};
-  mz.at = shuffled([0, mz.w - 1, mz.w * (mz.h - 1), mz.w * mz.h - 1])[0]; mz.to = mz.at; [mz.x, mz.y] = spotIn(mz.at); mz.snack = hideSnack(18, 34); [mz.sx, mz.sy] = spotIn(mz.snack);
+  mz.at = shuffled([0, mz.w - 1, mz.w * (mz.h - 1), mz.w * mz.h - 1])[0]; mz.to = mz.at; [mz.x, mz.y] = spotIn(mz.at); mz.snack = hideSnack(28, 60); [mz.sx, mz.sy] = spotIn(mz.snack);
   for (const k in keys) keys[k] = false; mazeSay("Use the buttons, or hold your finger where you want to go."); if (musicOn) startMusic();
 }
 function wayOn() {      // which way to go from the middle of a cell
@@ -1832,7 +1832,7 @@ function mazeStep(dt) {
   } else if (Math.hypot(mz.x - mz.sx, mz.y - mz.sy) < .45) { mz.stage = "found"; mz.took = mz.t; mz.done = mz.t; mz.finger = null; letGo(); mazeSay("Found it! Munch, munch, munch..."); if (ac && musicOn && ac.state === "running") for (let i = 0; i < 4; i++) hiss(ac, ac.currentTime + .2 + i * .5, .12, .3, 1500); return; }
   else if (mz.hops < HOPS && mz.t > mz.hopAt && mz.t < HELP_SECONDS) {
     if (distances(mz.at)[mz.snack] < 4) mz.hopAt = mz.t + 2;      // no fair moving it from right under a nose
-    else { mz.run = {t:0, from:[mz.sx, mz.sy]}; mz.snack = hideSnack(8, 18); mz.hops++; mz.hopAt = mz.t + HOP_SECONDS; mazeSay(mz.hops === HOPS ? "Niko moved it again! Now he's tired, so it's staying put." : "Hey! Niko grabbed the alfalfa and moved it!"); if (ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); }
+    else { mz.run = {t:0, from:[mz.sx, mz.sy]}; mz.snack = hideSnack(14, 34); mz.hops++; mz.hopAt = mz.t + HOP_SECONDS; mazeSay(mz.hops === HOPS ? "Niko moved it again! Now he's tired, so it's staying put." : "Hey! Niko grabbed the alfalfa and moved it!"); if (ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); }
   }
   if (mz.t > HELP_SECONDS && !mz.help) { mz.help = true; mazeSay("There's a trail of green bits! Follow it."); }
   if (mz.t - mz.said > 6 && !mz.run) mazeSay(["\"Get back here!\"", "\"That's not even our field!\"", "\"I have a carrot! Look, a carrot!\"", "\"Our class is in ten minutes!\""][mz.yell++ % 4] + " yells " + riderName(S?.rider || rider) + ".");
@@ -1856,7 +1856,7 @@ function drawMaze(w, h, r) {
   g.save(); g.translate(mz.x, mz.y); g.rotate(mz.a); g.scale(.29, .29); oval(g, 0, .2, 1.9, .62, "#5c430f77"); horse(g, HORSES[mz.name], mz.beat, null); g.restore();
   const hay = () => { g.beginPath(); for (let i = 0; i < mz.cells.length; i++) { const x = i % mz.w, y = Math.floor(i / mz.w); if (!mz.cells[i].right) { g.moveTo(x + 1, y); g.lineTo(x + 1, y + 1); } if (!mz.cells[i].slower) { g.moveTo(x, y + 1); g.lineTo(x + 1, y + 1); } } g.moveTo(0, mz.h); g.lineTo(0, 0); g.lineTo(mz.w, 0); };
   g.lineCap = "round"; g.lineJoin = "round"; for (const [tone, thick, dash] of [["#7d5a17", .3, []], ["#cf9f38", .24, []], ["#f0cd6c", .16, [.05, .09]], ["#a87d28", .07, [.04, .13]]]) { hay(); g.strokeStyle = tone; g.lineWidth = thick; g.setLineDash(dash); g.lineCap = dash.length ? "butt" : "round"; g.stroke(); } g.setLineDash([]);
-  if (mz.stage === "roam") { const fog = g.createRadialGradient(mz.x, mz.y, 1.9, mz.x, mz.y, 3.9); fog.addColorStop(0, "#b88b3000"); fog.addColorStop(1, "#b88b30f7"); g.fillStyle = fog; g.fillRect(left, top, w / z, h / z); }      // tall hay hides the rest
+  if (mz.stage === "roam") { const fog = g.createRadialGradient(mz.x, mz.y, 1.5, mz.x, mz.y, 3.1); fog.addColorStop(0, "#b88b3000"); fog.addColorStop(1, "#b88b30"); g.fillStyle = fog; g.fillRect(left, top, w / z, h / z); }      // tall hay hides the rest
   if (mz.help && mz.stage === "roam") { const far = distances(mz.snack); let i = mz.to; for (let n = 0; n < 200 && far[i] > 0; n++) { const [x, y] = spotIn(i); if (n) oval(g, x, y, .1, .06, "#1f8a35", n); i = mz.beside(i, Object.keys(mz.cells[i]).find(d => far[mz.beside(i, d)] < far[i])); } }
   g.save();
   if (mz.stage === "found") { const k = Math.max(0, 1 - (mz.t - mz.done) / 2.6); g.translate(mz.x + Math.cos(mz.a) * .5, mz.y + Math.sin(mz.a) * .5); g.scale(k, k); }
