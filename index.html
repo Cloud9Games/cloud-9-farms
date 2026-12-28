@@ -896,32 +896,57 @@ function finish() {
 // ===== VICTORY GALLOP: whoever comes 1st gets a lap of the ring, with a red ribbon and Niko behind =====
 let lap = null;
 function startLap(after) {
-  const land = COURSES[courseId], rx = Math.min(W / 2 - EDGE - 5, 27), ry = Math.min(H / 2 - EDGE - 4.5, 17);
-  const things = [...(land.solid || []), ...(land.woods || []).map(([x, y]) => ({x, y, r:2}))], onTrack = (d, cx, cy) => { const far = Math.hypot((d.x - cx) / rx, (d.y - cy) / ry); return Math.abs(far - 1) * Math.min(rx, ry) < (d.r || 2) + 2; };
-  let best = null;      // the clearest loop that isn't far from the finish
-  for (let cx = EDGE + 5 + rx; cx <= W - EDGE - 5 - rx + .01; cx += 3) for (let cy = EDGE + 4.5 + ry; cy <= H - EDGE - 4.5 - ry + .01; cy += 3) {
-    const cost = things.filter(d => onTrack(d, cx, cy)).length * 3 + Math.hypot(cx - S.x, cy - S.y) * .08; if (!best || cost < best.cost) best = {cost, cx, cy};
-  }
-  const {cx, cy} = best, a = Math.atan2((S.y - cy) / ry, (S.x - cx) / rx);
-  let around = 0; for (let i = 0; i < 100; i++) around += Math.hypot(rx * Math.sin(i * Math.PI / 50), ry * Math.cos(i * Math.PI / 50)) * Math.PI / 50;
-  lap = {t:0, a, cx, cy, rx, ry, speed:around / LAP_SECONDS, from:[S.x, S.y], after, inWay:(x, y, r) => onTrack({x, y, r}, cx, cy)};
-  S.air = null; S.msgT = 0; S.msg = "1st place! Victory gallop!"; $("retire").hidden = true; $("skipLap").hidden = false; $("panel").hidden = true; cheer(true);
+  lap = {t:0, after, run:0, frames:lapPictures()};
+  S.air = null; S.msgT = 0; S.msg = "1st place! Victory gallop!"; $("rail").textContent = ""; $("retire").hidden = true; $("skipLap").hidden = false; $("panel").hidden = true; cheer(true);
 }
 function lapStep(dt) {
-  const l = lap, was = l.t; l.t += dt; if (l.t >= LAP_SECONDS) return endLap();
-  if (was < 4 && l.t >= 4) cheer(true);
-  l.a += l.speed * dt / Math.hypot(l.rx * Math.sin(l.a), l.ry * Math.cos(l.a));
-  const k = Math.min(1, l.t / 1.6), mix = k * k * (3 - 2 * k), x = S.x, y = S.y;      // ease from the finish onto the loop
-  S.x = l.from[0] + (l.cx + l.rx * Math.cos(l.a) - l.from[0]) * mix; S.y = l.from[1] + (l.cy + l.ry * Math.sin(l.a) - l.from[1]) * mix;
-  if (Math.hypot(S.x - x, S.y - y) > .001) S.a = Math.atan2(S.y - y, S.x - x);
-  S.stride += 9 * dt; l.trail = [...(l.trail || []), [S.x, S.y, S.a]].slice(-60);
+  const was = lap.t; lap.t += dt; if (lap.t >= LAP_SECONDS) return endLap();
+  for (const k of [.38, .72]) if (was < LAP_SECONDS * k && lap.t >= LAP_SECONDS * k) cheer(true);
+}
+function lapPictures() {      // the horse and rider galloping, from the side, in eight steps and then standing still, and Niko in four
+  const w = RIDERS[S.rider], h = lookOf(), picture = (box, art) => { const [, , wide, tall] = box.split(" "), i = new Image(); i.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${wide * 2}" height="${tall * 2}">${art}</svg>`); return i; };
+  const hair = w.long ? `<path d="M183 8Q160 14 158 44Q172 54 186 34Z" fill="${w.hair}"/>` : w.tail ? `<path d="M182 16Q160 16 152 40Q164 42 184 28Z" fill="${w.hair}"/>` : "";
+  const riding = wave => `<g stroke-linecap="round" stroke-linejoin="round"><path d="M182 54L${158 + wave * .4} 28L${160 + wave} -4" fill="none" stroke="${w.coat}" stroke-width="11"/><circle cx="${160 + wave}" cy="-10" r="7" fill="${w.skin}"/>${hair}
+    <path d="M180 98L212 124" stroke="#fffaf0" stroke-width="20"/><path d="M211 128L196 164L210 168" fill="none" stroke="#1b1720" stroke-width="14"/><path d="M162 104Q158 66 174 42Q190 33 203 45Q207 72 196 104Z" fill="${w.coat}"/><path d="M194 40L206 50L201 58Z" fill="#fff"/><path d="M186 26H201V42H186Z" fill="${w.neck || w.skin}"/><circle cx="196" cy="18" r="15" fill="${w.skin}"/>
+    ${w.beard ? `<path d="M186 24Q190 36 202 33Q211 30 211 22Q202 27 194 20Z" fill="${w.hair}"/>` : ""}<circle cx="203" cy="16" r="2" fill="#2b1a12"/><path d="M199 24Q204 28 208 23" fill="none" stroke="#b4473f" stroke-width="2.4"/><path d="M178 16Q176 -5 196 -6Q213 -5 214 11L222 15H178Z" fill="#1b1720"/><path d="M194 56L212 82L236 78" fill="none" stroke="${w.coat}" stroke-width="11"/><circle cx="238" cy="78" r="6" fill="${w.skin}"/><path d="M240 78Q276 84 316 84" fill="none" stroke="#3a2418" stroke-width="3"/></g>`;
+  const steps = Array.from({length:9}, (_, i) => { const a = i * Math.PI / 4, at = (size, late) => i === 8 ? 0 : (Math.sin(a - late) * size).toFixed(1); return picture("10 -40 350 300", `<g transform="rotate(${at(3.5, 1)} 180 140)">${sideHorse(h, [at(30, .7), at(34, 3.3), at(30, 0), at(34, 2.6)])}${tack(h)}${marks()}${ribbon(0, 281, 62, 16)}${riding(+at(9, 0))}</g>`); });
+  const pup = nikoRuns().replace(/<g class="say">.*?<\/g>/s, "").replace(/<\/?svg[^>]*>/g, ""), dog = Array.from({length:4}, (_, i) => { const k = [-36, -8, 32, 8][i]; return picture("0 -6 150 122", pup.replace(/class="leg (a|b)" style="transform-origin:(\d+)px (\d+)px"/g, (_, which, x, y) => `transform="rotate(${which === "a" ? k : -k} ${x} ${y})"`)); });
+  return {steps, dog};
+}
+function ringSide(w, h, r, up) {      // the far side of the ring, drawn once and kept. The crowd bobs between two of these
+  const land = COURSES[S.course], c = document.createElement("canvas"); c.width = Math.round(w * r); c.height = Math.round(h * r); const p = c.getContext("2d"); p.scale(r, r);
+  const wall = h * .46, u = Math.min(w / 360, h / 560, 1.7), tops = ["#d8322a", "#2468b8", "#f2c531", "#7a3fa0", "#fffaf0", "#ee86ae", "#2f8a44"], skins = ["#efbd9a", "#c98d66", "#8a5a3c", "#5f3b26"];
+  const fan = (x, y, n, size) => { const hop = (n * 7 % 5 < 2) === up ? size * .35 : 0; if (n * 11 % 7 < 2) { p.strokeStyle = skins[n * 3 % 4]; p.lineWidth = size * .3; p.beginPath(); p.moveTo(x - size * .6, y - hop); p.lineTo(x - size, y - size * 1.9 - hop); p.moveTo(x + size * .6, y - hop); p.lineTo(x + size, y - size * 1.9 - hop); p.stroke(); } oval(p, x, y - hop, size * .85, size, tops[n * 5 % 7]); oval(p, x, y - size * 1.25 - hop, size * .55, size * .6, skins[n * 3 % 4]); };
+  if (land.stands) {
+    p.fillStyle = land.indoor ? "#2b201d" : "#1b1430"; p.fillRect(0, 0, w, wall); const row = 21 * u;
+    for (let k = 0, y = wall - 24 * u - row * 7; k < 7; k++, y += row) { p.fillStyle = k % 2 ? "#3a2c50" : "#2d2142"; p.fillRect(0, y, w, row); for (let i = 0; i * 17 * u < w + 20; i++) fan(i * 17 * u + k % 2 * 8 * u, y + row * .75, i * 13 + k * 29, 7 * u); }
+    for (let x = w / 6; x < w; x += w / 3) { p.fillStyle = "#fff6d818"; p.beginPath(); p.moveTo(x, 30); p.lineTo(x - 110 * u, wall); p.lineTo(x + 110 * u, wall); p.fill(); p.fillStyle = "#0d0a17"; p.fillRect(x - 30 * u, 56 * u, 60 * u, 20 * u); for (const q of [-18, 0, 18]) oval(p, x + q * u, 66 * u, 6 * u, 6 * u, "#fffbe0"); }
+  } else {
+    const sky = p.createLinearGradient(0, 0, 0, wall); sky.addColorStop(0, "#7ec3e6"); sky.addColorStop(1, "#dff1f6"); p.fillStyle = sky; p.fillRect(0, 0, w, wall); for (let i = 0; i < 4; i++) for (const [a, b, q] of [[0, 0, 24], [26, 5, 17], [-26, 6, 17]]) oval(p, w * (i + .4) / 3.6 + a * u, (76 + i * 31 % 50 + b) * u, q * 1.4 * u, q * .8 * u, "#ffffffd0");
+    for (let i = 0; i * 70 * u < w + 80; i++) oval(p, i * 70 * u, wall - 22 * u, 62 * u, (46 + i * 37 % 26) * u, "#8fbf86"); for (let i = 0; i * 58 * u < w + 60; i++) { const x = i * 58 * u + i * 31 % 20, q = (26 + i * 17 % 12) * u; p.fillStyle = "#7a4e2a"; p.fillRect(x - 4 * u, wall - 46 * u, 8 * u, 40 * u); oval(p, x, wall - 62 * u, q, q, "#3f7f3a"); oval(p, x - q * .3, wall - 70 * u, q * .55, q * .55, "#5d9e55"); }
+    for (let i = 0; i * 19 * u < w + 20; i++) if (i * 5 % 9) fan(i * 19 * u, wall - 24 * u, i, 8 * u);
+  }
+  p.fillStyle = land.stands ? land.indoor ? "#a3211b" : "#54277a" : "#54277a"; p.fillRect(0, wall - 20 * u, w, 24 * u); p.fillStyle = "#fffaf0"; p.font = `800 ${13 * u}px Barlow, sans-serif`; p.textAlign = "center"; p.textBaseline = "middle"; for (let x = w / 2 - Math.ceil(w / 380 / u) * 190 * u; x < w + 100 * u; x += 190 * u) p.fillText("CLOUD 9 JUMPERS", x, wall - 7 * u);
+  p.fillStyle = land.grass ? "#76ad4f" : land.ground || "#e6c892"; p.fillRect(0, wall + 4 * u, w, h); for (let k = 0; k < 6; k++) { p.fillStyle = k % 2 ? "#00000009" : "#ffffff12"; p.fillRect(0, wall + 4 * u + (h - wall) * (k * k) / 36, w, (h - wall) * (2 * k + 1) / 36); }
+  for (let i = 0; i < 160; i++) { const d = (i * 37 % 100) / 100; oval(p, (i * 71.3) % w, wall + 12 * u + d * (h - wall), (1.5 + d * 3) * u, (.6 + d * 1.2) * u, "#0000001c"); }
+  return c;
+}
+function drawLap(w, h, r) {
+  const f = lap.frames, k = lap.t / LAP_SECONDS, key = w + "x" + h + "x" + r; if (lap.key !== key) { lap.key = key; lap.views = [ringSide(w, h, r, true), ringSide(w, h, r, false)]; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(lap.views[Math.floor(lap.t * 4) % 2], 0, 0); g.setTransform(r, 0, 0, r, 0, 0);
+  // past the front, round the far side, then back to pull up in the middle
+  const big = Math.min(w * .74, h * .62, 460), turn = k < .36 ? 0 : k < .68 ? 1 : 2, q = turn === 0 ? k / .36 : turn === 1 ? (k - .36) / .32 : Math.min(1, (k - .68) / .24), size = big * [1, .5, 1.12][turn], y = h * [.8, .57, .86][turn], way = turn === 1 ? -1 : 1, off = size * .6, tail = size * 1.05;
+  const along = turn === 2 ? 1 - (1 - q) * (1 - q) : q, start = way > 0 ? -off : w + off, end = turn === 2 ? w * .5 + size * .1 : way > 0 ? w + off + tail : -off - tail, x = start + (end - start) * along, moved = lap.turn === turn ? Math.abs(x - lap.x) / size : 0;
+  lap.turn = turn; lap.x = x; lap.run += moved * 7.5; const still = turn === 2 && q > .93;
+  const put = (i, at, foot, wide, tall) => { if (!i.complete || !i.naturalWidth) return; g.save(); g.translate(at, foot); g.scale(way, 1); g.drawImage(i, -wide / 2, -tall, wide, tall); g.restore(); };
+  const hop = still ? 0 : Math.abs(Math.sin(lap.run / 2)) * size * .035, dogAt = x - way * size * (turn === 2 ? .85 - .5 * along : .85), dogSize = size * .34;
+  for (let i = 1; i < 6 && !still; i++) oval(g, x - way * size * (.2 + i * .11), y - Math.abs(Math.sin(lap.run + i)) * size * .05, size * (.02 + i * .009), size * (.015 + i * .006), COURSES[S.course].grass ? "#5b953f55" : "#b98f5255");
+  oval(g, x, y, size * .36, size * .03, "#0003"); put(f.steps[still ? 8 : Math.floor(lap.run * 4 / Math.PI) % 8], x, y + size * .045 - hop, size, size * 300 / 350);
+  put(f.dog[still ? 1 : Math.floor(lap.run * 1.6) % 4], dogAt, y + size * (turn === 2 ? .04 + .07 * along : .04) - (still ? 0 : Math.abs(Math.cos(lap.run * .8)) * size * .03), dogSize, dogSize * 122 / 150);
+  confetti(w, h); scoreLine();
 }
 function endLap() { const {after} = lap; lap = null; S.msg = ""; $("retire").hidden = false; $("skipLap").hidden = true; after(); }
 $("skipLap").onclick = endLap;
-function rosette(c) {      // the red ribbon on the winner's bridle, from above
-  c.strokeStyle = "#b51f18"; c.lineWidth = .16; c.lineCap = "round"; c.beginPath(); c.moveTo(1.1, -.35); c.lineTo(.6, -.78); c.moveTo(1.15, -.35); c.lineTo(.85, -.9); c.stroke();
-  for (let i = 0; i < 8; i++) oval(c, 1.15 + Math.cos(i * Math.PI / 4) * .2, -.32 + Math.sin(i * Math.PI / 4) * .2, .1, .1, "#d8322a"); oval(c, 1.15, -.32, .16, .16, "#fffaf0");
-}
 function nikoAbove(c, beat, [coat, back, dark, face, light] = ["#a7a2aa", "#6d6872", "#1d1a20", "#f1e0c2", "#efdcbc"]) {      // the pup from above, running flat out (or another dog, in other colours)
   const kick = Math.sin(beat * 2.4) * .16; oval(c, .1, .2, .85, .4, "#0003");
   for (const [x, y, m] of [[.42, -.24, 1], [.42, .24, -1], [-.42, -.24, -1], [-.42, .24, 1]]) oval(c, x + kick * m, y, .2, .09, light);
@@ -1363,6 +1388,7 @@ function draw() {
   if (pk) return drawPark(w, h, r);
   if (mz) return drawMaze(w, h, r);
   if (kt) return drawCart(w, h, r);
+  if (lap) return drawLap(w, h, r);
   const z = Math.max(Math.min(w / W, h / H), Math.min(h / 46, 15));
   const cam = (p, view, size) => view >= size ? (view - size) / 2 : Math.max(view - size, Math.min(0, view / 2 - p));
   const ox = cam((S ? S.x : W / 2) * z, w, W * z), oy = cam((S ? S.y : H / 2) * z, h, H * z);
@@ -1387,38 +1413,38 @@ function draw() {
   for (const [x, y] of specks) if (!inLake(x, y)) oval(g, x, y, .14, grass ? .22 : .09, grass ? "#5b953f" : "#cfaa6c");
   for (const [x, y, a] of prints) if (!inLake(x, y)) for (const s of [-.28, .28]) oval(g, x - Math.sin(a) * s + Math.cos(a) * s, y + Math.cos(a) * s + Math.sin(a) * s, .13, .1, grass ? "#4f7f37" : "#b98f52");
   for (const [tone, thick] of land.indoor ? [["#6d4526", .7], ["#b98350", .32]] : [["#fff", .28]]) { g.strokeStyle = tone; g.lineWidth = thick; g.beginPath(); g.roundRect(EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, 3); g.stroke(); }      // indoors, a wooden kickboard
-  if (lap) {}      // the jumps are cleared away for the victory gallop
-  else if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
+  if (land.barrels) { line(START.x, START.y, "Start and finish", 19); drawBarrels(land); }
   else { line(START.x, START.y, "Start"); line(FINISH.x, FINISH.y, "Finish"); }
-  land.decor?.forEach(d => { if (!lap?.inWay(d.x, d.y, d.r)) decoration(g, d); });
-  if (!lap) COURSE.forEach(fence);
+  land.decor?.forEach(d => { decoration(g, d); });
+  COURSE.forEach(fence);
   if (S) {
     const lift = S.air?.fence >= 0 ? COURSE[S.air.fence].t.lift : .25;
     const up = S.air ? Math.sin(Math.PI * Math.min(1, S.air.gone / S.air.length)) : 0;
     g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
     if (!S.air && inLake(S.x, S.y)) for (const q of [0, .5]) { const k = (S.stride * .25 + q) % 1; g.strokeStyle = "#ffffff" + Math.round((1 - k) * 150).toString(16).padStart(2, "0"); g.lineWidth = .2; g.beginPath(); g.ellipse(S.x, S.y, 1.4 + k * 1.6, 1 + k * 1.3, S.a, 0, 7); g.stroke(); }
-    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, lookOf(), S.stride, RIDERS[S.rider]); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn) horn(g); if (lap) rosette(g); g.restore();
+    g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); horse(g, lookOf(), S.stride, RIDERS[S.rider]); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn) horn(g); g.restore();
       if (S.bag) bagAt(S.bag);
-    if (lap?.trail) { const [x, y, a] = lap.trail[0]; g.save(); g.translate(x, y); g.rotate(a); g.scale(1.25, 1.25); nikoAbove(g, S.stride); g.restore(); }
-    land.woods.map(([x, y]) => lap?.inWay(x, y, 2) || tree([x, y, 2.3]));
-    if (lap) { g.setTransform(r, 0, 0, r, 0, 0); confetti(w, h); }
+    land.woods.map(([x, y]) => tree([x, y, 2.3]));
     const aim = target(), ex = aim.x - S.x, ey = aim.y - S.y;
-    if (Math.hypot(ex, ey) > 11 && !S.done && !lap) {      // small arrow beside the horse, pointing to the next jump
+    if (Math.hypot(ex, ey) > 11 && !S.done) {      // small arrow beside the horse, pointing to the next jump
       g.save(); g.translate(S.x, S.y); g.rotate(Math.atan2(ey, ex)); g.fillStyle = "#d8322a";
       g.beginPath(); g.moveTo(4.2, 0); g.lineTo(3, -.7); g.lineTo(3, .7); g.fill(); g.restore();
     }
     const t = target(), tx = t.x * z + ox, ty = t.y * z + oy;   // arrow when the target is off screen
-    if (!lap && (tx < 0 || tx > w || ty < 0 || ty > h)) {
+    if (tx < 0 || tx > w || ty < 0 || ty > h) {
       g.setTransform(r, 0, 0, r, 0, 0);
       const ax = Math.max(28, Math.min(w - 28, tx)), ay = Math.max(70, Math.min(h - (tx < 120 ? 84 : 30), ty));
       oval(g, ax, ay, 19, 19, "#d8322a"); g.save(); g.translate(ax, ay); g.rotate(Math.atan2(ty - ay, tx - ax));
       g.beginPath(); g.moveTo(27, 0); g.lineTo(14, -11); g.lineTo(14, 11); g.fill(); g.restore();
       g.fillStyle = "#fff"; g.font = "800 16px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t === FINISH ? "F" : nextName(), ax, ay + 1);
     }
-    $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = nextName();
-    $("faults").textContent = S.course === "barrels" ? S.knocked.filter(k => k).length : total(S); $("time").classList.toggle("late", timeFaults(S.time) > 0); $("time").textContent = S.time.toFixed(1);
-    if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /\d faults?\b|Barrel down/.test(S.msg)); }
+    scoreLine();
   }
+}
+function scoreLine() {      // the numbers along the top, and the message
+  $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = nextName();
+  $("faults").textContent = S.course === "barrels" ? S.knocked.filter(k => k).length : total(S); $("time").classList.toggle("late", timeFaults(S.time) > 0); $("time").textContent = S.time.toFixed(1);
+  if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /\d faults?\b|Barrel down/.test(S.msg)); }
 }
 function portraits() {
   for (const n in HORSES) {
@@ -1429,14 +1455,15 @@ function portraits() {
 }
 
 // ===== THE FINISH PICTURE: the rider pats the horse and waves =====
-function sideHorse(h) {      // the horse from the side, without a saddle
+function sideHorse(h, swing = [0, 0, 0, 0]) {      // the horse from the side, without a saddle
   const leg = (d, c) => `<path d="${d}" fill="${c}"/>`;
+  const leap = (n, x, y, art) => +swing[n] ? `<g transform="rotate(${swing[n]} ${x} ${y})">${art}</g>` : art;      // for galloping
   const hoof = x => `<path d="M${x} 230h13l4 11h-19z" fill="#2b201c"/>`;
   const front = c => leg("M226 140H258Q256 172 250 190Q251 210 249 232H238Q238 210 236 192Q228 168 226 140Z", c) + (h.socks ? leg("M237 203H250L249 232H238Z", "#fff") : "") + hoof(237);
   const hind = c => leg("M80 120H132Q130 158 106 178Q98 188 101 200L103 232H91L86 196Q84 186 88 176Q74 150 80 120Z", c) + (h.socks ? leg("M87 203H101L103 232H91Z", "#fff") : "") + hoof(90);
-  return `<g transform="translate(20 -3)">${hind(h.shade)}</g><g transform="translate(-17 -3)">${front(h.shade)}</g>
+  return `<g transform="translate(20 -3)">${leap(0, 105, 140, hind(h.shade))}</g><g transform="translate(-17 -3)">${leap(1, 243, 145, front(h.shade))}</g>
   <path d="M84 106Q56 108 56 150Q56 186 46 204Q72 200 76 164Q78 134 92 122Z" fill="${h.mane}"/>
-  ${hind(h.coat)}${front(h.coat)}
+  ${leap(2, 105, 140, hind(h.coat))}${leap(3, 243, 145, front(h.coat))}
   <path d="M112 95Q80 98 77 128Q78 156 104 164Q160 178 232 166Q270 158 273 132Q278 100 298 78L288 34Q246 48 216 94Q165 110 112 95Z" fill="${h.coat}"/>
   <path d="M84 150Q160 172 262 150Q250 166 232 166Q160 178 104 164Q90 160 84 150Z" fill="${h.shade}"/>
   <path d="M284 38L290 18L300 38Z" fill="${h.coat}"/>
@@ -1544,6 +1571,7 @@ function bark() {      // woof woof! The sound and the picture use the same timi
   if (!ac || !musicOn || ac.state !== "running") return;
   for (const wait of [.7, 1.12]) woof(ac, ac.currentTime + wait);
 }
+const marks = () => `${S.stain ? `<g fill="#6f7a2c"><ellipse cx="112" cy="134" rx="20" ry="12" transform="rotate(-20 112 134)" opacity=".85"/><ellipse cx="128" cy="146" rx="10" ry="6"/><ellipse cx="98" cy="148" rx="6" ry="4" fill="#59622a"/><circle cx="136" cy="130" r="3"/></g>` : ""}${S.unicorn ? `<path d="M299 38L334 9L309 44Z" fill="#f0c233" stroke="#b98a1c" stroke-width="2" stroke-linejoin="round"/><path d="M307 32L314 38M316 24L321 31" stroke="#b98a1c" stroke-width="2"/>` : ""}`;      // a manure stain, or a unicorn's horn
 function celebrate(h, name, w, who) {
   const grass = COURSES[S.course].grass, ground = grass ? "#8fc063" : "#e6c892", shadow = grass ? "#5f9440" : "#b98f52";
   return `<svg viewBox="20 6 420 264" role="img" aria-label="${who} pats ${name}, who wears a ${RIBBONS[S.place][1]} ribbon for ${RIBBONS[S.place][0]} place, and waves happily. Niko the dog lies in front, wagging his tail">
@@ -1553,7 +1581,7 @@ function celebrate(h, name, w, who) {
   <rect x="20" y="208" width="420" height="62" fill="${ground}"/>
   <ellipse cx="190" cy="242" rx="140" ry="8" fill="${shadow}"/><ellipse cx="366" cy="242" rx="34" ry="6" fill="${shadow}"/>
   ${sideHorse(h)}
-  ${tack(h)}${S.stain ? `<g fill="#6f7a2c"><ellipse cx="112" cy="134" rx="20" ry="12" transform="rotate(-20 112 134)" opacity=".85"/><ellipse cx="128" cy="146" rx="10" ry="6"/><ellipse cx="98" cy="148" rx="6" ry="4" fill="#59622a"/><circle cx="136" cy="130" r="3"/></g>` : ""}${S.unicorn ? `<path d="M299 38L334 9L309 44Z" fill="#f0c233" stroke="#b98a1c" stroke-width="2" stroke-linejoin="round"/><path d="M307 32L314 38M316 24L321 31" stroke="#b98a1c" stroke-width="2"/>` : ""}
+  ${tack(h)}${marks()}
   ${ribbon(S.place, 281, 62, 16)}
   <g transform="translate(364 242) scale(.9)" stroke-linecap="round" stroke-linejoin="round">
     ${standing(w)}
