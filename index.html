@@ -2287,7 +2287,7 @@ function bedding(px, floor, deep, tall) {      // fluffy shavings along the bott
 }
 
 // ===== THE SHADED RIDE TO THE RING: a different place for every course, in layers that slide past at different speeds =====
-let newRide = false;      // Change to true to turn this on for everyone. ?try=ride on the web address compares them
+let newRide = true;      // Change to false to go back to the simple one. ?try=ride on the web address compares them
 const rideTest = new URLSearchParams(location.search).get("try") === "ride"; if (rideTest) newRide = true;
 const box4 = (x, y, w, h) => `M${x} ${y}H${x + w}V${y + h}H${x}Z`, slab = (x, y, w, h, ...tones) => filled(box4(x, y, w, h), fade(x, 0, x + w, 0, ...tones)), plank = (x, y, w, h, ...tones) => filled(box4(x, y, w, h), fade(0, y, 0, y + h, ...tones));
 const cloud = (x, y, s, tone = "#ffffff", under = "#d5e4ee", o = .95) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M-46 8Q-48 -6 -32 -7Q-28 -24 -8 -20Q4 -34 20 -20Q36 -22 38 -7Q52 -6 48 8Q0 16 -46 8Z" fill="${under}"/><path d="M-44 3Q-44 -7 -31 -8Q-27 -24 -8 -20Q4 -33 20 -20Q35 -21 37 -8Q48 -7 47 2Q20 -4 6 2Q-14 -5 -44 3Z" fill="${tone}"/></g>`;
