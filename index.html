@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -52,9 +52,9 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #parkHud{position:absolute;inset:6px 8px 8px;pointer-events:none;text-align:center}#honk{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}#honk div{flex:1;height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}#honkBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c233,#d8322a)}
 #parkMsg{position:absolute;left:0;bottom:4px;width:max-content;max-width:calc(100% - 72px);margin:0;padding:6px 12px;font-size:15px;line-height:1.3;text-align:left;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;box-shadow:0 2px 6px #0005}#parkMsg.in{left:50%;bottom:auto;top:27%;transform:translateX(-50%);font-size:17px}#parkMsg:empty{display:none}
 .parking header>div,.parking #jump,.parking #retire,.parking #msg{visibility:hidden}.parking #pad{grid-template-columns:1fr 1fr 1fr 1fr}.parking #jump{display:none}
-#cartCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#cartTips{background:#dff1f6;border-radius:10px;padding:12px;margin-bottom:14px}#cartTips ul{margin:0;padding-left:20px}#cartTips li{margin:4px 0;line-height:1.35}
-#cartHud{position:absolute;inset:6px 8px auto;pointer-events:none;text-align:center}#cartTop{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;white-space:nowrap}#cartTop b{display:inline-block;min-width:1.4em;font-size:20px;line-height:1.1}#cartTop div{flex:1;height:10px;border-radius:5px;background:#ffffff33;overflow:hidden}#cartBar{display:block;height:100%;width:0;background:#7bc96f}#cartHud.late #cartTop{background:#a3211b}
-#cartMsg{display:inline-block;margin:8px 0 0;padding:7px 14px;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;line-height:1.25;box-shadow:0 2px 6px #0005}#cartMsg:empty{display:none}
+#cartCard,#stackCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#cartTips,#stackTips{background:#dff1f6;border-radius:10px;padding:12px;margin-bottom:14px}#cartTips ul,#stackTips ul{margin:0;padding-left:20px}#cartTips li,#stackTips li{margin:4px 0;line-height:1.35}
+#cartHud,#stackHud{position:absolute;inset:6px 8px auto;pointer-events:none;text-align:center}#cartTop,#stackTop{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;white-space:nowrap}#cartTop b,#stackTop b{display:inline-block;min-width:1.4em;font-size:20px;line-height:1.1}#cartTop div,#stackTop div{flex:1;height:10px;border-radius:5px;background:#ffffff33;overflow:hidden}#cartBar,#stackBar{display:block;height:100%;width:0;background:#7bc96f}#cartHud.late #cartTop{background:#a3211b}
+#cartMsg,#stackMsg{display:inline-block;margin:8px 0 0;padding:7px 14px;border-radius:8px;background:#fffaf0;color:var(--ink);font-weight:700;line-height:1.25;box-shadow:0 2px 6px #0005}#cartMsg:empty,#stackMsg:empty{display:none}#stackTop svg{height:28px;width:58px;flex:none}
 #mazeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(560px,100%)}#mazeTips{background:#e4f0d9;border-radius:10px;padding:12px;margin-bottom:14px}#mazeTips ul{margin:0;padding-left:20px}#mazeTips li{margin:4px 0;line-height:1.35}
 #rail{position:absolute;right:12px;bottom:18px;max-width:56%;background:#fffaf0;color:var(--ink);border-radius:12px 12px 2px 12px;padding:6px 12px;font-size:15px;font-weight:700;pointer-events:none}#rail:empty,#remark:empty,#barnClock:empty{display:none}
 #remark{font-style:italic;font-weight:700}#fiveMore{background:none;color:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:4px 0;display:block}#barnClock{margin:0;font-weight:700}#scene.nip{animation:nip .4s}@keyframes nip{20%{transform:translateX(12px) rotate(1.5deg)}50%{transform:translateX(-8px)}80%{transform:translateX(4px)}}
@@ -165,6 +165,7 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
   <div id="msg" role="status"></div>
   <div id="rail" aria-hidden="true"></div>
   <button id="retire">Retire</button><button id="skipLap" hidden>Skip</button>
+  <div id="stackHud" hidden><div id="stackTop"><span>Rows <b id="stackCount">0</b></span><div><i id="stackBar"></i></div><span>Next</span><svg id="stackNext" viewBox="0 0 58 28" aria-hidden="true"></svg></div><p id="stackMsg" role="status"></p></div>
   <div id="cartHud" hidden><div id="cartTop"><span>Gate closes in <b id="cartLeft">45</b></span><div><i id="cartBar"></i></div><span>Ring</span></div><p id="cartMsg" role="status"></p></div>
   <div id="mazeHud" hidden><p id="mazeMsg" role="status"></p></div>
   <div id="parkHud" hidden><div id="honk"><b>Angry honking</b><div><i id="honkBar"></i></div></div><p id="parkMsg" role="status"></p></div>
@@ -285,6 +286,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
     <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
   </div>
+  <div id="stackCard" hidden>
+    <h1 id="stackTitle">Stack the Shavings!</h1>
+    <p id="stackText"></p>
+    <div id="stackTips"><ul><li>Move with <b>Left</b> and <b>Right</b>. <b>Turn</b> spins the bags, and <b>Drop</b> lets go.</li><li>Fill a whole row, wall to wall, and those bags get opened and spread on the floor.</li><li>Try not to leave gaps. If the pile reaches the top, it all comes down!</li></ul></div>
+    <button id="stackGo">Start stacking</button>
+  </div>
   <div id="cartCard" hidden>
     <h1 id="cartTitle">Late for the Ring!</h1>
     <p id="cartText"></p>
@@ -360,6 +367,8 @@ const PRIZES = {
 };
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
+const STACK_ON = false;      // change to true to have Stack the Shavings! take turns with Muck the Stalls
+const STACK_ROWS = 5, FALL_SLOW = .8, FALL_FAST = .5;      // full rows needed, and the seconds a bag takes to fall one row at the start and at the end
 const CART_ON = true;        // change to false to stop Late for the Ring! taking turns with the trailer
 const LATE_SECONDS = 45, RUN_METRES = 500;      // when the gate closes, and how far the ring is
 const MAZE_ON = true;        // change to false to stop Find the Alfalfa taking turns with the car keys
@@ -1456,6 +1465,7 @@ function draw() {
   if (pk) return drawPark(w, h, r);
   if (mz) return drawMaze(w, h, r);
   if (kt) return drawCart(w, h, r);
+  if (heap) return drawStack(w, h, r);
   if (lap) return drawLap(w, h, r);
   const z = Math.max(Math.min(w / W, h / H), Math.min(h / 46, 15));
   const cam = (p, view, size) => view >= size ? (view - size) / 2 : Math.max(view - size, Math.min(0, view / 2 - p));
@@ -1664,10 +1674,13 @@ const roundsDone = () => { try { return Number(localStorage.getItem("roundsSince
 let countRounds = 0;
 function setRounds(n) { countRounds = n; try { localStorage.setItem("roundsSinceMuck", n); } catch {} }
 const stallDirty = () => roundsDone() >= ROUNDS_PER_MUCK;
+let countStall = "";      // cleaning the stall and stacking the shavings take turns
+const stackNext = () => { let was = countStall; try { was = localStorage.getItem("lastStall"); } catch {} return STACK_ON && was !== "stack"; };
+function stallDone(which) { setRounds(0); countStall = which; try { localStorage.setItem("lastStall", which); } catch {} }
 let countUnpaid = 0;
 const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
 function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? openMuck() : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : cartNext() ? openCart() : openPark();
+const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? openFeed() : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : cartNext() ? openCart() : openPark();
 let countKeys = 0;
 const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
 function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
@@ -1689,7 +1702,8 @@ function driveDone(which) { setParkRounds(0); countDrive = which; try { localSto
 function showChores() {      // while the stall is dirty, the bills are due, the keys are lost or the trailer needs parking, sorting that out is the only choice
   const dirty = choreDue(), bonus = !$("bonus").hidden;
   $("card").classList.toggle("dirty", dirty); $("resultCard").classList.toggle("dirty", dirty); $("chores").hidden = !dirty;
-  const [job, go] = stallDirty() ? ["Three rounds done, and the stall is a mess! Clean it before anyone rides again.", "Muck the Stalls"]
+  const [job, go] = stallDirty() && stackNext() ? ["The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again.", "Stack the shavings"]
+    : stallDirty() ? ["Three rounds done, and the stall is a mess! Clean it before anyone rides again.", "Muck the Stalls"]
     : feedDue() ? ["The horses are banging their buckets! Make their grain before anyone rides again.", "Feed the horses"]
     : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
     : keysLost() && mazeNext() ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
@@ -1748,7 +1762,7 @@ function muckStep(dt) {
 }
 function endMuck(clean) {
   muck.over = true; muck.on = false; muck.level = clean ? 0 : 135;
-  if (clean) { tries = 0; setRounds(0); muck.falling = []; } else tries++;
+  if (clean) { tries = 0; stallDone("muck"); muck.falling = []; } else tries++;
   $("muckTitle").textContent = clean ? "Sparkling clean!" : "Buried!";
   $("muckText").textContent = clean ? "You kept up with the mess for " + MUCK_SECONDS + " seconds. Back to the fun part." : "The mess won with " + muck.left.toFixed(1) + " seconds to go. It'll come a little slower next time.";
   $("shovel").hidden = true;
@@ -1796,7 +1810,7 @@ let soldLately = []; try { const kept = JSON.parse(localStorage.getItem("soldLat
 const shuffled = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 let settled = false;
 function openBills() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "keysCard", "feedCard", "mazeCard", "cartCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "keysCard", "feedCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("billCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; settled = false;
   const extras = shuffled(EXTRAS).slice(0, 3), lines = [["Entry fees", 900], ...extras, ["Your lunch", 4]];
   $("billLines").replaceChildren(...[...lines, ["Total due", lines.reduce((sum, x) => sum + x[1], 0)]].map(([what, cost]) => { const li = document.createElement("li"); for (const words of [what, "$" + cost.toLocaleString("en-CA")]) { const e = document.createElement("span"); e.textContent = words; li.append(e); } return li; }));
@@ -1847,7 +1861,7 @@ const JUNK = [      // each is drawn about 60 wide, around its middle, with a li
 const KEYS = `<g class="keys"><circle r="30" fill="#fff3a8" opacity=".8"/><g transform="rotate(16 -3 -8)"><path d="M-6.500 4H-.500V25L-3.500 28L-6.500 25Z" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><path d="M-6.500 11H-11V15H-6.500M-6.500 18H-10V22H-6.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-1" r="8.500" fill="#f0b429" stroke="#8a6410" stroke-width="1.200"/><circle cx="-3.500" cy="-3" r="3" fill="#fff3a8" stroke="#8a6410" stroke-width="1.200"/></g><g transform="rotate(-24 6 -8)"><rect x="1" y="-8" width="15" height="25" rx="6" fill="#25222c"/><circle cx="8.500" cy="0" r="2.600" fill="#d8322a"/><circle cx="8.500" cy="8" r="2.600" fill="#d9d5de"/></g><circle cx="1" cy="-12" r="8.500" fill="none" stroke="#7d8490" stroke-width="3"/></g>`;
 let hunt = null, trying = false;      // trying: opened from the test link, so the round count is left alone
 function openKeys() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "feedCard", "mazeCard", "cartCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "feedCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("keysCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("keysNext").hidden = true;
   const spots = []; for (const y of [104, 174, 244]) for (const x of [48, 136, 224, 312]) spots.push([x, y]);
   const pile = shuffled(JUNK.flatMap((_, kind) => [kind, kind, kind])), wobble = n => (Math.random() - .5) * n;
@@ -1902,7 +1916,7 @@ const FLIPS = [n => `${n} can tell. ${n} can always tell.`, () => "That was the 
 const YUMS = [n => `Perfect! ${n} says it's acceptable.`, n => `${n} licked the bucket clean, then threw it.`, n => `Exactly right! ${n} left only the $200 powder.`];
 let feed = null;
 function openFeed() {
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "parkCard", "mazeCard", "cartCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("feedCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
   const mine = S?.name in HORSES ? S.name : "Violet", rest = shuffled(Object.keys(HORSES).filter(n => n !== mine && n !== "Own"));
   feed = {names:[mine, ...rest].slice(0, FEED_SIZES.length), turn:0, helped:0, lines:shuffled(FLIPS)}; nextBucket();
@@ -1962,7 +1976,7 @@ $("feedGo").onclick = () => {
 const WAYS = {right:[1, 0], left:[-1, 0], slower:[0, 1], faster:[0, -1]}, BACK = {right:"left", left:"right", slower:"faster", faster:"slower"}, MAZE_TOP = 58;      // the maze starts below the message
 let mz = null;
 function openMaze() {      // the page that explains it
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "cartCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("mazeCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; const name = horseName(S?.name in HORSES ? S.name : "Violet");
   $("mazeTitle").textContent = "Find the Alfalfa!"; $("mazeText").textContent = name + " got loose in the hay field and smells alfalfa. Get through the maze and find it!";
   $("mazeTips").hidden = false; $("mazeGo").textContent = "Follow your nose"; $("mazeGo").onclick = startMaze;
@@ -2044,6 +2058,125 @@ function drawMaze(w, h, r) {
 const pointAt = e => { if (!mz || mz.stage !== "roam" || !$("panel").hidden) return; e.preventDefault(); const b = cv.getBoundingClientRect(), {z, ox, oy} = mazeFit(b.width, b.height); mz.finger = [(e.clientX - b.left - ox) / z, (e.clientY - b.top - oy) / z]; };
 cv.addEventListener("pointerdown", e => { pointAt(e); if (mz) cv.setPointerCapture(e.pointerId); }); cv.addEventListener("pointermove", e => { if (mz?.finger) pointAt(e); });
 for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { if (mz) mz.finger = null; });
+// ===== STACK THE SHAVINGS! Bags drop into an empty stall. A full row gets opened and spread, and five full rows bed the stall =====
+const WIDE = 8, HIGH = 12;      // the stall, in bags
+const BUNDLES = [      // bags strapped together, as [across, down]
+  {tone:"#f2c531", at:[[0, 0], [1, 0]]}, {tone:"#ee86ae", at:[[0, 0], [1, 0], [2, 0]]}, {tone:"#5fb0d8", at:[[0, 0], [0, 1], [1, 1]]}, {tone:"#8e5bb8", at:[[0, 0], [1, 0], [0, 1], [1, 1]]},
+  {tone:"#e9705f", at:[[0, 0], [0, 1], [1, 1], [2, 1]]}, {tone:"#6fb866", at:[[2, 0], [0, 1], [1, 1], [2, 1]]}, {tone:"#f09a4a", at:[[1, 0], [0, 1], [1, 1], [2, 1]]}, {tone:"#4f86cc", at:[[0, 0], [1, 0], [2, 0], [3, 0]]}, {tone:"#59b8a4", at:[[1, 0], [2, 0], [0, 1], [1, 1]]}, {tone:"#c9a7e0", at:[[0, 0], [1, 0], [1, 1], [2, 1]]}];
+let heap = null, helpers = null;
+function openStack() {      // the page that explains it
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "mazeCard", "cartCard"]) $(c).hidden = true;
+  $("stackCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("stackTitle").textContent = "Stack the Shavings!";
+  $("stackText").textContent = `The shavings delivery is here, and the driver isn't helping. Stack the bags in the stall and fill ${STACK_ROWS} rows to bed it down for the night.`; $("stackTips").hidden = false; $("stackGo").textContent = "Start stacking"; $("stackGo").onclick = startStack;
+  const picture = (box, art) => { const [, , w, h] = box.split(" "), i = new Image(); i.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${w * 2}" height="${h * 2}">${art}</svg>`); return {i, shape:h / w}; };
+  helpers = {niko:picture("-62 -108 150 112", niko(0, 0, 1)), horse:picture("30 10 320 236", sideHorse(HORSES[S?.name in HORSES ? S.name : "Violet"])),
+    cat:picture("0 0 100 56", `<path d="M14 50Q4 22 34 16Q62 8 82 24Q98 38 88 50Q50 56 14 50Z" fill="#e08a3c"/><path d="M40 15L44 30M54 13L57 28M68 16L68 30" stroke="#b9651f" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="36" r="17" fill="#e08a3c"/><path d="M9 28L10 10L23 20ZM26 19L38 9L40 27Z" fill="#e08a3c"/><path d="M14 36Q17 40 20 36M27 36Q30 40 33 36" fill="none" stroke="#3a2418" stroke-width="2" stroke-linecap="round"/><path d="M21 41H27L24 44Z" fill="#d8577a"/><path d="M88 48Q70 58 40 50" fill="none" stroke="#c97630" stroke-width="8" stroke-linecap="round"/>`)};
+}
+function startStack() {
+  heap = {stage:"stack", t:0, grid:Array.from({length:HIGH}, () => Array(WIDE).fill(null)), sack:[], rows:0, bags:0, count:0, fall:0, held:0, bits:[], loose:[], flash:0, msgT:0, shake:0, line:0, dog:null, cat:null};
+  for (const k in keys) keys[k] = false; document.body.classList.add("parking"); $("panel").hidden = true; $("stackHud").hidden = false; $("slower").textContent = "Drop"; $("faster").textContent = "Turn"; if (musicOn) startMusic();
+  heap.next = newBundle(); nextBundle(); showRows(); stackSay("Fill a row from wall to wall!", 3);
+}
+function stackSay(words, time = 2.2) { heap.msgT = time; $("stackMsg").textContent = words; }
+function showRows() { $("stackCount").textContent = Math.min(heap.rows, STACK_ROWS) + " of " + STACK_ROWS; $("stackBar").style.width = Math.min(100, heap.rows / STACK_ROWS * 100) + "%"; }
+function newBundle() {
+  if (!heap.sack.length) heap.sack = shuffled([0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9].map(i => BUNDLES[i])); const b = heap.sack.pop();
+  return {tone:b.tone, at:b.at.map(p => [...p]), x:0, y:0, ripped:false};
+}
+const spread = (at, i) => Math.max(...at.map(p => p[i])) + 1;
+function fits(b, x = b.x, y = b.y, at = b.at) { return at.every(([i, j]) => x + i >= 0 && x + i < WIDE && y + j < HIGH && (y + j < 0 || !heap.grid[y + j][x + i])); }
+const topOf = x => { const y = heap.grid.findIndex(row => row[x]); return y < 0 ? HIGH : y; };      // the highest bag in a column
+const onDog = (b, y = b.y) => heap.dog && b.at.some(([i, j]) => b.x + i === heap.dog.x && y + j === topOf(heap.dog.x) - 1);
+function nextBundle() {
+  const b = heap.now = heap.next; heap.next = newBundle(); heap.count++; b.x = Math.floor((WIDE - spread(b.at, 0)) / 2); b.y = 0; heap.fall = 0; b.let = false; b.ripped = heap.count % 9 === 4;
+  $("stackNext").innerHTML = heap.next.at.map(([i, j]) => `<rect x="${i * 14 + (56 - spread(heap.next.at, 0) * 14) / 2 + 1.5}" y="${j * 11 + (28 - spread(heap.next.at, 1) * 11) / 2 + .5}" width="13" height="10" rx="3" fill="${heap.next.tone}"/>`).join("");
+  if (!fits(b)) return endHeap(false);
+  if (b.ripped) stackSay("That one's ripped. Of course it is.");
+  if (heap.count % 8 === 6) { const best = shuffled([...Array(WIDE).keys()]).sort((a, c) => topOf(c) - topOf(a))[0]; if (topOf(best) > 4) { heap.dog = {x:best, t:0, off:0}; stackSay("Niko is sitting in the best spot."); } }
+  if (heap.count % 10 === 9) { const high = [...Array(WIDE).keys()].sort((a, c) => topOf(a) - topOf(c))[0]; if (topOf(high) < HIGH && topOf(high) > 4) { heap.cat = {x:high, t:0}; stackSay("The barn cat has found the top bag."); } }
+}
+function stackPress(k) {
+  const b = heap.now; if (heap.stage !== "stack" || !b || heap.flash) return;
+  if (k === "left" || k === "right") { heap.held = .24; slide(k === "left" ? -1 : 1); }
+  else if (k === "faster") {      // turn, and nudge over if there's a wall or a bag in the way
+    const tall = spread(b.at, 1), at = b.at.map(([i, j]) => [tall - 1 - j, i]), move = Math.floor((spread(b.at, 0) - tall) / 2);
+    for (const [x, y] of [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1]]) if (fits(b, b.x + move + x, b.y + y, at)) { b.at = at; b.x += move + x; b.y += y; pop(.6); break; }
+  } else if (k === "slower" && !b.let) b.let = true;
+}
+function slide(way) { const b = heap.now; if (!b.let && fits(b, b.x + way) && !onDog({...b, x:b.x + way})) b.x += way; }
+function crumbs(x, y, n, wild = 1) { for (let i = 0; i < n && heap.bits.length < 260; i++) heap.bits.push({x:x + Math.random(), y:y + Math.random(), vx:(Math.random() - .5) * 5 * wild, vy:(-Math.random() * 5 - 1) * wild, t:.7 + Math.random() * .7, s:.05 + Math.random() * .07, a:Math.random() * 3}); }
+function stackStep(dt) {
+  const h = heap; h.t += dt; if (h.msgT > 0 && (h.msgT -= dt) <= 0) $("stackMsg").textContent = ""; h.shake = Math.max(0, h.shake - dt * 4);
+  for (const p of h.bits) { p.t -= dt; p.vy += 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.y > HIGH) { p.y = HIGH; p.vx = p.vy = 0; } } h.bits = h.bits.filter(p => p.t > 0);
+  if (h.stage !== "stack") {
+    for (const b of h.loose) { b.vy += 22 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; if (b.y > HIGH - .5 && b.vy > 0) { b.y = HIGH - .5; b.vy *= -.35; b.vx *= .6; b.va *= .5; if (b.vy < -1.5) crumbs(b.x, HIGH - 1, 2); } }
+    if (h.t > (h.stage === "won" ? 3.4 : 2.8)) closeStack(); return;
+  }
+  if (h.cat && (h.cat.t += dt) > 7) h.cat = null;
+  if (h.flash) { if ((h.flash -= dt) <= 0) { h.flash = 0; clearRows(); } return; }
+  const b = h.now, way = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); if (way && (h.held -= dt) <= 0) { h.held = .075; slide(way); }
+  if (h.dog) { const d = h.dog; d.t += dt; if (!d.off && (d.t > 6 || d.t > .8 && onDog(b, b.y + 1) && (d.wait = (d.wait || 0) + dt) > .9)) { d.off = .001; stackSay(d.wait ? "\"NIKO! Move!\" Fine, he's moving." : "Niko got bored and left."); if (ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); } if (d.off && (d.off += dt) > .45) h.dog = null; }
+  if (b.ripped && h.t * 30 % 3 < .3) crumbs(b.x + b.at[0][0], b.y + b.at[0][1] + .5, 1, .3);
+  h.fall += dt; const speed = b.let ? .022 : FALL_SLOW + (FALL_FAST - FALL_SLOW) * Math.min(1, h.rows / STACK_ROWS);
+  if (h.fall < speed) return; h.fall = 0;
+  if (onDog(b, b.y + 1)) return;      // nobody drops shavings on Niko
+  if (fits(b, b.x, b.y + 1)) { b.y++; return; }
+  if (!b.let && !b.rest) { b.rest = true; return; }      // one last moment to slide it over
+  for (const [i, j] of b.at) h.grid[b.y + j][b.x + i] = {tone:b.tone, ripped:b.ripped && i === b.at[0][0] && j === b.at[0][1], l:b.at.some(p => p[0] === i - 1 && p[1] === j), u:b.at.some(p => p[0] === i && p[1] === j - 1)};
+  h.bags += b.at.length; h.shake = b.let ? 1 : .5; thud(); if (b.let) for (const [i, j] of b.at) crumbs(b.x + i, b.y + j, 1, .5);
+  if (h.cat && b.at.some(([i]) => b.x + i === h.cat.x)) { h.cat = null; stackSay("The cat has moved. The cat is not happy."); }
+  if (h.grid.some(row => row.every(Boolean))) { h.flash = .42; h.now = null; h.dog = null; return; }
+  nextBundle();
+}
+function clearRows() {
+  let n = 0; heap.grid.forEach((row, y) => { if (!row.every(Boolean)) return; n++; for (let x = 0; x < WIDE; x++) crumbs(x, y, 9); }); heap.grid = heap.grid.filter(row => !row.every(Boolean)); while (heap.grid.length < HIGH) heap.grid.unshift(Array(WIDE).fill(null));
+  heap.rows += n; heap.cat = null; showRows(); if (ac && musicOn && ac.state === "running") hiss(ac, ac.currentTime + .01, .5, .22, 2600); pop(1.2);
+  if (heap.rows >= STACK_ROWS) return endHeap(true);
+  stackSay(n > 1 ? ["Two rows at once! Show-off.", "THREE rows! Are you for hire?", "FOUR rows! The driver is clapping."][n - 2] : ["Neatly stacked!", "Ooh, fluffy.", "The barn manager nodded. Once.", "That's the good stuff."][heap.line++ % 4]); nextBundle();
+}
+function endHeap(won) {
+  const h = heap; h.stage = won ? "won" : "fell"; h.t = 0; h.now = h.dog = h.cat = null; letGo();
+  h.grid.forEach((row, y) => row.forEach((c, x) => { if (c) h.loose.push({...c, x:x + .5, y:y + .5, a:0, vx:won ? 0 : (Math.random() - .5) * 9, vy:won ? 0 : -Math.random() * 7, va:won ? 0 : (Math.random() - .5) * 9}); }));
+  if (won) { h.loose = []; h.grid.forEach((row, y) => row.forEach((c, x) => { if (c) crumbs(x, y, 3); })); if (S) cheer(true); } else { for (let i = 0; i < 90; i++) crumbs(Math.random() * WIDE, 2 + Math.random() * 9, 1, 1.6); h.shake = 3; thud(); }
+  h.grid = h.grid.map(() => Array(WIDE).fill(null)); stackSay(won ? "The stall is ready!" : "TIMBERRRR!", 9);
+}
+function closeStack() {
+  const {stage, rows, bags} = heap, won = stage === "won"; heap = null; if (!trying) stallDone("stack"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("stackHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
+  $("stackTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("stackTitle").textContent = won ? "All bedded down!" : "Shavings everywhere!";
+  $("stackText").textContent = won ? `You stacked ${bags} bags, and the stall looks like a five-star hotel. The horse will pee on all of it by morning.` : `The pile came down after ${bags} bags and ${rows} full ${rows === 1 ? "row" : "rows"}. You'll be finding shavings in your hair, your boots and your lunch for a week. Close enough! Call it bedded.`;
+  $("stackGo").textContent = "Back to riding"; $("stackGo").onclick = () => { $("stackCard").hidden = true; trying = false; afterChores(); };
+}
+function drawBag(c, x, y, w, h, bag) {      // one bag lying flat, seen from the end
+  const e = Math.min(w, h), p = e * .035; c.fillStyle = bag.tone; c.beginPath(); c.roundRect(x + p, y + p, w - p * 2, h - p * 2, e * .24); c.fill();
+  c.fillStyle = "#0000001f"; c.beginPath(); c.roundRect(x + p, y + h * .68, w - p * 2, h * .32 - p, [0, 0, e * .24, e * .24]); c.fill(); c.fillStyle = "#ffffff66"; c.beginPath(); c.roundRect(x + w * .14, y + h * .1, w * .72, h * .13, h * .06); c.fill();
+  c.fillStyle = "#fffaf0"; c.beginPath(); c.roundRect(x + w * .14, y + h * .32, w * .72, h * .4, h * .07); c.fill(); c.fillStyle = "#54277a"; c.font = `800 ${Math.min(h * .27, w * .165)}px Barlow, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("SHAVINGS", x + w / 2, y + h * .53, w * .66);
+  if (bag.ripped) { c.fillStyle = "#f3dfb0"; c.beginPath(); c.moveTo(x + w * .62, y + h * .1); c.lineTo(x + w * .72, y + h * .34); c.lineTo(x + w * .66, y + h * .5); c.lineTo(x + w * .84, y + h * .8); c.lineTo(x + w * .94, y + h * .42); c.lineTo(x + w * .86, y + h * .12); c.fill(); }
+  c.fillStyle = "#2a1636aa"; if (bag.l) c.fillRect(x - e * .13, y + h * .44, e * .26, h * .14); if (bag.u) c.fillRect(x + w * .44, y - e * .13, w * .12, e * .26);      // the straps
+}
+function drawStack(w, h, r) {
+  const z = heap, tall = Math.min((h - 104) / HIGH, (w - 26) / WIDE / 1.12), wide = Math.min(tall * 1.35, (w - 26) / WIDE), ox = (w - wide * WIDE) / 2, floor = h - 16, oy = floor - tall * HIGH, px = x => ox + x * wide, py = y => oy + y * tall; g.setTransform(r, 0, 0, r, 0, 0);
+  // the barn aisle, and the empty stall
+  g.fillStyle = "#8a5a33"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 46) { g.fillStyle = x % 92 ? "#7d502c" : "#94633a"; g.fillRect(x, 0, 44, h); } g.fillStyle = "#6b6872"; g.fillRect(0, floor, w, h - floor);
+  g.save(); g.translate(Math.sin(z.t * 70) * z.shake * 1.6, 0); g.fillStyle = "#4a2e1a"; g.fillRect(ox - 9, oy - 10, wide * WIDE + 18, floor - oy + 10); g.fillStyle = "#c48d55"; g.fillRect(ox, oy, wide * WIDE, floor - oy);
+  for (let y = 0; y < HIGH; y++) { g.fillStyle = y % 2 ? "#bb8248" : "#c99259"; g.fillRect(ox, py(y), wide * WIDE, tall - 1.5); } g.fillStyle = "#6d452622"; for (let x = 1; x < WIDE; x++) g.fillRect(px(x) - .5, oy, 1, floor - oy);
+  g.fillStyle = "#6d4526"; g.fillRect(px(3) - 5, py(.8), wide * 2 + 10, tall * 2 + 10); g.fillStyle = "#bfe2ef"; g.fillRect(px(3), py(.8) + 5, wide * 2, tall * 2); g.fillStyle = "#6d4526"; g.fillRect(px(4) - 2, py(.8), 4, tall * 2 + 8); g.fillRect(px(3), py(1.8) + 3, wide * 2, 4);
+  const put = (p, x, foot, size, flip) => { if (!p?.i.complete || !p.i.naturalWidth) return; g.save(); g.translate(x, foot); if (flip) g.scale(-1, 1); g.drawImage(p.i, -size / 2, -size * p.shape, size, size * p.shape); g.restore(); };
+  if (z.stage === "won") { const k = Math.min(1, z.t / 1.3), e = 1 - (1 - k) * (1 - k), size = wide * 6.6; g.save(); g.beginPath(); g.rect(ox, oy, wide * WIDE, floor - oy); g.clip(); put(helpers.horse, px(4) - (1 - e) * wide * 8, floor - tall * .35 - Math.abs(Math.sin(k * 14)) * 4 * (1 - k), size); g.restore(); }
+  const deep = tall * .16 * Math.min(STACK_ROWS, z.rows); if (deep) { g.fillStyle = "#f0d79c"; g.beginPath(); g.moveTo(ox, floor); for (let i = 0; i <= 32; i++) g.lineTo(px(i / 4), floor - deep - Math.sin(i * 1.9) * tall * .06); g.lineTo(px(WIDE), floor); g.fill(); }
+  z.grid.forEach((row, y) => row.forEach((c, x) => { if (c) drawBag(g, px(x), py(y), wide, tall, c); }));
+  if (z.flash) z.grid.forEach((row, y) => { if (row.every(Boolean)) { g.fillStyle = `rgba(255,250,240,${.35 + .45 * Math.abs(Math.sin(z.flash * 15))})`; g.fillRect(ox, py(y), wide * WIDE, tall); } });
+  const b = z.now;
+  if (b) {
+    let y = b.y; while (fits(b, b.x, y + 1)) y++;      // where it's going to land
+    g.strokeStyle = "#fffaf0"; g.lineWidth = 2; g.setLineDash([5, 4]); g.fillStyle = "#fffaf02e"; for (const [i, j] of b.at) { g.beginPath(); g.roundRect(px(b.x + i) + 3, py(y + j) + 3, wide - 6, tall - 6, tall * .2); g.fill(); g.stroke(); } g.setLineDash([]);
+    for (const [i, j] of b.at) drawBag(g, px(b.x + i), py(b.y + j), wide, tall, {tone:b.tone, ripped:b.ripped && i === b.at[0][0] && j === b.at[0][1], l:b.at.some(p => p[0] === i - 1 && p[1] === j), u:b.at.some(p => p[0] === i && p[1] === j - 1)});
+  }
+  if (z.cat) put(helpers.cat, px(z.cat.x + .5), py(topOf(z.cat.x)) + 3, wide * 1.15);
+  if (z.dog) { const d = z.dog, k = d.off / .45, side = d.x < WIDE / 2 ? -1 : 1; g.globalAlpha = 1 - Math.max(0, k * 1.6 - .6); put(helpers.niko, px(d.x + .5) + side * k * wide * 2.5, py(topOf(d.x)) + 3 - Math.sin(k * Math.PI) * tall * 1.4 - Math.abs(Math.sin(d.t * 5)) * 1.5, wide * 1.5, side < 0); g.globalAlpha = 1; }
+  for (const q of z.loose) { g.save(); g.translate(px(q.x), py(q.y)); g.rotate(q.a); drawBag(g, -wide / 2, -tall / 2, wide, tall, {...q, l:false, u:false}); g.restore(); }
+  for (const p of z.bits) { g.save(); g.translate(px(p.x), py(p.y)); g.rotate(p.a + p.t * 5); g.globalAlpha = Math.min(1, p.t * 3); g.fillStyle = p.s > .085 ? "#f6e4b8" : "#dcb871"; g.fillRect(-p.s * wide, -p.s * tall * .5, p.s * wide * 2, p.s * tall); g.restore(); }
+  g.restore();
+}
 // ===== LATE FOR THE RING! Out of the porta potty, into a golf cart, and across the showground, seen from behind =====
 const ROAD = 4.2, SEEN = 40, PIECE = 3, BEHIND = 6;      // half the road's width, how many pieces are drawn, how long each is, and how far back the camera sits, in metres
 const THINGS = {      // w is half as wide as it is to bump into; slow is the speed that's left after a bump
@@ -2078,7 +2211,7 @@ function cartPictures(w) {      // each drawing is made once, then stretched to 
 }
 const bendAt = z => z < 30 ? 0 : Math.sin(z / 47) * .5 + Math.sin(z / 19) * .32, humpAt = z => Math.max(0, z - 20) / (Math.max(0, z - 20) + 40) * (Math.sin(z / 23) * 1.1 + Math.sin(z / 51) * 1.4);
 function openCart() {      // the page that explains the drive
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "mazeCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "parkCard", "mazeCard", "stackCard"]) $(c).hidden = true;
   $("cartCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("cartTitle").textContent = "Late for the Ring!";
   $("cartText").textContent = `Last call for your class, and ${riderName(S?.rider || rider)} is still in the porta potty! Grab a golf cart and get to the ring before the gate closes.`; $("cartTips").hidden = false; $("cartGo").textContent = "Run for it!"; $("cartGo").onclick = startCart; cartPictures(RIDERS[S?.rider || rider]);
 }
@@ -2172,9 +2305,9 @@ function drawCart(w, h, r) {
 const YARD = {w:25.5, h:44, top:7.9, row:31.5, back:40, gap:5.2}, RIG = {base:3.4, hitch:1.1, nose:4.5, tongue:4.6, front:1.2, tail:6.8, truckWide:2.1, wide:2.4};      // metres
 const HONKS = ["ANY DAY NOW!", "My class was at 8!", "Want me to do it for you?", "HOOOONK!", "Is this your first time?", "My horse could park that!", "We're not getting any younger!", "Other way! OTHER WAY!"];
 let pk = null;
-const driving = () => (pk?.stage === "drive" || mz?.stage === "roam" || kt && kt.stage !== "done") && $("panel").hidden, up = -Math.PI / 2;
+const driving = () => (pk?.stage === "drive" || mz?.stage === "roam" || kt && kt.stage !== "done" || heap?.stage === "stack") && $("panel").hidden, up = -Math.PI / 2;
 function openPark() {      // the page that explains the driving
-  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "mazeCard", "cartCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("parkCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
   $("parkTitle").textContent = "Back It Up!"; $("parkText").textContent = "You're at the show, and there's one spot left between the trailers. Back your truck and trailer into it and unload your two horses, before the trucks behind you lose their minds.";
   $("parkTips").hidden = false; $("parkGo").textContent = "Start the truck"; $("parkGo").onclick = startPark;
@@ -2855,7 +2988,7 @@ $("hideBoard").onclick = () => { boardShown = ""; $("boardCard").hidden = true; 
 // ===== CONTROLS =====
 const MAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"faster", ArrowDown:"slower", " ":"jump", a:"left", d:"right", w:"faster", s:"slower"};
 const riding = () => S && !arriving && !S.done && $("panel").hidden;
-const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk && !mz && !kt) jump(); if (on && mz) mz.tap = mz.last = k; keys[k] = on; $(k).classList.toggle("on", on); };
+const press = (k, on) => { if (on && k === "jump" && !keys.jump && !pk && !mz && !kt && !heap) jump(); if (on && heap && !keys[k]) stackPress(k); if (on && mz) mz.tap = mz.last = k; keys[k] = on; $(k).classList.toggle("on", on); };
 addEventListener("keydown", e => { const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k && (riding() || driving())) { e.preventDefault(); if (!e.repeat) press(k, true); } });
 addEventListener("keyup", e => { if (muck && e.key === " ") e.preventDefault(); const k = MAP[e.key] || MAP[e.key.toLowerCase()]; if (k) press(k, false); });
 addEventListener("blur", () => ["left", "right", "faster", "slower", "jump"].forEach(k => press(k, false)));
@@ -2875,7 +3008,7 @@ let last = 0, owed = 0;
 function loop(now) {
   if (muck) muckStep(Math.min(.1, (now - last) / 1000));
   owed = Math.min(.1, owed + (now - last) / 1000); last = now;
-  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (mz) mazeStep(1 / 120); else if (kt) cartStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
+  while (owed >= 1 / 120) { if (lap) lapStep(1 / 120); else if (pk) parkStep(1 / 120); else if (mz) mazeStep(1 / 120); else if (kt) cartStep(1 / 120); else if (heap) stackStep(1 / 120); else if (S && !arriving && $("panel").hidden) step(1 / 120); owed -= 1 / 120; }
   draw(); requestAnimationFrame(loop);
 }
 const hot = window.claude?.hot;
@@ -2891,6 +3024,7 @@ addEventListener("resize", () => { portraits(); drawMap(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 showPlayer(); askName(); checkPlayer();
 if (new URLSearchParams(location.search).get("try") === "keys") { trying = true; $("nameCard").hidden = true; openKeys(); }      // add ?try=keys to the web address to test the keys game
+if (new URLSearchParams(location.search).get("try") === "stack") { trying = true; $("nameCard").hidden = true; openStack(); }      // or ?try=stack for the shavings
 if (new URLSearchParams(location.search).get("try") === "cart") { trying = true; $("nameCard").hidden = true; openCart(); }      // or ?try=cart for the golf cart race
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
