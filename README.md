@@ -10,6 +10,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Muck the Stalls:** the stall needs cleaning after every three rounds
 - **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
 - **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
+- **Back It Up!:** after every ten rounds, barrel races included, back your truck and trailer into the last spot. It steers like a real trailer
 
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
