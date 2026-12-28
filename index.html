@@ -34,7 +34,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #courses button{font-size:15px;padding:0 2px;background:#ece2f0;border:3px solid transparent;touch-action:manipulation}
 #courses button[aria-pressed=true]{border-color:#7a3fa0;background:#fff}
 #courses #showMap{grid-column:1/-1;background:var(--plum);color:var(--cream)}
-#about,#paysToday,#entries{font-size:15px;line-height:1.35;margin:8px 0 12px}#paysToday{font-weight:700}#entries,#warn{background:#fff0c2;padding:12px 14px;border-radius:10px}#entries b{display:block;font-size:18px;line-height:1.25}#entries ul,#moneyInfo ul{margin:8px 0 0;padding-left:20px}#entries li,#moneyInfo li{margin:4px 0}#moneyInfo ul{margin:0 0 12px}#warn{font-weight:700;line-height:1.35;margin:0 0 14px}#warn.used{background:var(--red);color:#fff}#about.need{background:var(--red);color:#fff;font-weight:700;padding:10px 12px;border-radius:10px}
+#about,#paysToday,#entries{font-size:15px;line-height:1.35;margin:8px 0 12px}#paysToday{font-weight:700}#entries,#warn{background:#fff0c2;padding:12px 14px;border-radius:10px}#warn{background:var(--red);color:#fff}#entries b{display:block;font-size:18px;line-height:1.25}#entries ul,#moneyInfo ul{margin:8px 0 0;padding-left:20px}#entries li,#moneyInfo li{margin:4px 0}#moneyInfo ul{margin:0 0 12px}#warn{font-weight:700;line-height:1.35;margin:0 0 14px}#about.need{background:var(--red);color:#fff;font-weight:700;padding:10px 12px;border-radius:10px}
 #bonus{width:100%;background:var(--red);color:#fff;font-size:19px;margin-bottom:12px;touch-action:manipulation}
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
@@ -2575,7 +2575,7 @@ function needsCourse() {      // no course yet? Point to the menus
   $("about").textContent = "Choose a course first, from Jumper or Eventing."; $("about").classList.add("need"); $("courses").scrollIntoView({block:"center"});
   return true;
 }
-const PRIZE_RULES = ["You get " + ENTRIES + " prize rides a day on each ★ course. Only your best one counts.", "A ride is used once you cross the start line.", "Retiring, restarting or closing the game still uses up that ride, and it gets no score.", "Finished rides post by themselves.", "Prize rides start fresh at midnight, Toronto time."];
+const PRIZE_RULES = ["You get " + ENTRIES + " prize rides a day on each ★ course. Only your best one counts.", "If you retire during a prize event, it counts as one of your " + ENTRIES + " rides and gets no score. So does restarting or closing the game.", "Finished rides post by themselves.", "Prize rides start fresh at midnight, Toronto time."];
 const bullets = (list, lines) => list.replaceChildren(...lines.map(words => { const li = document.createElement("li"); li.textContent = words; return li; }));
 function fillMenus() {      // the drop-downs for riding and for the leaderboard. A star means it pays prize money today.
   const day = dayAt(Date.now() + (skew || 0)), paying = day < FIRST_DAY ? [] : payingOn(day);
@@ -2654,8 +2654,7 @@ function pause() {
   letGo();
   $("logo").style.display = "none";
   $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
-  fillMenus(); const today = dayAt(Date.now() + (skew || 0)), prize = S.entry?.n || !S.entered && boardOn && today >= FIRST_DAY && payingOn(today).slice(0, 2).includes(S.course) && entriesUsed(today, S.course) < ENTRIES;
-  $("warn").hidden = !prize; $("warn").classList.toggle("used", Boolean(S.entry?.n)); $("warn").textContent = S.entry?.n ? "Careful! This is prize ride " + S.entry.n + " of " + ENTRIES + ". If you retire or restart, it's used up and gets no score." : "You haven't crossed the start line yet, so retiring now doesn't use up a prize ride.";
+  fillMenus(); $("warn").hidden = !S.entry?.n; if (S.entry?.n) $("warn").textContent = "Careful! This is prize ride " + S.entry.n + " of " + ENTRIES + ". If you retire or restart now, it counts as one of your " + ENTRIES + " rides for the prize money and gets no score.";
   $("again").hidden = S.course === "barrels";
   onResults = false; showHome(); $("paused").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
   portraits(); $("resume").focus({preventScroll:true});
