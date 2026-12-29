@@ -1911,7 +1911,7 @@ function scoreLine() {      // the numbers along the top, and the message
   $("faults").textContent = S.course === "barrels" ? S.knocked.filter(k => k).length : total(S); $("time").classList.toggle("late", timeFaults(S.time) > 0); $("time").textContent = S.time.toFixed(1);
   if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /\d faults?\b|Barrel down/.test(S.msg)); }
 }
-let newPick = false;      // Change to true to show the horses from the side on their buttons. ?try=pick on the web address compares them
+let newPick = true;      // Change to false to show the horses from above on their buttons again. ?try=pick on the web address compares them
 const pickTest = new URLSearchParams(location.search).get("try") === "pick"; if (pickTest) newPick = true;
 function sidePortrait(n) {      // the horse from the side, wearing whatever it owns
   const b = $(n.toLowerCase()), h = dressed(HORSES[n]), key = JSON.stringify(h); let i = b.querySelector("i"); if (!i) { i = document.createElement("i"); b.prepend(i); }
