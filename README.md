@@ -7,7 +7,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Make your own:** each player can create one horse and one rider. They stay on that device, and the leaderboard only says "own horse" or "own rider"
 - **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
-- **Mini games:** one comes up after every two rides, barrel races included. They take turns: Muck the Stalls, Late for the Ring!, Fly Season!, Drag the Ring!, One Trip!, Stack the Shavings!, Back It Up!, Pull the String!, Pay your show bills, Feed Time!, Where Are My Keys?! and Turnout Time!
+- **Mini games:** one comes up after every two rides, barrel races included. They take turns: Muck the Stalls, Late for the Ring!, Fly Season!, Drag the Ring!, One Trip!, Stack the Shavings!, Back It Up!, Pull the String!, Pay your show bills, Feed Time!, Where Are My Keys?!, Turnout Time! and Load the Dogs!
 - **Muck the Stalls:** keep up with the mess until the stall is clean
 - **Feed Time!:** watch each horse's grain recipe, then put the ingredients in the bucket in the same order
 - **Pay your show bills:** turn over a card to see what you're selling. It's just for laughs and never changes a score
@@ -24,6 +24,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Farm dogs and cats:** Buddy and Bailey get loose in the golf cart, truck parking and Drag the Ring games, on the ride to the ring and in the warm-up ring. Beans and Father Murphy, the barn cats, turn up on the home page and in the barn games
 - **Animals to earn:** Sir Trots Alot, a very small pony, after 50 finished rides, Taco the Donkey after 75, and a unicorn after 100. Barrel races and retired rides do not count. They jump just like the others. The numbers are in `EARNED`
 - **Turnout Time!:** dress a horse in its boots, blanket, mask and halter without getting nipped, then lead it past the good grass to the paddock
+- **Load the Dogs!:** call Buddy, Niko, Bailey and Korra into the truck before time runs out, in spite of the poop, the sticks and the squirrel. Lola isn't coming. Lola is fine
 - **Tack Box:** at the bottom of the main page, with the player's name on it. Every mini game can be played there just for fun, without changing rides, ribbons or turns. Find the Alfalfa is only in here
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
