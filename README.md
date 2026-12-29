@@ -7,16 +7,17 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Make your own:** each player can create one horse and one rider. They stay on that device, and the leaderboard only says "own horse" or "own rider"
 - **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
-- **Muck the Stalls:** the stall needs cleaning after every three rounds
-- **Feed Time!:** after every ten rounds, watch each horse's grain recipe, then put the ingredients in the bucket in the same order
-- **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
-- **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
-- **Find the Alfalfa:** takes turns with the car keys. Steer a loose horse through a hay maze that's different every time
-- **Fly Season!:** takes turns with the car keys and Find the Alfalfa. Aim the fly spray and clear the flies off your horse, but not its face
-- **Back It Up!:** every four rounds, barrel races included, it's one of three driving games in turn. In this one, back your truck and trailer into the last spot. It steers like a real trailer
-- **Late for the Ring!:** takes turns with the trailer. Race a golf cart across the showground before the gate closes
-- **Drag the Ring!:** takes turns with the golf cart and the trailer. Clear the jumps, then pull a harrow behind the tractor until the hoofprints are gone
-- **Stack the Shavings!:** takes turns with mucking out. Fit falling bags of shavings together until the stall is bedded
+- **Mini games:** one comes up after every two rides, barrel races included. They take turns: Muck the Stalls, Late for the Ring!, Feed Time!, Where Are My Keys?!, Back It Up!, Stack the Shavings!, Find the Alfalfa, Pay your show bills, Drag the Ring!, Pull the String! and Fly Season!
+- **Muck the Stalls:** keep up with the mess until the stall is clean
+- **Feed Time!:** watch each horse's grain recipe, then put the ingredients in the bucket in the same order
+- **Pay your show bills:** turn over a card to see what you're selling. It's just for laughs and never changes a score
+- **Where Are My Keys?!:** dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
+- **Find the Alfalfa:** steer a loose horse through a hay maze that's different every time
+- **Fly Season!:** aim the fly spray and clear the flies off your horse, but not its face
+- **Back It Up!:** back your truck and trailer into the last spot. It steers like a real trailer
+- **Late for the Ring!:** race a golf cart across the showground before the gate closes
+- **Drag the Ring!:** clear the jumps, then pull a harrow behind the tractor until the hoofprints are gone
+- **Stack the Shavings!:** fit falling bags of shavings together until the stall is bedded
 - **Hidden surprises:** a few jokes for horse people are tucked around the game. They never change a score
 
 - **Farm dogs and cats:** Buddy and Bailey get loose in the golf cart, truck parking and Drag the Ring games, on the ride to the ring and in the warm-up ring. Beans and Father Murphy, the barn cats, turn up on the home page and in the barn games

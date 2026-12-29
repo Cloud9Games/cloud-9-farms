@@ -437,34 +437,30 @@ const PRIZES = {
 const FEATURED = {jumper:["jumping", "stadium", "spruce", "royal"], eventing:["eventing", "badminton", "burghley", "luhmuhlen"]};      // the order they take turns in
 const ENTRIES = 5;          // rides each player gets a day on each course that pays prize money. The same number is in firestore.rules
 const FIRST_DAY = "2026-12-28", SHOW_ZONE = "America/Toronto";      // weeks run Monday to Sunday, and days end at midnight in this time zone
-const STACK_ON = true;       // change to false to stop Stack the Shavings! taking turns with Muck the Stalls
+const STACK_ON = true;       // change to false to take Stack the Shavings! off the list of mini games
 const STACK_ROWS = 4, FALL_SLOW = .8, FALL_FAST = .5;      // full rows needed, and the seconds a bag takes to fall one row at the start and at the end
-const CART_ON = true;        // change to false to stop Late for the Ring! taking turns with the trailer
-const DRAG_ON = true;        // change to false to stop Drag the Ring! taking turns with the golf cart and the trailer
+const CART_ON = true;        // change to false to take Late for the Ring! off the list
+const DRAG_ON = true;        // change to false to take Drag the Ring! off the list
 const DRAG_SECONDS = 45, SMOOTH_ENOUGH = 90;      // time on the tractor, and how much of the ring has to be smooth
 const LATE_SECONDS = 45, RUN_METRES = 500;      // when the gate closes, and how far the ring is
-const MAZE_ON = true;        // change to false to stop Find the Alfalfa taking turns with the car keys
+const MAZE_ON = true;        // change to false to take Find the Alfalfa off the list
 const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
-const FEED_ON = true;        // change to false to take Feed Time! out of the main game
-const ROUNDS_PER_FEED = 10; // finished jumping rounds before the horses need feeding
-const FLIES_ON = true;       // change to false to stop Fly Season! taking turns with the car keys and Find the Alfalfa. ?try=flies opens it on its own
+const FEED_ON = true;        // change to false to take Feed Time! off the list
+const FLIES_ON = true;       // change to false to take Fly Season! off the list. ?try=flies opens it on its own
 const FLY_SECONDS = 30, FLIES = 21, SPRAY_SECONDS = 3, REFILL_SECONDS = 3.5;      // time to clear them, how many (plus one horsefly), and how long the bottle lasts and takes to refill
-const CUBES_ON = true;       // change to false to stop Pull the String! (the hay cube bag) taking turns with Feed Time. ?try=cubes opens it on its own
+const CUBES_ON = true;       // change to false to take Pull the String! (the hay cube bag) off the list. ?try=cubes opens it on its own
 const STRING_SECONDS = 16;   // time to get the bag open
 const FEED_SIZES = [4, 5, 6], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
-const ROUNDS_PER_PARK = 4;  // finished rounds, barrel races included, before the next driving game: the golf cart, the ring or the trailer
 const HONK_SECONDS = 90;   // how long the other trucks will wait while you back in your trailer
 const LAP_SECONDS = 10;    // how long the winner's victory gallop lasts (0 turns it off)
 const ARRIVE_SECONDS = 5;  // how long the ride to the arena lasts (0 turns it off)
 const BONUS_LIMIT = 16;    // finish with this many faults or fewer to unlock the barrel race
 const BARREL_PENALTY = 5;  // seconds added for knocking a barrel over
-const ROUNDS_PER_KEYS = 7; // finished jumping rounds before the car keys go missing
 const KEY_SECONDS = 20;     // time to find them
 const SHOP_ON = true;      // the tack shop. Change to false to close it. ?try=shop on the web address tests it with pretend money
 const RIDE_PAY = 25;       // pretend dollars for each prize ride finished
 const BILL_SHARE = .25;    // how much of a week's money goes on show bills
-const ROUNDS_PER_BILL = 5; // finished jumping rounds before the show bills are due
-const ROUNDS_PER_MUCK = 3; // finished jumping rounds before the stall needs cleaning
+const ROUNDS_PER_GAME = 2; // finished rides, barrel races included, before the next mini game. They come up in the order of the GAMES list
 const MUCK_SECONDS = 20;   // how long the stall cleaning lasts
 const MESS_START = 30;     // the mess goes from 0 (clean) to 100 (buried!)
 const MESS_SLOW = 11;      // mess per second at the start
@@ -970,8 +966,7 @@ function finish() {
   const barrels = S.course === "barrels", old = load(S.name, S.course), best = !old || total(S) < total(old) || (total(S) === total(old) && S.time < old.time);
   if (best) try { localStorage.setItem(COURSES[S.course].best + S.rider + S.name, JSON.stringify({faults:S.faults, time:S.time})); } catch {}
   $("resultText").textContent = "Jumping: " + plural(S.faults) + ". Time: " + S.time.toFixed(1) + " s of " + TIME_ALLOWED + " allowed, " + plural(timeFaults(S.time)) + "." + (best ? " That's your best round for this pair." : "");
-  if (!barrels) { setRounds(roundsDone() + 1); setUnpaid(unpaidRounds() + 1); setKeyRounds(keyRounds() + 1); if (FEED_ON) setFeedRounds(feedRounds() + 1); }
-  setParkRounds(parkRounds() + 1);      // barrel races count for this one
+  setRides(ridesDone() + 1);      // barrel races count too
   const bonus = !barrels && total(S) <= BONUS_LIMIT;
   if (barrels) {
     const down = S.knocked.filter(k => k).length;
@@ -2650,52 +2645,30 @@ function celebrate(h, name, w, who) {
 
 // ===== MUCK THE STALLS =====
 let muck = null, tries = 0;
-const roundsDone = () => { try { return Number(localStorage.getItem("roundsSinceMuck")) || 0; } catch { return countRounds; } };
-let countRounds = 0;
-function setRounds(n) { countRounds = n; try { localStorage.setItem("roundsSinceMuck", n); } catch {} }
-const stallDirty = () => roundsDone() >= ROUNDS_PER_MUCK;
-let countStall = "";      // cleaning the stall and stacking the shavings take turns
-const stackNext = () => { let was = countStall; try { was = localStorage.getItem("lastStall"); } catch {} return STACK_ON && was !== "stack"; };
-function stallDone(which) { setRounds(0); countStall = which; try { localStorage.setItem("lastStall", which); } catch {} }
-let countUnpaid = 0;
-const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
-function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? (cubesNext() ? openCubes() : openFeed()) : billsDue() ? openBills() : keysLost() ? ({maze:openMaze, keys:openKeys, flies:openFlies})[huntNext()]() : ({cart:openCart, ring:openRing, park:openPark})[driveNext()]();
-let countKeys = 0;
-const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
-function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
-const keysLost = () => keyRounds() >= ROUNDS_PER_KEYS;
-let countHunt = "";      // the car keys and the alfalfa take turns
-const huntNext = () => { let was = countHunt; try { was = localStorage.getItem("lastHunt"); } catch {} const all = ["maze", "keys", "flies"], on = {maze:MAZE_ON, keys:true, flies:FLIES_ON}, at = was ? all.indexOf(was) : -1; return [1, 2, 3].map(i => all[(at + i) % 3]).find(w => on[w]); };      // which one comes up next
-function huntDone(which) { setKeyRounds(0); countHunt = which; try { localStorage.setItem("lastHunt", which); } catch {} }
-let countPark = 0;
-const parkRounds = () => { try { return Number(localStorage.getItem("roundsSincePark")) || 0; } catch { return countPark; } };
-function setParkRounds(n) { countPark = n; try { localStorage.setItem("roundsSincePark", n); } catch {} }
-let countFeed = 0;
-const feedRounds = () => { try { return Number(localStorage.getItem("roundsSinceFeed")) || 0; } catch { return countFeed; } };
-function setFeedRounds(n) { countFeed = n; try { localStorage.setItem("roundsSinceFeed", n); } catch {} }
-const feedDue = () => FEED_ON && feedRounds() >= ROUNDS_PER_FEED;
-const parkDue = () => parkRounds() >= ROUNDS_PER_PARK;
-let countDrive = "";      // the golf cart, the tractor and the trailer take turns
-const driveNext = () => {      // "cart", "ring" or "park", whichever comes after the last one
-  let was = countDrive; try { was = localStorage.getItem("lastDrive"); } catch {}
-  const all = ["cart", "ring", "park"], on = {cart:CART_ON, ring:DRAG_ON, park:true}, from = all.indexOf(was); return [1, 2, 3].map(n => all[(from + n) % 3]).find(k => on[k]);
-};
-function driveDone(which) { setParkRounds(0); countDrive = which; try { localStorage.setItem("lastDrive", which); } catch {} }
-function showChores() {      // while the stall is dirty, the bills are due, the keys are lost or the trailer needs parking, sorting that out is the only choice
+// The mini games take turns, one after every ROUNDS_PER_GAME rides, going down this list and then back to the top
+const GAMES = [
+  {name:"muck", on:true, open:() => openMuck(), go:"Muck the Stalls", job:"The stall is a mess! Clean it before anyone rides again."},
+  {name:"cart", on:CART_ON, open:() => openCart(), go:"Run for it", job:"Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again."},
+  {name:"feed", on:FEED_ON, open:() => openFeed(), go:"Feed the horses", job:"The horses are banging their buckets! Make their grain before anyone rides again."},
+  {name:"keys", on:true, open:() => openKeys(), go:"Find my keys", job:"You're late for the show, and your car keys are missing! Find them before anyone rides again."},
+  {name:"park", on:true, open:() => openPark(), go:"Park the trailer", job:"You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again."},
+  {name:"stack", on:STACK_ON, open:() => openStack(), go:"Stack the shavings", job:"The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again."},
+  {name:"maze", on:MAZE_ON, open:() => openMaze(), go:"Find the alfalfa", job:"Your horse got loose and smells alfalfa! Help find it before anyone rides again."},
+  {name:"bills", on:true, open:() => openBills(), go:"Pay the show bills", job:"It's time to pay your show bills! Settle up before anyone rides again."},
+  {name:"ring", on:DRAG_ON, open:() => openRing(), go:"Drag the ring", job:"The ring is a mess, and the next class can't start! Drag it before anyone rides again."},
+  {name:"cubes", on:CUBES_ON, open:() => openCubes(), go:"Open the hay cubes", job:"The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again."},
+  {name:"flies", on:FLIES_ON, open:() => openFlies(), go:"Fight the flies", job:"It's fly season, and your horse has had enough! Get the spray before anyone rides again."},
+];
+let countRides = 0, countGame = "";
+const ridesDone = () => { try { return Number(localStorage.getItem("ridesSinceGame")) || 0; } catch { return countRides; } };
+function setRides(n) { countRides = n; try { localStorage.setItem("ridesSinceGame", n); } catch {} }
+const nextGame = () => { let was = countGame; try { was = localStorage.getItem("lastGame"); } catch {} const at = GAMES.findIndex(q => q.name === was); return GAMES.map((_, i) => GAMES[(at + 1 + i) % GAMES.length]).find(q => q.on); };
+function gameDone(name) { setRides(0); countGame = name; try { localStorage.setItem("lastGame", name); } catch {} }
+const choreDue = () => ridesDone() >= ROUNDS_PER_GAME, openChore = () => nextGame().open();
+function showChores() {      // while a mini game is waiting, playing it is the only choice
   const dirty = choreDue(), bonus = !$("bonus").hidden;
   $("card").classList.toggle("dirty", dirty); $("resultCard").classList.toggle("dirty", dirty); $("chores").hidden = !dirty;
-  const [job, go] = stallDirty() && stackNext() ? ["The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again.", "Stack the shavings"]
-    : stallDirty() ? ["Three rounds done, and the stall is a mess! Clean it before anyone rides again.", "Muck the Stalls"]
-    : feedDue() && cubesNext() ? ["The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again.", "Open the hay cubes"]
-    : feedDue() ? ["The horses are banging their buckets! Make their grain before anyone rides again.", "Feed the horses"]
-    : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
-    : keysLost() && huntNext() === "flies" ? ["It's fly season, and your horse has had enough! Get the spray before anyone rides again.", "Fight the flies"]
-    : keysLost() && huntNext() === "maze" ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
-    : keysLost() ? ["You're late for the show, and your car keys are missing! Find them before anyone rides again.", "Find my keys"]
-    : driveNext() === "ring" ? ["The ring is a mess, and the next class can't start! Drag it before anyone rides again.", "Drag the ring"]
-    : driveNext() === "cart" ? ["Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again.", "Run for it"]
-    : ["You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again.", "Park the trailer"];
+  const {job, go} = nextGame();
   $("choreText").textContent = job; $("goMuck").textContent = go;
   $("askAgain").textContent = dirty ? job + (bonus ? " Your barrel race will be waiting." : "") : bonus ? "Or skip the barrel race and ride again?" : "Want to ride again?";
   $("rideAgain").textContent = dirty ? $("goMuck").textContent : "Yes, ride again";
@@ -2748,7 +2721,7 @@ function muckStep(dt) {
 }
 function endMuck(clean) {
   muck.over = true; muck.on = false; muck.level = clean ? 0 : 135;
-  if (clean) { tries = 0; if (!trying) stallDone("muck"); muck.falling = []; } else tries++;
+  if (clean) { tries = 0; if (!trying) gameDone("muck"); muck.falling = []; } else tries++;
   $("muckTitle").textContent = clean ? "Sparkling clean!" : "Buried!";
   $("muckText").textContent = clean ? "You kept up with the mess for " + MUCK_SECONDS + " seconds. Back to the fun part." : "The mess won with " + muck.left.toFixed(1) + " seconds to go. It'll come a little slower next time.";
   $("shovel").hidden = true;
@@ -2770,7 +2743,7 @@ $("shovel").addEventListener("pointerdown", e => { e.preventDefault(); shovel();
 $("shovel").addEventListener("contextmenu", e => e.preventDefault());
 addEventListener("keydown", e => { if (muck && !muck.over && (e.key === " " || e.key === "Enter")) { e.preventDefault(); if (!e.repeat) shovel(); } });
 $("muckNext").onclick = () => {
-  if (trying ? tries : stallDirty()) return openMuck();
+  if (trying ? tries : choreDue()) return openMuck();
   muck = null; trying = false; $("muckCard").hidden = true;
   afterChores();
 };
@@ -2819,7 +2792,7 @@ function sell(b, what, i) {
     setTimeout(() => { if (settled) return; b.classList.remove("up"); b.setAttribute("aria-label", "Card " + (i + 1) + ", the horse. Not for sale"); }, 2600);
     return;
   }
-  settled = true; if (!trying) { setUnpaid(0); soldLately = [...soldLately, what].slice(-3); try { localStorage.setItem("soldLately", JSON.stringify(soldLately)); } catch {} }
+  settled = true; if (!trying) { gameDone("bills"); soldLately = [...soldLately, what].slice(-3); try { localStorage.setItem("soldLately", JSON.stringify(soldLately)); } catch {} }
   turnUp(b, what); b.classList.add("sold");
   $("billText").hidden = true; $("soldText").textContent = "Sold: " + SOLD_WORDS[what] + "! " + FOR_SALE[what][0];
   $("billPaid").hidden = $("billNext").hidden = false; $("billNext").scrollIntoView({block:"nearest"});
@@ -2875,7 +2848,7 @@ function toss(el) {
   const [x, y] = hunt.spots[spot]; $("found").innerHTML = `<g role="button" tabindex="0" aria-label="Your keys" transform="translate(${x} ${y})"><circle r="34" fill="#0000"/>${keysArt()}</g>`; $("keysText").textContent += " Wait, there they are! Grab the keys!";
 }
 function endHunt(won) {
-  hunt.over = true; if (!trying) huntDone("keys"); $("keysNext").hidden = false;
+  hunt.over = true; if (!trying) gameDone("keys"); $("keysNext").hidden = false;
   if (won) { $("found").innerHTML = `<g transform="translate(180 150) scale(2.6)">${keysArt()}</g>`; $("keysText").textContent = "Found them with " + hunt.left.toFixed(1) + " seconds to spare! Off to the show. The mess can wait. It always does."; }
   else { $("found").innerHTML = `<g class="trot">${nikoRuns(`<g transform="translate(134 68) scale(.6)">${keysArt()}</g>`).replace("<svg ", '<svg x="70" y="110" width="220" height="176" overflow="visible" ')}</g>`; $("keysText").textContent = "Out of time! But look, Niko had your keys all along. Good boy, Niko. Sort of."; }
   $("keysNext").scrollIntoView({block:"nearest"});
@@ -2950,7 +2923,7 @@ function addGrain(el) {
 }
 function bucketDone() {
   feed.stage = "done"; const last = feed.turn === feed.names.length - 1; $("feedGo").hidden = false;
-  if (last) { if (!trying) grubDone("feed"); $("feedText").textContent += feed.helped ? " That's everyone fed, more or less!" : " Everyone's fed, and you didn't even need the chart!"; }
+  if (last) { if (!trying) gameDone("feed"); $("feedText").textContent += feed.helped ? " That's everyone fed, more or less!" : " Everyone's fed, and you didn't even need the chart!"; }
   $("feedGo").textContent = last ? "Back to riding" : "Next: " + horseName(feed.names[feed.turn + 1]) + "'s bucket"; $("shelf").style.visibility = "hidden";
 }
 $("shelf").onclick = e => { const b = e.target.closest("button"); if (b) addGrain(b); };
@@ -3039,7 +3012,7 @@ function drawSwarm() {
   box(-20, -36, 40, 60, 9, "#ffffff", "#e7edf2", "#a9b6c2"); q.save(); q.beginPath(); q.roundRect(-16, -32, 32, 52, 6); q.clip(); q.fillStyle = "#cfd9e0"; q.fillRect(-16, -32, 32, 52); const high = 34 * z.full; q.fillStyle = z.empty ? "#e98b84" : "#59c06f"; q.fillRect(-16, 2 - high, 32, high + 20); q.fillStyle = "#ffffff55"; q.fillRect(-13, -32, 5, 52); q.restore(); box(-7, -44, 14, 9, 2, "#f0645a", "#d8322a", "#8f1a1c"); box(-9, -60, 18, 17, 4, "#f0645a", "#d8322a", "#8f1a1c"); box(-4, -64, 8, 6, 1.500, "#ffffff", "#9aa7b3"); q.strokeStyle = "#8f1a1c"; q.lineWidth = 4; q.beginPath(); q.moveTo(9, -52); q.quadraticCurveTo(z.spraying ? 14 : 20, -46, z.spraying ? 11 : 17, -36); q.stroke(); q.restore();
 }
 function fliesOver(won) {
-  const z = swarm; z.over = true; z.down = z.spraying = false; z.hold = 0; flyMeters(); if (!trying) huntDone("flies"); const left = z.flies.length + z.toCome;
+  const z = swarm; z.over = true; z.down = z.spraying = false; z.hold = 0; flyMeters(); if (!trying) gameDone("flies"); const left = z.flies.length + z.toCome;
   if (won) { flySay(`Not one fly left, with ${z.left.toFixed(1)} seconds to spare! Enjoy it. They'll be back in four minutes.`); if (ac && musicOn && ac.state === "running") [72, 76, 79, 84].forEach((n, i) => tone(ac, "triangle", n, ac.currentTime + .05 + i * .1, .16, .16)); }
   else { $("flyHero").removeAttribute("hidden"); stomp("toss"); flySay(`${z.cross >= 1 ? z.name + " has had enough!" : "Out of time!"} You got ${z.got}, but the flies won. The flies always win. Luckily, ${z.name} has a mask now. And a cape.`); }
   $("flyNext").hidden = false; $("panel").scrollTop = 0;
@@ -3058,9 +3031,7 @@ const CUBE_LINES = {
   knot:["Great. Now it's a knot.", "It got tighter. How did it get tighter?", "Knotted! That cost you 3 seconds and some dignity."],
   hay:["That's not string. That's hay.", "Also hay. It's a hay cube bag. What did you expect?", "Hay again. The horse is judging you."],
 };
-let sack = null, countGrub = "";      // Feed Time and the hay cube bag take turns
-const cubesNext = () => { let was = countGrub; try { was = localStorage.getItem("lastFeed"); } catch {} return CUBES_ON && was !== "cubes"; };
-function grubDone(which) { setFeedRounds(0); countGrub = which; try { localStorage.setItem("lastFeed", which); } catch {} }
+let sack = null;
 const SEAM = 146, sackX = open => 46 + 268 * open;      // where the stitching runs, and how far along it a part-open bag has got
 function hayCube(x, y, s, a = 0) {      // one hay cube, about s across
   const q = s / 2, face = (d, t) => `<path d="${d}" fill="${t}"/>`; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(${(q / 10).toFixed(2)})">${face("M-10 -4L0 -10L10 -4L0 2Z", "#c3cb82")}${face("M-10 -4L0 2V12L-10 6Z", "#94a052")}${face("M10 -4L0 2V12L10 6Z", "#67733a")}<path d="M-5 -5l5 -2M1 -3l4 -2M-3 -2l3 -1M-8 0l4 3M-6 4l4 2M3 5l4 -3M4 8l3 -2" stroke="#eef0b6" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M-1 -6l4 1M-8 3l3 1M5 1l3 -1" stroke="#4c5727" stroke-width=".9" stroke-linecap="round" opacity=".7"/></g>`;
@@ -3133,7 +3104,7 @@ function giveUp() {      // out of time, so out come the tools
   cubesOver(false);
 }
 function cubesOver(won) {
-  const z = sack; z.stage = "over"; $("cubeScene").classList.remove("zip"); $("cubeZip").hidden = true; if (!trying) grubDone("cubes"); $("cubeNiko").removeAttribute("hidden"); $("cubeHorse").classList.remove("huff"); $("cubeHorse").classList.add("munch");
+  const z = sack; z.stage = "over"; $("cubeScene").classList.remove("zip"); $("cubeZip").hidden = true; if (!trying) gameDone("cubes"); $("cubeNiko").removeAttribute("hidden"); $("cubeHorse").classList.remove("huff"); $("cubeHorse").classList.add("munch");
   $("sackTear").insertAdjacentHTML("beforeend", cubeHeap(won ? 7 : 16, 33, won ? 96 : 130, won ? 62 : 104, 340, won ? 9 : 20)); if (won && ac && musicOn && ac.state === "running") [72, 76, 79, 84].forEach((n, i) => tone(ac, "triangle", n, ac.currentTime + .05 + i * .1, .16, .16));
   $("cubeText").textContent = won ? `The whole thing, in one pull! That never happens. Tell everyone. ${z.name} is already eating, with ${z.left.toFixed(1)} seconds to spare.` : `Out of time! ${z.tool} ${z.name} and Niko are helping you clean up.`;
   $("cubeNext").hidden = false; $("cubeNext").scrollIntoView({block:"nearest"});
@@ -3205,7 +3176,7 @@ function mazeStep(dt) {
 }
 function endMaze() {
   const {name, took, help} = mz; mz = null; for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("mazeHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
-  if (!trying) huntDone("maze");
+  if (!trying) gameDone("maze");
   $("mazeTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("mazeTitle").textContent = "Worth it!";
   $("mazeText").textContent = horseName(name) + " found the alfalfa in " + Math.round(took) + " seconds" + (help ? ", with a little help from the crumbs. " : ". ") + "It's gone now, and so is any chance of being caught before lunch.";
   $("mazeGo").textContent = "Back to riding"; $("mazeGo").onclick = () => { $("mazeCard").hidden = true; trying = false; afterChores(); };
@@ -3319,7 +3290,7 @@ function endHeap(won) {
   h.grid = h.grid.map(() => Array(WIDE).fill(null)); stackSay(won ? "The stall is ready!" : "TIMBERRRR!", 9);
 }
 function closeStack() {
-  const {stage, rows, bags} = heap, won = stage === "won"; heap = null; if (!trying) stallDone("stack"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("stackHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
+  const {stage, rows, bags} = heap, won = stage === "won"; heap = null; if (!trying) gameDone("stack"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("stackHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
   $("stackTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("stackTitle").textContent = won ? "All bedded down!" : "Shavings everywhere!";
   $("stackText").textContent = won ? `You stacked ${bags} bags, and the stall looks like a five-star hotel. The horse will pee on all of it by morning.` : `The pile came down after ${bags} bags and ${rows} full ${rows === 1 ? "row" : "rows"}. You'll be finding shavings in your hair, your boots and your lunch for a week. Close enough! Call it bedded.`;
   $("stackGo").textContent = "Back to riding"; $("stackGo").onclick = () => { $("stackCard").hidden = true; trying = false; afterChores(); };
@@ -3448,7 +3419,7 @@ function bump(o, what) {      // nobody gets hurt: they glare, or bark, and get 
 }
 function finishCart(made) { kt.stage = "done"; kt.t = 0; kt.made = made; kt.spin = 0; letGo(); cartSay(made ? "You made it!" : "The gate is closing... they'll hold it for you!", 9); if (made && S) cheer(true); }
 function endCart() {
-  const {made, clock, bumps, carrots} = kt; kt = null; if (!trying) driveDone("cart"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("cartHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
+  const {made, clock, bumps, carrots} = kt; kt = null; if (!trying) gameDone("cart"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("cartHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
   $("cartTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("cartTitle").textContent = made ? "You made it!" : "They held the gate";
   $("cartText").textContent = (made ? `You got there with ${clock.toFixed(1)} seconds to spare. Your helmet is on backwards. ` : "You're late, but they held the gate for you. The judge is not smiling. ") + (bumps ? `You bumped into ${bumps} ${bumps === 1 ? "thing" : "things"}, and everyone saw. ` : "You didn't bump into a single thing! ") + (carrots ? `You also grabbed ${carrots} ${carrots === 1 ? "carrot" : "carrots"} on the way, so your horse forgives you.` : "Your horse noticed that you didn't bring any carrots.");
   $("cartGo").textContent = "Back to riding"; $("cartGo").onclick = () => { $("cartCard").hidden = true; trying = false; afterChores(); };
@@ -3627,7 +3598,7 @@ function drawRing(w, h, r) {
   const q = hw.walk; if (q) { g.save(); g.translate(q.x, q.y); g.rotate(q.head || 0); oval(g, .1, .3, 1.6, .5, "#0003"); horse(g, HORSES[q.look], hw.beat * 3, null); g.strokeStyle = "#3a2418"; g.lineWidth = .08; g.beginPath(); g.moveTo(1.6, 0); g.lineTo(1.9, -.75); g.stroke(); if (newDrive) personAbove(g, 1.8, -.85, 0, "#2f8a44", "#c9a24e", Math.sin(hw.beat * 3) * .14); else { oval(g, 1.8, -.85, .25, .4, "#2f8a44"); oval(g, 1.8, -.85, .22, .22, "#c9a24e"); } g.restore(); }
 }
 function endRing() {
-  const part = ringDone(), {stage, clock, bumps} = hw, won = stage === "won"; hw = null; if (!trying) driveDone("ring"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("ringHud").hidden = true;
+  const part = ringDone(), {stage, clock, bumps} = hw, won = stage === "won"; hw = null; if (!trying) gameDone("ring"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("ringHud").hidden = true;
   $("ringTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("ringTitle").textContent = won ? "What a ring!" : part >= 65 ? "Good enough!" : "Well, it's flatter";
   $("ringText").textContent = won ? "You had it smooth with " + Math.ceil(clock) + (Math.ceil(clock) === 1 ? " second" : " seconds") + " to spare. " + (bumps ? "The rail has " + bumps + (bumps === 1 ? " new dent" : " new dents") + ", but nobody's looking at the rail." : "Not one bump on the rail, either!") + " It'll stay perfect for about four minutes."
     : part >= 65 ? "You got " + part + "% of it smooth before the next class came in. The riders who hit the other " + (100 - part) + "% will let you know." : "You got " + part + "% of it smooth. If anyone asks, the footing was weird over there when you got here.";
@@ -3704,7 +3675,7 @@ function kid(dt) {      // lines it up, then straight back in
 function unload(by) { pk.stage = "unload"; pk.t = 0; pk.by = by; pk.v = 0; pk.bubble = 0; parkSay(by === "me" ? "You're in! Drop the ramp!" : "One try. Perfectly straight. Of course.", 9); cheerClap(); }
 function cheerClap() { if (ac && musicOn && ac.state === "running") for (let i = 0; i < 5; i++) hiss(ac, ac.currentTime + 1 + i * .8, .07, .35, 900); }      // slow, sarcastic clapping
 function endPark() {
-  const {by, bumps, honk} = pk; pk = null; if (!trying) driveDone("park"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("parkHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
+  const {by, bumps, honk} = pk; pk = null; if (!trying) gameDone("park"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("parkHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
   $("parkTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("parkTitle").textContent = by === "me" ? "Nailed it!" : "Parked! Not by you.";
   $("parkText").textContent = by === "me" ? (bumps ? "Only " + bumps + (bumps === 1 ? " bump" : " bumps") + ", and we won't talk about " + (bumps === 1 ? "it." : "them.") : "Not a single bump!") + " The horses are off, the trucks are moving, and the slow clapping has almost stopped. Honking reached " + Math.round(honk) + "%."
     : "A 12-year-old from the next trailer hopped in and did it in one try. The horses are off, and nobody will ever let you forget this.";
