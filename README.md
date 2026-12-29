@@ -22,7 +22,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Hidden surprises:** a few jokes for horse people are tucked around the game. They never change a score
 
 - **Farm dogs and cats:** Buddy and Bailey get loose in the golf cart, truck parking and Drag the Ring games, on the ride to the ring and in the warm-up ring. Beans and Father Murphy, the barn cats, turn up on the home page and in the barn games
-- **Horses to earn:** Sir Trots Alot, a very small pony, after 50 finished rides, and a unicorn after 100. Barrel races and retired rides do not count. They jump just like the others. The numbers are in `EARNED`
+- **Animals to earn:** Sir Trots Alot, a very small pony, after 50 finished rides, Taco the Donkey after 75, and a unicorn after 100. Barrel races and retired rides do not count. They jump just like the others. The numbers are in `EARNED`
 - **Tack Box:** at the bottom of the main page, with the player's name on it. Every mini game can be played there just for fun, without changing rides, ribbons or turns. Find the Alfalfa is only in here
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
