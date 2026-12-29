@@ -7,7 +7,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Make your own:** each player can create one horse and one rider. They stay on that device, and the leaderboard only says "own horse" or "own rider"
 - **Off to the arena:** the rider arrives by golf cart or scooter before each round, with Niko chasing behind and barking
 - **Barrel race:** a bonus round. Finish a course with 16 faults or fewer to earn one go
-- **Mini games:** one comes up after every two rides, barrel races included. They take turns: Muck the Stalls, Late for the Ring!, Fly Season!, Drag the Ring!, Stack the Shavings!, Back It Up!, Pull the String!, Pay your show bills, Feed Time! and Where Are My Keys?!
+- **Mini games:** one comes up after every two rides, barrel races included. They take turns: Muck the Stalls, Late for the Ring!, Fly Season!, Drag the Ring!, One Trip!, Stack the Shavings!, Back It Up!, Pull the String!, Pay your show bills, Feed Time! and Where Are My Keys?!
 - **Muck the Stalls:** keep up with the mess until the stall is clean
 - **Feed Time!:** watch each horse's grain recipe, then put the ingredients in the bucket in the same order
 - **Pay your show bills:** turn over a card to see what you're selling. It's just for laughs and never changes a score
@@ -17,6 +17,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Back It Up!:** back your truck and trailer into the last spot. It steers like a real trailer
 - **Late for the Ring!:** race a golf cart across the showground before the gate closes
 - **Drag the Ring!:** clear the jumps, then pull a harrow behind the tractor until the hoofprints are gone
+- **One Trip!:** push an overloaded wheelbarrow to the manure pit without spilling it, while your arms get longer and longer
 - **Stack the Shavings!:** fit falling bags of shavings together until the stall is bedded
 - **Hidden surprises:** a few jokes for horse people are tucked around the game. They never change a score
 
