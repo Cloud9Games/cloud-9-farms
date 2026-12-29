@@ -74,6 +74,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 .end{cursor:pointer;-webkit-tap-highlight-color:transparent}.end:focus{outline:none}.end:focus-visible{outline:3px solid #ffb84a}.end.twitch .thread{animation:twitch .5s ease-in-out}.end.sway .thread{animation:sway .9s ease-in-out}@keyframes sway{50%{transform:rotate(10deg)}}#sackEnds.wait{opacity:.45}#sackEnds{transition:opacity .15s}.end.gone{pointer-events:none}.end.gone .thread{transition:transform .5s ease-in,opacity .5s}.end.snap .thread,.end.hay .thread{transform:translate(14px,90px) rotate(150deg);opacity:0}.end.knot .thread{transform:scale(.55,.32);transition:transform .15s}@keyframes twitch{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(7deg)}}
 #cubeHorse.huff{animation:huff .5s ease-in-out infinite alternate}@keyframes huff{to{transform:translate(3px,-5px)}}#cubeHorse{transition:transform .7s}#cubeHorse.munch{transform:translate(6px,16px)}#cubeNiko[hidden]{display:none}.tug{animation:tug .5s ease-in-out infinite alternate}@keyframes tug{to{transform:translateX(5px)}}#cubeDo{margin-top:12px;min-height:54px}#cubeZip{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}@media(max-width:480px){#cubeCard{padding:12px 10px}#cubeText{font-size:16px}}@media(prefers-reduced-motion:reduce){#cubeHorse.huff,.tug{animation:none}}
 #pick .locked{background:#d8cde0;cursor:default}#pick .locked:hover{background:#d8cde0}#pick.side .locked i{background:radial-gradient(circle at 50% 42%,#e9def2,#c6b3d6 62%,#a78fbc)}.locked i svg{filter:brightness(0) opacity(.62)}.friend.fresh span::after{content:" New!";color:var(--red)}.bows{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bows p{margin:0;width:100%;font-weight:700}.bows button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #2a163666;touch-action:manipulation}.bows button[aria-pressed=true]{box-shadow:0 0 0 4px #54277a}#meetCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#meetCard h1{font-size:28px;margin:0 0 10px;line-height:1.1}#meetPic svg{display:block;width:100%;max-height:44vh;border-radius:10px;background:#bfe2ef}#meetText{font-weight:600;margin:10px 0 0;line-height:1.35}#meetGo{width:100%;background:var(--red);color:#fff;font-size:19px;margin-top:14px}
+#tackBox{display:block;width:100%;margin:16px 0 0;padding:0;background:none;overflow:hidden;touch-action:manipulation}#tackBox:hover{background:none;filter:brightness(1.060)}#tackBox svg{display:block;width:100%;height:auto}#tackBox[hidden],.dirty #tackBox,#paused:not([hidden])~#tackBox{display:none}#tackCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#tackCard h1{margin:0;font-size:28px;line-height:1.1;overflow-wrap:anywhere}#tackText{margin:8px 0 12px;font-weight:600;line-height:1.35}#tackGames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#tackGames button{padding:0 4px 10px;background:#ece2f0;overflow:hidden;font-size:16px;line-height:1.15;display:flex;flex-direction:column;align-items:center;touch-action:manipulation}#tackGames svg{display:block;width:calc(100% + 8px);margin:0 -4px 8px;background:radial-gradient(circle at 50% 42%,#fff,#e6d8f0 62%,#c7aedb)}#tackShut{width:100%;margin-top:14px;background:var(--plum);color:var(--cream)}#tackOut{display:block;width:100%;margin-top:8px;background:none;color:inherit;font-size:15px;text-decoration:underline;min-height:44px;padding:4px}#tackOut[hidden]{display:none}@media(max-width:480px){#tackCard{padding:14px}#tackGames{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #barrowCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#barrowCard h1{font-size:26px;margin:0}#barrowText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#barrowPic{display:block;position:static;width:min(100%,max(200px,calc((100vh - 372px)*1.059)));width:min(100%,max(200px,calc((100dvh - 372px)*1.059)));height:auto;aspect-ratio:360/340;margin:0 auto;border-radius:10px;touch-action:none;-webkit-touch-callout:none}#barrowPic:focus{outline:none}#barrowPic:focus-visible{outline:3px solid #ffb84a}#barrowBars{display:flex;gap:16px;margin-top:8px}.gauge{display:flex;align-items:center;gap:8px;flex:1}.gauge div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}.gauge i{display:block;height:100%;background:#7a3fa0}.gauge b{min-width:32px;text-align:right}#barrowPads{display:flex;gap:8px;margin-top:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#barrowPads[hidden]{display:none}#barrowPads button{flex:1;min-width:0;min-height:62px;padding:6px 2px;font-size:19px;background:var(--plum);color:var(--cream);touch-action:none}#barrowPads #barrowGo{flex:1.7;background:var(--red);color:#fff}#barrowPads button.on{filter:brightness(1.3);transform:translateY(2px)}#barrowNext{margin-top:10px;min-height:62px}@media(max-width:480px){#barrowCard{padding:12px 10px}#barrowText{font-size:16px;min-height:3.9em}}@media(max-height:700px){#barrowCard h1{display:none}}@media(max-height:560px){#barrowText{min-height:1.3em}#barrowPads button{min-height:48px}}
 #flyCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#flyCard h1{font-size:26px;margin:0}#flyText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#flyScene{position:relative;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#flyScene svg{display:block;width:100%}#flyAir{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}#flyAir:focus{outline:none}#flyAir:focus-visible{outline:3px solid #ffb84a;outline-offset:-3px}#flyDo{position:absolute;left:10px;right:10px;bottom:8px;pointer-events:none}#flyDo button{pointer-events:auto;touch-action:manipulation;box-shadow:0 3px 12px #0007}#flyTemper{display:flex;align-items:center;gap:10px;margin:6px 0 0}#flyTemper div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyMood{display:block;height:100%;background:#2f8a44}
 #flyHorse{transform-origin:200px 240px}#flyHorse.stomp{animation:flystomp .45s}@keyframes flystomp{30%{transform:translateY(-7px) rotate(-1.5deg)}60%{transform:translateY(2px)}}#flyHorse.toss{animation:flytoss .5s}@keyframes flytoss{25%{transform:rotate(-2.5deg)}60%{transform:rotate(2deg)}}#flyHorse .tl{transform-origin:90px 110px;animation:swish 1.6s ease-in-out infinite alternate}#flyHorse.stomp .tl{animation:swish .15s ease-in-out infinite alternate}@keyframes swish{from{transform:rotate(-3deg)}to{transform:rotate(13deg)}}#flyHero[hidden]{display:none}@media(max-width:480px){#flyCard{padding:10px 10px 12px}#flyText{font-size:16px}}@media(max-height:480px){#flyCard:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:8px;width:min(640px,100%)}#flyScene{width:calc((100vh - 175px)*1.05);grid-column:1;grid-row:1/6}#flyDo button{min-height:40px;padding:4px}}@media(prefers-reduced-motion:reduce){#flyHorse,#flyHorse .tl{animation:none!important}}
@@ -241,6 +242,13 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <button id="showBoard" hidden>Leaderboard</button>
     <button id="fiveMore">Just 5 more minutes at the barn</button><p id="barnClock" role="status"></p>
     <p id="hint" style="margin:14px 0 0">Keyboard: arrow keys to steer and change speed, space to jump. On a phone, use the buttons.</p>
+    <button id="tackBox" type="button" hidden></button>
+  </div>
+  <div id="tackCard" hidden>
+    <h1 id="tackTitle"></h1>
+    <p id="tackText">Pick a barn job and play it just for fun, as often as you like. It won't change your rides, your ribbons or whose turn it is.</p>
+    <div id="tackGames"></div>
+    <button id="tackShut" type="button">Close the tack box</button>
   </div>
   <div id="resultCard" hidden>
     <div id="scene"></div>
@@ -2905,18 +2913,18 @@ $("barrowNext").onclick = () => { if (wb && wb.t - wb.at < .7) return; wb = null
 let muck = null, tries = 0;
 // The mini games take turns, one after every ROUNDS_PER_GAME rides, going down this list and then back to the top
 const GAMES = [
-  {name:"muck", on:true, open:() => openMuck(), go:"Muck the Stalls", job:"The stall is a mess! Clean it before anyone rides again."},
-  {name:"cart", on:CART_ON, open:() => openCart(), go:"Run for it", job:"Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again."},
-  {name:"flies", on:FLIES_ON, open:() => openFlies(), go:"Fight the flies", job:"It's fly season, and your horse has had enough! Get the spray before anyone rides again."},
-  {name:"ring", on:DRAG_ON, open:() => openRing(), go:"Drag the ring", job:"The ring is a mess, and the next class can't start! Drag it before anyone rides again."},
-  {name:"barrow", on:BARROW_ON, open:() => openBarrow(), go:"Grab the wheelbarrow", job:"The wheelbarrow is overflowing, and nobody wants to make two trips! Dump it before anyone rides again."},
-  {name:"stack", on:STACK_ON, open:() => openStack(), go:"Stack the shavings", job:"The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again."},
-  {name:"park", on:true, open:() => openPark(), go:"Park the trailer", job:"You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again."},
-  {name:"cubes", on:CUBES_ON, open:() => openCubes(), go:"Open the hay cubes", job:"The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again."},
-  {name:"bills", on:true, open:() => openBills(), go:"Pay the show bills", job:"It's time to pay your show bills! Settle up before anyone rides again."},
-  {name:"feed", on:FEED_ON, open:() => openFeed(), go:"Feed the horses", job:"The horses are banging their buckets! Make their grain before anyone rides again."},
-  {name:"keys", on:true, open:() => openKeys(), go:"Find my keys", job:"You're late for the show, and your car keys are missing! Find them before anyone rides again."},
-  {name:"maze", on:MAZE_ON, open:() => openMaze(), go:"Find the alfalfa", job:"Your horse got loose and smells alfalfa! Help find it before anyone rides again."},
+  {name:"muck", title:"Muck the Stalls", card:"muckCard", on:true, open:() => openMuck(), go:"Muck the Stalls", job:"The stall is a mess! Clean it before anyone rides again."},
+  {name:"cart", title:"Late for the Ring!", card:"cartCard", on:CART_ON, open:() => openCart(), go:"Run for it", job:"Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again."},
+  {name:"flies", title:"Fly Season!", card:"flyCard", on:FLIES_ON, open:() => openFlies(), go:"Fight the flies", job:"It's fly season, and your horse has had enough! Get the spray before anyone rides again."},
+  {name:"ring", title:"Drag the Ring!", card:"ringCard", on:DRAG_ON, open:() => openRing(), go:"Drag the ring", job:"The ring is a mess, and the next class can't start! Drag it before anyone rides again."},
+  {name:"barrow", title:"One Trip!", card:"barrowCard", on:BARROW_ON, open:() => openBarrow(), go:"Grab the wheelbarrow", job:"The wheelbarrow is overflowing, and nobody wants to make two trips! Dump it before anyone rides again."},
+  {name:"stack", title:"Stack the Shavings!", card:"stackCard", on:STACK_ON, open:() => openStack(), go:"Stack the shavings", job:"The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again."},
+  {name:"park", title:"Back It Up!", card:"parkCard", on:true, open:() => openPark(), go:"Park the trailer", job:"You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again."},
+  {name:"cubes", title:"Pull the String!", card:"cubeCard", on:CUBES_ON, open:() => openCubes(), go:"Open the hay cubes", job:"The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again."},
+  {name:"bills", title:"Pay the Show Bills", card:"billCard", on:true, open:() => openBills(), go:"Pay the show bills", job:"It's time to pay your show bills! Settle up before anyone rides again."},
+  {name:"feed", title:"Feed Time!", card:"feedCard", on:FEED_ON, open:() => openFeed(), go:"Feed the horses", job:"The horses are banging their buckets! Make their grain before anyone rides again."},
+  {name:"keys", title:"Where Are My Keys?", card:"keysCard", on:true, open:() => openKeys(), go:"Find my keys", job:"You're late for the show, and your car keys are missing! Find them before anyone rides again."},
+  {name:"maze", title:"Find the Alfalfa!", card:"mazeCard", on:MAZE_ON, open:() => openMaze(), go:"Find the alfalfa", job:"Your horse got loose and smells alfalfa! Help find it before anyone rides again."},
 ];
 let countRides = 0, countGame = "";
 const ridesDone = () => { try { return Number(localStorage.getItem("ridesSinceGame")) || 0; } catch { return countRides; } };
@@ -2985,7 +2993,7 @@ function endMuck(clean) {
   $("muckText").textContent = clean ? "You kept up with the mess for " + MUCK_SECONDS + " seconds. Back to the fun part." : "The mess won with " + muck.left.toFixed(1) + " seconds to go. It'll come a little slower next time.";
   $("shovel").hidden = true;
   const run = muck;                      // a short wait, so fast tapping doesn't press the next button
-  setTimeout(() => { if (muck !== run) return; $("muckNext").textContent = clean ? "Back to riding" : "Try again"; $("muckNext").hidden = false; }, 1200);
+  setTimeout(() => { if (muck !== run) return; $("muckNext").textContent = clean ? backWords() : "Try again"; $("muckNext").hidden = false; }, 1200);
 }
 const lumps = Array.from({length:70}, (_, i) => ({x:-20 + (i * 53.7) % 330, h:((i * 37) % 100) / 100, r:9 + i % 6}));
 function drawMuck() {
@@ -3012,6 +3020,54 @@ function afterChores() {
   if (onResults && !$("bonus").hidden) { showHome(); showChores(); $("panel").scrollTop = 0; $("bonus").scrollIntoView({block:"center"}); }      // the barrel race is still waiting
   else { showChores(); chooseRide(); }
 }
+
+// ===== THE TACK BOX: every mini game, just for fun. Rides, ribbons and turns are left alone =====
+const TACK_ON = false;      // still being tested. Change to true for everyone to have a tack box on the main page. ?try=tack shows it
+const tackTest = new URLSearchParams(location.search).get("try") === "tack", tackOwner = () => player?.name ? player.name + "'s" : "My";
+let fun = null;      // the game being played from the tack box
+const backWords = () => fun ? "Back to my tack box" : "Back to riding", FUN_ENDS = {billNext:"", flyNext:"", cubeNext:"", barrowNext:"", keysNext:""};
+const gold = (x1, y1, x2, y2) => fade(x1, y1, x2, y2, "#fff0b0", "#e8b93c", "#94641a");
+const TACK_ART = {      // one little picture each, 120 wide and 84 tall
+  muck:() => filled("M20 72C18 58 34 58 36 48C40 36 58 34 62 46C76 46 78 58 88 60C98 62 98 72 94 74H24Z", fade(0, 36, 0, 74, "#9a6a3c", "#6b4322", "#43270f")) + lines("M42 50Q50 44 56 50M34 62Q44 56 52 62M64 60Q72 54 78 60", "#c08a55", 2) + strap("M98 8L74 50", "#c98a4a", 4) + lines("M64 46L82 56M64 46L57 60M70 49L63 64M76 53L69 67M82 56L75 70", "#7d8594", 2.600) + lines("M28 40Q24 34 28 28Q32 22 28 16M46 32Q42 26 46 20", "#7e9a4a", 2, `opacity=".8"`),
+  cart:() => `<ellipse cx="60" cy="74" rx="44" ry="4" fill="#0003"/>` + lines("M34 20L30 46M82 20L90 46", "#d9d3e2", 3) + filled("M26 14Q58 6 92 14L94 21H24Z", fade(0, 8, 0, 22, "#ffffff", "#e9e0f2", "#b7a5ca")) + filled("M18 46H52L56 56H70L74 42H92Q104 46 104 62V66H16V52Q16 46 18 46Z", fade(0, 42, 0, 66, "#a066cf", "#7a3fa0", "#472064")) + filled("M34 34H48Q52 34 52 40V52H30Z", fade(30, 0, 52, 0, "#fff6e0", "#d3b98d")) + lines("M72 46L66 34M61 36L71 32", "#2a1636", 2.600) + [32, 88].map(x => `<circle cx="${x}" cy="66" r="10" fill="#23202a"/><circle cx="${x}" cy="66" r="4.500" fill="#d9d3e2"/>`).join("") + `<circle cx="101" cy="52" r="3" fill="#ffe27a"/>`,
+  flies:() => filled("M22 38H46Q50 38 50 44V72Q50 76 46 76H22Q18 76 18 72V44Q18 38 22 38Z", fade(18, 0, 50, 0, "#8fd3f5", "#3a8fce", "#1c5788")) + filled("M20 50H48V66H20Z", fade(0, 50, 0, 66, "#ffffff", "#e8eef5")) + label("FLY", 34, 62, 11, "#c9362c") + filled("M28 26H40V38H28ZM22 16H48V26H22Z", fade(22, 0, 48, 0, "#f06a5c", "#b52a20")) + lines("M44 27Q50 32 45 36", "#b52a20", 3) + [[56, 14], [60, 21], [56, 28], [66, 12], [68, 21], [66, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#5fb4e6"/>`).join("") + [[88, 22, 1.150], [98, 54, .8], [74, 62, .7]].map(([x, y, q]) => `<g transform="translate(${x} ${y}) scale(${q})"><ellipse cx="-7" cy="-6" rx="8" ry="4.500" fill="#ffffffd0" stroke="#8f97a8" stroke-width=".8" transform="rotate(30 -7 -6)"/><ellipse cx="7" cy="-6" rx="8" ry="4.500" fill="#ffffffd0" stroke="#8f97a8" stroke-width=".8" transform="rotate(-30 7 -6)"/><ellipse rx="6.500" ry="9" fill="#2b2733"/><circle cx="-3" cy="-8" r="3" fill="#d8322a"/><circle cx="3" cy="-8" r="3" fill="#d8322a"/></g>`).join(""),
+  ring:() => `<path d="M0 76H120V84H0Z" fill="#dcb878"/>` + lines("M4 74H40M4 78H36", "#b98f52", 1.500) + lines("M46 60H22", "#4a4454", 3) + strap("M10 58H34", "#7d8594", 4) + lines("M12 60V72M19 60V72M26 60V72M33 60V72", "#4a4454", 2) + filled("M58 38H100Q106 38 106 46V60H54Z", fade(0, 38, 0, 60, "#6cc95f", "#2f8a44", "#17532a")) + filled("M52 14H80V20H52Z", fade(0, 14, 0, 20, "#3aa050", "#17532a")) + lines("M56 20V40M76 20V38", "#23202a", 2.600) + lines("M94 38V22", "#4a4454", 4) + `<circle cx="60" cy="58" r="17" fill="#23202a"/><circle cx="60" cy="58" r="8" fill="#ffd23c"/><circle cx="98" cy="65" r="10" fill="#23202a"/><circle cx="98" cy="65" r="4.500" fill="#ffd23c"/>`,
+  barrow:() => filled("M26 40C22 26 38 26 42 18C48 6 66 6 70 18C82 16 90 28 92 40Z", fade(0, 8, 0, 40, "#b07a48", "#6b4322")) + lines("M44 28L58 20M62 14L76 28M34 36L46 30M70 34L82 30", "#f0cf6a", 2.600) + filled("M18 38H100L84 62H40Z", fade(0, 38, 0, 62, "#f06a5c", "#c9362c", "#7f1c15")) + strap("M42 58L8 52M42 60L30 76", "#4a4454", 3.500) + `<circle cx="88" cy="68" r="10" fill="#23202a"/><circle cx="88" cy="68" r="4" fill="#d9d3e2"/>` + lines("M80 60L88 68", "#4a4454", 3),
+  stack:() => [[10, 54, "#8fc7ea", "#3d83b8"], [62, 54, "#f7b7d2", "#cf5d8f"], [36, 30, "#ffe08a", "#d19a24"], [62, 6, "#b9e2a2", "#5b9a45"]].map(([x, y, a, b]) => filled(`M${x + 3} ${y}Q${x + 24} ${y + 4} ${x + 45} ${y}Q${x + 50} ${y + 12} ${x + 45} ${y + 23}Q${x + 24} ${y + 20} ${x + 3} ${y + 23}Q${x - 2} ${y + 12} ${x + 3} ${y}Z`, fade(0, y, 0, y + 23, "#ffffff", a, b), `stroke="#2a163640"`) + label("SHAVINGS", x + 24, y + 15, 8, "#2a1636")).join(""),
+  park:() => `<path d="M0 74H120V84H0Z" fill="#9aa0ab"/>` + filled("M6 22H60Q64 22 64 28V64H6Z", fade(0, 22, 0, 64, "#ffffff", "#e8e0f0", "#b7a5ca")) + `<path d="M6 44H64V50H6Z" fill="#7a3fa0"/>` + filled("M12 28H26V38H12ZM36 28H50V38H36Z", fade(0, 28, 0, 38, "#5a4b68", "#2a1b33")) + lines("M64 62H74", "#4a4454", 3) + filled("M72 48H86L91 34H105Q109 34 110 40L112 48Q116 50 116 56V65H72Z", fade(0, 34, 0, 65, "#f06a5c", "#c9362c", "#7f1c15")) + filled("M93 38H104Q106 38 107 47H90Z", fade(0, 38, 0, 47, "#e4f5ff", "#8fc2de")) + [[26, 67], [42, 67], [82, 67], [104, 67]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7.500" fill="#23202a"/><circle cx="${x}" cy="${y}" r="3" fill="#d9d3e2"/>`).join(""),
+  cubes:() => filled("M30 20Q60 14 90 20L94 76Q60 82 26 76Z", fade(26, 0, 94, 0, "#f3e2bd", "#d6b87c", "#a5834a")) + filled("M36 38H84V62H36Z", fade(0, 38, 0, 62, "#3aa050", "#1d6a34")) + label("HAY", 60, 49, 11, "#fffaf0") + label("CUBES", 60, 59.500, 10, "#ffe27a") + lines("M32 24L38 20L44 25L50 19L56 24L62 19L68 24L74 19L80 25L88 21", "#ffffff", 2.200) + lines("M88 21C96 12 98 24 104 10", "#ffffff", 2.600) + lines("M88 21C96 12 98 24 104 10", "#c9362c", 1) + filled("M8 66H22V78H8ZM100 66H113V78H100Z", fade(0, 66, 0, 78, "#a8c069", "#64803a")),
+  bills:() => `<g transform="rotate(-7 50 42)">${filled("M22 8H76V76L70 71L63 76L56 71L49 76L42 71L35 76L28 71L22 76Z", fade(0, 8, 0, 76, "#ffffff", "#ece6f2"), `stroke="#2a163640"`)}${label("BILL", 49, 22, 11, "#c9362c")}${lines("M30 31H50M30 40H54M30 49H46", "#8f84a0", 2.400)}${lines("M60 31H68M60 40H68M60 49H68", "#2a1636", 2.400)}${label("$$$", 58, 65, 12, "#2a1636")}</g>` + `<circle cx="92" cy="58" r="14" fill="#94641a"/><circle cx="92" cy="56" r="14" fill="#f0c233" stroke="#94641a"/>${label("$", 92, 63, 19, "#7a4e10")}`,
+  feed:() => lines("M32 34C32 4 88 4 88 34", "#8d94a3", 3) + filled("M34 34C38 18 52 22 58 16C68 14 82 22 86 34Z", fade(0, 16, 0, 34, "#f0cf6a", "#b98a2c")) + `<g transform="translate(66 17) rotate(38) scale(.5)">${carrotArt()}</g>` + filled("M28 34H92L84 76Q60 81 36 76Z", fade(28, 0, 92, 0, "#6fb0f0", "#2468b8", "#143f75")) + `<ellipse cx="60" cy="34" rx="32" ry="4.500" fill="none" stroke="#a9d2fa" stroke-width="2.500"/>` + filled("M42 46H78V64H42Z", fade(0, 46, 0, 64, "#ffffff", "#e8eef5")) + label("GRAIN", 60, 59, 11, "#143f75"),
+  keys:() => `<g transform="translate(60 42) scale(1.300)">${keysArt()}</g>`,
+  maze:() => filled("M60 6C78 22 82 44 74 74H46C38 44 42 22 60 6Z", fade(0, 6, 0, 74, "#b6e07a", "#5b9a45", "#2f6a2c")) + lines("M60 72V22M60 46L48 34M60 56L72 42", "#2f6a2c", 2)
+};
+function drawTackBox() {      // on the main page, with the player's name on the brass plate
+  const b = $("tackBox"); b.hidden = !(TACK_ON || tackTest); if (b.hidden) return; const who = tackOwner(), size = Math.min(25, 268 / Math.max(1, who.length * .6)).toFixed(1); b.setAttribute("aria-label", who + " tack box. Play the mini games just for fun");
+  b.innerHTML = `<svg viewBox="0 -12 360 202" aria-hidden="true"><ellipse cx="180" cy="180" rx="160" ry="8" fill="#0002"/>
+    <g transform="translate(74 34) rotate(-14)">${lines("M0 40V-8", "#a8703a", 7)}${filled("M-22 -20H22V-4H-22Z", fade(0, -20, 0, -4, "#d99a56", "#8a5527"))}${lines("M-19 -21V-32M-12 -21V-33M-5 -21V-32M2 -21V-33M9 -21V-32M16 -21V-33", "#5b2d74", 4)}</g><g transform="translate(136 32) rotate(158) scale(.9)">${carrotArt()}</g>${artRibbon(0, 286, 28, 17)}${lines("M196 52C190 14 232 8 236 52M206 52C202 28 224 24 226 52", "#4a2c18", 6)}<circle cx="196" cy="44" r="7" fill="none" stroke="#c9ccd6" stroke-width="3.500"/>
+    ${filled("M22 52Q22 40 34 40H326Q338 40 338 52V74H22Z", fade(0, 40, 0, 74, "#9a63c4", "#6c3694", "#4a2169"))}${filled("M28 74H332V172Q332 178 326 178H34Q28 178 28 172Z", fade(0, 74, 0, 178, "#7a429f", "#54277a", "#33154d"))}${lines("M30 104H330M30 146H330", "#33154d", 1.500, `opacity=".5"`)}${lines("M34 47H326", "#ffffff", 2.500, `opacity=".35"`)}${filled("M22 70H338V78H22Z", gold(0, 70, 0, 78))}
+    ${[[22, 40, 1, 1], [338, 40, -1, 1], [28, 178, 1, -1], [332, 178, -1, -1]].map(([x, y, a, c]) => `<g transform="translate(${x} ${y}) scale(${a} ${c})">${filled("M0 0H24Q22 20 0 24Z", gold(0, 0, 22, 22))}<circle cx="8" cy="8" r="2" fill="#94641a"/></g>`).join("")}
+    ${filled("M168 62H192V88Q192 94 186 94H174Q168 94 168 88Z", gold(168, 62, 192, 94), `stroke="#7a4e10"`)}<circle cx="180" cy="80" r="3.500" fill="#4a2c0a"/>
+    ${filled("M40 102H320Q326 102 326 108V160Q326 166 320 166H40Q34 166 34 160V108Q34 102 40 102Z", gold(34, 102, 326, 166), `stroke="#7a4e10" stroke-width="1.500"`)}${[[42, 110], [318, 110], [42, 158], [318, 158]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.500" fill="#7a4e10"/>`).join("")}${label("", 180, 131, size, "#3a1a0a", `class="plate"`)}${label("TACK BOX", 180, 155, 18, "#54277a", `letter-spacing="3"`)}</svg>`;
+  b.querySelector(".plate").textContent = who;
+}
+function openTack() {      // the page of games
+  if (choreDue()) return; for (const q of GAMES) $(q.card).hidden = true;
+  $("card").hidden = $("resultCard").hidden = true; $("tackCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("tackTitle").textContent = tackOwner() + " Tack Box";
+  $("tackGames").innerHTML = GAMES.filter(q => q.on).map(q => `<button type="button" data-fun="${q.name}"><svg viewBox="0 0 120 84" aria-hidden="true">${TACK_ART[q.name]()}</svg>${q.title}</button>`).join("");
+}
+function endFun() {      // back to the tack box, from a finished game or one opened by mistake
+  if (!fun) return; const was = fun.name; $(fun.card).hidden = true; $("tackOut").hidden = true; for (const id in FUN_ENDS) $(id).textContent = FUN_ENDS[id];
+  muck = wb = swarm = sack = hunt = feed = null; fun = null; trying = false; afterTest = null; tries = 0; openTack(); $("tackGames").querySelector(`[data-fun="${was}"]`)?.focus({preventScroll:true});
+}
+$("tackGames").onclick = e => {
+  const q = GAMES.find(q => q.name === e.target.closest("button")?.dataset.fun); if (!q) return;
+  fun = q; trying = true; afterTest = endFun; for (const id in FUN_ENDS) { FUN_ENDS[id] = $(id).textContent; $(id).textContent = backWords(); }
+  $("tackCard").hidden = true; q.open(); $(q.card).append($("tackOut")); $("tackOut").hidden = false; document.activeElement?.blur();
+};
+{ const out = document.createElement("button"); out.id = "tackOut"; out.type = "button"; out.hidden = true; out.textContent = "Never mind, back to my tack box"; $("tackCard").append(out); out.onclick = endFun;
+  const begun = e => { if (fun && !out.hidden && e.target !== out && (e.type === "keydown" ? /^(Arrow|Enter| $)/.test(e.key) : e.target.closest("button,canvas,.junk,.end"))) out.hidden = true; }; addEventListener("click", begun, true); addEventListener("pointerdown", e => { if (e.target.closest?.("canvas,#shovel,#barrowPads")) begun(e); }, true); addEventListener("keydown", begun, true); }      // once a game is going, there's no backing out
+$("tackBox").onclick = openTack; $("tackShut").onclick = () => { $("tackCard").hidden = true; showHome(); $("tackBox").scrollIntoView({block:"center"}); };
 
 // ===== PAY THE SHOW BILLS: four cards face down, and a choice of what to sell =====
 const EXTRAS = [["Stall for the weekend", 550], ["Braiding", 240], ["Vet visit", 1800], ["Farrier", 520], ["Horse's massage", 400], ["Horse's chiropractor", 360], ["Shavings", 192], ["New show jacket", 900], ["Hauling", 680], ["Trainer's fees", 1040], ["Fancy carrots", 76], ["Third saddle pad this month", 170], ["Photos of the horse", 330], ["Horse's fly mask, in purple", 90]];
@@ -3183,7 +3239,7 @@ function addGrain(el) {
 function bucketDone() {
   feed.stage = "done"; const last = feed.turn === feed.names.length - 1; $("feedGo").hidden = false;
   if (last) { if (!trying) gameDone("feed"); $("feedText").textContent += feed.helped ? " That's everyone fed, more or less!" : " Everyone's fed, and you didn't even need the chart!"; }
-  $("feedGo").textContent = last ? "Back to riding" : "Next: " + horseName(feed.names[feed.turn + 1]) + "'s bucket"; $("shelf").style.visibility = "hidden";
+  $("feedGo").textContent = last ? backWords() : "Next: " + horseName(feed.names[feed.turn + 1]) + "'s bucket"; $("shelf").style.visibility = "hidden";
 }
 $("shelf").onclick = e => { const b = e.target.closest("button"); if (b) addGrain(b); };
 $("feedGo").onclick = () => {
@@ -3439,7 +3495,7 @@ function endMaze() {
   if (!trying) gameDone("maze");
   $("mazeTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("mazeTitle").textContent = "Worth it!";
   $("mazeText").textContent = horseName(name) + " found the alfalfa in " + Math.round(took) + " seconds" + (help ? ", with a little help from the crumbs. " : ". ") + "It's gone now, and so is any chance of being caught before lunch.";
-  $("mazeGo").textContent = "Back to riding"; $("mazeGo").onclick = () => { $("mazeCard").hidden = true; trying = false; afterChores(); };
+  $("mazeGo").textContent = backWords(); $("mazeGo").onclick = () => { $("mazeCard").hidden = true; trying = false; afterChores(); };
 }
 function sprig(c) {      // the alfalfa: three green leaves and a purple flower, one across
   if (newBarn) return newSprig(c);
@@ -3553,7 +3609,7 @@ function closeStack() {
   const {stage, rows, bags} = heap, won = stage === "won"; heap = null; if (!trying) gameDone("stack"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("stackHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
   $("stackTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("stackTitle").textContent = won ? "All bedded down!" : "Shavings everywhere!";
   $("stackText").textContent = won ? `You stacked ${bags} bags, and the stall looks like a five-star hotel. The horse will pee on all of it by morning.` : `The pile came down after ${bags} bags and ${rows} full ${rows === 1 ? "row" : "rows"}. You'll be finding shavings in your hair, your boots and your lunch for a week. Close enough! Call it bedded.`;
-  $("stackGo").textContent = "Back to riding"; $("stackGo").onclick = () => { $("stackCard").hidden = true; trying = false; afterChores(); };
+  $("stackGo").textContent = backWords(); $("stackGo").onclick = () => { $("stackCard").hidden = true; trying = false; afterChores(); };
 }
 function drawBag(c, x, y, w, h, bag) {      // one bag lying flat, seen from the end
   if (newBarn) return newBag(c, x, y, w, h, bag);
@@ -3682,7 +3738,7 @@ function endCart() {
   const {made, clock, bumps, carrots} = kt; kt = null; if (!trying) gameDone("cart"); for (const k in keys) press(k, false); document.body.classList.remove("parking"); $("cartHud").hidden = true; $("slower").textContent = "Slower"; $("faster").textContent = "Faster";
   $("cartTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("cartTitle").textContent = made ? "You made it!" : "They held the gate";
   $("cartText").textContent = (made ? `You got there with ${clock.toFixed(1)} seconds to spare. Your helmet is on backwards. ` : "You're late, but they held the gate for you. The judge is not smiling. ") + (bumps ? `You bumped into ${bumps} ${bumps === 1 ? "thing" : "things"}, and everyone saw. ` : "You didn't bump into a single thing! ") + (carrots ? `You also grabbed ${carrots} ${carrots === 1 ? "carrot" : "carrots"} on the way, so your horse forgives you.` : "Your horse noticed that you didn't bring any carrots.");
-  $("cartGo").textContent = "Back to riding"; $("cartGo").onclick = () => { $("cartCard").hidden = true; trying = false; afterChores(); };
+  $("cartGo").textContent = backWords(); $("cartGo").onclick = () => { $("cartCard").hidden = true; trying = false; afterChores(); };
 }
 function drawCart(w, h, r) {
   const f = Math.min(w * .9, h * .9), hor = Math.max(h * .36, h * .75 - f * .55), cz = kt.z - BEHIND, cx = kt.x * .82, cy = humpAt(kt.z) + 3.3; g.setTransform(r, 0, 0, r, 0, 0);
@@ -3862,7 +3918,7 @@ function endRing() {
   $("ringTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("ringTitle").textContent = won ? "What a ring!" : part >= 65 ? "Good enough!" : "Well, it's flatter";
   $("ringText").textContent = won ? "You had it smooth with " + Math.ceil(clock) + (Math.ceil(clock) === 1 ? " second" : " seconds") + " to spare. " + (bumps ? "The rail has " + bumps + (bumps === 1 ? " new dent" : " new dents") + ", but nobody's looking at the rail." : "Not one bump on the rail, either!") + " It'll stay perfect for about four minutes."
     : part >= 65 ? "You got " + part + "% of it smooth before the next class came in. The riders who hit the other " + (100 - part) + "% will let you know." : "You got " + part + "% of it smooth. If anyone asks, the footing was weird over there when you got here.";
-  $("ringGo").textContent = "Back to riding"; $("ringGo").onclick = () => { $("ringCard").hidden = true; trying = false; afterChores(); };
+  $("ringGo").textContent = backWords(); $("ringGo").onclick = () => { $("ringCard").hidden = true; trying = false; afterChores(); };
 }
 // ===== BACK IT UP! Reverse a truck and horse trailer into a spot. It steers like the real thing: backing up, the trailer goes the opposite way =====
 const YARD = {w:25.5, h:44, top:7.9, row:31.5, back:40, gap:5.2}, RIG = {base:3.4, hitch:1.1, nose:4.5, tongue:4.6, front:1.2, tail:6.8, truckWide:2.1, wide:2.4};      // metres
@@ -3939,7 +3995,7 @@ function endPark() {
   $("parkTips").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0; $("parkTitle").textContent = by === "me" ? "Nailed it!" : "Parked! Not by you.";
   $("parkText").textContent = by === "me" ? (bumps ? "Only " + bumps + (bumps === 1 ? " bump" : " bumps") + ", and we won't talk about " + (bumps === 1 ? "it." : "them.") : "Not a single bump!") + " The horses are off, the trucks are moving, and the slow clapping has almost stopped. Honking reached " + Math.round(honk) + "%."
     : "A 12-year-old from the next trailer hopped in and did it in one try. The horses are off, and nobody will ever let you forget this.";
-  $("parkGo").textContent = "Back to riding"; $("parkGo").onclick = () => { $("parkCard").hidden = true; trying = false; afterChores(); };
+  $("parkGo").textContent = backWords(); $("parkGo").onclick = () => { $("parkCard").hidden = true; trying = false; afterChores(); };
 }
 function walkers(dt) {      // dogs, golf carts and people leading horses, all crossing behind you
   const [left, right] = pk.view, both = shapes(pk);
@@ -5054,7 +5110,7 @@ $("send").onclick = async () => {
   } catch { if (S === round) { $("send").disabled = false; $("postNote").textContent = "That didn't post. Check your connection and try again."; } }
 };
 function showPlayer() {
-  const on = boardOn && Boolean(player?.name); $("playingAs").hidden = $("switch").hidden = !on; $("safe").hidden = !on || Boolean(player.locked); if (!on) return;
+  drawTackBox(); const on = boardOn && Boolean(player?.name); $("playingAs").hidden = $("switch").hidden = !on; $("safe").hidden = !on || Boolean(player.locked); if (!on) return;
   $("playingAs").textContent = "Playing as " + player.name; $("safeTitle").textContent = "Keep " + player.name + " safe!";
 }
 let nameMode = "new";      // which page the name card is showing: new, login, help or add
@@ -5074,7 +5130,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "barrowCard", "meetCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "barrowCard", "tackCard", "meetCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -5171,6 +5227,7 @@ if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = tr
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
 if (new URLSearchParams(location.search).get("try") === "cubes") { trying = true; $("nameCard").hidden = true; openCubes(); }      // or ?try=cubes for the hay cube bag
 if (ponyTest) { $("nameCard").hidden = true; showHome(); met = []; meet("Trots", "Next", () => meet("Unicorn", "Take me to the horses", () => { showHome(); portraits(); $("panel").scrollTop = 0; })); }      // or ?try=pony for the pony and the unicorn. Nothing goes to the leaderboard
+if (tackTest) { $("nameCard").hidden = true; showHome(); drawTackBox(); portraits(); setTimeout(() => $("tackBox").scrollIntoView({block:"center"}), 300); }      // or ?try=tack for the tack box
 if (new URLSearchParams(location.search).get("try") === "barrow") { trying = true; $("nameCard").hidden = true; openBarrow(); }      // or ?try=barrow for the wheelbarrow
 if (new URLSearchParams(location.search).get("try") === "flies") { trying = true; $("nameCard").hidden = true; openFlies(); }      // or ?try=flies for the fly spray
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
