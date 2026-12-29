@@ -4067,7 +4067,7 @@ function warmScore() {      // the numbers along the top, and the message
 $("goWarm").hidden = !warmOpen; $("goWarm").onclick = openWarm; $("warmBack").onclick = () => { $("card").classList.remove("warming"); portraits(); $("panel").scrollTop = 0; }; $("toClass").onclick = leaveWarm; $("lateGo").onclick = () => { if (!wu) return; wu.hold = false; $("lateCard").hidden = true; say("Press Faster to set off", 4); document.activeElement?.blur(); };
 
 // ===== JUST ANOTHER 5 MINUTES: a short cartoon, for everyone who has ever waited outside a barn =====
-const fiveTest = new URLSearchParams(location.search).get("try") === "five"; let newFive = fiveTest;      // Change to = true for everyone to see the cartoon. ?try=five on the web address shows it
+const fiveTest = new URLSearchParams(location.search).get("try") === "five"; let newFive = true;      // Change to false for the old joke about the time instead of the cartoon. ?try=five on the web address shows it
 const FIVE = {call:1.3, spin:4, dust:11.2, grave:12.5, out:13.6, ready:15.3, end:18.2};      // when each part starts, in seconds
 const WAITS = ["5 minutes later", "5 hours later", "5 months later", "5 years later", "50 years later"];
 function waiting(age) {      // the one who waits, 0 (fresh) to 4 (ancient). Feet at 0, 0
