@@ -489,7 +489,7 @@ const MAZE_ON = false;       // off the list for now. Change to true to put Find
 const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
 const FEED_ON = true;        // change to false to take Feed Time! off the list
 const PACK_ON = false;       // change to true to put Load the Dogs! on the list. ?try=truck opens it on its own
-const PACK_SECONDS = 30;     // time to get four dogs in the truck
+const PACK_SECONDS = 45;     // time to get four dogs in the truck
 const TURNOUT_ON = true;     // change to false to take Turnout Time! off the list. ?try=turnout opens it on its own
 const TURNOUT_SECONDS = 32;  // time to dress the horse
 const LEAD_SECONDS = 35;     // and a fresh clock to walk it to the paddock, which takes about 12 without any trouble
@@ -3182,11 +3182,11 @@ const nikoArt = step => {      // the running pup from the arrival, holding stil
 };
 const KORRA = {name:"Korra", coat:["#fbe3a8", "#eec673", "#c08f3e"], back:"", legs:["#c79a4b", "#efcb80"], paw:"#f7dc9c", face:"#f9dd9b", ear:["#e0ae58", "#b57f33"], nose:"#2b1d18", collar:"#2468b8", tag:"", tail:"#ecc472"};
 const PACK = [      // who's loose, and what each of them thinks is more important than you
-  {name:"Buddy", art:q => dogArt(DOGS[0], q), like:"poo", times:2, speed:112, tell:"LEAVE IT!", card:"eats poop", busy:["Buddy found a snack. Tap Buddy 3 times: LEAVE IT!", "More poop. Buddy is thrilled. Tap 3 times!"], home:"Buddy is in. Nobody let Buddy lick you."},
-  {name:"Niko", art:nikoArt, like:"muck", times:2, speed:120, tell:"NIKO, NO!", card:"rolls in it", busy:["Niko is rolling in something. Tap him 3 times!", "He's rolling AGAIN. Tap him 3 times!"], home:"Niko is in. Windows down, please."},
-  {name:"Bailey", art:q => dogArt(DOGS[1], q), like:"", times:0, speed:135, tell:"", card:"an angel", busy:[], home:"Bailey came the first time! Good dog, Bailey!"},
-  {name:"Korra", art:q => dogArt(KORRA, q), like:"stick", times:2, speed:116, tell:"DROP IT!", card:"grabs sticks", busy:["Korra needs that stick. Tap Korra 3 times!", "The stick doesn't fit in the truck! Tap Korra 3 times: DROP IT!"], home:"Korra is in. The stick is not."},
-  {name:"Lola", art:lolaArt, like:"", times:0, speed:165, tell:"", card:"good luck", busy:[], home:""},
+  {name:"Buddy", art:q => dogArt(DOGS[0], q), like:"poo", times:3, speed:132, tell:"LEAVE IT!", card:"eats poop", busy:["Buddy found a snack. Tap Buddy 3 times: LEAVE IT!", "More poop. Buddy is thrilled. Tap 3 times!", "A third helping! Tap Buddy 3 times!"], home:"Buddy is in. Nobody let Buddy lick you."},
+  {name:"Niko", art:nikoArt, like:"muck", times:3, speed:140, tell:"NIKO, NO!", card:"rolls in it", busy:["Niko is rolling in something. Tap him 3 times!", "He's rolling AGAIN. Tap him 3 times!", "Niko missed a spot. Tap him 3 times!"], home:"Niko is in. Windows down, please."},
+  {name:"Bailey", art:q => dogArt(DOGS[1], q), like:"", times:0, speed:150, tell:"", card:"an angel", busy:[], home:"Bailey came the first time! Good dog, Bailey!"},
+  {name:"Korra", art:q => dogArt(KORRA, q), like:"stick", times:4, speed:138, tell:"DROP IT!", card:"grabs sticks", busy:["Korra found a stick. Tap Korra 3 times!", "The stick doesn't fit in the truck! Tap Korra 3 times: DROP IT!"], home:"Korra is in. The stick is not."},
+  {name:"Lola", art:lolaArt, like:"", times:0, speed:185, tell:"", card:"good luck", busy:[], home:""},
 ], LOLA_SAYS = ["Nope.", "Who, me?", "Busy.", "Later!", "Can't hear you.", "No thanks."], LOLA_TELLS = ["Lola heard you. Lola does not care.", "Lola is running. Just not toward you.", "That was eye contact. That's all you're getting.", "Lola never comes. Get the others!"];
 const TRUCK_AT = [180, 172], SEATS = [-39, -13, 13, 39], POND = [54, 186];
 const dogSize = y => .37 + (y - 170) / 210 * .25;
@@ -3203,6 +3203,7 @@ function packPictures() {      // every drawing, made once
     gate:picture("-80 -40 160 52", `${filled("M-55 -26H55L62 -8H-62Z", fade(0, -26, 0, -8, "#d9cde6", "#a998bd"))}${filled("M-62 -8H62V-1H-62Z", fade(0, -8, 0, -1, "#fffaf0", "#b9abc9"))}${lines("M-46 -21L-50 -13M-16 -21L-17 -13M16 -21L17 -13M46 -21L50 -13", "#8f7fa3", 2)}<path d="M-70 -1H70V6H-70Z" fill="#8d94a3"/><rect x="-24" y="-1" width="48" height="11" rx="2" fill="#fffaf0" stroke="#54277a" stroke-width="1.500"/>${label("CLOUD 9", 0, 8, 9, "#54277a")}`),
     poo:picture("-26 -28 52 34", `<ellipse cx="0" cy="1" rx="23" ry="4" fill="#0003"/>${[[-13, -5, 7], [0, -5, 8], [13, -5, 7], [-7, -14, 7], [7, -14, 7], [0, -21, 6]].map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="#5f3d1f"/><circle cx="${x - 2}" cy="${y - 2}" r="${q * .5}" fill="#8a5f36"/>`).join("")}${lines("M-15 -7l5 -2M4 -5l5 2M-6 -16l5 1M9 -15l4 -2", "#d0ab54", 1.500)}`),
     muck:picture("-46 -20 92 40", `${filled("M-42 2C-44 -10 -24 -13 -10 -13C8 -18 34 -13 41 -3C44 9 24 15 4 14C-16 18 -40 13 -42 2Z", fade(0, -14, 0, 16, "#6f6a2c", "#4a4319", "#332c0f"))}${glow(-12, -4, 18, 5, "#c7c46a", .7)}${lines("M-22 5Q-16 1 -9 5M8 7Q15 2 23 6", "#8f8a3f", 2)}`),
+    squirrel:picture("-32 -40 64 44", `${filled("M-10 -8C-30 -4 -32 -26 -22 -34C-14 -40 -4 -34 -8 -27C-12 -26 -15 -24 -13 -18Z", fade(-30, -38, -6, -4, "#d99a5c", "#9c5a28"))}${filled("M-12 -4C-14 -16 2 -20 12 -16C14 -26 26 -26 28 -17C29 -12 22 -10 17 -10C14 -4 6 0 -12 -4Z", fade(0, -24, 0, 0, "#c98144", "#8a4d20"))}${lines("M-8 -5L-16 1M10 -7L20 -1", "#8a4d20", 4)}<path d="M15 -21L16 -28L21 -22Z" fill="#8a4d20"/><circle cx="22" cy="-18" r="1.700" fill="#1d1a20"/><circle cx="28" cy="-15.500" r="1.600" fill="#3a2114"/>`),
     stick:picture("-52 -12 104 24", `${lines("M-46 3L44 -3", "#5d3a1e", 7)}${lines("M-44 1L42 -5", "#a8764a", 3)}${lines("M12 -1L22 -10M-18 1L-26 9", "#5d3a1e", 4.500)}`)};
 }
 function openPack() {
@@ -3210,9 +3211,9 @@ function openPack() {
   $("packCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("packNext").hidden = $("packChips").hidden = $("packPic").hidden = true; $("packField").hidden = $("packGo").hidden = $("packClock").hidden = false; $("packPic").innerHTML = ""; $("packGo").textContent = "Call the dogs!"; $("packGo").style.visibility = "";
   packPictures(); const roll = shuffled([[70, 262], [150, 240], [286, 250], [226, 306], [92, 344]]);
   const things = []; const put = (kind, ...spots) => spots.forEach(([x, y]) => things.push({kind, x:x + Math.random() * 14 - 7, y:y + Math.random() * 10 - 5, size:1}));
-  put("poo", [52, 250], [312, 322], [194, 374]); put("muck", [288, 238], [122, 306]); put("stick", [196, 262], [62, 366]);
-  const run = pack = {stage:"wait", t:0, left:PACK_SECONDS, hold:0, calm:matchMedia("(prefers-reduced-motion:reduce)").matches, things, seats:0, shout:null, asked:0, taps:0, at:0,
-    dogs:PACK.map((d, i) => ({...d, x:roll[i][0], y:roll[i][1], to:null, face:i % 2 ? 1 : -1, beat:Math.random() * 6, mode:"roam", rest:.3 + Math.random(), left:d.times, taps:0, busyFor:0, say:"", sayFor:0, smell:0, stick:false}))};
+  put("poo", [52, 250], [312, 322], [194, 374], [222, 300]); put("muck", [288, 238], [122, 306], [262, 372]); put("stick", [180, 256], [62, 366], [326, 276]);
+  const run = pack = {stage:"wait", t:0, left:PACK_SECONDS, hold:0, calm:matchMedia("(prefers-reduced-motion:reduce)").matches, things, seats:0, chased:0, squirrel:null, shout:null, asked:0, taps:0, at:0,
+    dogs:PACK.map((d, i) => ({...d, x:roll[i][0], y:roll[i][1], to:null, face:i % 2 ? 1 : -1, beat:Math.random() * 6, mode:"roam", rest:.3 + Math.random(), left:d.times, taps:0, busyFor:0, say:"", sayFor:0, smell:0, stick:false, seat:-1, last:null}))};
   $("packText").textContent = "Time to go home! All you have to do is get five dogs into one truck."; packChips(); packMeter();
   let was = performance.now(); const go = now => { if (pack !== run) return; const dt = Math.min(.05, Math.max(0, (now - was) / 1000)); was = now; packStep(dt); if (pack === run && !$("packField").hidden) drawPack(); requestAnimationFrame(go); }; requestAnimationFrame(go);
 }
@@ -3224,13 +3225,13 @@ function packChips() {      // one button for each dog. It says what they're up 
 function callDog(d) {
   const z = pack; if (z.stage !== "go" || d.mode === "in" || d.mode === "jump") return; const shout = words => { z.shout = {words, t:1.100}; };
   if (d.name === "Lola") { d.say = LOLA_SAYS[z.asked % LOLA_SAYS.length]; d.sayFor = 1.300; packSay(LOLA_TELLS[z.asked++ % LOLA_TELLS.length], 1.600); shout("LOLA! COME!"); d.to = [d.x > 180 ? 40 : 320, 220 + Math.random() * 140]; d.rest = 0; return; }
-  if (d.mode === "busy") { d.taps++; shout(d.tell); if (d.taps >= 3) { const thing = d.thing; d.left--; d.taps = 0; d.mode = "come"; if (d.like === "poo") thing.gone = true; if (d.like === "stick") { d.stick = d.left > 0; if (thing) thing.gone = true; else z.things.push({kind:"stick", x:d.x + 46, y:d.y + 14, size:1}); } d.thing = null; packSay(d.left > 0 && d.like === "stick" ? "Korra is coming! So is the stick." : d.name + " is coming!", .9); dressToneAt(67); } return; }
+  if (d.mode === "busy") { d.taps++; shout(d.tell); if (d.taps >= 3) { const thing = d.thing; d.left--; d.taps = 0; d.mode = "come"; if (d.like === "poo") thing.gone = true; if (d.like === "stick") { d.stick = Boolean(thing) && d.left > 0; if (thing) thing.gone = true; else z.things.push({kind:"stick", x:d.x + 46, y:d.y + 14, size:1, old:true}); } d.last = thing; d.thing = null; packSay(d.stick ? "Korra is coming! So is the stick." : d.left > 0 && d.like === "stick" ? "Korra dropped it! And went to get another one." : d.name + " is coming!", .9); dressToneAt(67); } return; }
   if (d.mode === "come") return;
   d.mode = "come"; d.rest = 0; shout(d.name.toUpperCase() + "! COME!"); packSay(d.name === "Bailey" ? "Bailey is already on the way." : d.name + " is coming! For now.", .9); dressToneAt(64);
 }
 const dressToneAt = (...notes) => { if (ac && musicOn && ac.state === "running") notes.forEach((n, i) => tone(ac, "triangle", n, ac.currentTime + .02 + i * .09, .14, .15)); };
 function packGoal(d) {      // where a dog that's coming is really going
-  if (d.like && d.left > 0 && !d.stick) { const near = pack.things.filter(q => q.kind === d.like && !q.gone).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; if (near && d.after !== near) { d.after = near; d.side = near.x < 80 ? -1 : near.x > 280 ? 1 : near.x < d.x ? -1 : 1; } if (near) return [near.x - d.side * (d.like === "muck" ? 0 : 40), near.y + (d.like === "muck" ? 8 : 3), near]; d.left = 0; }
+  if (d.like && d.left > 0 && !d.stick) { const near = pack.things.filter(q => q.kind === d.like && !q.gone && !q.old && q !== d.last).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; if (near && d.after !== near) { d.after = near; d.side = near.x < 80 ? -1 : near.x > 280 ? 1 : near.x < d.x ? -1 : 1; } if (near) return [near.x - d.side * (d.like === "muck" ? 0 : 40), near.y + (d.like === "muck" ? 8 : 3), near]; d.left = 0; }
   d.after = null; return [TRUCK_AT[0], TRUCK_AT[1] + 26, null];
 }
 function packStep(dt) {
@@ -3240,14 +3241,19 @@ function packStep(dt) {
     d.sayFor -= dt; d.beat += dt; d.smell += d.like === "muck" && d.mode === "busy" ? dt : 0;
     if (d.mode === "in") continue; if (d.mode === "jump") { if ((d.up += dt / .45) >= 1) { d.mode = "in"; woofNow(); } continue; }
     if (z.stage === "wait") { d.moving = false; continue; }
-    if (d.mode === "busy") { d.moving = false; if (d.thing && d.like === "poo") d.thing.size = Math.max(.55, d.thing.size - dt * .06); if (z.stage === "go" && (d.busyFor += dt) > 5.500) { d.mode = "roam"; d.taps = 0; d.stick = false; d.thing = null; d.to = null; d.rest = 0; packSay(`${d.name} forgot you called. Try again!`, 1.300); } continue; }
+    if (d.mode === "busy") { d.moving = false; if (d.thing && d.like === "poo") d.thing.size = Math.max(.55, d.thing.size - dt * .06); if (z.stage === "go" && (d.busyFor += dt) > 4.500) { d.mode = "roam"; d.taps = 0; d.stick = false; d.thing = null; d.to = null; d.rest = 0; packSay(`${d.name} forgot you called. Try again!`, 1.300); } continue; }
     if (d.mode === "roam" && !d.to) { d.moving = false; if ((d.rest -= dt) < 0) d.to = [34 + Math.random() * 292, 222 + Math.random() * 148]; else continue; }
-    const [x, y, thing] = d.mode === "come" ? packGoal(d) : [...d.to, null], gx = x - d.x, gy = y - d.y, far = Math.hypot(gx, gy), pace = d.speed * (d.mode === "come" ? z.rattle ? 2.600 : 1.150 : .8) * dt; d.moving = true; if (Math.abs(gx) > 4) d.face = Math.sign(gx);
+    const [x, y, thing] = d.mode === "come" ? packGoal(d) : [...d.to, null], gx = x - d.x, gy = y - d.y, far = Math.hypot(gx, gy), pace = d.speed * (d.mode === "come" ? z.rattle ? 2.600 : .85 : .95) * dt; d.moving = true; if (Math.abs(gx) > 4) d.face = Math.sign(gx);
     if (far > pace) { d.x += gx / far * pace; d.y += gy / far * pace; continue; }
     d.x = x; d.y = y;
     if (d.mode === "roam") { d.to = null; d.rest = d.name === "Lola" ? .15 : .3 + Math.random() * 1.200; continue; }
     if (thing || d.stick) { d.mode = "busy"; d.busyFor = 0; d.taps = 0; d.thing = thing; d.moving = false; if (thing && d.like !== "muck") d.face = Math.sign(thing.x - d.x) || d.face; packSay(d.busy[d.like === "stick" ? d.stick ? 1 : 0 : d.times - d.left] || d.busy[0], 1.800); if (d.stick) thud(); continue; }
-    d.mode = "jump"; d.up = 0; d.seat = z.seats++; packSay(d.home, 1.500); dressToneAt(67, 72);
+    d.mode = "jump"; d.up = 0; d.seat = [0, 1, 2, 3].find(q => !z.dogs.some(o => o !== d && o.seat === q)); z.seats++; if (z.stage === "go") packSay(d.home, 1.500); dressToneAt(67, 72);
+  }
+  if (z.squirrel) { z.squirrel.x += 230 * dt; if (z.squirrel.x > 420) z.squirrel = null; }
+  if (z.stage === "go" && z.chased < 2 && z.dogs.filter(d => d.mode === "in").length === 3) {      // three in the truck, so here comes a squirrel. Everybody but Bailey has to go and see
+    const out = z.dogs.filter(q => q.mode === "in" && q.name !== "Bailey").slice(0, 2 - z.chased++), names = out.map(d => d.name).join(" and "); z.squirrel = {x:60}; z.shout = {words:"SQUIRREL!", t:1.800};
+    out.forEach((d, i) => Object.assign(d, {mode:"roam", x:196 - i * 34, y:200 + i * 6, seat:-1, left:1, last:null, to:[318 - i * 50, 232 + i * 30], rest:0, face:1})); z.seats -= out.length; packSay(z.chased > 1 ? `The squirrel is BACK! So long, ${names}!` : `SQUIRREL! ${names} jumped back out! Call them again!`, 2.400); woofNow();
   }
   const all = z.seats === 4 && z.dogs.filter(d => d.mode === "in").length === 4;
   if (z.stage === "go") { z.left = Math.max(0, z.left - dt); packMeter(); if (all) packLola(true); else if (!z.left && !z.dogs.some(d => d.mode === "jump" && z.seats === 4)) treatBag(); if (z.stage === "go" && z.hold < -1.500) { const busy = z.dogs.find(d => d.mode === "busy"), loose = z.dogs.find(d => d.mode === "roam" && d.name !== "Lola"); packSay(busy ? `Tap ${busy.name} until ${busy.name} listens!` : loose ? `Tap ${loose.name} to call ${loose.name}!` : "They're coming!"); } }
@@ -3298,6 +3304,7 @@ function drawPack() {
     if (d.smell > .4) { c.strokeStyle = "#8f8a3f"; c.lineWidth = 2; for (let i = -1; i < 2; i++) { const x = d.x + i * 22 * s, y = d.y - 100 * s - hop; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5 * Math.sin(z.t * 4 * wave + i), y - 7, x, y - 13); c.stroke(); } }
     if (d.mode === "busy" && d.like === "poo" && wave) for (let i = 0; i < 4; i++) { const q = (d.beat * 2.200 + i * .25) % 1; oval(c, d.x + d.face * (72 * s + (i - 1.500) * 9 * q), d.y - 26 * q, 2.400, 2.400, "#5f3d1f"); }
   }]);
+  if (z.squirrel) sorted.push([214, () => put(art.squirrel, z.squirrel.x, 214 - wave * Math.abs(Math.sin(z.t * 16)) * 7, .8)]);
   sorted.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
   const say = (words, x, y, tone, size = 16) => { c.font = `800 ${size}px Barlow, sans-serif`; c.textAlign = "center"; const wide = c.measureText(words).width + 18, hi = size * 1.560; x = Math.max(wide / 2 + 5, Math.min(355 - wide / 2, x)); y = Math.max(hi + 2, y); c.fillStyle = tone; c.strokeStyle = tone === "#fffaf0" ? "#54277a" : "#fff"; c.lineWidth = 2.500; c.beginPath(); c.roundRect(x - wide / 2, y - hi + 5, wide, hi, 9); c.fill(); c.stroke(); c.fillStyle = tone === "#fffaf0" ? "#2a1636" : "#fff"; c.fillText(words, x, y - hi / 2 + 5 + size * .36); };
   if (z.stage !== "wait") for (const d of z.dogs) { if (d.mode === "in" || d.mode === "jump") continue; const s = dogSize(d.y), y = d.y - 106 * s; if (d.mode === "busy") say(`TAP x${3 - d.taps}`, d.x, y - (d.smell > .4 ? 12 : 0) - (wave ? Math.abs(Math.sin(z.t * 7)) * 4 : 0), "#d8322a", 17); else if (d.sayFor > 0) say(d.say, d.x, y, "#fffaf0"); else say(d.name, d.x, y, d.name === "Lola" ? "#54277a" : d.mode === "come" ? "#2f7a2a" : "#2a1636", 13); }
