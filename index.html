@@ -2356,7 +2356,7 @@ const sitArt = k => {      // sitting up, looking right at you
     + inside(head, lines("M42 12L43.500 21M46.500 11L47.500 20M53.500 11L52.500 20M58 12L56.500 21", k.mark, 2.200) + lines("M27 27Q33 27 36 31M27 34Q32 34 36 37M73 27Q67 27 64 31M73 34Q68 34 64 37", k.mark, 1.900, `opacity=".9"`) + glow(50, 27, 4, 9, k.blaze || k.pale, k.blaze ? 1 : .6) + (k.blaze ? glow(50, 33, 5, 5, k.blaze, 1) : "") + glow(40.500, 23, 6, 3.500, k.pale, .8) + glow(59.500, 23, 6, 3.500, k.pale, .8))
     + `<ellipse cx="45.500" cy="40" rx="6.500" ry="4.800" fill="${k.pale}"/><ellipse cx="54.500" cy="40" rx="6.500" ry="4.800" fill="${k.pale}"/><ellipse cx="50" cy="44.500" rx="7" ry="4" fill="${k.chin}"/>` + eye(-1) + eye(1) + `<path d="M46.500 35H53.500L50 38.800Z" fill="${k.nose}" stroke="#2a160e" stroke-width=".6"/>` + lines("M50 38.800V41Q47 43.500 44 41.500M50 41Q53 43.500 56 41.500", "#2a1c12", 1.200) + lines("M42 40L25 37M42 42L25 44M58 40L75 37M58 42L75 44", "#ffffff", .8, `opacity=".95"`);
 };
-let newCats = false;      // Change to true for Beans and Father Murphy instead of the orange cat. ?try=cats on the web address shows them
+let newCats = true;      // Change to false to bring back the orange cat instead of Beans and Father Murphy. ?try=cats on the web address shows them
 const catTest = new URLSearchParams(location.search).get("try") === "cats"; if (catTest) newCats = true;
 function dressCat(n) {      // today's cat, asleep on one of the menus. Tap to wake it
   const cat = $("cat"), k = CATS[n], show = (art, box, w) => { cat.querySelector("svg").outerHTML = `<svg viewBox="${box}" aria-hidden="true" style="width:${w}px;height:auto">${art}</svg>`; };
