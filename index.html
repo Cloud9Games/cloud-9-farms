@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #entries,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo,#cubeNext,#cubeStart{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo,#cubeNext,#cubeStart,#flyStart,#flyNext{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -72,7 +72,9 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #cubeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;width:min(560px,100%)}#cubeCard h1{font-size:28px;margin:0}#cubeText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#cubeScene svg{display:block;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#cubeScene.zip,#cubeScene.zip svg{touch-action:none;cursor:grab}
 .end{cursor:pointer;-webkit-tap-highlight-color:transparent}.end:focus{outline:none}.end:focus-visible{outline:3px solid #ffb84a}.end.twitch .thread{animation:twitch .5s ease-in-out}.end.sway .thread{animation:sway .9s ease-in-out}@keyframes sway{50%{transform:rotate(10deg)}}#sackEnds.wait{opacity:.45}#sackEnds{transition:opacity .15s}.end.gone{pointer-events:none}.end.gone .thread{transition:transform .5s ease-in,opacity .5s}.end.snap .thread,.end.hay .thread{transform:translate(14px,90px) rotate(150deg);opacity:0}.end.knot .thread{transform:scale(.55,.32);transition:transform .15s}@keyframes twitch{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(7deg)}}
 #cubeHorse.huff{animation:huff .5s ease-in-out infinite alternate}@keyframes huff{to{transform:translate(3px,-5px)}}#cubeHorse{transition:transform .7s}#cubeHorse.munch{transform:translate(6px,16px)}#cubeNiko[hidden]{display:none}.tug{animation:tug .5s ease-in-out infinite alternate}@keyframes tug{to{transform:translateX(5px)}}#cubeDo{margin-top:12px;min-height:54px}#cubeZip{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}@media(max-width:480px){#cubeCard{padding:12px 10px}#cubeText{font-size:16px}}@media(prefers-reduced-motion:reduce){#cubeHorse.huff,.tug{animation:none}}
-#cubeClock,#keysClock{display:flex;align-items:center;gap:10px;margin:10px 0 0}#cubeClock div,#keysClock div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#cubeBar,#keysBar{display:block;height:100%;background:var(--red)}#cubeLeft,#keysLeft{min-width:6em;text-align:right;font-variant-numeric:tabular-nums}#keysNext{margin-top:12px}
+#flyCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#flyCard h1{font-size:26px;margin:0}#flyText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#flyScene{position:relative;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#flyScene svg{display:block;width:100%}#flyAir{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}#flyAir:focus{outline:none}#flyAir:focus-visible{outline:3px solid #ffb84a;outline-offset:-3px}#flyDo{position:absolute;left:10px;right:10px;bottom:8px;pointer-events:none}#flyDo button{pointer-events:auto;touch-action:manipulation;box-shadow:0 3px 12px #0007}#flyTemper{display:flex;align-items:center;gap:10px;margin:6px 0 0}#flyTemper div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyMood{display:block;height:100%;background:#2f8a44}
+#flyHorse{transform-origin:200px 240px}#flyHorse.stomp{animation:flystomp .45s}@keyframes flystomp{30%{transform:translateY(-7px) rotate(-1.5deg)}60%{transform:translateY(2px)}}#flyHorse.toss{animation:flytoss .5s}@keyframes flytoss{25%{transform:rotate(-2.5deg)}60%{transform:rotate(2deg)}}#flyHorse .tl{transform-origin:90px 110px;animation:swish 1.6s ease-in-out infinite alternate}#flyHorse.stomp .tl{animation:swish .15s ease-in-out infinite alternate}@keyframes swish{from{transform:rotate(-3deg)}to{transform:rotate(13deg)}}#flyHero[hidden]{display:none}@media(max-width:480px){#flyCard{padding:10px 10px 12px}#flyText{font-size:16px}}@media(max-height:480px){#flyCard:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:8px;width:min(640px,100%)}#flyScene{width:calc((100vh - 175px)*1.05);grid-column:1;grid-row:1/6}#flyDo button{min-height:40px;padding:4px}}@media(prefers-reduced-motion:reduce){#flyHorse,#flyHorse .tl{animation:none!important}}
+#flyClock,#cubeClock,#keysClock{display:flex;align-items:center;gap:10px;margin:10px 0 0}#flyClock div,#cubeClock div,#keysClock div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyBar,#cubeBar,#keysBar{display:block;height:100%;background:var(--red)}#flyLeft,#cubeLeft,#keysLeft{min-width:6em;text-align:right;font-variant-numeric:tabular-nums}#keysNext{margin-top:12px}
 @media(max-width:600px){#keysCard{padding:14px}#keysCard h1{font-size:28px;margin:0}#keysText{font-size:16px;min-height:3.9em}}@media(prefers-reduced-motion:reduce){.toss{transition:none}.keys,.trot,#keysCard .gallop,#keysCard .leg{animation:none!important}}
 #muckCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}
 #muckCard p{margin-bottom:10px;min-height:3em}
@@ -328,6 +330,12 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
     <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
   </div>
+  <div id="flyCard" hidden>
+    <h1>Fly Season!</h1>
+    <p id="flyText" role="status"></p>
+    <div id="flyScene"><div id="flyPic"></div><canvas id="flyAir" tabindex="0" aria-label="A horse with flies all around it. Arrow keys aim the spray and space sprays"></canvas><div id="flyDo"><button id="flyStart">Start spraying</button><button id="flyNext" hidden>Back to riding</button></div></div>
+    <div id="flyClock"><span>Time</span><div><i id="flyBar"></i></div><b id="flyLeft"></b></div><div id="flyTemper"><span>Patience</span><div><i id="flyMood"></i></div></div>
+  </div>
   <div id="cubeCard" hidden>
     <h1>Pull the String!</h1>
     <p id="cubeText" role="status"></p>
@@ -437,6 +445,8 @@ const MAZE_ON = true;        // change to false to stop Find the Alfalfa taking 
 const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // maze size, how often the alfalfa moves, how many times, and when a trail shows the way
 const FEED_ON = true;        // change to false to take Feed Time! out of the main game
 const ROUNDS_PER_FEED = 10; // finished jumping rounds before the horses need feeding
+const FLIES_ON = false;      // change to true to have Fly Season! take turns with the car keys and Find the Alfalfa. ?try=flies opens it on its own
+const FLY_SECONDS = 30, FLIES = 21, SPRAY_SECONDS = 3, REFILL_SECONDS = 3.5;      // time to clear them, how many (plus one horsefly), and how long the bottle lasts and takes to refill
 const CUBES_ON = true;       // change to false to stop Pull the String! (the hay cube bag) taking turns with Feed Time. ?try=cubes opens it on its own
 const STRING_SECONDS = 16;   // time to get the bag open
 const FEED_SIZES = [4, 5, 6], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
@@ -1962,7 +1972,7 @@ function artHorse(h, leap) {      // leap: the logo's jumping pose, without a ta
   const strands = (list, tone, wide) => list.map(d => lines(d, tone, wide)).join("");
   const tail = "M90 108C74 104 60 116 57 138C54 162 57 182 44 206C58 206 70 196 75 180C82 158 80 138 94 124Z", mane = "M294 31C276 29 258 38 244 52C230 66 220 80 211 95C217 97 223 95 227 91C228 95 236 93 239 85C243 88 249 84 251 77C255 80 261 75 262 68C267 70 272 65 272 59C277 60 282 54 283 48C289 49 294 42 294 31Z";
   return `${leap ? leap.far : `<g transform="translate(21 -4)">${leg(hind, 95, true)}</g><g transform="translate(-17 -4)">${leg(fore, 242, true)}</g>
-  `}${leap ? "" : filled(tail, fade(56, 110, 82, 190, wisp, hair, fold))}${leap ? "" : strands(["M84 112C68 116 66 140 64 160C62 180 58 194 50 203", "M88 116C76 126 74 146 71 164C69 180 64 192 58 200", "M78 109C62 120 62 142 60 160"], wisp, 1.3) + strands(["M90 120C80 134 79 152 75 170C73 182 68 192 63 198", "M80 113C70 126 69 146 67 162C65 178 60 190 54 200"], fold, 1.2)}
+  `}${leap ? "" : `<g class="tl">` + filled(tail, fade(56, 110, 82, 190, wisp, hair, fold))}${leap ? "" : strands(["M84 112C68 116 66 140 64 160C62 180 58 194 50 203", "M88 116C76 126 74 146 71 164C69 180 64 192 58 200", "M78 109C62 120 62 142 60 160"], wisp, 1.3) + strands(["M90 120C80 134 79 152 75 170C73 182 68 192 63 198", "M80 113C70 126 69 146 67 162C65 178 60 190 54 200"], fold, 1.2) + "</g>"}
   ${leap ? "" : leg(hind, 95) + leg(fore, 242)}
   ${filled("M284 40C284 28 288 20 292 14C297 20 302 28 301 40Z", fade(284, 0, 302, 0, h.coat, top, low))}<path d="M289 37C289 29 291 23 292.500 20C296 25 297.500 31 297 38Z" fill="${dim}" opacity=".45"/>
   ${filled(body, fade(0, 78, 0, 172, top, [h.coat, .42], [h.coat, .62], low))}
@@ -2592,13 +2602,13 @@ function stallDone(which) { setRounds(0); countStall = which; try { localStorage
 let countUnpaid = 0;
 const unpaidRounds = () => { try { return Number(localStorage.getItem("roundsSinceBills")) || 0; } catch { return countUnpaid; } };
 function setUnpaid(n) { countUnpaid = n; try { localStorage.setItem("roundsSinceBills", n); } catch {} }
-const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? (cubesNext() ? openCubes() : openFeed()) : billsDue() ? openBills() : keysLost() ? (mazeNext() ? openMaze() : openKeys()) : ({cart:openCart, ring:openRing, park:openPark})[driveNext()]();
+const billsDue = () => unpaidRounds() >= ROUNDS_PER_BILL, choreDue = () => stallDirty() || feedDue() || billsDue() || keysLost() || parkDue(), openChore = () => stallDirty() ? (stackNext() ? openStack() : openMuck()) : feedDue() ? (cubesNext() ? openCubes() : openFeed()) : billsDue() ? openBills() : keysLost() ? ({maze:openMaze, keys:openKeys, flies:openFlies})[huntNext()]() : ({cart:openCart, ring:openRing, park:openPark})[driveNext()]();
 let countKeys = 0;
 const keyRounds = () => { try { return Number(localStorage.getItem("roundsSinceKeys")) || 0; } catch { return countKeys; } };
 function setKeyRounds(n) { countKeys = n; try { localStorage.setItem("roundsSinceKeys", n); } catch {} }
 const keysLost = () => keyRounds() >= ROUNDS_PER_KEYS;
 let countHunt = "";      // the car keys and the alfalfa take turns
-const mazeNext = () => { let was = countHunt; try { was = localStorage.getItem("lastHunt"); } catch {} return MAZE_ON && was !== "maze"; };
+const huntNext = () => { let was = countHunt; try { was = localStorage.getItem("lastHunt"); } catch {} const all = ["maze", "keys", "flies"], on = {maze:MAZE_ON, keys:true, flies:FLIES_ON}, at = was ? all.indexOf(was) : -1; return [1, 2, 3].map(i => all[(at + i) % 3]).find(w => on[w]); };      // which one comes up next
 function huntDone(which) { setKeyRounds(0); countHunt = which; try { localStorage.setItem("lastHunt", which); } catch {} }
 let countPark = 0;
 const parkRounds = () => { try { return Number(localStorage.getItem("roundsSincePark")) || 0; } catch { return countPark; } };
@@ -2622,7 +2632,8 @@ function showChores() {      // while the stall is dirty, the bills are due, the
     : feedDue() && cubesNext() ? ["The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again.", "Open the hay cubes"]
     : feedDue() ? ["The horses are banging their buckets! Make their grain before anyone rides again.", "Feed the horses"]
     : billsDue() ? ["It's time to pay your show bills! Settle up before anyone rides again.", "Pay the show bills"]
-    : keysLost() && mazeNext() ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
+    : keysLost() && huntNext() === "flies" ? ["It's fly season, and your horse has had enough! Get the spray before anyone rides again.", "Fight the flies"]
+    : keysLost() && huntNext() === "maze" ? ["Your horse got loose and smells alfalfa! Help find it before anyone rides again.", "Find the alfalfa"]
     : keysLost() ? ["You're late for the show, and your car keys are missing! Find them before anyone rides again.", "Find my keys"]
     : driveNext() === "ring" ? ["The ring is a mess, and the next class can't start! Drag it before anyone rides again.", "Drag the ring"]
     : driveNext() === "cart" ? ["Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again.", "Run for it"]
@@ -2890,6 +2901,99 @@ $("feedGo").onclick = () => {
   if (feed.turn < feed.names.length - 1) { feed.turn++; return nextBucket(); }
   feed = null; trying = false; $("feedScene").innerHTML = ""; $("feedCard").hidden = true; afterChores();
 };
+// ===== FLY SEASON! Aim the spray, hold it on the flies, and keep it off the horse's face =====
+const FLY_SPOTS = [[128, 104], [168, 112], [206, 108], [244, 84], [236, 132], [180, 156], [104, 128], [96, 150], [100, 192], [244, 190], [150, 134], [218, 146]], FACE_SPOTS = [[314, 66], [322, 82], [302, 78]];
+const onHorse = ([x, y]) => [x * .97 + 4, y * .97 + 42], FACE = onHorse([314, 74]), MIST = 21, SPRAYER = [180, 336];      // MIST: how wide the spray is where it lands
+let swarm = null;
+const heroArt = () => {      // when the flies win: a fly mask, and somehow a cape
+  const mask = "M282 42C282 30 287 19 292 11C298 18 304 28 304 39C313 47 321 60 328 74L314 90C303 94 291 88 285 79C278 68 277 53 282 42Z", cape = "M212 86C196 96 176 102 158 98C130 92 112 84 86 92C62 100 44 88 18 98C34 112 26 126 8 140C34 142 40 156 34 172C74 160 128 168 178 146C198 136 212 118 218 100Z";
+  return `<g class="cape">${filled(cape, fade(20, 90, 60, 172, "#f0564b", "#d8322a", "#8f1a1c"), `stroke="#7a1416" stroke-width="1.500"`)}${lines("M190 104C150 118 96 104 40 116M196 116C150 138 96 126 44 146", "#8f1a1c", 2, `opacity=".55"`)}</g>${filled(mask, fade(280, 20, 326, 90, "#a56bd0", "#7a3fa0", "#4d2175"), `opacity=".93" stroke="#33154d" stroke-width="1.500"`)}${inside(mask, lines(Array.from({length:16}, (_, i) => `M${262 + i * 6} 8l-24 90M${246 + i * 6} 8l24 90`).join(""), "#ffffff", .5, `opacity=".3"`))}<ellipse cx="305" cy="57" rx="8" ry="6.500" fill="#fffaf0"/><circle cx="306.500" cy="57.500" r="3.600" fill="#1c0f0b"/><circle cx="308" cy="56" r="1.200" fill="#fff"/>${lines("M285 79Q297 90 314 90", "#ffd43b", 2.500)}`;
+};
+function flyScene(name) {
+  return `${barnWall(360, 340, 266, 29)}${beam(0, 4, 360, 13)}${barnWindow(24, 36, 62, 56)}<g transform="rotate(-2 176 50)"><rect x="112" y="27" width="124" height="45" rx="4" fill="#fff6dc" stroke="#7a4e2a" stroke-width="2"/>${label("KILLS FLIES", 174, 43, 14, "#a3211b")}${label("ON CONTACT!*", 174, 57, 13, "#a3211b")}${label("*It does not.", 174, 67.500, 7.500, "#4a2e14")}</g>
+    ${artShade(188, 277, 140, 11)}<g transform="translate(4 42) scale(.97)"><g id="flyHorse">${artHorse(HORSES[name])}<g id="flyHero" hidden>${heroArt()}</g></g></g><g id="flyNiko" transform="translate(-300 0)">${nikoRuns().replace("<svg id=\"chase\" ", '<svg x="0" y="232" width="100" height="80" overflow="visible" ')}</g>`;
+}
+function flyMeters() {
+  const n = Math.ceil(swarm.left); $("flyLeft").textContent = n + (n === 1 ? " second" : " seconds"); $("flyBar").style.width = swarm.left / FLY_SECONDS * 100 + "%"; $("flyMood").style.width = Math.max(0, 1 - swarm.cross) * 100 + "%";
+}
+const flySay = (words, hold = 0) => { if (swarm.hold > 0 && !hold) return; swarm.hold = hold; $("flyText").textContent = words; };
+function newFly(boss) { const side = Math.random() < .5; return {boss, x:side ? -12 : 372, y:50 + Math.random() * 130, to:[60 + Math.random() * 240, 70 + Math.random() * 150], air:1 + Math.random() * 2, sat:0, wet:0, spot:null, beat:Math.random() * 9}; }
+function openFlies() {
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "cubeCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
+  $("flyCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("flyNext").hidden = true; $("flyStart").hidden = false; const name = S?.name in HORSES ? S.name : "Violet";
+  swarm = {name:horseName(name), left:FLY_SECONDS, on:false, over:false, flies:[], fallen:[], drops:[], toCome:FLIES, got:0, boss:0, cross:0, full:1, empty:false, aim:[180, 130], down:false, face:0, wasted:0, hold:0, niko:null, nikoAt:9 + Math.random() * 6, turn:{}, jokes:shuffled(["$38 a bottle. The flies seem to enjoy it.", "You sprayed yourself. You will not be bothered by flies today.", "The barn has never smelled so strongly of lemon."])};
+  for (let i = 0; i < 4; i++) swarm.flies.push({...newFly(), x:70 + i * 62, y:80 + Math.random() * 90}); swarm.toCome -= 4;
+  $("flyPic").innerHTML = `<svg viewBox="0 0 360 340" aria-hidden="true">${flyScene(name)}</svg>`; flyMeters(); $("flyText").textContent = "Hold and drag to aim the spray. Let go to refill the bottle. And not the face!";
+  const run = swarm; let was = performance.now(); const go = now => { if (swarm !== run) return; const dt = Math.min(.05, Math.max(0, (now - was) / 1000)); was = now; swarmStep(dt); drawSwarm(); requestAnimationFrame(go); }; requestAnimationFrame(go);
+}
+function startFlies() { const z = swarm; if (!z || z.on || z.over) return; z.on = true; $("flyStart").hidden = true; }
+const stomp = kind => { const h = $("flyHorse"); h.classList.remove("stomp", "toss"); void h.getBoundingClientRect(); h.classList.add(kind); if (kind === "stomp") thud(); };
+function dropFly(f) { const z = swarm; z.flies.splice(z.flies.indexOf(f), 1); z.fallen.push({x:f.x, y:f.y, v:-30, boss:f.boss, spin:0, t:0}); z.got++; z.wasted = 0; if (ac && musicOn && ac.state === "running") tone(ac, "triangle", f.boss ? 60 : 78 + z.got % 5, ac.currentTime, .1, .15); }
+function swarmStep(dt) {
+  const z = swarm; for (const f of z.fallen) { f.t += dt; f.v += 420 * dt; f.y = Math.min(286, f.y + f.v * dt); f.spin += dt * 14 * (f.y < 286); } z.fallen = z.fallen.filter(f => f.t < 2.500);
+  for (const d of z.drops) { d.t += dt; d.x += d.vx * dt; d.y += d.vy * dt; } z.drops = z.drops.filter(d => d.t < d.life);
+  if (z.hold > 0) z.hold -= dt; const playing = z.on && !z.over;
+  // the bottle
+  for (const [k, x, y] of [["ArrowLeft", -1, 0], ["ArrowRight", 1, 0], ["ArrowUp", 0, -1], ["ArrowDown", 0, 1]]) if (z.turn[k]) z.aim = [Math.max(4, Math.min(356, z.aim[0] + x * 210 * dt)), Math.max(24, Math.min(290, z.aim[1] + y * 210 * dt))];
+  const pull = playing && (z.down || z.turn[" "]); z.spraying = pull && !z.empty;
+  if (z.spraying) {
+    z.full = Math.max(0, z.full - dt / SPRAY_SECONDS); z.wasted += dt; if (!z.full) { z.empty = true; flySay("Pffft. Empty! Let go so it can refill.", 1.600); }
+    const a = Math.random() * 7, q = Math.sqrt(Math.random()) * MIST; for (let i = 0; i < 2; i++) z.drops.push({x:z.aim[0] + Math.cos(a + i * 3) * q, y:z.aim[1] + Math.sin(a + i * 3) * q, vx:(Math.random() - .5) * 26, vy:12 + Math.random() * 26, t:0, life:.35 + Math.random() * .35});
+    z.noise = (z.noise || 0) - dt; if (z.noise <= 0 && ac && musicOn && ac.state === "running") { z.noise = .09; hiss(ac, ac.currentTime + .005, .12, .09, 4200); }
+    if (Math.hypot((z.aim[0] - FACE[0]) / 1.150, z.aim[1] - FACE[1]) < 30) { z.face += dt; if (z.face > .22) { z.face = -.7; z.cross += .1; stomp("toss"); flySay("Not the face!", 1.500); } } else z.face = Math.min(0, z.face + dt);
+    if (z.wasted > 2 && z.jokes.length) { z.wasted = -4; flySay(z.jokes.pop(), 2.500); }
+  } else if (!pull) { z.full = Math.min(1, z.full + dt / REFILL_SECONDS); if (z.empty && z.full > .25) z.empty = false; }
+  // the flies
+  for (const f of [...z.flies]) {
+    f.beat += dt; const hit = z.spraying && Math.hypot(f.x - z.aim[0], f.y - z.aim[1]) < MIST + (f.boss ? 6 : 0);
+    if (hit) { f.wet += dt; if (f.wet > (f.boss ? .85 : f.spot ? .28 : .47)) { if (f.boss) { z.boss = 2; flySay("You got the big one! It's still looking at you.", 2); } dropFly(f); continue; } if (f.boss && Math.random() < dt * 5) { f.spot = null; f.air = 2; f.to = [40 + Math.random() * 280, 50 + Math.random() * 190]; } } else f.wet = Math.max(0, f.wet - dt * (f.boss ? .12 : .5));
+    if (f.spot && f.sat >= 0) {      // sitting on the horse
+      f.sat += dt; if (playing) z.cross += dt * (f.boss ? .03 : .011);
+      if (f.sat > (f.face ? 1.800 : 2.600)) { if (playing) { if (f.face) { stomp("toss"); flySay(z.name + " shook one off. Get it now!", 1.200); } else { z.cross += f.boss ? .1 : .055; stomp("stomp"); flySay(f.boss ? "The horsefly bit! That one hurt." : ["Stomp! That one bit.", "Swish! " + z.name + " is not amused.", "Stomp! You felt that in the floor."][Math.floor(Math.random() * 3)], 1.100); } } f.spot = null; f.air = 1.500 + Math.random() * 1.800; f.to = [f.x + (Math.random() - .5) * 120, Math.max(40, f.y - 50)]; }
+      continue;
+    }
+    f.air -= dt; const dx = f.to[0] - f.x, dy = f.to[1] - f.y, far = Math.hypot(dx, dy), fast = f.boss ? 150 : 130; f.x += (dx / (far || 1) * Math.min(fast, far * 6) + Math.sin(f.beat * 9) * 34) * dt; f.y += (dy / (far || 1) * Math.min(fast, far * 6) + Math.cos(f.beat * 11) * 34) * dt;
+    if (f.spot) { if (far < 5) { [f.x, f.y] = f.to; f.sat = 0; } }
+    else if (far < 14) { if (f.air > 0) f.to = [30 + Math.random() * 300, 40 + Math.random() * 190]; else { f.face = !f.boss && Math.random() < .2; const spots = f.face ? FACE_SPOTS : FLY_SPOTS; f.spot = spots[Math.floor(Math.random() * spots.length)]; f.to = onHorse(f.spot); f.to = [f.to[0] + (Math.random() - .5) * 8, f.to[1] + (Math.random() - .5) * 8]; f.sat = -1; } }
+  }
+  // Niko helps, in his way
+  if (playing && !z.niko && FLY_SECONDS - z.left > z.nikoAt) z.niko = {x:-100, got:false};
+  if (z.niko && z.niko.x < 480) { const n = z.niko; n.x += 120 * dt; const f = !n.got && n.x > 60 && z.flies.filter(f => !f.boss).sort((a, b) => Math.abs(a.x - n.x - 90) - Math.abs(b.x - n.x - 90))[0]; if (f && Math.abs(f.x - n.x - 90) < 40) { n.got = n.x; f.x = n.x + 88; f.y = 226; dropFly(f); flySay("Snap! Niko got one. He regrets it.", 1.800); yap(); } const hop = n.got ? Math.max(0, 1 - Math.abs(n.x - n.got - 14) / 32) * 34 : 0; $("flyNiko").setAttribute("transform", `translate(${n.x.toFixed(1)} ${(-hop).toFixed(1)})`); }
+  if (!playing) return;
+  while (z.toCome && z.flies.length < 5) { z.toCome--; z.flies.push(newFly()); }
+  if (!z.boss && (z.got >= FLIES - 5 || z.left < 13)) { z.boss = 1; z.flies.push(newFly(true)); flySay("Uh oh. HORSEFLY! Keep the spray on it.", 2.200); }
+  z.left = Math.max(0, z.left - dt); z.cross = Math.min(1, z.cross); flyMeters();
+  if (!z.flies.length && !z.toCome && z.boss) fliesOver(true); else if (!z.left || z.cross >= 1) fliesOver(false);
+}
+function drawSwarm() {
+  const z = swarm, c = $("flyAir"), w = c.clientWidth, r = Math.min(devicePixelRatio || 1, 2); if (!w) return; const pw = Math.round(w * r), ph = Math.round(c.clientHeight * r); if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
+  const q = c.getContext("2d"), k = pw / 360; q.setTransform(k, 0, 0, k, 0, 0); q.clearRect(0, 0, 360, 340);
+  const fly = (x, y, s, a, beat, dead) => { q.save(); q.translate(x, y); q.rotate(a); q.scale(s, s); oval(q, 0, 0, 7, 5.500, "#ffffff66"); const up = dead ? .9 : .6 + Math.abs(Math.sin(beat * 40)) * .6; oval(q, -1, -3.200 * up, 4.600, 2.300, "#e8f3ffd0", -.5); oval(q, -1, 3.200 * up, 4.600, 2.300, "#e8f3ffd0", .5); oval(q, -.5, 0, 4.200, 2.300, "#23232c"); oval(q, -1.500, -.6, 2, .8, "#6f86a8"); oval(q, 3.800, 0, 1.900, 1.900, "#15151b"); oval(q, 4.500, -1, .8, .8, "#b3261e"); oval(q, 4.500, 1, .8, .8, "#b3261e"); q.restore(); };
+  for (const f of z.fallen) { q.globalAlpha = Math.min(1, (2.500 - f.t) * 2); fly(f.x, f.y, f.boss ? 2.300 : 1.350, f.spin, 0, true); } q.globalAlpha = 1;
+  for (const f of z.flies) { const sit = f.spot && f.sat >= 0; if (f.boss && f.wet) { q.strokeStyle = "#ffffffaa"; q.lineWidth = 6; q.beginPath(); q.arc(f.x, f.y, 19, 0, 7); q.stroke(); q.strokeStyle = "#d8322a"; q.lineWidth = 4; q.beginPath(); q.arc(f.x, f.y, 19, -1.570, -1.570 + 6.283 * Math.min(1, f.wet / .85)); q.stroke(); } fly(f.x, f.y, f.boss ? 2.300 : 1.450, sit ? Math.sin(f.beat * 2) * .5 : Math.atan2(f.to[1] - f.y, f.to[0] - f.x) + Math.sin(f.beat * 9) * .4, sit ? 0 : f.beat); }
+  if (z.over) return;
+  // the mist, the target and the bottle
+  const [ax, ay] = z.aim, turn = Math.max(-1.050, Math.min(1.050, Math.atan2(ax - SPRAYER[0], SPRAYER[1] - 46 - ay))), nx = SPRAYER[0] + Math.sin(turn) * 62, ny = SPRAYER[1] - Math.cos(turn) * 62;
+  if (z.spraying) { const a = Math.atan2(ay - ny, ax - nx), px = -Math.sin(a), py = Math.cos(a), f = q.createLinearGradient(nx, ny, ax, ay); f.addColorStop(0, "#ffffffd8"); f.addColorStop(1, "#dff1ff50"); q.fillStyle = f; q.beginPath(); q.moveTo(nx + px * 2, ny + py * 2); q.lineTo(ax + px * MIST, ay + py * MIST); q.lineTo(ax - px * MIST, ay - py * MIST); q.lineTo(nx - px * 2, ny - py * 2); q.fill(); softSpot(q, ax, ay, MIST * 1.250, MIST * 1.250, "#ffffff", "c0"); }
+  for (const d of z.drops) oval(q, d.x, d.y, 1.700, 1.700, `rgba(255,255,255,${(.9 * (1 - d.t / d.life)).toFixed(2)})`);
+  const face = Math.hypot((ax - FACE[0]) / 1.150, ay - FACE[1]) < 30, ring = face ? "#d8322a" : "#54277a"; for (const [tone, wide] of [["#fffaf0", 5], [ring, 2.500]]) { q.strokeStyle = tone; q.lineWidth = wide; q.lineCap = "round"; q.beginPath(); q.arc(ax, ay, MIST, 0, 7); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { q.moveTo(ax + x * (MIST - 6), ay + y * (MIST - 6)); q.lineTo(ax + x * (MIST + 5), ay + y * (MIST + 5)); } if (face) { q.moveTo(ax - 9, ay - 9); q.lineTo(ax + 9, ay + 9); q.moveTo(ax + 9, ay - 9); q.lineTo(ax - 9, ay + 9); } q.stroke(); }
+  q.save(); q.translate(...SPRAYER); q.rotate(turn); const box = (x, y, l, t, rr, ...tones) => { const f = q.createLinearGradient(x, 0, x + l, 0); tones.forEach((t, i) => f.addColorStop(i / (tones.length - 1), t)); q.fillStyle = f; q.beginPath(); q.roundRect(x, y, l, t, rr); q.fill(); };
+  box(-20, -36, 40, 60, 9, "#ffffff", "#e7edf2", "#a9b6c2"); q.save(); q.beginPath(); q.roundRect(-16, -32, 32, 52, 6); q.clip(); q.fillStyle = "#cfd9e0"; q.fillRect(-16, -32, 32, 52); const high = 34 * z.full; q.fillStyle = z.empty ? "#e98b84" : "#59c06f"; q.fillRect(-16, 2 - high, 32, high + 20); q.fillStyle = "#ffffff55"; q.fillRect(-13, -32, 5, 52); q.restore(); box(-7, -44, 14, 9, 2, "#f0645a", "#d8322a", "#8f1a1c"); box(-9, -60, 18, 17, 4, "#f0645a", "#d8322a", "#8f1a1c"); box(-4, -64, 8, 6, 1.500, "#ffffff", "#9aa7b3"); q.strokeStyle = "#8f1a1c"; q.lineWidth = 4; q.beginPath(); q.moveTo(9, -52); q.quadraticCurveTo(z.spraying ? 14 : 20, -46, z.spraying ? 11 : 17, -36); q.stroke(); q.restore();
+}
+function fliesOver(won) {
+  const z = swarm; z.over = true; z.down = z.spraying = false; z.hold = 0; flyMeters(); if (!trying) huntDone("flies"); const left = z.flies.length + z.toCome;
+  if (won) { flySay(`Not one fly left, with ${z.left.toFixed(1)} seconds to spare! Enjoy it. They'll be back in four minutes.`); if (ac && musicOn && ac.state === "running") [72, 76, 79, 84].forEach((n, i) => tone(ac, "triangle", n, ac.currentTime + .05 + i * .1, .16, .16)); }
+  else { $("flyHero").removeAttribute("hidden"); stomp("toss"); flySay(`${z.cross >= 1 ? z.name + " has had enough!" : "Out of time!"} You got ${z.got}, but the flies won. The flies always win. Luckily, ${z.name} has a mask now. And a cape.`); }
+  $("flyNext").hidden = false; $("panel").scrollTop = 0;
+}
+{ const c = $("flyAir"), aim = e => { const b = c.getBoundingClientRect(), up = e.pointerType === "mouse" ? 0 : 46; swarm.aim = [Math.max(4, Math.min(356, (e.clientX - b.left) / b.width * 360)), Math.max(24, Math.min(290, (e.clientY - up - b.top) / b.width * 360))]; }; let finger = null;
+  c.addEventListener("pointerdown", e => { if (!swarm || swarm.over || finger !== null || e.button > 0) return; e.preventDefault(); c.focus({preventScroll:true}); finger = e.pointerId; try { c.setPointerCapture(finger); } catch {} startFlies(); aim(e); swarm.down = true; });
+  c.addEventListener("pointermove", e => { if (swarm && !swarm.over && (e.pointerId === finger || finger === null && e.pointerType === "mouse")) aim(e); });
+  for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) c.addEventListener(t, e => { if (e.pointerId !== finger) return; finger = null; if (swarm) swarm.down = false; }); c.addEventListener("contextmenu", e => e.preventDefault());
+  c.addEventListener("keydown", e => { if (swarm && !swarm.over && /^(Arrow|\s$)/.test(e.key)) { e.preventDefault(); startFlies(); swarm.turn[e.key] = true; } }); addEventListener("keyup", e => { if (swarm) swarm.turn[e.key] = false; }); c.addEventListener("blur", () => { if (swarm) swarm.turn = {}; }); }
+$("flyStart").onclick = () => { startFlies(); $("flyAir").focus({preventScroll:true}); };
+$("flyNext").onclick = () => { swarm = null; trying = false; $("flyPic").innerHTML = ""; $("flyCard").hidden = true; afterChores(); };
+
 // ===== PULL THE STRING! A hay cube bag, a dozen loose ends, and only one of them opens it =====
 const CUBE_LINES = {
   snap:["It came off in your hand. That was the string.", "Snap! It was a perfectly good end a second ago.", "You pulled the wrong side. There is always a wrong side.", "That one was just for decoration."],
@@ -4568,7 +4672,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -4662,6 +4766,7 @@ if (new URLSearchParams(location.search).get("try") === "cart") { trying = true;
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
 if (new URLSearchParams(location.search).get("try") === "cubes") { trying = true; $("nameCard").hidden = true; openCubes(); }      // or ?try=cubes for the hay cube bag
+if (new URLSearchParams(location.search).get("try") === "flies") { trying = true; $("nameCard").hidden = true; openFlies(); }      // or ?try=flies for the fly spray
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
   $("nameCard").hidden = true; setCourse("royal"); S = newRound("Violet"); S.done = true; startLap(() => { S = null; $("panel").hidden = false; chooseRide(); });
