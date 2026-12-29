@@ -39,7 +39,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #hideMap,#paused button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation;margin-bottom:10px}
 #paused{display:grid;grid-template-columns:1fr 1fr;gap:10px}#paused #resume{background:var(--red);color:#fff}
 .dirty #bonus,.dirty #courses,.dirty #about,.dirty #paysToday,.dirty #entries,.dirty #riders,.dirty #pick,.dirty #makers,.dirty #hint{display:none!important}
-#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo,#cubeNext,#cubeStart,#flyStart,#flyNext{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
+#goMuck,#muckNext,#billNext,#keysNext,#parkGo,#feedGo,#mazeGo,#cartGo,#stackGo,#ringGo,#cubeNext,#cubeStart,#flyStart,#flyNext,#barrowNext{width:100%;background:var(--red);color:#fff;font-size:19px;touch-action:manipulation}
 #chores p{font-weight:700}
 #billCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#billText{font-weight:700;min-height:2.7em;margin:10px 0}#billText[hidden]+#table{margin-top:10px}#soldText{font-weight:700;font-size:18px;line-height:1.3;text-align:center;margin:12px 0 0}#soldText:empty{display:none}#billNext{margin-top:12px}
 #bill{position:relative;background:#fff;border:1px solid #d3c1de;border-radius:6px;padding:8px 14px}#billLines{list-style:none;margin:0;padding:0;font-size:15px}#billLines li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#billLines li:last-child{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-weight:700}
@@ -73,6 +73,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #cubeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;width:min(560px,100%)}#cubeCard h1{font-size:28px;margin:0}#cubeText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#cubeScene svg{display:block;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#cubeScene.zip,#cubeScene.zip svg{touch-action:none;cursor:grab}
 .end{cursor:pointer;-webkit-tap-highlight-color:transparent}.end:focus{outline:none}.end:focus-visible{outline:3px solid #ffb84a}.end.twitch .thread{animation:twitch .5s ease-in-out}.end.sway .thread{animation:sway .9s ease-in-out}@keyframes sway{50%{transform:rotate(10deg)}}#sackEnds.wait{opacity:.45}#sackEnds{transition:opacity .15s}.end.gone{pointer-events:none}.end.gone .thread{transition:transform .5s ease-in,opacity .5s}.end.snap .thread,.end.hay .thread{transform:translate(14px,90px) rotate(150deg);opacity:0}.end.knot .thread{transform:scale(.55,.32);transition:transform .15s}@keyframes twitch{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(7deg)}}
 #cubeHorse.huff{animation:huff .5s ease-in-out infinite alternate}@keyframes huff{to{transform:translate(3px,-5px)}}#cubeHorse{transition:transform .7s}#cubeHorse.munch{transform:translate(6px,16px)}#cubeNiko[hidden]{display:none}.tug{animation:tug .5s ease-in-out infinite alternate}@keyframes tug{to{transform:translateX(5px)}}#cubeDo{margin-top:12px;min-height:54px}#cubeZip{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}@media(max-width:480px){#cubeCard{padding:12px 10px}#cubeText{font-size:16px}}@media(prefers-reduced-motion:reduce){#cubeHorse.huff,.tug{animation:none}}
+#barrowCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#barrowCard h1{font-size:26px;margin:0}#barrowText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#barrowPic{display:block;position:static;width:min(100%,max(200px,calc((100vh - 372px)*1.059)));width:min(100%,max(200px,calc((100dvh - 372px)*1.059)));height:auto;aspect-ratio:360/340;margin:0 auto;border-radius:10px;touch-action:none;-webkit-touch-callout:none}#barrowPic:focus{outline:none}#barrowPic:focus-visible{outline:3px solid #ffb84a}#barrowBars{display:flex;gap:16px;margin-top:8px}.gauge{display:flex;align-items:center;gap:8px;flex:1}.gauge div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}.gauge i{display:block;height:100%;background:#7a3fa0}.gauge b{min-width:32px;text-align:right}#barrowPads{display:flex;gap:8px;margin-top:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#barrowPads[hidden]{display:none}#barrowPads button{flex:1;min-width:0;min-height:62px;padding:6px 2px;font-size:19px;background:var(--plum);color:var(--cream);touch-action:none}#barrowPads #barrowGo{flex:1.7;background:var(--red);color:#fff}#barrowPads button.on{filter:brightness(1.3);transform:translateY(2px)}#barrowNext{margin-top:10px;min-height:62px}@media(max-width:480px){#barrowCard{padding:12px 10px}#barrowText{font-size:16px;min-height:3.9em}}@media(max-height:700px){#barrowCard h1{display:none}}@media(max-height:560px){#barrowText{min-height:1.3em}#barrowPads button{min-height:48px}}
 #flyCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#flyCard h1{font-size:26px;margin:0}#flyText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#flyScene{position:relative;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#flyScene svg{display:block;width:100%}#flyAir{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}#flyAir:focus{outline:none}#flyAir:focus-visible{outline:3px solid #ffb84a;outline-offset:-3px}#flyDo{position:absolute;left:10px;right:10px;bottom:8px;pointer-events:none}#flyDo button{pointer-events:auto;touch-action:manipulation;box-shadow:0 3px 12px #0007}#flyTemper{display:flex;align-items:center;gap:10px;margin:6px 0 0}#flyTemper div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyMood{display:block;height:100%;background:#2f8a44}
 #flyHorse{transform-origin:200px 240px}#flyHorse.stomp{animation:flystomp .45s}@keyframes flystomp{30%{transform:translateY(-7px) rotate(-1.5deg)}60%{transform:translateY(2px)}}#flyHorse.toss{animation:flytoss .5s}@keyframes flytoss{25%{transform:rotate(-2.5deg)}60%{transform:rotate(2deg)}}#flyHorse .tl{transform-origin:90px 110px;animation:swish 1.6s ease-in-out infinite alternate}#flyHorse.stomp .tl{animation:swish .15s ease-in-out infinite alternate}@keyframes swish{from{transform:rotate(-3deg)}to{transform:rotate(13deg)}}#flyHero[hidden]{display:none}@media(max-width:480px){#flyCard{padding:10px 10px 12px}#flyText{font-size:16px}}@media(max-height:480px){#flyCard:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:8px;width:min(640px,100%)}#flyScene{width:calc((100vh - 175px)*1.05);grid-column:1;grid-row:1/6}#flyDo button{min-height:40px;padding:4px}}@media(prefers-reduced-motion:reduce){#flyHorse,#flyHorse .tl{animation:none!important}}
 #flyClock,#cubeClock,#keysClock{display:flex;align-items:center;gap:10px;margin:10px 0 0}#flyClock div,#cubeClock div,#keysClock div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyBar,#cubeBar,#keysBar{display:block;height:100%;background:var(--red)}#flyLeft,#cubeLeft,#keysLeft{min-width:6em;text-align:right;font-variant-numeric:tabular-nums}#keysNext{margin-top:12px}
@@ -332,6 +333,13 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
     <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
   </div>
+  <div id="barrowCard" hidden>
+    <h1>One Trip!</h1>
+    <p id="barrowText" role="status"></p>
+    <canvas id="barrowPic" tabindex="0" aria-label="A rider pushing an overloaded wheelbarrow to the manure pit. Hold space to push, and use the left and right arrow keys to balance"></canvas>
+    <div id="barrowBars"><div class="gauge"><span>Time</span><div><i id="barrowTime"></i></div><b id="barrowLeftover"></b></div><div class="gauge"><span>Arms</span><div><i id="barrowArms"></i></div></div></div>
+    <div id="barrowPads"><button id="barrowL">&#9664; Left</button><button id="barrowR">Right &#9654;</button><button id="barrowGo">Hold to push</button></div><button id="barrowNext" hidden>Back to riding</button>
+  </div>
   <div id="flyCard" hidden>
     <h1>Fly Season!</h1>
     <p id="flyText" role="status"></p>
@@ -448,6 +456,8 @@ const MAZE_CELLS = 160, HOP_SECONDS = 10, HOPS = 4, HELP_SECONDS = 75;      // m
 const FEED_ON = true;        // change to false to take Feed Time! off the list
 const FLIES_ON = true;       // change to false to take Fly Season! off the list. ?try=flies opens it on its own
 const FLY_SECONDS = 30, FLIES = 21, SPRAY_SECONDS = 3, REFILL_SECONDS = 3.5;      // time to clear them, how many (plus one horsefly), and how long the bottle lasts and takes to refill
+const BARROW_ON = false;     // still being tested. Change to true to put One Trip! (the wheelbarrow) on the list. ?try=barrow opens it on its own
+const BARROW_SECONDS = 32, BARROW_FAR = 1480;      // time to reach the manure pit, and how far away it is
 const CUBES_ON = true;       // change to false to take Pull the String! (the hay cube bag) off the list. ?try=cubes opens it on its own
 const STRING_SECONDS = 16;   // time to get the bag open
 const FEED_SIZES = [4, 5, 6], FLASH_SECONDS = 1;      // ingredients for each horse, and how long each one shows
@@ -1212,9 +1222,9 @@ function rideOver(name) {
   arriving = setTimeout(arrived, trip * 1000);
 }
 function arriveScene(name, place, by) {      // by: fancy, cart or scooter
-  const mine = by === "fancy", cart = by !== "scooter", p = newRide ? ridePlace(place) : null; if (!p) { $("arrive").classList.remove("rich"); $("arrive").style.background = $("lane").innerHTML = ""; $("rideFront")?.remove(); $("grounds").innerHTML = showGrounds(); }
+  flexing = mighty; const mine = by === "fancy", cart = by !== "scooter", p = newRide ? ridePlace(place) : null; if (!p) { $("arrive").classList.remove("rich"); $("arrive").style.background = $("lane").innerHTML = ""; $("rideFront")?.remove(); $("grounds").innerHTML = showGrounds(); }
   $("ride").innerHTML = mine ? `<svg viewBox="0 0 300 226" role="img" aria-label="The rider arrives in a very expensive golf cart">${luxuryCart(turnedOut(RIDERS[rider]), dressed(HORSES[name]))}</svg>` : cart ? (newRide ? newGolfCart : golfCart)(turnedOut(RIDERS[rider]), dressed(HORSES[name])) : (newRide ? newScooter : scooter)(turnedOut(RIDERS[rider]));
-  $("ride").insertAdjacentHTML("beforeend", (p?.dark ? headlight(...mine ? [284, 142] : cart ? [270, 163] : [214, 112]) : "") + nikoRuns());
+  $("ride").insertAdjacentHTML("beforeend", (p?.dark ? headlight(...mine ? [284, 142] : cart ? [270, 163] : [214, 112]) : "") + nikoRuns()); flexing = 0;
 }
 function palsJoin(pals) {      // Buddy, Bailey or both run along behind Niko, and somebody wants them back
   pals.forEach((k, i) => $("ride").insertAdjacentHTML("beforeend", `<svg class="pal" viewBox="-88 -108 192 112" aria-hidden="true" style="right:${152 + i * 58}%"><ellipse cx="4" cy="0" rx="58" ry="5" fill="#0003"/><g class="hop" style="animation-delay:-${i * .13}s"><g class="one">${dogArt(k, 0)}</g><g class="two">${dogArt(k, 1)}</g></g></svg>`));
@@ -1226,13 +1236,13 @@ function yap() {      // Niko calls out two barks as he runs
   el.classList.add("barking"); yaps.push(setTimeout(() => el.classList.remove("barking"), 850));
   if (ac && musicOn && ac.state === "running") for (const wait of [.03, .45]) woof(ac, ac.currentTime + wait);
 }
-function arrived() { clearTimeout(arriving); yaps.forEach(clearTimeout); yaps = []; arriving = 0; $("arrive").hidden = true; $("ride").innerHTML = $("grounds").innerHTML = $("lane").innerHTML = ""; $("rideFront")?.remove(); $("palCall")?.remove(); $("ride").style.removeProperty("--far"); document.activeElement?.blur(); if ((rideTest || dogTest) && afterTest) afterTest(); }
+function arrived() { if (arriving) mighty = 0; clearTimeout(arriving); yaps.forEach(clearTimeout); yaps = []; arriving = 0; $("arrive").hidden = true; $("ride").innerHTML = $("grounds").innerHTML = $("lane").innerHTML = ""; $("rideFront")?.remove(); $("palCall")?.remove(); $("ride").style.removeProperty("--far"); document.activeElement?.blur(); if ((rideTest || dogTest) && afterTest) afterTest(); }
 $("arrive").onclick = arrived;
 addEventListener("keydown", e => { if (arriving && !e.repeat && !/^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) { e.preventDefault(); arrived(); } });
 
 const wheel = (x, y, r) => `<g class="wheel"><circle cx="${x}" cy="${y}" r="${r}" fill="#1b1720"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="#d9d5de"/><path d="M${x - r * .5} ${y}H${x + r * .5}M${x} ${y - r * .5}V${y + r * .5}" stroke="#77727f" stroke-width="${r * .14}"/></g>`;
 const puffs = (x, y) => [0, .23, .46].map(wait => `<circle class="puff" cx="${x}" cy="${y}" r="7" fill="#fff6e2" style="animation-delay:-${wait}s"/>`).join("");
-const sleeve = (d, w) => newArt ? artArm(d, w, 10) : `<path d="${d}" fill="none" stroke="${w.coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+const sleeve = (d, w) => flexing ? mightyArm(d, w) : newArt ? artArm(d, w, 10) : `<path d="${d}" fill="none" stroke="${w.coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
 const hand = (x, y, w) => `<circle cx="${x}" cy="${y}" r="6" fill="${w.skin}"/>`;
 const helmet = `<path d="M-17 -157Q-18 -182 0 -182Q18 -182 17 -157Q0 -164 -17 -157Z" fill="#1b1720"/><path d="M-15 -160Q0 -167 15 -160L17 -155Q0 -161 -17 -155Z" fill="#3a3344"/><circle cx="0" cy="-182" r="2.500" fill="#3a3344"/>`;
 function golfCart(w, h) {      // the horse's saddle rides in the back
@@ -2643,6 +2653,160 @@ function celebrate(h, name, w, who) {
   </g>${niko(302, 264, .72)}</svg>`;
 }
 
+// ===== ONE TRIP!: an overloaded wheelbarrow, and a long way to the manure pit =====
+let wb = null, mighty = 0, flexing = 0;      // mighty: big arms for the next ride to the ring. 1 is big, 2 is silly
+const PILE = [7, 6, 5, 5, 4, 3].flatMap((n, row) => Array.from({length:n}, (_, i) => ({x:-76 + (i - (n - 1) / 2) * 14.5, y:-56 - row * 13.5, high:row / 5, kind:["dung", "dung", "chips", "dung", "hay"][(i * 3 + row * 2) % 5], turn:(i * 5 + row) % 6}))), HALF_LOAD = 15, PLANK_AT = BARROW_FAR - 140;
+const bigArm = (s, w) => {      // one enormous flexed arm, facing you. s is -1 or 1
+  const skin = fade(s * 16, -150, s * 60, -104, paler(w.skin, .3), w.skin, deeper(w.skin, .3)), up = `M${s * 12} -129C${s * 22} -137 ${s * 25} -160 ${s * 41} -159C${s * 55} -158 ${s * 60} -143 ${s * 66} -130C${s * 71} -116 ${s * 60} -103 ${s * 46} -104C${s * 34} -96 ${s * 22} -99 ${s * 13} -109Z`, fore = `M${s * 49} -110C${s * 75} -108 ${s * 82} -140 ${s * 65} -176H${s * 50}C${s * 50} -160 ${s * 44} -146 ${s * 48} -132Z`;
+  return filled(up, skin, `stroke="${deeper(w.skin, .4)}" stroke-width="1.200"`) + filled(fore, fade(s * 46, 0, s * 78, 0, paler(w.skin, .2), w.skin, deeper(w.skin, .22)), `stroke="${deeper(w.skin, .4)}" stroke-width="1.200"`) + glow(s * 40, -148, 11, 8, "#ffffff", .5) + lines(`M${s * 28} -139C${s * 34} -128 ${s * 48} -127 ${s * 55} -138M${s * 27} -106C${s * 36} -113 ${s * 46} -112 ${s * 52} -108`, deeper(w.skin, .4), 1.500) + lines(`M${s * 38} -157l${s * 3} 7l${s * -2} 5l${s * 4} 5M${s * 64} -160l${s * 2} 10l${s * -3} 8l${s * 3} 9`, "#7d8fb5", 1.200, `opacity=".7"`)
+    + `<circle cx="${s * 57}" cy="-181" r="9" fill="${w.skin}" stroke="${deeper(w.skin, .4)}" stroke-width="1.200"/>` + lines(`M${s * 52} -186v6M${s * 57} -188v7M${s * 62} -186v6`, deeper(w.skin, .35), 1.200) + filled(`M${s * 9} -131C${s * 16} -138 ${s * 24} -141 ${s * 27} -141L${s * 24} -133L${s * 31} -128L${s * 24} -121L${s * 29} -113L${s * 21} -111L${s * 22} -103L${s * 11} -106Z`, fade(0, -138, 0, -102, paler(w.coat, .25), w.coat, deeper(w.coat, .3)), `stroke="${deeper(w.coat, .5)}" stroke-width=".8"`);
+};
+function mightyArm(d, w) {      // the same arms, holding a steering wheel
+  const [a, b, c] = d.match(/-?[\d.]+ -?[\d.]+/g).map(p => p.split(" ").map(Number)), k = flexing > 1 ? 1.250 : 1, dark = deeper(w.skin, .4), long = Math.hypot(b[0] - a[0], b[1] - a[1]), turn = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  return lines(`M${b}L${c}`, dark, 16 * k) + lines(`M${b}L${c}`, w.skin, 14 * k) + `<g transform="translate(${a}) rotate(${turn.toFixed(1)})"><ellipse cx="${long * .55}" cy="-2" rx="${long * .62}" ry="${15 * k}" fill="${w.skin}" stroke="${dark}" stroke-width="1.200"/>${lines(`M${long * .3} ${5 * k}Q${long * .6} ${11 * k} ${long * .95} ${3 * k}`, dark, 1.300)}<ellipse cx="${long * .55}" cy="${-7 * k}" rx="${long * .3}" ry="${4 * k}" fill="#ffffff" opacity=".35"/><path d="M-7 -9L8 -13L6 -6L12 -2L6 3L11 9L-5 10Z" fill="${w.coat}" stroke="${deeper(w.coat, .5)}" stroke-width=".8"/></g>`;
+}
+function barrowArt(name) {      // every picture in the game, with the box it fits in
+  const w = turnedOut(RIDERS[rider]), friend = RIDERS[["Emma", "Bec", "Yannick"].find(x => x !== rider && RIDERS[x])], roll = dice(8), post = x => beam(x, 60, 9, 230), dung = filled("M-13 4C-16 -5 -8 -12 0 -12C9 -13 16 -5 13 4C10 11 -10 11 -13 4Z", fade(-8, -12, 9, 10, "#8a5a30", "#5f3a1a", "#38220e")) + lines("M-7 -3Q-2 -7 3 -4M-2 4Q4 1 8 4", "#a87440", 1.400) + lines("M-10 3l6 2M4 -9l5 3", "#d9b04c", 1.200);
+  const stall = x => `<path d="M${x} 118H${x + 128}V290H${x}Z" fill="#1d1009"/>${glow(x + 64, 196, 62, 80, "#ffc56b", .3)}${filled(`M${x} 196H${x + 128}V290H${x}Z`, fade(0, 196, 0, 290, "#b98352", "#8a5a30", "#593618"))}${lines(`M${x} 196H${x + 128}M${x} 230H${x + 128}M${x} 262H${x + 128}M${x + 4} 198L${x + 124} 288`, "#3d2410", 2.500)}${lines(Array.from({length:9}, (_, i) => `M${x + 10 + i * 13.500} 118V194`).join(""), "#8f8a99", 2.500)}${lines(`M${x} 118H${x + 128}V290M${x} 118V290`, "#4a2e14", 7)}`;
+  const pit = `${filled("M0 -8H12V-74H0ZM12 -8H190V0H0V-8Z", fade(0, -74, 0, 0, "#d5d1da", "#8d8896"))}<path d="M172 -100H190V0H172Z" fill="#a29dab"/><path d="M12 -8C18 -40 34 -52 52 -74C70 -104 96 -122 118 -104C142 -96 154 -66 172 -56V-8Z" fill="#4a2e16"/>${Array.from({length:60}, () => { const x = 18 + roll() * 150, top = -10 - 88 * Math.exp(-(((x - 106) / 52) ** 2)), y = -10 + (top + 12) * roll(); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.floor(roll() * 360)}) scale(${(.5 + roll() * .45).toFixed(2)})">${roll() < .75 ? `<path d="M-13 4C-16 -5 -8 -12 0 -12C9 -13 16 -5 13 4C10 11 -10 11 -13 4Z" fill="${["#6f4522", "#5f3a1a", "#7d5128"][Math.floor(roll() * 3)]}"/>` : lines("M-12 3L10 -6M-8 -5L12 4M-10 -1L9 1", "#dcb75a", 1.800)}</g>`; }).join("")}${lines("M150 -92V-150", "#6b4322", 5)}<rect x="104" y="-164" width="92" height="28" rx="4" fill="#fff6dc" stroke="#7a4e2a" stroke-width="2"/>${label("MANURE PIT", 150, -145.500, 14.500, "#54277a")}`;
+  return {
+    barn:[-270, 0, 606, 340, `<g transform="translate(-270 0)">${barnWall(620, 340, 290, 29)}</g>${beam(-270, 4, 620, 14)}${stall(-190)}${stall(-20)}<rect x="136" y="98" width="86" height="52" rx="4" fill="#fff6dc" stroke="#7a4e2a" stroke-width="2"/>${label("IT ALL FITS", 179, 121, 14, "#a3211b")}${label("- nobody, ever", 179, 138, 9.500, "#4a2e14")}${post(322)}${lines("M331 12V290", "#fffaf0", 3)}`],
+    tree:[-60, -110, 120, 114, filled("M-6 -44H6L9 0H-9Z", fade(-8, 0, 8, 0, "#a8764a", "#5d3a1e")) + filled("M-34 -40C-50 -58 -36 -78 -26 -78C-24 -98 6 -104 14 -86C34 -92 48 -66 34 -52C38 -36 16 -28 4 -34C-8 -26 -28 -28 -34 -40Z", fade(-20, -96, 22, -30, "#92c46f", "#5fa04a", "#3a7132"))],
+    pit:[-2, -168, 200, 170, pit], dung:[-17, -15, 34, 27, dung],
+    chips:[-17, -15, 34, 27, filled("M-13 5C-14 -4 -7 -11 1 -11C10 -11 15 -3 13 5C8 10 -9 10 -13 5Z", fade(-8, -10, 8, 9, "#fff3d3", "#f0d79c", "#c79f58")) + lines("M-8 0Q-5 -5 -1 -2M1 -7Q6 -8 7 -3M-3 5Q2 2 6 5M7 1l4 1", "#a87c3a", 1.300)],
+    hay:[-22, -17, 44, 31, `<path d="M-11 5C-12 -3 -6 -8 0 -8C8 -8 13 -2 11 5C6 9 -7 9 -11 5Z" fill="#b8902f"/>` + lines("M-18 4L10 -10M-15 -6L16 3M-10 9L12 -7M-19 -1L18 -2M-6 -13L5 9M2 -14L-8 8", "#e6c45f", 1.900) + lines("M-13 6L14 -6M-12 -9L10 8", "#fbe9a2", 1.200)],
+    splat:[-18, -9, 36, 12, `<path d="M-15 1C-16 -5 -8 -6 -4 -7C2 -9 9 -6 14 -2C19 2 -12 4 -15 1Z" fill="#553316"/>` + lines("M-8 -3Q-2 -6 4 -4", "#8a5a30", 1.400)],
+    tray:[-150, -80, 160, 82, lines("M-140 -50L-34 -43L0 -21", "#3f2610", 8) + lines("M-140 -50.500L-34 -44L0 -22", "#b98352", 4.500) + lines("M-104 -46L-108 -9M-88 -45L-104 -9M-113 -8H-99", "#4b4653", 5) + filled("M-131 -66H-22L-38 -34Q-41 -29 -48 -29H-101Q-109 -29 -113 -35Z", fade(0, -66, 0, -29, "#4fa36a", "#2f8048", "#1c5530"), `stroke="#143d22" stroke-width="1.500"`) + lines("M-133 -66H-20", "#8fd3a5", 4) + lines("M-118 -58H-40", "#ffffff", 2, `opacity=".35"`) + lines("M-149 -51L-131 -49.500", "#1b1720", 8)],
+    wheel:[-20, -20, 40, 40, `<circle r="18" fill="#1b1720"/><circle r="17.500" fill="none" stroke="#4b4653" stroke-width="3" stroke-dasharray="4 5"/><circle r="10.500" fill="#e8b93c"/>${lines("M-10 0H10M0 -10V10", "#9c7415", 2.500)}<circle r="3" fill="#5b4310"/>`],
+    top:[-42, -190, 84, 121, artStanding(w, true)], flex:[-42, -190, 84, 192, artStanding(w, true)], armL:[-92, -196, 90, 104, bigArm(-1, w)], armR:[2, -196, 90, 104, bigArm(1, w)],
+    friend:[-46, -190, 92, 194, `<ellipse cy="0" rx="30" ry="4" fill="#0003"/>` + artArm("M-16 -121L-30 -100L-32 -78", friend, 10) + `<circle cx="-32" cy="-74" r="5.500" fill="${friend.skin}"/>` + artStanding(friend, true) + artArm("M16 -121L32 -106L22 -122", friend, 10) + filled("M17 -139H32L30 -120H19Z", fade(17, 0, 32, 0, "#ffffff", "#cfc8d2")) + lines("M16 -139H33", "#8a5a30", 3) + `<circle cx="24" cy="-124" r="5.500" fill="${friend.skin}"/>`],
+    horse:[-6, -14, 352, 270, artHorse(HORSES[name])], niko:[-70, -60, 140, 66, niko(0, 0, .72)], dogA0:[-88, -108, 192, 112, dogArt(DOGS[0], 0)], dogA1:[-88, -108, 192, 112, dogArt(DOGS[0], 1)], dogB0:[-88, -108, 192, 112, dogArt(DOGS[1], 0)], dogB1:[-88, -108, 192, 112, dogArt(DOGS[1], 1)],
+  };
+}
+const barrowSay = (words, hold = 0) => { if (wb.hold > 0 && !hold) return; wb.hold = hold; $("barrowText").textContent = words; };
+function openBarrow() {
+  for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "cubeCard", "flyCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
+  $("barrowCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("barrowNext").hidden = true; $("barrowPads").hidden = false; const name = S?.name in HORSES ? S.name : "Violet", side = () => Math.random() < .5 ? -1 : 1;
+  const c = $("barrowPic"), k = Math.min(devicePixelRatio || 1, 2) * (c.clientWidth || 340) / 360, pics = {}, dog = Math.random() < .5 ? 0 : 1;
+  const run = wb = {name:horseName(name), who:turnedOut(RIDERS[rider]), pics, stage:"wait", t:0, left:BARROW_SECONDS, x:0, v:0, tip:0, spin:0, tired:0, set:1, step:0, load:PILE.length, falling:[], splats:[], straws:[], hold:0, drop:0, wind:0, sway:[Math.random() * 6, Math.random() * 6], press:{}, dog, dogX:null, calm:matchMedia("(prefers-reduced-motion:reduce)").matches,
+    things:[{kind:"hose", x:235}, ...shuffled(["mud", "wind", "chat", "dog"]).map((kind, i) => ({kind, x:450 + i * 225}))].map(q => ({...q, way:side()}))};
+  $("barrowText").textContent = "Hold the red button to push. If the pile leans, press the other way. Let go to rest your arms."; barrowMeters();
+  Promise.all(paintAll(barrowArt(name), k, pics)).then(() => { if (wb !== run) return; run.ready = true; let was = performance.now(); const go = now => { if (wb !== run) return; const dt = Math.min(.05, Math.max(0, (now - was) / 1000)); was = now; barrowStep(dt); drawBarrow(); requestAnimationFrame(go); }; drawBarrow(); requestAnimationFrame(go); });
+}
+function barrowMeters() {
+  const z = wb; $("barrowLeftover").textContent = Math.ceil(z.left) + " s"; $("barrowTime").style.width = z.left / BARROW_SECONDS * 100 + "%"; $("barrowArms").style.width = (1 - z.tired) * 100 + "%"; $("barrowArms").style.background = z.tired > .8 ? "#d8322a" : z.tired > .55 ? "#e08a3c" : "#2f8a44";
+}
+const climb = x => 30 * Math.max(0, Math.min(1, (x - PLANK_AT) / 110));      // the plank up to the pit
+const pileAt = (p, tip) => [p.x + tip * (8 + p.high ** 1.300 * 40), p.y + Math.abs(tip) * p.high * 7];
+function spill(n, way) {
+  const z = wb; for (let i = 0; i < n && z.load; i++) { const p = PILE[--z.load], [x, y] = pileAt(p, z.tip); z.falling.push({kind:p.kind, x:z.x + x, y:y - climb(z.x), vx:way * (45 + Math.random() * 60) + z.v * .5, vy:-40 - Math.random() * 70, turn:p.turn, spin:way * 5, wait:i * .06}); }
+  thud();
+}
+function barrowStep(dt) {
+  const z = wb; z.t += dt; if (z.hold > 0) z.hold -= dt;
+  for (const f of z.falling) { if ((f.wait -= dt) > 0) continue; f.vy += 520 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.turn += f.spin * dt; if (f.y > (f.floor ?? -4)) { f.done = true; if (!f.floor) { z.splats.push({kind:f.kind, x:f.x, turn:f.turn}); if (z.splats.length > 40) z.splats.shift(); } } } z.falling = z.falling.filter(f => !f.done);
+  for (const q of z.straws) { q.t += dt; q.x += q.vx * dt; q.y += Math.sin(q.t * 7 + q.turn) * 30 * dt; } z.straws = z.straws.filter(q => q.t < 1.800);
+  if (z.dogX !== null) { z.dogX += (z.v + 215) * dt; if (z.dogX > z.x + 420) z.dogX = null; }
+  if (z.stage === "dump") { if (z.t > z.at + z.dumped * .035 && z.load) { z.dumped++; const p = PILE[--z.load]; z.falling.push({kind:p.kind, x:z.x + 14 + Math.random() * 14, y:-92 - Math.random() * 26, vx:55 + Math.random() * 95, vy:-70 - Math.random() * 50, turn:p.turn, spin:6, wait:0, floor:-72 - Math.random() * 24}); if (z.dumped % 6 === 1) thud(); } if (z.t > z.at + 1.900) barrowShow(); return; }
+  if (z.stage === "topple") { if (z.t > z.at + 1.500) barrowShow(); return; }
+  if (z.stage !== "go") return;
+  z.left = Math.max(0, z.left - dt); const near = q => z.x > q.x && z.x < q.x + 125, mud = z.things.some(q => q.kind === "mud" && near(q)), chat = z.things.some(q => q.kind === "chat" && near(q)), plank = z.x > PLANK_AT;
+  if (z.drop > 0) z.drop -= dt;
+  const goal = z.press.go && z.drop <= 0 ? mud ? 46 : 84 : 0; z.v = goal > z.v ? Math.min(goal, z.v + 48 * dt) : Math.max(goal, z.v - 150 * dt); const up = z.v > 3; z.x += z.v * dt; z.step += z.v * dt / 15; z.set += ((up ? 0 : 1) - z.set) * Math.min(1, dt * 11);
+  if (up && !z.up) z.spin += (Math.random() < .5 ? -1 : 1) * (.25 + z.tired * .3); if (!up && z.up) thud(); z.up = up;
+  if (up) {
+    z.tired = Math.min(1, z.tired + dt * (.078 + (mud ? .035 : 0) + (chat ? .025 : 0))); const fast = z.v / 84, wild = .35 + fast * .6 + z.tired * 1.100;
+    const rock = (Math.sin(z.t * 1.700 + z.sway[0]) * .75 + Math.sin(z.t * 3.100 + z.sway[1]) * .55) * wild, lean = (z.press.right ? 1 : 0) - (z.press.left ? 1 : 0);
+    z.spin += (z.tip * (.9 + fast * .7 + z.tired * 1.600 + (plank ? 1 : 0)) + rock + lean * 4.200 + (z.wind > 0 ? z.blow * 2.100 : 0)) * dt; z.spin *= Math.exp(-1.600 * dt); z.tip += z.spin * dt;
+    if (z.t > (z.squeak || 0)) { z.squeak = z.t + 1.300 - fast * .5; if (ac && musicOn && ac.state === "running") tone(ac, "sine", 94 + Math.random() * 2, ac.currentTime + .01, .09, .025); }
+  } else { z.tired = Math.max(0, z.tired - dt * .34); z.tip *= Math.exp(-3 * dt); z.spin = 0; }
+  if (z.wind > 0) { z.wind -= dt; if (!z.calm && Math.random() < dt * 26) z.straws.push({x:z.x + (z.blow > 0 ? -270 : 130), y:-60 - Math.random() * 170, vx:z.blow * (260 + Math.random() * 120), t:0, turn:Math.random() * 6}); }
+  for (const q of z.things) if (!q.met && z.x > q.x) {
+    q.met = true;
+    if (q.kind === "hose") { z.spin += q.way * (.45 + z.v / 84 * 1.100); thud(); barrowSay("Who left the hose out?!", 1.800); }
+    if (q.kind === "mud") barrowSay("Mud! It's trying to keep your boots.", 2.200);
+    if (q.kind === "wind") { z.wind = 2.300; z.blow = q.way; if (z.load > HALF_LOAD + 1) { const p = PILE[--z.load]; z.straws.push({x:z.x + p.x, y:p.y, vx:q.way * 210, t:0, turn:0, big:true}); } if (ac && musicOn && ac.state === "running") hiss(ac, ac.currentTime + .01, 1.800, .14, 900); barrowSay("Here comes the wind. There goes the hay!", 2.200); }
+    if (q.kind === "chat") barrowSay("\"Got a sec?\" You do NOT got a sec.", 2.600);
+    if (q.kind === "dog") { z.dogX = z.x - 330; z.dogWay = q.way; barrowSay(call(DOGS[z.dog]), 2); }
+  }
+  if (z.dogX !== null && z.dogWay && z.dogX > z.x - 60) { z.spin += z.dogWay * 1.400; z.dogWay = 0; yap(); }
+  if (plank && !z.plank) { z.plank = true; barrowSay("The plank! Nice and steady...", 2); }
+  if (Math.abs(z.tip) >= 1) { const way = Math.sign(z.tip); spill(4, way); z.tip = way * .42; z.spin = -way * .15; if (z.load >= HALF_LOAD) barrowSay(["Splat! That's a bit you'll be sweeping up later.", "There goes some more. Nobody saw that.", "One more spill like that and it's all over!"][Math.min(2, (z.spills = (z.spills || 0) + 1) - 1)], 1.800); }
+  if (z.tired >= 1 && z.drop <= 0) { z.drop = 2.200; z.tired = .97; spill(8, Math.random() < .5 ? -1 : 1); barrowSay("Your arms said no! Give them a second.", 1.700); }
+  if (z.tired > .72 && !z.warned) { z.warned = true; barrowSay("Your arms are getting long! Let go and rest them.", 2.200); }
+  barrowMeters(); if (z.load < HALF_LOAD) return barrowOver("spill"); if (z.x >= BARROW_FAR) return barrowOver("won"); if (!z.left) barrowOver("late");
+}
+function barrowOver(how) {
+  const z = wb; z.how = how; z.kept = Math.round(z.load / PILE.length * 100); z.at = z.t; z.v = z.hold = z.dumped = 0; z.press = {}; z.stage = how === "won" ? "dump" : "topple"; for (const id of ["barrowL", "barrowR", "barrowGo"]) $(id).classList.remove("on"); if (!trying) gameDone("barrow");
+  if (how === "won") barrowSay("Tip it in!", 9); else { spill(z.load, z.tip < 0 ? -1 : 1); barrowSay(how === "late" ? "Out of time! And out of arms." : "It's going... it's going...", 9); }
+}
+function barrowShow() {      // the last picture: giant arms, or noodles
+  const z = wb; z.stage = "show"; z.at = z.t; z.hold = 0; $("barrowPads").hidden = true; $("barrowNext").hidden = false; $("panel").scrollTop = 0;
+  if (z.how === "won") { mighty = z.kept > 95 ? 2 : 1; barrowSay((z.kept > 95 ? "ONE TRIP! Every last bit of it! Your sleeves never stood a chance." : `ONE TRIP! You got there with ${z.kept}% of it. Look at those arms!`) + " " + z.name + " is impressed."); if (ac && musicOn && ac.state === "running") [60, 64, 67, 72, 76].forEach((n, i) => tone(ac, "triangle", n, ac.currentTime + .05 + i * .1, .18, .16)); }
+  else barrowSay((z.how === "late" ? "Too slow!" : "It's all over the path.") + " Should have made two trips. Niko thinks this is the best day of his life.");
+}
+function drawBarrow() {
+  const z = wb, cv = $("barrowPic"), dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (!w || !h) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const c = cv.getContext("2d"), k = w / 360, FLOOR = 290; c.setTransform(k, 0, 0, k, 0, 0); c.globalAlpha = 1; c.lineCap = c.lineJoin = "round"; c.textAlign = "center";
+  const put = (id, x, y, size = 1, turn = 0, wide = 1) => { const q = z.pics[id]; if (!q) return; c.save(); c.translate(x, y); if (turn) c.rotate(turn); c.scale(size * wide, size); c.drawImage(q.p, q.x, q.y, q.w, q.h); c.restore(); }, stroke = (tone, wide, ...pts) => { c.strokeStyle = tone; c.lineWidth = wide; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); };
+  const bubble = (words, x, y) => { c.font = "800 14px Barlow, sans-serif"; const wide = c.measureText(words).width + 20; x = Math.max(wide / 2 + 5, Math.min(355 - wide / 2, x)); c.fillStyle = "#fffaf0"; c.strokeStyle = "#54277a"; c.lineWidth = 2; c.beginPath(); c.roundRect(x - wide / 2, y - 17, wide, 25, 9); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x - 6, y + 7); c.lineTo(x, y + 16); c.lineTo(x + 6, y + 7); c.fill(); c.fillStyle = "#2a1636"; c.fillText(words, x, y); };
+  const cam = z.stage === "show" ? BARROW_FAR + 300 : z.x - 256, sky = c.createLinearGradient(0, 0, 0, 240); sky.addColorStop(0, "#6fb9e4"); sky.addColorStop(1, "#dff2f7"); c.fillStyle = sky; c.fillRect(0, 0, 360, 250);
+  for (let i = 0; i < 9; i++) { const x = i * 210 - cam * .15 - 60; if (x > -70 && x < 430) { c.globalAlpha = .85; oval(c, x, 60 + i * 37 % 50, 34, 11, "#fff"); oval(c, x + 14, 52 + i * 37 % 50, 20, 13, "#fff"); c.globalAlpha = 1; } }
+  c.fillStyle = "#a9cf86"; c.beginPath(); c.moveTo(0, 260); for (let x = 0; x <= 360; x += 20) c.lineTo(x, 186 + Math.sin((x + cam * .3) / 74) * 13 + Math.sin((x + cam * .3) / 31) * 4); c.lineTo(360, 260); c.fill();
+  for (let i = -1; i < 14; i++) { const x = i * 118 + i * i * 7 % 40 - cam * .55; if (x > -70 && x < 430) put("tree", x, 226, .75 + i * i % 4 * .12); }
+  const grass = c.createLinearGradient(0, 218, 0, 340); grass.addColorStop(0, "#9cc96f"); grass.addColorStop(1, "#5f983f"); c.fillStyle = grass; c.fillRect(0, 218, 360, 122);
+  if (z.stage === "show") return showEnd(c, z, put, stroke, bubble);
+  const off = -(((cam % 60) + 60) % 60); for (let x = off; x < 370; x += 60) { stroke("#e9e2d6", 7, [x, 208], [x, 256]); } for (const y of [218, 236]) stroke("#fffaf0", 5, [-5, y], [365, y]);
+  const path = c.createLinearGradient(0, 262, 0, 330); path.addColorStop(0, "#d8b985"); path.addColorStop(1, "#b48a55"); c.fillStyle = path; c.fillRect(0, 266, 360, 56); c.fillStyle = "#8b683c55"; for (let i = 0; i < 16; i++) { const x = (((i * 47 - cam) % 400) + 400) % 400 - 20; c.beginPath(); c.ellipse(x, 272 + i * 29 % 46, 5 + i % 3 * 2, 1.700, 0, 0, 7); c.fill(); }
+  if (cam < 360) put("barn", -cam, 0);
+  put("pit", BARROW_FAR + 8 - cam, FLOOR);
+  // what's in the way
+  for (const q of z.things) { const x = q.x - cam; if (x < -220 || x > 420) continue;
+    if (q.kind === "hose") { c.lineWidth = 8; c.strokeStyle = "#1c5530"; c.beginPath(); c.moveTo(x - 26, 262); c.bezierCurveTo(x + 26, 270, x - 26, 296, x + 12, 322); c.stroke(); c.lineWidth = 5; c.strokeStyle = "#43b066"; c.stroke(); }
+    if (q.kind === "mud") { oval(c, x + 62, 294, 74, 13, "#4d3216"); oval(c, x + 56, 291, 60, 8, "#6b4822"); oval(c, x + 34, 289, 18, 2.500, "#ffffff40"); oval(c, x + 92, 294, 12, 2, "#ffffff40"); }
+    if (q.kind === "chat") { put("friend", x + 62, 272, .8); if (x < 330) bubble(x > 170 ? "Got a sec?" : x > 40 ? "So, about my horse..." : "Okay! Text me!", x + 62, 108); } }
+  const px = PLANK_AT - cam; if (px < 380) { stroke("#5d3a1e", 9, [px + 58, FLOOR - 4], [px + 58, FLOOR - 13]); stroke("#4a2e14", 9, [px, FLOOR + 1], [px + 110, FLOOR - 29], [BARROW_FAR - cam + 12, FLOOR - 29]); stroke("#c48d55", 5, [px, FLOOR], [px + 110, FLOOR - 30], [BARROW_FAR - cam + 12, FLOOR - 30]); }
+  for (const f of z.splats) { const x = f.x - cam; if (x > -30 && x < 390) { if (f.kind === "dung") put("splat", x, FLOOR + 7); else put(f.kind, x, FLOOR + 3, .7, f.turn); } }
+  if (z.dogX !== null) put((z.dog ? "dogB" : "dogA") + Math.floor(z.t * 7) % 2, z.dogX - cam, 268 - Math.abs(Math.sin(z.t * 11)) * 5, .62);
+  // the wheelbarrow and whoever is pushing it
+  const shake = z.calm ? 0 : Math.sin(z.t * 47) * z.tired * z.tired * (1 - z.set) * 1.600, by = FLOOR - climb(z.x), slope = z.x > PLANK_AT && z.x < PLANK_AT + 110 ? -.265 : 0, dump = z.stage === "dump" ? Math.min(1, (z.t - z.at) / .45) : 0, fall = z.stage === "topple" ? Math.min(1, (z.t - z.at) / .4) : 0;
+  const turn = slope * .6 + (z.stage === "go" ? (z.set - .5) * -.1 : -.05) + z.tip * .05 + dump * .95 + fall * .1, wx = z.x - cam, at = (x, y) => [wx + Math.cos(turn) * x - Math.sin(turn) * (y + 18), by - 18 + Math.sin(turn) * x + Math.cos(turn) * (y + 18)], grip = at(-143, -51);
+  const long = 26 + z.tired * 62, rx = Math.max(24, grip[0] - long), ry = FLOOR - climb(z.x - 143 - long), lean = .2 - z.tired * .42 + slope * -.3 + fall * -.2;
+  oval(c, wx - 74, by + 5, 78, 5, "#0000002e"); oval(c, rx, ry + 4, 24, 4, "#0000002e");
+  c.save(); c.translate(rx, ry); c.scale(.82, .82); const moving = z.v > 3, swing = i => moving ? Math.sin(z.step + i * Math.PI) : i ? -.45 : .5, lift = i => moving ? Math.max(0, Math.cos(z.step + i * Math.PI)) * 9 : 0, boots = z.who.boots || "#211c26";
+  for (const i of [1, 0]) { const fx = swing(i) * 21, fy = -lift(i), kx = fx * .45 + 7, ky = -38 + fy * .5; stroke(i ? "#cfc5b4" : "#f6f0e4", 15, [i * 2 - 1, -72], [kx, ky]); stroke(i ? "#15111a" : boots, 12.500, [kx, ky], [fx, fy - 8]); stroke(i ? "#15111a" : boots, 8, [fx - 1, fy - 4], [fx + 10, fy - 4]); }
+  c.translate(0, -70); c.rotate(lean); c.translate(0, 70 - (moving ? Math.abs(Math.sin(z.step)) * 2 : 0)); put("top", 0, 0);
+  if (z.tired > .3) { c.globalAlpha = Math.min(.5, (z.tired - .3) * .8); oval(c, 0, -152, 14, 17, "#e2382b"); c.globalAlpha = 1; }
+  if (z.tired > .45 && z.set < .6 || fall) { c.fillStyle = "#fff"; c.strokeStyle = "#7d2430"; c.lineWidth = 1.500; c.beginPath(); c.roundRect(-7.500, -145, 15, 8, 3); c.fill(); c.stroke(); stroke("#7d2430", .9, [-7, -141], [7, -141]); for (const x of [-3.500, 0, 3.500]) stroke("#7d2430", .8, [x, -145], [x, -137]); for (let i = 0; i < 3; i++) { const q = (z.t * 1.500 + i / 3) % 1; c.globalAlpha = 1 - q; oval(c, (i - 1) * 16 - 4 - q * 8, -178 + q * q * 26 - q * 8, 2.200, 3.200, "#7cc7ef"); } c.globalAlpha = 1; }
+  c.restore();
+  // arms that stretch the longer they hold on
+  const turnUp = lean, sh = [rx + .82 * (Math.sin(turnUp) * 48 + 6), ry - .82 * (70 + Math.cos(turnUp) * 49)], red = Math.min(.75, z.tired * .8), tone = blend(z.who.coat, "#e2382b", red), skin = blend(z.who.skin, "#e2382b", red * .8), sag = 10 + z.tired * 90 * (1 - z.set * .3);
+  const arm = (dx, dark) => { const a = [sh[0] + dx, sh[1]], b = fall ? [sh[0] + 40 + dx, ry - 6] : [grip[0] + dx * .4 + shake, grip[1] + shake], m = [(a[0] + b[0]) / 2 - 4, Math.min(ry + 12, Math.max(a[1], b[1]) + sag)]; for (const [t, wide] of [[deeper(tone, .45), 11], [dark ? deeper(tone, .18) : tone, 9]]) { c.strokeStyle = t; c.lineWidth = wide; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(m[0], m[1], b[0] - 4, b[1]); c.stroke(); } oval(c, b[0], b[1], 5.500, 5, skin); };
+  arm(9, true);
+  // the pile sits in the tray, so the tray goes over it
+  const flip = z.stage === "topple" ? fall * (z.tip < 0 ? -.35 : .35) : 0; c.save(); c.translate(wx, by - 18); c.rotate(turn + flip); c.translate(0, 18); for (let i = 0; i < z.load; i++) { const p = PILE[i], [x, y] = pileAt(p, z.tip); put(p.kind, x + shake * p.high * 2, y, 1, p.turn + z.tip * p.high * .5); } put("tray", 0, 0); c.restore(); put("wheel", wx, by - 18, 1, z.x / 18);
+  arm(0, false);
+  for (const f of z.falling) if (f.wait <= 0) put(f.kind, f.x - cam, FLOOR + f.y, 1, f.turn); for (const q of z.straws) { c.globalAlpha = Math.min(1, (1.800 - q.t) * 2); if (q.big) put("hay", q.x - cam, FLOOR + q.y, 1, q.t * 6); else { const a = Math.sin(q.t * 7 + q.turn) * .5; stroke("#e6c45f", 2, [q.x - cam, FLOOR + q.y], [q.x - cam + Math.cos(a) * 13, FLOOR + q.y + Math.sin(a) * 13]); } c.globalAlpha = 1; }
+  // how far is left
+  c.fillStyle = "#2a1636aa"; c.beginPath(); c.roundRect(40, 10, 280, 12, 6); c.fill(); c.fillStyle = "#ffcf3f"; c.beginPath(); c.roundRect(42, 12, Math.max(8, 276 * Math.min(1, z.x / BARROW_FAR)), 8, 4); c.fill(); put("dung", 326, 17, .7);
+}
+function showEnd(c, z, put, stroke, bubble) {      // the picture at the end
+  const t = z.t - z.at, w = z.who, FEET = 322; for (const y of [226, 246]) stroke("#fffaf0", 6, [-5, y], [365, y]); for (let x = 16; x < 370; x += 82) stroke("#e9e2d6", 8, [x, 214], [x, 268]);
+  if (z.how === "won") {
+    const grow = Math.max(0, Math.min(1, (t - .35) / .5)), pop = grow ? 1 + Math.sin(grow * Math.PI) * .3 : 0, size = (z.kept > 95 ? 1.320 : 1) * (grow ? .25 + .75 * grow : .25) * (pop || 1) * (1 + (z.calm ? 0 : Math.sin(t * 5) * .025)); c.save(); c.translate(118, 160); if (!z.calm) c.rotate(t * .25); c.fillStyle = "#ffe48a88"; for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-22, -260); c.lineTo(22, -260); c.fill(); } c.restore();
+    put("horse", 352, 206, .46, 0, -1); if (t > .9) bubble(z.kept > 95 ? "Oh. My." : "Well, hello.", 300, 186); oval(c, 118, FEET + 2, 42, 6, "#0003"); c.save(); c.translate(118, FEET); c.scale(1.250, 1.250); put("flex", 0, 0); for (const [id, s] of [["armL", -1], ["armR", 1]]) { c.save(); c.translate(s * 15, -120); c.scale(size, size); put(id, -s * 15, 120); c.restore(); } c.restore();
+    if (t > .7) for (let i = 0; i < 7; i++) { const a = i * 2.300, q = (t * .8 + i / 7) % 1, x = 118 + Math.cos(a) * (70 + i * 9), y = 150 + Math.sin(a) * 78, r = Math.sin(q * Math.PI) * 7; stroke("#fff", 2, [x - r, y], [x + r, y]); stroke("#fff", 2, [x, y - r], [x, y + r]); }
+  } else {
+    const sway = z.calm ? 0 : Math.sin(t * 2.200) * 5; oval(c, 92, FEET + 2, 38, 6, "#0003"); c.save(); c.translate(92, FEET); c.scale(1.150, 1.150); put("flex", 0, 0); for (const s of [-1, 1]) { const line = () => { c.beginPath(); c.moveTo(s * 16, -120); c.bezierCurveTo(s * 40, -96, s * 12 + sway, -66, s * 32 + sway, -44); c.bezierCurveTo(s * 44, -24, s * 26, -10, s * 40 + sway, -2); c.stroke(); }; c.strokeStyle = deeper(w.coat, .45); c.lineWidth = 11; line(); c.strokeStyle = w.coat; c.lineWidth = 9; line(); oval(c, s * 40 + sway, -1, 7, 4.500, w.skin); } c.restore();
+    c.save(); c.translate(92, FEET); c.scale(1.150, 1.150); c.fillStyle = w.beard ? w.hair : w.skin; c.beginPath(); c.roundRect(-8.500, -145.500, 17, 11, 4); c.fill(); stroke("#7d2430", 1.800, [-6, -137.500], [-3, -140.500], [0, -139], [3, -141], [6, -138]); c.restore();
+    put("tray", 216, 262, .8, 3.050); put("wheel", 216, 247, .8, t * Math.max(0, 3 - t)); PILE.forEach((p, i) => { if (p.high < .7) put(p.kind, 262 + (p.x + 76) * 1.350, 318 + (p.y + 56) * .85, 1.150, p.turn); }); put("niko", 262, 226 + (z.calm ? 0 : Math.abs(Math.sin(t * 6)) * -4), 1, Math.PI + (z.calm ? 0 : Math.sin(t * 9) * .22)); if (t > .8) bubble("Best. Day. Ever.", 262, 150);
+  }
+}
+const barrowPress = (what, on) => { const z = wb; if (!z) return; if (on && !z.ready) return; if (on && z.stage === "wait" && what === "go") { z.stage = "go"; barrowSay("Easy does it..."); } if (on && z.stage !== "go") return; z.press[what] = on; $({left:"barrowL", right:"barrowR", go:"barrowGo"}[what]).classList.toggle("on", on); };
+for (const [id, what] of [["barrowL", "left"], ["barrowR", "right"], ["barrowGo", "go"]]) { const b = $(id); b.addEventListener("pointerdown", e => { if (e.button > 0) return; e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} barrowPress(what, true); }); for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, () => barrowPress(what, false)); b.addEventListener("contextmenu", e => e.preventDefault()); }
+{ const which = e => e.key === "ArrowLeft" ? "left" : e.key === "ArrowRight" ? "right" : e.key === " " || e.key === "ArrowUp" ? "go" : ""; addEventListener("keydown", e => { const what = which(e); if (wb && what && /^(wait|go|dump|topple)$/.test(wb.stage)) { e.preventDefault(); if (!e.repeat) barrowPress(what, true); } }); addEventListener("keyup", e => { const what = which(e); if (wb && what) { if (wb.stage !== "show") e.preventDefault(); barrowPress(what, false); } }); addEventListener("blur", () => { for (const what of ["left", "right", "go"]) barrowPress(what, false); }); }
+$("barrowNext").onclick = () => { if (wb && wb.t - wb.at < .7) return; wb = null; trying = false; $("barrowCard").hidden = true; afterChores(); };
+
 // ===== MUCK THE STALLS =====
 let muck = null, tries = 0;
 // The mini games take turns, one after every ROUNDS_PER_GAME rides, going down this list and then back to the top
@@ -2651,6 +2815,7 @@ const GAMES = [
   {name:"cart", on:CART_ON, open:() => openCart(), go:"Run for it", job:"Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again."},
   {name:"flies", on:FLIES_ON, open:() => openFlies(), go:"Fight the flies", job:"It's fly season, and your horse has had enough! Get the spray before anyone rides again."},
   {name:"ring", on:DRAG_ON, open:() => openRing(), go:"Drag the ring", job:"The ring is a mess, and the next class can't start! Drag it before anyone rides again."},
+  {name:"barrow", on:BARROW_ON, open:() => openBarrow(), go:"Grab the wheelbarrow", job:"The wheelbarrow is overflowing, and nobody wants to make two trips! Dump it before anyone rides again."},
   {name:"stack", on:STACK_ON, open:() => openStack(), go:"Stack the shavings", job:"The shavings delivery is here, and the driver isn't helping! Stack it before anyone rides again."},
   {name:"park", on:true, open:() => openPark(), go:"Park the trailer", job:"You've pulled in to the next show, and there's one parking spot left! Back in your trailer before anyone rides again."},
   {name:"cubes", on:CUBES_ON, open:() => openCubes(), go:"Open the hay cubes", job:"The hay cubes are here, but nobody can get the bag open! Find the string before anyone rides again."},
@@ -4073,10 +4238,13 @@ function fiveArt(w) {      // every drawing in the cartoon, with the box it fits
   ["#5fa04a", "#dd7a2c", "", "#f2a5c6"].forEach((c, i) => { art["trees" + i] = [-30, 232, 420, 106, spots.map(p => tree(...p, c)).join("")]; }); WAITS.forEach((_, i) => { art["wait" + i] = [-60, -190, 120, 200, waiting(i)]; }); return art;
 }
 let five = null;
+function paintAll(art, k, pics) {      // turns drawings into ready-made pictures, k dots to a unit. art is {name:[x, y, width, height, drawing]}
+  return Object.entries(art).map(([id, [x, y, w, h, art]]) => new Promise(done => { const i = new Image(), wide = Math.ceil(w * k), high = Math.ceil(h * k); i.onerror = done; i.onload = () => { const p = document.createElement("canvas"); p.width = wide; p.height = high; p.getContext("2d").drawImage(i, 0, 0, wide, high); pics[id] = {p, x, y, w, h}; done(); }; i.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${wide}" height="${high}" preserveAspectRatio="none">${art}</svg>`); }));
+}
 function playFive() {
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, roll = dice(5), c = $("fivePic"); $("fiveShow").hidden = false; $("fiveAgain").hidden = true; $("fiveOut").textContent = "Skip"; $("fiveOut").focus({preventScroll:true});
   const dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(c.clientWidth / 360, c.clientHeight / 450) * dpr, pics = {}, run = five = {t:0, calm, beat:0, pics, land:new Path2D(FIVE_LAND), path:new Path2D(FIVE_PATH), call:new Path2D(FIVE_CALL), hi:new Path2D(FIVE_READY), bits:Array.from({length:90}, (_, i) => { const y = roll(); return {x:78 + (roll() - .5) * 44, y:424 - y * 140, wait:(1 - y) * .7 + roll() * .15, vx:26 + roll() * 60, vy:-12 - roll() * 34, r:1.4 + roll() * 3, tone:["#cbbfae", "#a99c8c", "#e6dccb", "#8c8074"][i % 4]}; })};
-  const ready = Object.entries(fiveArt(turnedOut(RIDERS[rider]))).map(([id, [x, y, w, h, art]]) => new Promise(done => { const i = new Image(), wide = Math.ceil(w * k), high = Math.ceil(h * k); i.onerror = done; i.onload = () => { const p = document.createElement("canvas"); p.width = wide; p.height = high; p.getContext("2d").drawImage(i, 0, 0, wide, high); pics[id] = {p, x, y, w, h}; done(); }; i.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${wide}" height="${high}" preserveAspectRatio="none">${art}</svg>`); }));
+  const ready = paintAll(fiveArt(turnedOut(RIDERS[rider])), k, pics);
   Promise.all(ready).then(() => { if (five !== run) return; run.ready = true; let was = performance.now(); const go = now => { if (five !== run) return; const dt = Math.min(.05, Math.max(0, (now - was) / 1000)); was = now; fiveStep(dt); requestAnimationFrame(go); }; drawFive(); requestAnimationFrame(go); });
 }
 function fiveStep(dt) {
@@ -4809,7 +4977,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "barrowCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -4903,6 +5071,7 @@ if (new URLSearchParams(location.search).get("try") === "cart") { trying = true;
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
 if (new URLSearchParams(location.search).get("try") === "cubes") { trying = true; $("nameCard").hidden = true; openCubes(); }      // or ?try=cubes for the hay cube bag
+if (new URLSearchParams(location.search).get("try") === "barrow") { trying = true; $("nameCard").hidden = true; openBarrow(); }      // or ?try=barrow for the wheelbarrow
 if (new URLSearchParams(location.search).get("try") === "flies") { trying = true; $("nameCard").hidden = true; openFlies(); }      // or ?try=flies for the fly spray
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
 if (new URLSearchParams(location.search).get("try") === "victory") {      // or ?try=victory for the victory gallop
