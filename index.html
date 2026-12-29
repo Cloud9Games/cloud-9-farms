@@ -2380,7 +2380,7 @@ const dogArt = (k, step = 0) => {      // running, from the side. step is 0 at f
     + strap("M37 -64Q42 -50 58 -46", k.collar, 5.5) + (k.tag ? `<path d="M52 -43h9" stroke="${k.tag}" stroke-width="3.500"/><g fill="${k.tag}"><circle cx="52" cy="-45" r="2.600"/><circle cx="52" cy="-41" r="2.600"/><circle cx="61" cy="-45" r="2.600"/><circle cx="61" cy="-41" r="2.600"/></g>` : "")
     + `<path d="M72 -56Q82 -53 90 -57Q88 -47 76 -49Z" fill="#5a1f26"/><path d="M78 -55Q86 -55 87 -52Q86 -39 80 -40Q75 -44 78 -55Z" fill="#ef8b9b" stroke="#c25c70" stroke-width=".8"/>` + `<ellipse cx="93" cy="-68" rx="5" ry="4" fill="${k.nose}"/><ellipse cx="92" cy="-69.500" rx="1.600" ry="1" fill="#fff" opacity=".6"/><ellipse cx="72" cy="-73" rx="2.800" ry="3" fill="#3a2114"/><circle cx="73" cy="-74.200" r="1" fill="#fff"/>` + ear;
 };
-const dogTest = new URLSearchParams(location.search).get("try") === "dogs"; let newDogs = dogTest;      // Change to = true for Buddy and Bailey to be the loose dogs for everyone. ?try=dogs on the web address shows them
+const dogTest = new URLSearchParams(location.search).get("try") === "dogs"; let newDogs = true;      // Change to false for a plain brown loose dog instead of Buddy and Bailey. ?try=dogs on the web address shows them
 let newCats = true;      // Change to false to bring back the orange cat instead of Beans and Father Murphy. ?try=cats on the web address shows them
 const catTest = new URLSearchParams(location.search).get("try") === "cats"; if (catTest) newCats = true;
 function dressCat(n) {      // today's cat, asleep on one of the menus. Tap to wake it

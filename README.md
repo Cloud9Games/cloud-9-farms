@@ -19,6 +19,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Stack the Shavings!:** takes turns with mucking out. Fit falling bags of shavings together until the stall is bedded
 - **Hidden surprises:** a few jokes for horse people are tucked around the game. They never change a score
 
+- **Farm dogs and cats:** Buddy and Bailey get loose in the golf cart, truck parking and Drag the Ring games, on the ride to the ring and in the warm-up ring. Beans and Father Murphy, the barn cats, turn up on the home page and in the barn games
 - **Victory gallop:** whoever comes 1st gets a lap of the ring with their red ribbon, and Niko running behind
 - **Results:** every round is a class against 9 made-up pairs, and a results page lists where everyone placed before asking about another ride.
 - **Ribbons:** these use Canadian colours (red for 1st) and hang on the stall wall under My ribbons
