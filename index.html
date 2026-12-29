@@ -21,7 +21,7 @@ header span{font-size:14px}#time.late{color:#ffb84a}header div{white-space:nowra
 main{position:relative;overflow:hidden;background:#4d8b45}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #msg{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--ink);padding:8px 16px;border-radius:8px;font-weight:700;text-align:center}
-#msg:empty{display:none}#compare{position:absolute;left:12px;bottom:66px;background:#fffaf0;color:var(--ink);border:2px solid var(--ink)}.parking #compare{display:none}
+#msg:empty{display:none}@media(max-height:440px){#msg{max-width:calc(100% - 210px)}}#compare{position:absolute;left:12px;bottom:66px;background:#fffaf0;color:var(--ink);border:2px solid var(--ink)}.parking #compare{display:none}
 #panel{position:absolute;inset:0;overflow:auto;display:grid;place-items:safe center;padding:16px;background:#2a1636b8}
 #panel[hidden]{display:none}
 #retire,#skipLap,#toClass{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;background:var(--plum);color:var(--cream);font-size:15px;touch-action:manipulation}
@@ -1106,7 +1106,7 @@ function drawLap(w, h, r) {
   dog.z -= .95 * (1 - go);
   for (let i = 1; i < 6 && go > .3; i++) { const q = lapPlace(gone - 1.2 - i * .3), [x, y, z] = view.to(q.x, .1 + i * .03, q.z); oval(g, x, y, z * (.1 + i * .035), z * (.07 + i * .02), COURSES[S.course].grass ? "#5b953f55" : "#b98f5255"); }
   const both = [[at.z, () => lapHorse(view, at, gone, go)], [dog.z, () => lapNiko(view, dog, gone, go)]].sort((x, y) => y[0] - x[0]); both.forEach(q => q[1]());
-  confetti(w, h); scoreLine();
+  confetti(w, h); scoreLine(); keepClear(null, 0, 0, w, h);
 }
 function endLap() { const {after} = lap; lap = null; S.msg = ""; $("retire").hidden = false; $("skipLap").hidden = true; after(); }
 $("skipLap").onclick = endLap;
@@ -1889,7 +1889,7 @@ function draw() {
       if (wu) warmOthers();
       if (S.bag) bagAt(S.bag);
     land.woods.map(([x, y]) => tree([x, y, 2.3]));
-    if (wu) { warmTalk(); return warmScore(); }
+    if (wu) { warmTalk(); warmScore(); return keepClear(S.x * z + ox, S.y * z + oy, z * 2.8 + 8, w, h); }
     const aim = target(), ex = aim.x - S.x, ey = aim.y - S.y;
     if (Math.hypot(ex, ey) > 11 && !S.done) {      // small arrow beside the horse, pointing to the next jump
       g.save(); g.translate(S.x, S.y); g.rotate(Math.atan2(ey, ex)); g.fillStyle = "#d8322a";
@@ -1905,6 +1905,24 @@ function draw() {
     }
     scoreLine();
   }
+  if (S) keepClear(S.x * z + ox, S.y * z + oy, z * 2.8 + 8, w, h);
+}
+let boxes = {}, boxKey = "";
+function keepClear(x, y, room, w, h) {      // no message ever sits on top of the horse: each one moves to the other end of the ring if it would. x is null when there's no horse to avoid
+  const warm = Boolean(wu), bar = warm && !$("lateBar").hidden, key = [w, h, bar, lastMsg, $("rail").textContent, $("coachText").hidden ? "" : $("coachWords").textContent, Math.floor(performance.now() / 500)].join("|");
+  if (key !== boxKey) { boxKey = key; for (const id of ["msg", "rail", "coachText"]) { const e = $(id), words = e.textContent, was = boxes[id]; boxes[id] = {wide:e.offsetWidth, high:e.offsetHeight, words, low:was?.words === words ? was.low : undefined}; } boxes.bar = bar ? $("lateBar").offsetHeight : 0; }
+  let top = 12 + boxes.bar, rail = boxes.rail.high, hush = false;
+  for (const id of ["msg", "rail", "coachText"]) {
+    const b = boxes[id]; if (!b.high || id === "rail" && hush) continue;
+    const lift = () => id === "rail" ? 18 : Math.max(h < 300 && !warm ? 12 : 70, rail ? rail + 26 : 0) + (id === "coachText" && boxes.msg.high && boxes.msg.low ? boxes.msg.high + 8 : 0); let base = lift(); const home = id === "rail" || id === "msg" && bar, left = id === "rail" ? w - 12 - b.wide : (w - b.wide) / 2, over = low => {      // how much of the horse it would cover
+      if (x === null) return 0; const t = low ? h - base - b.high : top; return Math.max(0, Math.min(x + room, left + b.wide) - Math.max(x - room, left)) * Math.max(0, Math.min(y + room, t + b.high) - Math.max(y - room, t)); };
+    let low = b.low ?? home; if (over(low) > over(!low)) low = !low;
+    if (id === "msg" && rail && over(low)) { hush = true; rail = 0; base = lift(); if (over(true) < over(low)) low = true; }      // no room for both on a phone held sideways, so the bubble gives way
+    b.low = low;
+    const css = low ? `auto auto ${base}px` : `${top}px auto auto`; if (b.css !== css) { b.css = css; const e = $(id).style, [t, , d] = css.split(" "); e.top = t; e.bottom = low ? d : "auto"; }
+    if (!low) top += b.high + 8;
+  }
+  if (boxes.hush !== hush) { boxes.hush = hush; $("rail").style.visibility = hush ? "hidden" : ""; }
 }
 function scoreLine() {      // the numbers along the top, and the message
   $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = nextName();
