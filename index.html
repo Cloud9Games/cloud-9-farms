@@ -1120,12 +1120,12 @@ function drawLap(w, h, r) {
 }
 function endLap() { const {after} = lap; lap = null; S.msg = ""; $("retire").hidden = false; $("skipLap").hidden = true; after(); }
 $("skipLap").onclick = endLap;
-function nikoAbove(c, beat, [coat, back, dark, face, light] = ["#a7a2aa", "#6d6872", "#1d1a20", "#f1e0c2", "#efdcbc"]) {      // the pup from above, running flat out (or another dog, in other colours)
+function nikoAbove(c, beat, [coat, back, dark, face, light, collar, nose = "#2b1a14"] = ["#a7a2aa", "#6d6872", "#1d1a20", "#f1e0c2", "#efdcbc"]) {      // the pup from above, running flat out (or another dog, in other colours)
   const kick = Math.sin(beat * 2.4) * .16; oval(c, .1, .2, .85, .4, "#0003");
   for (const [x, y, m] of [[.42, -.24, 1], [.42, .24, -1], [-.42, -.24, -1], [-.42, .24, 1]]) oval(c, x + kick * m, y, .2, .09, light);
   oval(c, -.86, Math.sin(beat * 5) * .13, .34, .17, coat); oval(c, -.95, Math.sin(beat * 5) * .15, .17, .08, light);
-  oval(c, -.1, 0, .68, .32, coat); oval(c, -.15, 0, .5, .17, back); oval(c, .4, 0, .26, .3, dark);
-  oval(c, .72, 0, .29, .26, dark); oval(c, .62, -.24, .12, .08, dark, -.6); oval(c, .62, .24, .12, .08, dark, .6); oval(c, .95, 0, .17, .12, face); oval(c, 1.09, 0, .055, .05, "#2b1a14");
+  oval(c, -.1, 0, .68, .32, coat); oval(c, -.15, 0, .5, .17, back); oval(c, .4, 0, .26, .3, dark); if (collar) oval(c, .5, 0, .07, .27, collar);
+  oval(c, .72, 0, .29, .26, dark); oval(c, .62, -.24, .12, .08, dark, -.6); oval(c, .62, .24, .12, .08, dark, .6); oval(c, .95, 0, .17, .12, face); oval(c, 1.09, 0, .055, .05, nose);
 }
 function confetti(w, h) {
   const tones = ["#d8322a", "#2468b8", "#f2c531", "#7a3fa0", "#ee86ae", "#fffaf0"], fade = Math.min(1, lap.t, LAP_SECONDS - lap.t);
@@ -2356,6 +2356,26 @@ const sitArt = k => {      // sitting up, looking right at you
     + inside(head, lines("M42 12L43.500 21M46.500 11L47.500 20M53.500 11L52.500 20M58 12L56.500 21", k.mark, 2.200) + lines("M27 27Q33 27 36 31M27 34Q32 34 36 37M73 27Q67 27 64 31M73 34Q68 34 64 37", k.mark, 1.900, `opacity=".9"`) + glow(50, 27, 4, 9, k.blaze || k.pale, k.blaze ? 1 : .6) + (k.blaze ? glow(50, 33, 5, 5, k.blaze, 1) : "") + glow(40.500, 23, 6, 3.500, k.pale, .8) + glow(59.500, 23, 6, 3.500, k.pale, .8))
     + `<ellipse cx="45.500" cy="40" rx="6.500" ry="4.800" fill="${k.pale}"/><ellipse cx="54.500" cy="40" rx="6.500" ry="4.800" fill="${k.pale}"/><ellipse cx="50" cy="44.500" rx="7" ry="4" fill="${k.chin}"/>` + eye(-1) + eye(1) + `<path d="M46.500 35H53.500L50 38.800Z" fill="${k.nose}" stroke="#2a160e" stroke-width=".6"/>` + lines("M50 38.800V41Q47 43.500 44 41.500M50 41Q53 43.500 56 41.500", "#2a1c12", 1.200) + lines("M42 40L25 37M42 42L25 44M58 40L75 37M58 42L75 44", "#ffffff", .8, `opacity=".95"`);
 };
+// The other two farm dogs. They're always loose, and somebody is always calling them
+const DOGS = [
+  {name:"Buddy", coat:["#fffdf6", "#f4e8d0", "#cbb48c"], back:"", legs:["#d3bf9b", "#f0e2c7"], paw:"#fffaf0", face:"#fffdf6", ear:["#f3d3b3", "#d59f7c"], nose:"#b0695a", collar:"#2b2730", tag:"#2b2730", tail:"#efe0c4", above:["#f4e8d0", "#fffaf0", "#f4e8d0", "#fffaf0", "#efe0c4", "#2b2730", "#b0695a"],
+    calls:["\"BUDDY! Come! ...Buddy?\"", "\"Buddy, LEAVE IT!\"", "\"Has anyone seen Buddy? White lab, selective hearing.\"", "\"BUDDYYYYY!\" Buddy can hear them. Buddy is busy."], bumped:["WOOF! Buddy is fine. Buddy would like a ride.", "Buddy is fine. Buddy thinks you have snacks."]},
+  {name:"Bailey", coat:["#f0c390", "#dca06a", "#f6e6cc"], back:"#c07f48", legs:["#d9b88c", "#f7ead3"], paw:"#fffaf0", face:"#fbf1df", ear:["#ecc79a", "#b9804f"], nose:"#1b1720", collar:"#d23f86", tag:"", tail:"#e2ab74", above:["#e2ab74", "#c98a52", "#efcfa4", "#fffaf0", "#fbf1df", "#d23f86", "#1b1720"],
+    calls:["\"BAILEY! BAAAAILEY!\"", "\"Bailey! Bring back that sandwich!\"", "\"Bailey, that is NOT your horse!\"", "\"Bailey, come! Okay, other way! Bailey!\""], bumped:["WOOF! Bailey is fine. Bailey thinks this is a game.", "Bailey is fine, and is telling everyone about it."]},
+];
+const dogArt = (k, step = 0) => {      // running, from the side. step is 0 at full stretch and 1 with the legs tucked under
+  const lab = !k.back, body = "M-42 -56Q-30 -66 0 -63Q28 -66 44 -62Q54 -52 48 -38Q42 -26 26 -27Q0 -20 -30 -27Q-48 -34 -42 -56Z";
+  const leg = (x, y, a, b, tone) => lines(`M${x} ${y}Q${x + (a - x) * .3} ${y + 14} ${a} ${b}`, tone, 10.5) + lines(`M${a - 1} ${b}H${a + 6}`, k.paw, 6.5);
+  const [far, near] = step ? [[-20, -4, 22, -4], [-10, -7, 14, -7]] : [[-48, -7, 58, -9], [-58, -11, 50, -4]];
+  const tail = lab ? lines("M-40 -52Q-58 -58 -68 -74", k.legs[0], 11) + lines("M-40 -53Q-57 -59 -67 -74", k.tail, 8) : filled("M-36 -58Q-54 -56 -58 -72Q-62 -90 -80 -88Q-74 -84 -78 -78Q-84 -76 -80 -70Q-84 -64 -76 -60Q-74 -50 -62 -48Q-48 -42 -36 -46Z", fade(-80, -86, -40, -46, "#fff3df", k.tail, k.back));
+  const ear = lab ? filled("M52 -86Q40 -82 40 -66Q40 -54 47 -51Q56 -54 59 -68Q61 -80 52 -86Z", fade(42, -84, 54, -52, ...k.ear)) : filled("M47 -82Q44 -98 53 -101Q62 -100 60 -84Z", fade(48, -100, 58, -82, ...k.ear)) + filled("M50 -100Q38 -104 32 -94Q36 -88 44 -89Q52 -92 56 -99Z", fade(34, -102, 52, -88, "#fbe3c2", k.ear[1]));
+  return tail + leg(-30, -36, far[0], far[1], k.legs[0]) + leg(32, -36, far[2], far[3], k.legs[0]) + leg(-34, -36, near[0], near[1], k.legs[1]) + leg(36, -36, near[2], near[3], k.legs[1])
+    + filled(body, fade(0, -66, 0, -24, ...k.coat)) + inside(body, glow(-18, -58, 26, 9, "#ffffff", .5) + (k.back ? glow(-14, -52, 34, 16, k.back, .8) + glow(42, -38, 18, 18, "#fffaf0", .95) : glow(-6, -30, 32, 8, "#a98a58", .45)))
+    + (lab ? "" : ear.replace(/^/, `<g transform="translate(13 1)" opacity=".85">`) + "</g>") + filled("M34 -58Q36 -76 50 -84Q66 -90 74 -78Q80 -73 92 -70Q98 -66 95 -60Q88 -54 74 -55Q62 -44 48 -40Q36 -44 34 -58Z", fade(50, -88, 70, -46, k.face, k.face, k.coat[1])) + (k.back ? glow(50, -70, 13, 16, k.back, .55) : "")
+    + strap("M37 -64Q42 -50 58 -46", k.collar, 5.5) + (k.tag ? `<path d="M52 -43h9" stroke="${k.tag}" stroke-width="3.500"/><g fill="${k.tag}"><circle cx="52" cy="-45" r="2.600"/><circle cx="52" cy="-41" r="2.600"/><circle cx="61" cy="-45" r="2.600"/><circle cx="61" cy="-41" r="2.600"/></g>` : "")
+    + `<path d="M72 -56Q82 -53 90 -57Q88 -47 76 -49Z" fill="#5a1f26"/><path d="M78 -55Q86 -55 87 -52Q86 -39 80 -40Q75 -44 78 -55Z" fill="#ef8b9b" stroke="#c25c70" stroke-width=".8"/>` + `<ellipse cx="93" cy="-68" rx="5" ry="4" fill="${k.nose}"/><ellipse cx="92" cy="-69.500" rx="1.600" ry="1" fill="#fff" opacity=".6"/><ellipse cx="72" cy="-73" rx="2.800" ry="3" fill="#3a2114"/><circle cx="73" cy="-74.200" r="1" fill="#fff"/>` + ear;
+};
+const dogTest = new URLSearchParams(location.search).get("try") === "dogs"; let newDogs = dogTest;      // Change to = true for Buddy and Bailey to be the loose dogs for everyone. ?try=dogs on the web address shows them
 let newCats = true;      // Change to false to bring back the orange cat instead of Beans and Father Murphy. ?try=cats on the web address shows them
 const catTest = new URLSearchParams(location.search).get("try") === "cats"; if (catTest) newCats = true;
 function dressCat(n) {      // today's cat, asleep on one of the menus. Tap to wake it
@@ -3360,6 +3380,7 @@ function cartPictures(w) {      // each drawing is made once, then stretched to 
     cart:jar("-80 -200 160 202", 1.75, `<ellipse cy="-2" rx="74" ry="7" fill="#0004"/><path d="M-62 -44H-34V-2H-62ZM34 -44H62V-2H34Z" fill="#1b1720"/><path d="M-56 -186L-52 -70M56 -186L52 -70" stroke="#e6e1ea" stroke-width="7"/>DRIVER<path d="M-54 -98H54V-62H-54Z" fill="#7a4e2a"/><path d="M-62 -72Q0 -82 62 -72V-24Q0 -14 -62 -24Z" fill="#7a3fa0"/><path d="M-62 -36H62V-24Q0 -14 -62 -24Z" fill="#54277a"/><circle cy="-50" r="16" fill="#fffaf0"/><text y="-42" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" fill="#54277a">9</text><path d="M-58 -62H-42V-50H-58ZM42 -62H58V-50H42Z" fill="#ff4a3d"/><path d="M-70 -194Q0 -206 70 -194V-180H-70Z" fill="#fffaf0"/><path d="M-70 -184H70V-179H-70Z" fill="#cfc8d2"/>`),
   };
   if (newDrive) roadPictures(turnedOut(w), jar, newFolk, led, lead, chat);
+  if (newDogs) DOGS.forEach(k => { pictures[k.name] = [0, 1].map(step => jar("-88 -108 192 112", 2.6, dogArt(k, step))); });
   const art = decodeURIComponent(pictures.cart.i.src.split(",")[1]), hair = w.long ? `<path d="M-16 -158Q-20 -112 0 -106Q20 -112 16 -158Z" fill="${w.hair}"/>` : w.tail ? `<path d="M-5 -152Q-10 -118 0 -104Q10 -118 5 -152Z" fill="${w.hair}"/>` : "";
   const with_ = driver => { const i = new Image(); i.src = "data:image/svg+xml," + encodeURIComponent(art.replace("DRIVER", driver)); return bake({...pictures.cart, i, big:null, small:null}); };
   pictures.full = with_(newDrive ? driverBehind(turnedOut(w)) : `<g transform="translate(-16 0)"><path d="M-26 -90Q-26 -126 0 -126Q26 -126 26 -90Z" fill="${w.coat}"/><path d="M-7 -136H7V-120H-7Z" fill="${w.neck || w.skin}"/><circle cy="-146" r="17" fill="${w.hair}"/>${hair}<path d="M-19 -146Q-20 -170 0 -170Q20 -170 19 -146Q0 -152 -19 -146Z" fill="#1b1720"/></g>`); pictures.cart = with_("");
@@ -3371,12 +3392,12 @@ function openCart() {      // the page that explains the drive
   $("cartText").textContent = `Last call for your class, and ${riderName(S?.rider || rider)} is still in the porta potty! Grab a golf cart and get to the ring before the gate closes.`; $("cartTips").hidden = false; $("cartGo").textContent = "Run for it!"; $("cartGo").onclick = startCart; cartPictures(RIDERS[S?.rider || rider]);
 }
 function startCart() {
-  const things = [], add = (kind, z, x, more) => things.push({kind, z, x, v:0, ...more}), side = () => Math.random() < .5 ? -1 : 1; let bag = [], coffee = 0;
+  const things = [], add = (kind, z, x, more) => things.push({kind, z, x, v:0, ...more}), side = () => Math.random() < .5 ? -1 : 1; let bag = [], coffee = 0, loose = Math.floor(Math.random() * 2);
   for (let z = 48, n = 0; z < RUN_METRES - 25; z += 13 + Math.random() * 4, n++) {
     if (z > 205 && z < 222) { add("truck", z + 4, 3.6, {v:.7}); z += 12; continue; }      // still backing in, from the right
     if (z > 300 && z < 317) { add("barn", z + 6, -2.4); z += 20; continue; }
     if (!bag.length) bag = shuffled(["horse", "horse", "dog", "hay", "poo", "puddle", "chat", "niko", "hay"]);
-    const kind = bag.pop(), x = (Math.random() * 2 - 1) * 2.6; add(kind, z, x, {v:kind === "horse" ? .8 * side() : kind === "dog" || kind === "niko" ? 2.4 * side() : 0});
+    const kind = bag.pop(), x = (Math.random() * 2 - 1) * 2.6; add(kind, z, x, {v:kind === "horse" ? .8 * side() : kind === "dog" || kind === "niko" ? 2.4 * side() : 0, ...(kind === "dog" && newDogs && {who:DOGS[loose++ % 2]})});
     if (kind === "hay" && Math.random() < .6) add("hay", z, x + (x > 0 ? -1.8 : 1.8));
     if (n % 7 === 4) { add("coffee", z + 7, (Math.random() * 2 - 1) * 2.4); coffee++; } else if (n % 3 === 1) { const cx = (Math.random() * 2 - 1) * 2.4; for (const k of [4.5, 6.5, 8.5]) add("carrot", z + k, cx); }
   }
@@ -3384,6 +3405,7 @@ function startCart() {
   kt = {stage:"run", t:0, clock:LATE_SECONDS, z:0, x:0, v:0, spin:0, boost:0, hush:0, msgT:0, bumps:0, carrots:0, coffees:0, turn:0, things:[...things, ...scenery, {kind:"potty", z:.8, x:-2.9}].sort((a, b) => a.z - b.z), sky:0, called:0};
   for (const k in keys) keys[k] = false; document.body.classList.add("parking"); $("panel").hidden = true; $("cartHud").hidden = false; $("slower").textContent = "Brake"; $("faster").textContent = "Go!"; cartSay(`"Last call for ${riderName(S?.rider || rider)} and ${horseName(S?.name in HORSES ? S.name : "Violet")}!"`, 3); showLate(); if (musicOn) startMusic();
 }
+const call = k => { k.turn = ((k.turn ?? Math.floor(Math.random() * k.calls.length)) + 1) % k.calls.length; return k.calls[k.turn]; };      // somebody shouting for a loose dog, with something new each time
 const cartSay = (words, time = 2.2) => { kt.msgT = time; $("cartMsg").textContent = words; };
 function showLate() { const n = Math.ceil(kt.clock); if (n === kt.shown) return; kt.shown = n; $("cartLeft").textContent = n; $("cartHud").classList.toggle("late", n <= 10); $("cartBar").style.width = Math.min(100, kt.z / RUN_METRES * 100) + "%"; }
 function cartStep(dt) {
@@ -3398,6 +3420,7 @@ function cartStep(dt) {
   kt.x += (kt.turn * 5.6 * Math.min(1, kt.v / 6) - bendAt(kt.z) * kt.v * .13) * dt; kt.x = Math.max(-ROAD - 2, Math.min(ROAD + 2, kt.x)); kt.sky += bendAt(kt.z) * kt.v * dt * .5;
   for (const o of kt.things) {
     if (o.z < was - 1 || o.z > kt.z + 60) continue;
+    if (o.who && !o.hit && !o.called && o.z > kt.z + 6 && o.z < kt.z + 40 && kt.msgT <= 0) { o.called = true; cartSay(call(o.who), 2.6); }
     if (o.v && !o.hit) { if (o.pause > 0) o.pause -= dt; else { const old = o.x; o.x += o.v * dt; if (o.kind === "horse" && old * o.x <= 0 && !o.stopped) { o.stopped = true; o.pause = 1.6; } if (o.kind === "truck" ? o.x < 2.6 || o.x > 4.6 : Math.abs(o.x) > ROAD - .6) { o.v = o.kind === "truck" ? (o.x < 2.6 ? .7 : -.7) : -Math.sign(o.x) * Math.abs(o.v); } } }
     if (o.hit && o.flee) o.x += o.flee * dt;
     const what = THINGS[o.kind]; if (!what || o.hit || !(was < o.z && kt.z >= o.z)) continue;
@@ -3412,7 +3435,7 @@ function cartStep(dt) {
 function pop(high) { if (!ac || !musicOn || ac.state !== "running") return; const t = ac.currentTime + .01, o = ac.createOscillator(), v = ac.createGain(); o.frequency.setValueAtTime(520 * high, t); o.frequency.exponentialRampToValueAtTime(1040 * high, t + .1); v.gain.setValueAtTime(.12, t); v.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(v).connect(out); o.start(t); o.stop(t + .2); }
 function bump(o, what) {      // nobody gets hurt: they glare, or bark, and get out of the way
   o.hit = true; kt.bumps++; kt.v *= what.slow; if (what.spin) kt.spin = 1; if (o.kind === "chat") kt.stop = .7; if (["dog", "niko", "horse"].includes(o.kind)) o.flee = (o.x > kt.x ? 1 : -1) * 4;
-  cartSay(oneOf(what.says)); if ((o.kind === "dog" || o.kind === "niko") && ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); else thud();
+  cartSay(oneOf(o.who ? o.who.bumped : what.says)); if ((o.kind === "dog" || o.kind === "niko") && ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); else thud();
 }
 function finishCart(made) { kt.stage = "done"; kt.t = 0; kt.made = made; kt.spin = 0; letGo(); cartSay(made ? "You made it!" : "The gate is closing... they'll hold it for you!", 9); if (made && S) cheer(true); }
 function endCart() {
@@ -3463,7 +3486,7 @@ function drawCart(w, h, r) {
     const float = THINGS[o.kind]?.good ? (.25 + Math.sin(kt.t * 5 + o.z) * .08) * p.k : 0, run = o.v && !(o.pause > 0) && o.kind !== "truck" ? Math.abs(Math.sin(kt.t * (o.kind === "horse" ? 6 : 12))) * .08 * p.k : 0;
     if (newDrive) softSpot(g, x + .1 * p.k, p.y, (pictures[o.kind]?.wide || 1) * .6 * p.k, .2 * p.k, "#1c0e05", "a0"); else if (o.kind !== "barn" && o.kind !== "truck") oval(g, x, p.y, (pictures[o.kind]?.wide || 1) * .42 * p.k, .12 * p.k, "#0003");
     if (o.kind === "potty") { put(pictures.potty, x, p.y, p.k); if (kt.stage === "run" && kt.t < .35 || kt.stage !== "run") return; put(pictures.door, x, p.y, p.k); return; }
-    put(pictures[o.kind], x, p.y - float - run, p.k, o.kind === "truck" ? false : (o.hit ? o.flee : o.v) < 0);
+    put(o.who ? pictures[o.who.name][Math.floor(kt.t * 7 + o.z) % 2] : pictures[o.kind], x, p.y - float - run, p.k, o.kind === "truck" ? false : (o.hit ? o.flee : o.v) < 0);
   }
   if (kt.stage === "done") { g.fillStyle = `rgba(42,22,54,${Math.min(.35, kt.t * .2)})`; g.fillRect(0, 0, w, h); }
 }
@@ -3644,7 +3667,7 @@ function drive(dt) {
   if (Math.abs(next.a - next.b) > 1.2 && Math.abs(next.a - next.b) > Math.abs(bend)) { pk.v = 0; if (pk.hush <= 0) { pk.hush = 2.5; parkSay("Jackknifed! Pull forward to straighten out.", 3.5); } return; }
   const hit = crunch(next); if (hit) { pk.v = 0; if (pk.hush <= 0) { pk.hush = 2; if (hit === "trailer") { pk.bumps++; angry(8); parkSay("CRUNCH! That'll buff out."); thud(); } else parkSay(next.y < 20 ? "That's far enough. The trucks are right there!" : "That's far enough!"); } return; }
   const both = shapes(next), hurt = pk.walkers.find(w => !w.gone && both.some(o => near(o, w.x, w.y, w.r)));
-  if (hurt) { pk.v = 0; pk.bumps++; angry(8); hurt.gone = true; hurt.wait = 0; hurt.dir = Math.sign(hurt.x - both[1].x) || 1; hurt.speed = hurt.kind === "dog" || hurt.kind === "niko" ? 6 : 3.4; parkSay({dog:"WOOF! The dog is fine. The dog is offended.", niko:"Niko! He's fine. He wants to drive.", cart:"Bonk! \"Hey, watch the golf cart!\"", horse:"\"EXCUSE me, I'm WALKING here!\""}[hurt.kind], 3); if (hurt.speed === 6 && ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); else thud(); return; }
+  if (hurt) { pk.v = 0; pk.bumps++; angry(8); hurt.gone = true; hurt.wait = 0; hurt.dir = Math.sign(hurt.x - both[1].x) || 1; hurt.speed = hurt.kind === "dog" || hurt.kind === "niko" ? 6 : 3.4; parkSay({dog:hurt.who ? oneOf(hurt.who.bumped) : "WOOF! The dog is fine. The dog is offended.", niko:"Niko! He's fine. He wants to drive.", cart:"Bonk! \"Hey, watch the golf cart!\"", horse:"\"EXCUSE me, I'm WALKING here!\""}[hurt.kind], 3); if (hurt.speed === 6 && ac && musicOn && ac.state === "running") woof(ac, ac.currentTime + .02); else thud(); return; }
   Object.assign(pk, next);
   const [, box] = shapes(pk), low = box.y + Math.cos(box.a - up) * box.l;
   if (low > 37.9 && Math.abs(box.x - pk.spot) < 1.15 && Math.abs(Math.atan2(Math.sin(pk.b - up), Math.cos(pk.b - up))) < .2) { letGo(); unload("me"); }
@@ -3668,9 +3691,11 @@ function walkers(dt) {      // dogs, golf carts and people leading horses, all c
   const [left, right] = pk.view, both = shapes(pk);
   if ((pk.next -= dt) < 0 && pk.stage === "drive" && pk.walkers.length < 4 + (right - left > 40 ? 3 : 0)) {
     pk.next = 1.7 + Math.random() * 1.8; const kind = ["horse", "dog", "cart", "niko", "horse", "cart", "dog"][pk.count++ % 7], dir = Math.random() < .5 ? 1 : -1, r = {horse:1.1, dog:.6, niko:.6, cart:1}[kind], y = 25 + Math.random() * 4.8;
-    pk.walkers.push({kind, dir, r, y, x:dir > 0 ? left - 3 : right + 3, speed:{horse:1.7, dog:3.2, niko:3.6, cart:3.4}[kind], wait:0, beat:Math.random() * 9, tone:shuffled(["#d8322a", "#2468b8", "#2f8a44", "#7a3fa0"])[0], coat:shuffled([["#a9683a", "#7c4722", "#4a2812"], ["#7b4424", "#532a14", "#24130c"], ["#dcae62", "#b38543", "#f4eff2"], ["#a9a9b3", "#7f7f8b", "#5b5b66"]])[0]});
+    const who = kind === "dog" && newDogs ? DOGS[pk.loose = ((pk.loose ?? Math.floor(Math.random() * 2)) + 1) % 2] : null;
+    pk.walkers.push({kind, who, dir, r, y, x:dir > 0 ? left - 3 : right + 3, speed:{horse:1.7, dog:3.2, niko:3.6, cart:3.4}[kind], wait:0, beat:Math.random() * 9, tone:shuffled(["#d8322a", "#2468b8", "#2f8a44", "#7a3fa0"])[0], coat:shuffled([["#a9683a", "#7c4722", "#4a2812"], ["#7b4424", "#532a14", "#24130c"], ["#dcae62", "#b38543", "#f4eff2"], ["#a9a9b3", "#7f7f8b", "#5b5b66"]])[0]});
   }
   for (const w of pk.walkers) {
+    if (w.who && !w.gone && !w.called && pk.stage === "drive" && pk.msgT <= 0 && w.x > left + 1 && w.x < right - 1) { w.called = true; parkSay(call(w.who), 2.6); }
     const blocked = !w.gone && both.some(o => near(o, w.x + w.dir * (w.r + 1.1), w.y, w.r + .25));
     if (blocked) { if ((w.wait += dt) > 1.6) { w.dir *= -1; w.wait = 0; w.speed *= 1.2; } } else { w.wait = Math.max(0, w.wait - dt * .5); w.x += w.dir * w.speed * dt; w.beat += w.speed * dt * 1.6; if (w.kind === "dog" || w.kind === "niko") w.y += Math.sin(w.beat * .7) * .6 * dt; }
   }
@@ -3705,7 +3730,7 @@ function drawPark(w, h, r) {
   for (let k = Math.floor((x0 - 8) / 14.5); k * 14.5 + 8 < x1 + 14; k++) { const x = k * 14.5 + 6, shake = pk.stage === "drive" ? Math.sin(pk.t * 40 + k) * .03 * pk.honk / 50 : 0; trailerAt(x - 1.1, 5.5 + shake, 0, pk.colours[(k + 21) % 7]); truckAt(x, 5.5 + shake, 0, pk.colours[(k + 24) % 7]); }
   for (const v of pk.walkers) {
     g.save(); g.translate(v.x, v.y); if (v.dir < 0) g.rotate(Math.PI);
-    if (v.kind === "niko") { g.scale(1.25, 1.25); nikoAbove(g, v.beat); } else if (v.kind === "dog") { g.scale(1.25, 1.25); nikoAbove(g, v.beat, ["#c98a4b", "#b0713a", "#8a5528", "#fff3df", "#fff3df"]); }
+    if (v.kind === "niko") { g.scale(1.25, 1.25); nikoAbove(g, v.beat); } else if (v.kind === "dog") { const big = v.who ? 1.6 : 1.25; g.scale(big, big); nikoAbove(g, v.beat, v.who?.above || ["#c98a4b", "#b0713a", "#8a5528", "#fff3df", "#fff3df"]); }
     else if (v.kind === "cart" && newDrive) cartAbove(v); else if (v.kind === "cart") { box(-1.05, -.55, 2.3, 1.35, "#0003"); for (const [q, k] of [[-.75, -.7], [-.75, .55], [.6, -.7], [.6, .55]]) box(q, k, .4, .18, "#1b1720", .05); box(-1.15, -.62, 2.3, 1.24, v.tone, .3); oval(g, 0, -.25, .2, .2, "#efbd9a"); oval(g, 0, .25, .2, .2, "#8f5c3a"); box(-.75, -.55, 1.1, 1.1, "#fffaf0e0", .15); }
     else { if (newDrive) { g.save(); g.translate(.2, .32 * v.dir); g.fillStyle = "#1c0e0550"; horseShadow(g); g.restore(); } else oval(g, 0, .3, 1.5, .5, "#0003"); const [coat, shade, mane] = v.coat; horse(g, {coat, shade, mane, pad:v.tone}, v.beat, null); g.strokeStyle = "#54277a"; g.lineWidth = .07; g.beginPath(); g.moveTo(1.5, .1); g.lineTo(1.8, .7); g.stroke(); if (newDrive) personAbove(g, 1.8, .85, 0, v.tone, "#5f3820", Math.sin(v.beat * 2) * .14, 1.1); else { oval(g, 1.8, .85, .22, .34, v.tone); oval(g, 1.8, .85, .2, .2, "#5f3820"); } }
     g.restore();
@@ -4849,6 +4874,10 @@ if (pickTest) {      // or ?try=pick to compare the side view of the horses with
 if (catTest) {      // or ?try=cats to meet the barn cats
   $("nameCard").hidden = $("card").hidden = true; $("panel").hidden = false; const box = document.createElement("div"); box.id = "artCard"; box.innerHTML = `<h1>The barn cats</h1>${CATS.map(k => `<h2 style="margin:14px 0 4px">${k.name}</h2><div style="display:flex;align-items:flex-end;gap:12px"><svg viewBox="-14 2 124 118" style="width:48%">${sitArt(k)}</svg><svg viewBox="0 4 98 54" style="width:44%">${napArt(k)}</svg></div>`).join("")}<p>On the home page, at the real size. Tap to wake Father Murphy:</p><div id="catSpot"></div><button id="catBags">Both cats, in the shavings game</button><button id="catFly">Beans, in Fly Season</button><button id="catCubes">Father Murphy, in Pull the String</button><p>This page is only for looking. Nothing you do here is saved.</p>`; $("panel").append(box);
   $("catSpot").append($("cat")); const show = () => { trying = true; afterTest = show; $("cat").lastChild.textContent = ""; dressCat(1); $("card").hidden = $("stackCard").hidden = true; box.hidden = $("panel").hidden = false; }; for (const [id, open] of [["catBags", openStack], ["catFly", openFlies], ["catCubes", openCubes]]) $(id).onclick = () => { box.hidden = true; trying = true; open(); }; show();
+}
+if (dogTest) {      // or ?try=dogs to meet Buddy and Bailey
+  $("nameCard").hidden = $("card").hidden = true; $("panel").hidden = false; const box = document.createElement("div"); box.id = "artCard"; box.innerHTML = `<h1>The farm dogs</h1>${DOGS.map(k => `<h2 style="margin:14px 0 4px">${k.name}</h2><svg viewBox="-88 -108 192 112" style="width:100%;max-width:340px;display:block">${dogArt(k)}</svg>`).join("")}<button id="dogCart">Loose in the golf cart game</button><button id="dogPark">Loose in the truck parking game</button><p>This page is only for looking. Nothing you do here is saved.</p>`; $("panel").append(box);
+  const show = () => { trying = true; afterTest = show; $("card").hidden = $("cartCard").hidden = $("parkCard").hidden = true; box.hidden = $("panel").hidden = false; }; for (const [id, open] of [["dogCart", openCart], ["dogPark", openPark]]) $(id).onclick = () => { box.hidden = true; trying = true; open(); }; show();
 }
 /*TEST*/
 }
