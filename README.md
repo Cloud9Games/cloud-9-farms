@@ -12,6 +12,7 @@ A horse riding game that runs in a web browser, on a computer or a phone.
 - **Pay your show bills:** after every five rounds, turn over a card to see what you're selling. It's just for laughs and never changes a score
 - **Where Are My Keys?!:** after every seven rounds, dig through a messy car to find your keys in 20 seconds. This one's just for laughs too
 - **Find the Alfalfa:** takes turns with the car keys. Steer a loose horse through a hay maze that's different every time
+- **Fly Season!:** takes turns with the car keys and Find the Alfalfa. Aim the fly spray and clear the flies off your horse, but not its face
 - **Back It Up!:** every four rounds, barrel races included, it's one of three driving games in turn. In this one, back your truck and trailer into the last spot. It steers like a real trailer
 - **Late for the Ring!:** takes turns with the trailer. Race a golf cart across the showground before the gate closes
 - **Drag the Ring!:** takes turns with the golf cart and the trailer. Clear the jumps, then pull a harrow behind the tractor until the hoofprints are gone
