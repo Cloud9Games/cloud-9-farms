@@ -3022,7 +3022,7 @@ function afterChores() {
 }
 
 // ===== THE TACK BOX: every mini game, just for fun. Rides, ribbons and turns are left alone =====
-const TACK_ON = false;      // still being tested. Change to true for everyone to have a tack box on the main page. ?try=tack shows it
+const TACK_ON = true;       // the tack box on the main page. Change to false to hide it. ?try=tack shows it
 const tackTest = new URLSearchParams(location.search).get("try") === "tack", tackOwner = () => player?.name ? player.name + "'s" : "My";
 let fun = null;      // the game being played from the tack box
 const backWords = () => fun ? "Back to my tack box" : "Back to riding", FUN_ENDS = {billNext:"", flyNext:"", cubeNext:"", barrowNext:"", keysNext:""};
