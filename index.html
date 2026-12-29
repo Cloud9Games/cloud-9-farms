@@ -2911,7 +2911,7 @@ $("barrowNext").onclick = () => { if (wb && wb.t - wb.at < .7) return; wb = null
 
 // ===== MUCK THE STALLS =====
 let muck = null, tries = 0;
-// The mini games take turns, one after every ROUNDS_PER_GAME rides, going down this list and then back to the top
+// The mini games take turns, one after every ROUNDS_PER_GAME rides, going down this list and then back to the top. on: takes a turn after rides. box: always in the tack box, even without a turn
 const GAMES = [
   {name:"muck", title:"Muck the Stalls", card:"muckCard", on:true, open:() => openMuck(), go:"Muck the Stalls", job:"The stall is a mess! Clean it before anyone rides again."},
   {name:"cart", title:"Late for the Ring!", card:"cartCard", on:CART_ON, open:() => openCart(), go:"Run for it", job:"Last call for your class, and you're in the porta potty! Get to the ring before anyone rides again."},
@@ -2924,7 +2924,7 @@ const GAMES = [
   {name:"bills", title:"Pay the Show Bills", card:"billCard", on:true, open:() => openBills(), go:"Pay the show bills", job:"It's time to pay your show bills! Settle up before anyone rides again."},
   {name:"feed", title:"Feed Time!", card:"feedCard", on:FEED_ON, open:() => openFeed(), go:"Feed the horses", job:"The horses are banging their buckets! Make their grain before anyone rides again."},
   {name:"keys", title:"Where Are My Keys?", card:"keysCard", on:true, open:() => openKeys(), go:"Find my keys", job:"You're late for the show, and your car keys are missing! Find them before anyone rides again."},
-  {name:"maze", title:"Find the Alfalfa!", card:"mazeCard", on:MAZE_ON, open:() => openMaze(), go:"Find the alfalfa", job:"Your horse got loose and smells alfalfa! Help find it before anyone rides again."},
+  {name:"maze", title:"Find the Alfalfa!", card:"mazeCard", on:MAZE_ON, box:true, open:() => openMaze(), go:"Find the alfalfa", job:"Your horse got loose and smells alfalfa! Help find it before anyone rides again."},
 ];
 let countRides = 0, countGame = "";
 const ridesDone = () => { try { return Number(localStorage.getItem("ridesSinceGame")) || 0; } catch { return countRides; } };
@@ -3039,7 +3039,7 @@ const TACK_ART = {      // one little picture each, 120 wide and 84 tall
   bills:() => `<g transform="rotate(-7 50 42)">${filled("M22 8H76V76L70 71L63 76L56 71L49 76L42 71L35 76L28 71L22 76Z", fade(0, 8, 0, 76, "#ffffff", "#ece6f2"), `stroke="#2a163640"`)}${label("BILL", 49, 22, 11, "#c9362c")}${lines("M30 31H50M30 40H54M30 49H46", "#8f84a0", 2.400)}${lines("M60 31H68M60 40H68M60 49H68", "#2a1636", 2.400)}${label("$$$", 58, 65, 12, "#2a1636")}</g>` + `<circle cx="92" cy="58" r="14" fill="#94641a"/><circle cx="92" cy="56" r="14" fill="#f0c233" stroke="#94641a"/>${label("$", 92, 63, 19, "#7a4e10")}`,
   feed:() => lines("M32 34C32 4 88 4 88 34", "#8d94a3", 3) + filled("M34 34C38 18 52 22 58 16C68 14 82 22 86 34Z", fade(0, 16, 0, 34, "#f0cf6a", "#b98a2c")) + `<g transform="translate(66 17) rotate(38) scale(.5)">${carrotArt()}</g>` + filled("M28 34H92L84 76Q60 81 36 76Z", fade(28, 0, 92, 0, "#6fb0f0", "#2468b8", "#143f75")) + `<ellipse cx="60" cy="34" rx="32" ry="4.500" fill="none" stroke="#a9d2fa" stroke-width="2.500"/>` + filled("M42 46H78V64H42Z", fade(0, 46, 0, 64, "#ffffff", "#e8eef5")) + label("GRAIN", 60, 59, 11, "#143f75"),
   keys:() => `<g transform="translate(60 42) scale(1.300)">${keysArt()}</g>`,
-  maze:() => filled("M60 6C78 22 82 44 74 74H46C38 44 42 22 60 6Z", fade(0, 6, 0, 74, "#b6e07a", "#5b9a45", "#2f6a2c")) + lines("M60 72V22M60 46L48 34M60 56L72 42", "#2f6a2c", 2)
+  maze:() => `<ellipse cx="60" cy="75" rx="48" ry="4" fill="#0003"/>` + filled("M16 38L28 28H104V62L92 74H16Z", fade(0, 28, 0, 74, "#a9cf6a", "#6fa044", "#3f6d2a")) + filled("M16 38L28 28H104L92 38Z", fade(0, 28, 0, 38, "#cfe89a", "#9cc862")) + filled("M92 38L104 28V62L92 74Z", fade(92, 0, 104, 0, "#5b8a3a", "#355c24")) + lines([[22, 46], [34, 52], [28, 64], [48, 45], [56, 58], [64, 67], [70, 48], [80, 60], [44, 66], [84, 44]].map(([x, y]) => `M${x} ${y}l8 ${x % 4 ? 3 : -3}`).join(""), "#d5ec9f", 1.800) + strap("M36 74V38L48 28", "#f0a13c", 2.200) + strap("M72 74V38L84 28", "#f0a13c", 2.200) + [[46, 24, -24], [60, 20, 4], [74, 24, 28]].map(([x, y, t]) => `<g transform="translate(${x} ${y}) rotate(${t})">${lines("M0 8V-6", "#3f7a2c", 2)}<ellipse cx="-5" cy="-3" rx="5" ry="3" fill="#5fae45" transform="rotate(30 -5 -3)"/><ellipse cx="5" cy="-3" rx="5" ry="3" fill="#5fae45" transform="rotate(-30 5 -3)"/><circle cy="-11" r="4.500" fill="#a066cf"/><circle cx="-2.500" cy="-8" r="2.600" fill="#7a3fa0"/><circle cx="2.500" cy="-8" r="2.600" fill="#c79be8"/></g>`).join("")
 };
 function drawTackBox() {      // on the main page, with the player's name on the brass plate
   const b = $("tackBox"); b.hidden = !(TACK_ON || tackTest); if (b.hidden) return; const who = tackOwner(), size = Math.min(25, 268 / Math.max(1, who.length * .6)).toFixed(1); b.setAttribute("aria-label", who + " tack box. Play the mini games just for fun");
@@ -3054,7 +3054,7 @@ function drawTackBox() {      // on the main page, with the player's name on the
 function openTack() {      // the page of games
   if (choreDue()) return; for (const q of GAMES) $(q.card).hidden = true;
   $("card").hidden = $("resultCard").hidden = true; $("tackCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("tackTitle").textContent = tackOwner() + " Tack Box";
-  $("tackGames").innerHTML = GAMES.filter(q => q.on).map(q => `<button type="button" data-fun="${q.name}"><svg viewBox="0 0 120 84" aria-hidden="true">${TACK_ART[q.name]()}</svg>${q.title}</button>`).join("");
+  $("tackGames").innerHTML = GAMES.filter(q => q.on || q.box).map(q => `<button type="button" data-fun="${q.name}"><svg viewBox="0 0 120 84" aria-hidden="true">${TACK_ART[q.name]()}</svg>${q.title}</button>`).join("");
 }
 function endFun() {      // back to the tack box, from a finished game or one opened by mistake
   if (!fun) return; const was = fun.name; $(fun.card).hidden = true; $("tackOut").hidden = true; for (const id in FUN_ENDS) $(id).textContent = FUN_ENDS[id];
