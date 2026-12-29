@@ -66,13 +66,14 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #feedCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#feedCard h1{font-size:28px;margin:0}#feedText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#feedScene svg{display:block;width:min(100%,50vh);margin:0 auto;border-radius:10px}
 #slots{display:flex;gap:5px;margin:8px 0}#slots span{flex:1;height:38px;border-radius:7px;background:#ece2f0;color:#6b5a78;font-weight:800;display:grid;place-items:center}#slots svg{width:32px;height:32px}#slots .now{outline:3px solid #7a3fa0}
 #feedWork{display:grid;align-items:center}#feedWork>*{grid-area:1/1}#shelf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:182px}#shelf button{width:calc(25% - 5px);padding:5px 2px;background:#fffdf8;color:var(--ink);border:2px solid #d9c9e2;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;height:88px;touch-action:manipulation}#shelf svg{width:46px;height:46px;flex:none}#shelf .used{opacity:.2}
-#feedGo{z-index:1}#feedHorse{transition:transform .5s}#feedHorse.eat{transform:translate(72px,46px) rotate(4deg)}#bucket{transform:translate(284px,152px);transition:transform .35s}#bucket.flip{transform:translate(284px,146px) rotate(160deg)}#feedNiko[hidden]{display:none}@media(max-width:480px){#feedCard{padding:14px 10px}#shelf{gap:4px}#shelf button{width:calc(25% - 3px);font-size:12px;padding:5px 0}}@media(max-height:700px){#feedText{min-height:2.6em}#feedScene svg{width:min(100%,38vh)}#shelf{min-height:156px}#shelf button{height:76px;gap:0}#shelf svg{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){#feedHorse,#bucket{transition:none}}
+#feedGo{z-index:1}#feedHorse{transition:transform .5s}#feedHorse.eat{transform:translate(72px,46px) rotate(4deg)}#feedHorse.short.eat{transform:translate(104px,-22px) rotate(2deg)}#bucket{transform:translate(284px,152px);transition:transform .35s}#bucket.flip{transform:translate(284px,146px) rotate(160deg)}#feedNiko[hidden]{display:none}@media(max-width:480px){#feedCard{padding:14px 10px}#shelf{gap:4px}#shelf button{width:calc(25% - 3px);font-size:12px;padding:5px 0}}@media(max-height:700px){#feedText{min-height:2.6em}#feedScene svg{width:min(100%,38vh)}#shelf{min-height:156px}#shelf button{height:76px;gap:0}#shelf svg{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){#feedHorse,#bucket{transition:none}}
 #keysCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(620px,100%)}#keysText{font-weight:700;min-height:2.6em;margin:4px 0 8px;line-height:1.3}#car svg{display:block;width:100%;max-height:56vh;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .junk,#found g[role]{cursor:pointer;-webkit-tap-highlight-color:transparent}.junk:focus-visible,#found g:focus-visible{outline:3px solid #ffb84a}.junk.gone{pointer-events:none}.toss{transition:transform .4s ease-in,opacity .4s}.gone .toss{transform:translate(40px,-190px) rotate(200deg);opacity:0}
 .keys{animation:jingle .25s ease-in-out infinite alternate}@keyframes jingle{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.trot{animation:trot 1.1s ease-out}@keyframes trot{from{transform:translateX(-300px)}}
 #cubeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;width:min(560px,100%)}#cubeCard h1{font-size:28px;margin:0}#cubeText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#cubeScene svg{display:block;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#cubeScene.zip,#cubeScene.zip svg{touch-action:none;cursor:grab}
 .end{cursor:pointer;-webkit-tap-highlight-color:transparent}.end:focus{outline:none}.end:focus-visible{outline:3px solid #ffb84a}.end.twitch .thread{animation:twitch .5s ease-in-out}.end.sway .thread{animation:sway .9s ease-in-out}@keyframes sway{50%{transform:rotate(10deg)}}#sackEnds.wait{opacity:.45}#sackEnds{transition:opacity .15s}.end.gone{pointer-events:none}.end.gone .thread{transition:transform .5s ease-in,opacity .5s}.end.snap .thread,.end.hay .thread{transform:translate(14px,90px) rotate(150deg);opacity:0}.end.knot .thread{transform:scale(.55,.32);transition:transform .15s}@keyframes twitch{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(7deg)}}
 #cubeHorse.huff{animation:huff .5s ease-in-out infinite alternate}@keyframes huff{to{transform:translate(3px,-5px)}}#cubeHorse{transition:transform .7s}#cubeHorse.munch{transform:translate(6px,16px)}#cubeNiko[hidden]{display:none}.tug{animation:tug .5s ease-in-out infinite alternate}@keyframes tug{to{transform:translateX(5px)}}#cubeDo{margin-top:12px;min-height:54px}#cubeZip{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}@media(max-width:480px){#cubeCard{padding:12px 10px}#cubeText{font-size:16px}}@media(prefers-reduced-motion:reduce){#cubeHorse.huff,.tug{animation:none}}
+#pick .locked{background:#d8cde0;cursor:default}#pick .locked:hover{background:#d8cde0}#pick.side .locked i{background:radial-gradient(circle at 50% 42%,#e9def2,#c6b3d6 62%,#a78fbc)}.locked i svg{filter:brightness(0) opacity(.62)}.friend.fresh span::after{content:" New!";color:var(--red)}#bowPick[hidden]{display:none}.bows{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bows p{margin:0;width:100%;font-weight:700}.bows button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #2a163666;touch-action:manipulation}.bows button[aria-pressed=true]{box-shadow:0 0 0 4px #54277a}#meetCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#meetCard h1{font-size:28px;margin:0 0 10px;line-height:1.1}#meetPic svg{display:block;width:100%;max-height:44vh;border-radius:10px;background:#bfe2ef}#meetText{font-weight:600;margin:10px 0 0;line-height:1.35}#meetGo{width:100%;background:var(--red);color:#fff;font-size:19px;margin-top:14px}#card.warming #bowPick{display:none}
 #barrowCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#barrowCard h1{font-size:26px;margin:0}#barrowText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#barrowPic{display:block;position:static;width:min(100%,max(200px,calc((100vh - 372px)*1.059)));width:min(100%,max(200px,calc((100dvh - 372px)*1.059)));height:auto;aspect-ratio:360/340;margin:0 auto;border-radius:10px;touch-action:none;-webkit-touch-callout:none}#barrowPic:focus{outline:none}#barrowPic:focus-visible{outline:3px solid #ffb84a}#barrowBars{display:flex;gap:16px;margin-top:8px}.gauge{display:flex;align-items:center;gap:8px;flex:1}.gauge div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}.gauge i{display:block;height:100%;background:#7a3fa0}.gauge b{min-width:32px;text-align:right}#barrowPads{display:flex;gap:8px;margin-top:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#barrowPads[hidden]{display:none}#barrowPads button{flex:1;min-width:0;min-height:62px;padding:6px 2px;font-size:19px;background:var(--plum);color:var(--cream);touch-action:none}#barrowPads #barrowGo{flex:1.7;background:var(--red);color:#fff}#barrowPads button.on{filter:brightness(1.3);transform:translateY(2px)}#barrowNext{margin-top:10px;min-height:62px}@media(max-width:480px){#barrowCard{padding:12px 10px}#barrowText{font-size:16px;min-height:3.9em}}@media(max-height:700px){#barrowCard h1{display:none}}@media(max-height:560px){#barrowText{min-height:1.3em}#barrowPads button{min-height:48px}}
 #flyCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#flyCard h1{font-size:26px;margin:0}#flyText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#flyScene{position:relative;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#flyScene svg{display:block;width:100%}#flyAir{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}#flyAir:focus{outline:none}#flyAir:focus-visible{outline:3px solid #ffb84a;outline-offset:-3px}#flyDo{position:absolute;left:10px;right:10px;bottom:8px;pointer-events:none}#flyDo button{pointer-events:auto;touch-action:manipulation;box-shadow:0 3px 12px #0007}#flyTemper{display:flex;align-items:center;gap:10px;margin:6px 0 0}#flyTemper div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyMood{display:block;height:100%;background:#2f8a44}
 #flyHorse{transform-origin:200px 240px}#flyHorse.stomp{animation:flystomp .45s}@keyframes flystomp{30%{transform:translateY(-7px) rotate(-1.5deg)}60%{transform:translateY(2px)}}#flyHorse.toss{animation:flytoss .5s}@keyframes flytoss{25%{transform:rotate(-2.5deg)}60%{transform:rotate(2deg)}}#flyHorse .tl{transform-origin:90px 110px;animation:swish 1.6s ease-in-out infinite alternate}#flyHorse.stomp .tl{animation:swish .15s ease-in-out infinite alternate}@keyframes swish{from{transform:rotate(-3deg)}to{transform:rotate(13deg)}}#flyHero[hidden]{display:none}@media(max-width:480px){#flyCard{padding:10px 10px 12px}#flyText{font-size:16px}}@media(max-height:480px){#flyCard:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:8px;width:min(640px,100%)}#flyScene{width:calc((100vh - 175px)*1.05);grid-column:1;grid-row:1/6}#flyDo button{min-height:40px;padding:4px}}@media(prefers-reduced-motion:reduce){#flyHorse,#flyHorse .tl{animation:none!important}}
@@ -134,14 +135,14 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
 #pad button.on{background:#c49bd8}
 #pad #jump{background:var(--red);color:#fff;font-size:20px}
 #pad #jump.on{background:#a3211b}
-@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick.more #own{grid-column:1/-1}#riders.more{grid-template-columns:repeat(2,minmax(0,1fr))!important}#pick canvas{height:76px}#riders button{gap:3px;font-size:14px;padding:0}#riders i,#riders svg{width:24px;height:24px;flex:none}}
+@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick .wide{grid-column:1/-1}#riders.more{grid-template-columns:repeat(2,minmax(0,1fr))!important}#pick canvas{height:76px}#riders button{gap:3px;font-size:14px;padding:0}#riders i,#riders svg{width:24px;height:24px;flex:none}}
 #pick i{display:none}#pick.side canvas{display:none}#pick.side i{display:block;height:104px;margin-bottom:8px;background:radial-gradient(circle at 50% 42%,#fbeed3,#e9cf9d 62%,#cfa768)}#pick.side svg{display:block;width:100%;height:100%}#artCard #cat{width:auto;margin-top:0;background:none}#artCard #pick button{background:#e6c892}#riders.rich button{flex-direction:column;justify-content:flex-start;gap:0;padding:0 0 9px;overflow:hidden;font-size:16px}#riders.rich i{width:100%;height:84px;margin-bottom:7px;background:radial-gradient(circle at 50% 45%,#fff,#dccbee 60%,#bfa3dd)}#riders.rich svg{width:100%;height:100%}#artCard .bigLogo{display:block;width:min(100%,300px);margin:14px auto 0}
 #brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}#brand h1{margin:0}#logo{flex:none;width:98px}@media(max-width:600px){#logo{width:84px}}
 #showBoard,#hideBoard{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#showBoard{margin-top:10px}
 #post{margin-bottom:12px}#post button{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}#post p{margin:8px 0 0;font-weight:700}#post p:empty{display:none}
 #playingAs{margin:12px 0 0;overflow-wrap:anywhere}
 #makers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#makers button{background:#ece2f0;border:2px dashed #7a3fa0;font-size:15px;padding:0 6px;overflow-wrap:anywhere;touch-action:manipulation}
-#riders button[hidden],#pick button[hidden]{display:none}@media(min-width:601px){#riders.more{grid-template-columns:repeat(4,minmax(0,1fr))}#pick.more{grid-template-columns:repeat(5,minmax(0,1fr))}}#Own span,#own span{overflow-wrap:anywhere}#on,#who{display:block;overflow:hidden;text-overflow:ellipsis}header>*{flex:none}header div:first-child{flex:0 1 auto;min-width:0}
+#riders button[hidden],#pick button[hidden]{display:none}@media(min-width:601px){#riders.more{grid-template-columns:repeat(4,minmax(0,1fr))}#pick{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}#Own span,#own span{overflow-wrap:anywhere}#on,#who{display:block;overflow:hidden;text-overflow:ellipsis}header>*{flex:none}header div:first-child{flex:0 1 auto;min-width:0}
 #makerCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px;width:min(560px,100%)}#makerPic svg{display:block;height:min(30vh,220px);max-width:100%;margin:0 auto 12px;background:#bfe2ef;border-radius:10px}
 #makerCard label{display:block;font-weight:700;margin-bottom:6px}#makerCard input{box-sizing:border-box;width:100%;font:500 18px Barlow,"Trebuchet MS",sans-serif;min-height:52px;border:2px solid #7a3fa0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);margin-bottom:6px}
 #makerCard fieldset{border:0;margin:0 0 12px;padding:0}#makerCard legend{font-weight:700;padding:0;margin-bottom:6px}#makerCard fieldset div{display:flex;flex-wrap:wrap;gap:8px}
@@ -227,8 +228,11 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
       <button id="narcos"><canvas></canvas>Narcos<small id="bestNarcos"></small></button>
       <button id="inka"><canvas></canvas>Inka<small id="bestInka"></small></button>
       <button id="jacob"><canvas></canvas>Jacob<small id="bestJacob"></small></button>
+      <button id="trots" class="friend" hidden><canvas></canvas><span></span><small id="bestTrots"></small></button>
+      <button id="unicorn" class="friend" hidden><canvas></canvas><span></span><small id="bestUnicorn"></small></button>
       <button id="own" hidden><canvas></canvas><span></span><small id="bestOwn"></small></button>
     </div>
+    <div id="bowPick" hidden></div>
     <button id="warmBack">Back</button>
     <div id="makers"><button id="makeHorse">Create my horse</button><button id="makeRider">Create my rider</button></div>
     <p id="playingAs" hidden></p>
@@ -333,6 +337,13 @@ button:focus-visible{outline:3px solid #ffb84a;outline-offset:2px}
     <div id="feedScene"></div><div id="slots" aria-hidden="true"></div>
     <div id="feedWork"><div id="shelf"></div><button id="feedGo">Show me the recipe</button></div>
   </div>
+  <div id="meetCard" hidden>
+    <h1 id="meetTitle"></h1>
+    <div id="meetPic"></div>
+    <p id="meetText"></p>
+    <div id="meetBows"></div>
+    <button id="meetGo"></button>
+  </div>
   <div id="barrowCard" hidden>
     <h1>One Trip!</h1>
     <p id="barrowText" role="status"></p>
@@ -428,7 +439,7 @@ const FIREBASE = {projectId:"cloud-9-farms", apiKey:"AIzaSyAbNhseTjeLNuyWypQjaZm
 // ===== THE CLASS: 9 made-up pairs to compete against each round. They never touch the leaderboards. =====
 const RIBBONS = [["1st", "red", "#d8322a"], ["2nd", "blue", "#2468b8"], ["3rd", "white", "#ffffff"], ["4th", "yellow", "#f2c531"], ["5th", "green", "#2f8a44"],
   ["6th", "pink", "#ee86ae"], ["7th", "purple", "#7a3fa0"], ["8th", "brown", "#7a4e2a"], ["9th", "grey", "#8a8a94"], ["10th", "light blue", "#8fd0ee"]];
-const RIVALS = [["Neigh Sayer", "Olive"], ["Hoof Hearted", "Hugo"], ["Usain Colt", "Mabel"], ["Al Capony", "Felix"], ["Maple Stirrup", "Priya"], ["Sir Trots-a-Lot", "Rosa"], ["Forrest Jump", "Otis"], ["Harry Trotter", "Wren"],
+const RIVALS = [["Neigh Sayer", "Olive"], ["Hoof Hearted", "Hugo"], ["Usain Colt", "Mabel"], ["Al Capony", "Felix"], ["Maple Stirrup", "Priya"], ["Lady Naps-a-Lot", "Rosa"], ["Forrest Jump", "Otis"], ["Harry Trotter", "Wren"],
   ["Pony Soprano", "Theo"], ["Mane Attraction", "Ivy"], ["Tater Trot", "Jasper"], ["Thunder Muffin", "Nell"], ["Unstable Genius", "Kofi"], ["Bit of a Nightmare", "Pearl"], ["Hay Fever", "Gus"], ["Whinny the Pooped", "Dot"]];
 // How each group of rivals rides: how many, mistakes made (picked at random), and time as a share of the time allowed (barrels: seconds)
 const FIELD = [
@@ -750,7 +761,12 @@ const HORSES = {
   Narcos: {coat:"#7b4424", shade:"#532a14", mane:"#24130c", pad:"#d8322a"},
   Inka:   {coat:"#a9683a", shade:"#7c4722", mane:"#4a2812", pad:"#1f7f86", blaze:true},
   Jacob:  {coat:"#34343d", shade:"#1e1e25", mane:"#0d0d12", pad:"#e8a31c"},
+  Trots:  {coat:"#c6904f", shade:"#a3672c", mane:"#fbe7b4", pad:"#e0559a", called:"Sir Trots Alot", pony:true},
+  Unicorn:{coat:"#fbf8ff", shade:"#d3c8e4", mane:"#ee6fa8", pad:"#54277a", magic:true},
 };
+const PONY_ON = false;       // still being tested. Change to true so that finished rides unlock these two. ?try=pony opens both on their own
+const EARNED = {Trots:50, Unicorn:100};      // finished rides needed to meet each one. Barrel races don't count
+const BOWS = {Pink:"#ff5fa8", Red:"#e2382b", Yellow:"#ffc928", Green:"#35a85a", Blue:"#2f86e0", Purple:"#8d49c9", White:"#ffffff", Rainbow:"rainbow"};
 
 const RIDERS = {
   Bec:     {hair:"#4a2a18", light:"#5f3820", coat:"#1d2746", long:true},
@@ -945,7 +961,7 @@ const plural = n => n + (n === 1 ? " fault" : " faults");
 const total = r => r.faults + timeFaults(r.time);          // jumping faults plus time faults
 const score = r => plural(total(r)) + ", " + r.time.toFixed(1) + " s";
 function showBest() {
-  for (const n in HORSES) { const b = picked && load(n); $("best" + n).textContent = b ? "Best: " + score(b) : ""; }
+  for (const n in HORSES) { const b = picked && load(n); if (openTo(n)) $("best" + n).textContent = b ? "Best: " + score(b) : ""; }
 }
 const between = ([low, high]) => low + Math.random() * (high - low), oneOf = list => list[Math.floor(Math.random() * list.length)];
 function runClass(round) {      // you and 9 rivals, best first: fewest faults, then fastest time
@@ -968,6 +984,16 @@ function showClass(field) {
 let ribbons = null;      // how many of each ribbon this device has won, 1st to 10th
 try { ribbons = JSON.parse(localStorage.getItem("ribbons")); } catch {}
 if (!Array.isArray(ribbons) || ribbons.length !== 10) ribbons = Array(10).fill(0);
+let courseRides = NaN, met = [], bows = "Pink";      // finished rides without barrel races, which special horses this player has met, and the pony's ribbons
+try { const n = localStorage.getItem("courseRides"); if (n !== null) courseRides = Math.floor(Number(n)); met = JSON.parse(localStorage.getItem("met")) || []; } catch {}
+if (!(courseRides >= 0)) courseRides = ribbons.reduce((a, b) => a + b, 0);      // rides from before this was counted. A few of them may have been barrel races
+if (!Array.isArray(met)) met = [];
+function setCourseRides(n) { courseRides = n; try { localStorage.setItem("courseRides", n); } catch {} }
+setCourseRides(courseRides);
+function keepMet() { if (!ponyTest) try { localStorage.setItem("met", JSON.stringify(met)); } catch {} }
+const ponyTest = new URLSearchParams(location.search).get("try") === "pony", openTo = n => !(n in EARNED) || ponyTest || PONY_ON && courseRides >= EARNED[n], toMeet = () => Object.keys(EARNED).find(n => openTo(n) && !met.includes(n));
+function setBows(c) { bows = c in BOWS ? c : "Pink"; HORSES.Trots.ribbon = BOWS[bows]; try { localStorage.setItem("bows", bows); } catch {} }
+try { setBows(localStorage.getItem("bows")); } catch { setBows("Pink"); }
 function winRibbon(place) { ribbons[place]++; try { localStorage.setItem("ribbons", JSON.stringify(ribbons)); } catch {} }
 let onResults = false;      // is the results page showing, or the page for choosing a course, rider and horse?
 function showHome() { $("card").classList.remove("warming"); $("resultCard").hidden = !onResults; $("card").hidden = onResults; }
@@ -984,13 +1010,13 @@ function finish() {
     $("resultText").textContent = "Time: " + S.time.toFixed(1) + " seconds. " + (down ? "That includes " + down * BARREL_PENALTY + " seconds for " + down + (down === 1 ? " barrel" : " barrels") + " knocked over. " : "All three barrels still standing! ") + (best ? "It's your best barrel race for this pair." : "Best for this pair: " + old.time.toFixed(1) + " seconds.") + " Finish another course with " + BONUS_LIMIT + " faults or fewer to earn another go.";
   } else if (bonus) $("resultText").textContent += " You've unlocked the barrel race!";
   else $("resultText").textContent += " Get " + BONUS_LIMIT + " faults or fewer to unlock the bonus barrel race.";
-  const field = runClass(S); S.place = field.findIndex(f => f.you); winRibbon(S.place); showClass(field);
+  const field = runClass(S); S.place = field.findIndex(f => f.you); winRibbon(S.place); if (!barrels) setCourseRides(courseRides + 1); showClass(field);
   $("resultText").textContent = (barrels ? "" : total(S) ? "" : "Clear round! ") + $("resultText").textContent;
   $("resultTitle").textContent = RIBBONS[S.place][0] + " place for " + riderName(S.rider) + " and " + horseName(S.name) + "!";
   $("remark").textContent = remark(); pokes = 0; $("rail").textContent = "";
   $("bonus").hidden = !bonus;      // one go each time it's earned
   $("scene").innerHTML = celebrate(lookOf(), horseName(S.name), turnedOut(RIDERS[S.rider]), riderName(S.rider)); showBest(); onResults = true; showHome(); showChores(); offerPost(); recordRound();
-  const results = () => { bark(); $("panel").hidden = false; $("panel").scrollTop = 0; };
+  const results = () => { bark(); $("panel").hidden = false; $("panel").scrollTop = 0; const hello = () => { const n = toMeet(); if (n) meet(n, "See my results", hello); else { showHome(); $("panel").scrollTop = 0; } }; hello(); };
   if (S.place === 0 && LAP_SECONDS && !matchMedia("(prefers-reduced-motion:reduce)").matches) startLap(results); else results();
 }
 
@@ -1019,17 +1045,18 @@ function lapView(w, h) {      // looking down from high in the stands
 const litUp = new Map(), lit = c => { let q = litUp.get(c); if (!q) { const b = brightness(c); litUp.set(c, q = [paler(c, b > .8 ? .6 : b < .2 ? .22 : .3), b > .8 ? blend(c, "#8d86a4", .55) : deeper(c, .42)]); } return q; };      // the sunny side and the shady side of a colour
 // Animals and riders for the lap are built from rounded 3D pieces, so they can turn any way
 function solid(view, at, size, lift, pitch) {
-  const groups = [], [ex, ey, ez] = view.eye, place = ([f, y, q]) => { const c = Math.cos(pitch), n = Math.sin(pitch), F = f * c - (y - 1.2) * n, Y = (y - 1.2) * c + f * n + 1.2; return view.to(at.x + (F * at.hx + q * at.hz) * size, Y * size + lift, at.z + (F * at.hz - q * at.hx) * size); };
+  let fit = null;      // [forward, up, across, extra up, thickness], to squash or lower whatever is added next
+  const groups = [], [ex, ey, ez] = view.eye, place = ([f, y, q]) => { if (fit) { f *= fit[0]; y = y * fit[1] + fit[3]; q *= fit[2]; } const c = Math.cos(pitch), n = Math.sin(pitch), F = f * c - (y - 1.2) * n, Y = (y - 1.2) * c + f * n + 1.2; return view.to(at.x + (F * at.hx + q * at.hz) * size, Y * size + lift, at.z + (F * at.hz - q * at.hx) * size); };
   const towards = ([f, y, q]) => (f * at.hx + q * at.hz) * ex + y * ey + (f * at.hz - q * at.hx) * ez;      // over 0 when that side faces you
   const pill = (a, b, ra, rb, tone, up, thin) => {
-    const [x, y, k] = place(a), [X, Y, K] = place(b), p = ra * k * size * thin, q = rb * K * size * thin, n = Math.atan2(Y - y, X - x), off = up * k * size;
+    const [x, y, k] = place(a), [X, Y, K] = place(b), p = ra * k * size * thin * (fit ? fit[4] : 1), q = rb * K * size * thin * (fit ? fit[4] : 1), n = Math.atan2(Y - y, X - x), off = up * k * size;
     if (newArt) { if (thin < 1) return; const base = tone, R = Math.max(p, q), nx = Math.sin(n), ny = -Math.cos(n), flip = nx * -.45 + ny * -.9 > 0 ? 1 : -1, cx = (x + X) / 2, cy = (y + Y) / 2, f = g.createLinearGradient(cx + nx * R * flip, cy + ny * R * flip, cx - nx * R * flip, cy - ny * R * flip); const [hi, lo] = lit(base); f.addColorStop(0, hi); f.addColorStop(.42, base); f.addColorStop(.68, base); f.addColorStop(1, lo); tone = f; }
     g.fillStyle = tone; g.beginPath(); g.arc(x, y - off, p, 0, 7); g.fill(); g.beginPath(); g.arc(X, Y - off, q, 0, 7); g.fill();
     g.beginPath(); g.moveTo(x + Math.sin(n) * p, y - off - Math.cos(n) * p); g.lineTo(X + Math.sin(n) * q, Y - off - Math.cos(n) * q); g.lineTo(X - Math.sin(n) * q, Y - off + Math.cos(n) * q); g.lineTo(x - Math.sin(n) * p, y - off + Math.cos(n) * p); g.fill();
   };
-  return {place, towards, scale:size,
-    part(key, pieces, extra, nearer = 0) { groups.push({d:place(key)[3] - nearer, pieces, extra}); },
-    draw() { groups.sort((a, b) => b.d - a.d); for (const {pieces, extra} of groups) { if (!newArt) for (const [a, b, ra, rb, tone, dark] of pieces) if (dark) pill(a, b, ra, rb, dark, 0, 1); for (const [a, b, ra, rb, tone, dark] of pieces) newArt ? pill(a, b, ra, rb, tone, 0, 1) : pill(a, b, ra, rb, tone, dark ? Math.min(ra, rb) * .16 : 0, dark ? .86 : 1); extra?.(); } },
+  return {place, towards, scale:size, shape(to) { fit = to; },
+    part(key, pieces, extra, nearer = 0) { groups.push({d:place(key)[3] - nearer, pieces, extra, fit}); },
+    draw() { groups.sort((a, b) => b.d - a.d); for (const {pieces, extra, fit:to} of groups) { fit = to; if (!newArt) for (const [a, b, ra, rb, tone, dark] of pieces) if (dark) pill(a, b, ra, rb, dark, 0, 1); for (const [a, b, ra, rb, tone, dark] of pieces) newArt ? pill(a, b, ra, rb, tone, 0, 1) : pill(a, b, ra, rb, tone, dark ? Math.min(ra, rb) * .16 : 0, dark ? .86 : 1); extra?.(); } },
     dot(p, r, tone, squash = 1) { const [x, y, k] = place(p); oval(g, x, y, r * k * size, r * k * size * squash, tone); },
     line(points, wide, tone) { g.strokeStyle = tone; g.lineCap = g.lineJoin = "round"; g.beginPath(); points.forEach((p, i) => { const [x, y, k] = place(p); if (!i) { g.lineWidth = wide * k * size; g.moveTo(x, y); } else g.lineTo(x, y); }); g.stroke(); },
     band(f1, f2, y, radius, from, to, tone) { g.fillStyle = tone; const n = 12; for (let i = 0; i < n; i++) { const a = from + (to - from) * i / n, b = from + (to - from) * (i + 1.08) / n, m = (a + b) / 2; if (towards([0, Math.cos(m), Math.sin(m)]) < 0) continue; g.beginPath(); for (const [f, t] of [[f1, a], [f2, a], [f2, b], [f1, b]]) { const [X, Y] = place([f, y + Math.cos(t) * radius, Math.sin(t) * radius]); g.lineTo(X, Y); } g.fill(); } }};
@@ -1037,8 +1064,8 @@ function solid(view, at, size, lift, pitch) {
 function lapShadow(view, at, long, wide) { if (newArt) for (const k of [1.25, 1.1]) shadowOf(view, at, long * k, wide * k * 1.05, "#2a160814"); shadowOf(view, at, long, wide, newArt ? "#2a160840" : "#0003"); }
 function shadowOf(view, at, long, wide, tone) { g.fillStyle = tone; g.beginPath(); for (let i = 0; i < 20; i++) { const f = Math.cos(i * Math.PI / 10) * long, q = Math.sin(i * Math.PI / 10) * wide, [x, y] = view.to(at.x + f * at.hx + q * at.hz, 0, at.z + f * at.hz - q * at.hx); g.lineTo(x, y); } g.fill(); }
 function lapHorse(view, at, run, go) {
-  const h = lookOf(), w = turnedOut(RIDERS[S.rider]), beat = run * 2.1, m = solid(view, at, 1.15, Math.abs(Math.sin(beat / 2)) * .16 * go, Math.sin(beat - .8) * .07 * go), {place, towards} = m;
-  lapShadow(view, at, 1.35, .5);
+  const h = lookOf(), pony = h.pony, w = turnedOut(RIDERS[S.rider]), beat = run * (pony ? 3.500 : 2.1), m = solid(view, at, 1.15, Math.abs(Math.sin(beat / 2)) * .16 * go, Math.sin(beat - .8) * .07 * go), {place, towards} = m;
+  lapShadow(view, at, pony ? 1.150 : 1.35, pony ? .62 : .5); if (pony) m.shape([.8, .6, 1.120, 0, 1.040]);
   for (const [f, q, late] of [[.62, .2, 0], [.62, -.2, .6], [-.72, .21, 3.3], [-.72, -.21, 2.7]]) {
     const a = Math.sin(beat - late) * .75 * go, bend = Math.max(0, Math.cos(beat - late)) * 1.1 * go, hip = [f, 1.12, q], knee = [f + Math.sin(a) * .52, 1.12 - Math.cos(a) * .52, q], b = a - bend, end = [knee[0] + Math.sin(b) * .5, knee[1] - Math.cos(b) * .5, q], mid = [knee[0] + Math.sin(b) * .22, knee[1] - Math.cos(b) * .22, q];
     m.part([f, 1.1, q * 2.2], [[hip, knee, .2, .1, h.coat, h.shade], [knee, end, .095, .07, h.coat, h.shade], ...(h.socks ? [[mid, end, .085, .08, "#ffffff"]] : []), [end, [end[0] + .05, end[1] - .04, q], .085, .1, "#2b201c"]], newArt ? () => { const u = q > 0 ? 1 : -1; if (towards([0, 0, u]) > 0) { m.dot([knee[0], knee[1], q + u * .07], .05, "#ffffff2e"); } } : null);
@@ -1061,12 +1088,14 @@ function lapHorse(view, at, run, go) {
   if (S.unicorn) m.part([1.5, 2.4, 0], [[[1.46 + nod, 2.22 - nod, 0], [1.72 + nod, 2.66 - nod, 0], h.magic ? .075 : .06, .012, "#f0c233"]], h.magic ? () => { for (let i = 0; i < 5; i++) { const k = .1 + i * .17, x = 1.46 + nod + .26 * k, y = 2.22 - nod + .44 * k, q = .06 * (1 - k); m.line([[x - q * .8, y + q * .5, q], [x + q, y - q * .3 + .03, -q]], .018, "#9a6510"); m.line([[x - q * .8, y + q * .5 + .025, q], [x + q, y - q * .3 + .055, -q]], .012, "#fff3b8"); } for (let i = 0; i < 6; i++) { const k = (i * .37 + beat * .06) % 1, [x, y, z] = place([-1.4 - k * 1.3 * go, 1.5 + Math.sin(i * 2.3) * .5, Math.cos(i * 1.7) * .4]); star(g, x, y, z * m.scale * .13 * (1 - k), i % 2 ? "#ffffff" : "#ffe98a"); } } : null, .3);
   const near = towards([0, 0, 1]) > 0 ? 1 : -1, rose = [1.2 + nod, 2.02 - nod, near * .24];
   m.part(rose, [], () => { const [x, y, k] = place(rose), u = k * 1.15 * .14; g.strokeStyle = "#b51f18"; g.lineWidth = u * .55; g.lineCap = "butt"; g.beginPath(); g.moveTo(x, y); g.lineTo(x - u * .6, y + u * 2.5); g.moveTo(x, y); g.lineTo(x + u * .5, y + u * 2.4); g.stroke(); for (let i = 0; i < (newArt ? 16 : 10); i++) { if (newArt) { const a = i * .3927; g.fillStyle = i % 2 ? "#e8564c" : "#c4241c"; g.beginPath(); g.moveTo(x, y); g.arc(x, y, u * 1.18, a - .22, a + .22); g.fill(); } else oval(g, x + Math.cos(i * .628) * u * .85, y + Math.sin(i * .628) * u * .85, u * .33, u * .33, "#d8322a"); } if (newArt) oval(g, x, y, u * .72, u * .72, "#e8c65a"); oval(g, x, y, u * .62, u * .62, "#fffaf0"); g.fillStyle = "#2a1636"; g.font = `800 ${u * 1.05}px Barlow, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("1", x, y + u * .06); }, .5);
+  if (pony) { const tones = h.ribbon === "rainbow" ? ["#ff5fa8", "#ffc928", "#2f86e0", "#8d49c9"] : Array(4).fill(h.ribbon || "#ff5fa8"); [[1.3 + nod, 2.52 - nod, 0], [.98, 2.300, near * .2], [.72, 2.040, near * .24], [-1.2, 1.7, 0]].forEach((p, i) => m.part(p, [], () => { const [x, y, k] = place(p), u = k * .15; g.strokeStyle = "#2a163640"; g.lineWidth = u * .12; for (const d of [-1, 1]) { g.fillStyle = tones[i]; g.beginPath(); g.ellipse(x + d * u * .85, y, u * .85, u * .6, d * .35, 0, 7); g.fill(); g.stroke(); } oval(g, x, y, u * .35, u * .35, "#ffffffd0"); }, .45)); m.shape([1, 1, 1, -.62, 1]); }
   // the rider, waving
   const up = Math.abs(Math.sin(beat / 2 + .5)) * .07 * go, seat = [-.1, 1.86 + up, 0], chest = [.02, 2.38 + up, 0], head = [.08, 2.76 + up, 0], wave = Math.sin(lap.t * 9) * .16;
-  for (const q of [1, -1]) m.part([.1, 1.5, q * .55], [[[-.06, 1.82 + up, q * .16], [.3, 1.52, q * .45], .15, .12, "#fffaf0", "#d9d2c6"], [[.3, 1.5, q * .46], [.1, 1.06, q * .5], .1, .075, w.boots || "#1b1720"], [[.1, 1.04, q * .5], [.26, 1, q * .5], .075, .06, w.boots || "#1b1720"]], newArt ? () => { if (towards([0, 0, q]) < 0) return; m.line([[.27, 1.44, q * .55], [.13, 1.14, q * .57]], .025, "#ffffff66"); m.line([[.1, .97, q * .56], [.27, .945, q * .56]], .045, "#d9d6e2"); m.line([[.02, 1.8 + up, q * .3], [.2, 1.62, q * .5]], .02, "#b9b0a0"); } : null, .05);
+  if (pony) for (const q of [1, -1]) { const drag = Math.sin(beat * .5 + q) * .05 * go; m.part([.1, 1.2, q * .62], [[[-.06, 1.82 + up, q * .16], [.34, 1.32, q * .56], .15, .12, "#fffaf0", "#d9d2c6"], [[.34, 1.3, q * .57], [.08 + drag, .74, q * .62], .1, .08, w.boots || "#1b1720"], [[.08 + drag, .7, q * .62], [.27 + drag, .69, q * .62], .08, .065, w.boots || "#1b1720"]], null, .05); }
+  else for (const q of [1, -1]) m.part([.1, 1.5, q * .55], [[[-.06, 1.82 + up, q * .16], [.3, 1.52, q * .45], .15, .12, "#fffaf0", "#d9d2c6"], [[.3, 1.5, q * .46], [.1, 1.06, q * .5], .1, .075, w.boots || "#1b1720"], [[.1, 1.04, q * .5], [.26, 1, q * .5], .075, .06, w.boots || "#1b1720"]], newArt ? () => { if (towards([0, 0, q]) < 0) return; m.line([[.27, 1.44, q * .55], [.13, 1.14, q * .57]], .025, "#ffffff66"); m.line([[.1, .97, q * .56], [.27, .945, q * .56]], .045, "#d9d6e2"); m.line([[.02, 1.8 + up, q * .3], [.2, 1.62, q * .5]], .02, "#b9b0a0"); } : null, .05);
   const back = towards([-1, .2, 0]) > 0;
   m.part([0, 2.2, 0], [[seat, chest, .19, .23, w.coat, ""], [[.03, 2.5 + up, 0], head, .09, .09, w.neck || w.skin || "#efbd9a"]], () => { if (towards([1, .1, 0]) > 0) m.line([[.2, 2.5 + up, 0], [.24, 2.3 + up, 0]], .12, "#fff"); if (newArt) { if (towards([1, .1, 0]) > 0) { m.line([[.17, 2.52 + up, -.09], [.26, 2.26 + up, 0], [.17, 2.52 + up, .09]], .035, lit(w.coat)[0]); for (const y of [2.18, 2.06]) m.dot([.22, y + up, .02], .022, "#e8c65a"); } else m.line([[-.22, 2.3 + up, 0], [-.21, 1.86 + up, 0]], .02, lit(w.coat)[1]); } });
-  m.part([.2, 2.2, .35], [[[.03, 2.46 + up, .22], [.3, 2.14 + up, .3], .085, .075, w.coat], [[.3, 2.14 + up, .3], [.68, 2.04, .12], .075, .06, w.coat], [[.7, 2.04, .11], [.72, 2.04, .11], .07, .07, w.skin || "#efbd9a"]], () => m.line([[.72, 2.04, .1], [1.62 + nod, 1.8 - nod, .14]], .025, h.bridle || "#3a2418"));
+  m.part([.2, 2.2, .35], [[[.03, 2.46 + up, .22], [.3, 2.14 + up, .3], .085, .075, w.coat], [[.3, 2.14 + up, .3], [.68, 2.04, .12], .075, .06, w.coat], [[.7, 2.04, .11], [.72, 2.04, .11], .07, .07, w.skin || "#efbd9a"]], () => m.line([[.72, 2.04, .1], pony ? [1.3 + nod, 1.700 - nod, .15] : [1.62 + nod, 1.8 - nod, .14]], .025, h.bridle || "#3a2418"));
   m.part([0, 2.6, -.35], [[[.02, 2.46 + up, -.22], [.02, 2.72 + up, -.46], .085, .075, w.coat], [[.02, 2.72 + up, -.46], [.04 + wave, 3.12 + up, -.42], .075, .06, w.coat], [[.04 + wave, 3.17 + up, -.42], [.05 + wave * 1.2, 3.22 + up, -.42], .08, .075, w.skin || "#efbd9a"]]);
   const fly = Math.sin(beat) * .05 * go; if (w.long) m.part([-.2, 2.6, 0], [[[-.13, 2.74 + up, 0], [-.27 - .1 * go, 2.36 + up + fly, 0], .17, .13, w.hair]], newArt ? () => { for (const q of [-.09, -.03, .03, .09]) m.line([[-.15, 2.76 + up, q], [-.24, 2.55 + up, q * 1.3], [-.3 - .12 * go, 2.3 + up + fly, q]], .022, q === -.03 || q > .05 ? w.light : lit(w.hair)[1]); } : null, back ? .5 : -.1); else if (w.tail) m.part([-.2, 2.6, 0], [[[-.16, 2.76 + up, 0], [-.3 - .1 * go, 2.42 + up + fly, 0], .075, .05, w.hair]], null, back ? .5 : -.1);
   m.part([.1, 2.78, 0], [[head, head, .225, .225, w.skin || "#efbd9a"], ...(w.beard ? [[[.16, 2.66 + up, 0], [.16, 2.66 + up, 0], .16, .16, w.hair]] : [])], () => {
@@ -1147,21 +1176,22 @@ function begin(name, bonus) {
   if (choreDue()) return openChore();
   if (bonus) enterBarrels(); else if (courseId === "barrels") setCourse(chosen);
   onResults = false; showHome(); $("bonus").hidden = true;
-  const magic = unicorn || (S && !S.done && S.unicorn); unicorn = false; S = newRound(name); rideNote(); prints = []; for (const k in keys) keys[k] = false;
+  const magic = unicorn || (S && !S.done && S.unicorn && S.name !== "Unicorn"); unicorn = false; S = newRound(name); rideNote(); prints = []; for (const k in keys) keys[k] = false;
   surprises(magic);
   $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic();
 }
 
 // ===== LITTLE SURPRISES for horse people. None of them change a score =====
 const SHOUTS = ["Heels down!", "Look UP!", "Breathe!", "Other lead!", "Sit back!", "Where are you going?!", "More leg!", "Less hand!", "Shoulders!", "Eyes on the next one!", "Count your strides!", "That was... fine!"], RACE_SHOUTS = ["Kick, kick, KICK!", "Turn! TURN!", "Hustle!", "Go go go!"];
-const WRONG_NAMES = {Violet:["Violent", "Violin", "Pilot"], Narcos:["Nachos", "Tacos", "Narwhal"], Inka:["Inkjet", "Pinka", "Twinka"], Jacob:["Jacuzzi", "Jellybean", "Bacon"]};
+const WRONG_NAMES = {Violet:["Violent", "Violin", "Pilot"], Narcos:["Nachos", "Tacos", "Narwhal"], Inka:["Inkjet", "Pinka", "Twinka"], Jacob:["Jacuzzi", "Jellybean", "Bacon"], Trots:["Sir Naps Alot", "Sir Snacks Alot", "Sir Trips Alot"], Unicorn:["Popcorn", "Uniform", "Horse With Hat"]};
 const EXCUSES = [() => "\"The sun was in our eyes.\"" + (COURSES[S.course].indoor ? " (You were indoors.)" : ""), n => `"${n} has never done that before."`, n => `"${n} was perfect in the warm-up."`, () => "\"The footing was weird over there.\"", () => "\"It's these new stirrups.\"", n => `"${n} was looking at a bird."`, () => "\"We're really just here for the experience.\"", () => "\"Mercury is in retrograde.\""];
 const JUDGES = ["Nice horse.", "Nice horse.", "Lovely turnout. Interesting ride.", "Pleasant.", "Rider appears to be holding breath.", "Horse did well despite everything.", "Good boots.", "I was looking at my lunch. Sorry."];
+const PONY_JUDGES = ["Rider's feet touched the ground. Rider's feet never left the ground.", "Which one of you is carrying the other?", "Pony did all the thinking.", "Lovely ribbons. Terrifying eyes.", "Please return the pony to the child."];
 const pale = c => [1, 3, 5].every(i => parseInt(c.slice(i, i + 2), 16) > 200);
 let unicorn = false, pokes = 0;
 function surprises(magic) {      // what this round has in store
-  S.unicorn = Boolean(magic); S.stain = pale(HORSES[S.name].coat) && Math.random() < .25; S.shoe = Math.random() < .08; S.railAt = 7 + Math.random() * 5; S.bagAt = Math.random() < .3 ? 6 + Math.random() * 14 : Infinity; $("rail").textContent = "";
-  if (Math.random() < .4) { S.hushAt = 4.5; $("rail").textContent = S.name in WRONG_NAMES ? `"Now in the ring: ${oneOf(WRONG_NAMES[S.name])}! Sorry, ${S.name}."` : `"Now in the ring: something starting with ${horseName(S.name)[0].toUpperCase()}!"`; }      // the announcer
+  S.unicorn = Boolean(magic) || S.name === "Unicorn"; S.stain = pale(HORSES[S.name].coat) && Math.random() < .25; S.shoe = Math.random() < .08; S.railAt = 7 + Math.random() * 5; S.bagAt = Math.random() < .3 ? 6 + Math.random() * 14 : Infinity; $("rail").textContent = "";
+  if (Math.random() < .4) { S.hushAt = 4.5; $("rail").textContent = S.name in WRONG_NAMES ? `"Now in the ring: ${oneOf(WRONG_NAMES[S.name])}! Sorry, ${horseName(S.name)}."` : `"Now in the ring: something starting with ${horseName(S.name)[0].toUpperCase()}!"`; }      // the announcer
 }
 function ringside(dt) {      // shouts from the rail, and the plastic bag
   S.clock = (S.clock || 0) + dt; const shout = (words, time) => { $("rail").textContent = words; S.hushAt = S.clock + time; };
@@ -1178,7 +1208,7 @@ function bagAt(b) {
 const lookOf = () => dressed(S.unicorn ? {...HORSES[S.name], mane:"#ee6fa8", magic:newDrive} : HORSES[S.name]);
 function horn(c) { c.fillStyle = "#f0c233"; c.strokeStyle = "#8a6410"; c.lineWidth = .05; c.beginPath(); c.moveTo(1.4, -.11); c.lineTo(2.35, 0); c.lineTo(1.4, .11); c.closePath(); c.fill(); c.stroke(); for (const [i, tone] of ["#d8322a", "#f0c233", "#2f8a44", "#2468b8", "#7a3fa0"].entries()) oval(c, -2.3 - i * .45, Math.sin(S.stride + i) * .35, .16, .16, tone); }
 function remark() {
-  const n = horseName(S.name); if (S.unicorn) return "Judge's comment: \"Is that allowed?\"";
+  const n = horseName(S.name); if (S.name === "Trots" && Math.random() < .6) return "Judge's comment: \"" + oneOf(PONY_JUDGES) + "\""; if (S.unicorn && (S.name !== "Unicorn" || Math.random() < .5)) return "Judge's comment: \"Is that allowed?\"";
   if (S.shoe) return `You also lost a shoe. Well, ${n} did. The farrier can come in three weeks.`;
   if (S.stain) return "Judge's comment: \"Is that manure?\"";
   return S.place > 4 || S.course !== "barrels" && total(S) > 12 ? oneOf(EXCUSES)(n) : `Judge's comment: "${oneOf(JUDGES)}"`;
@@ -1210,6 +1240,8 @@ $("fiveMore").onclick = () => {      // barn time
 // ===== OFF TO THE ARENA: the rider arrives by golf cart or scooter =====
 let arriving = 0;
 function rideOver(name) {
+  if (!openTo(name)) return;
+  if (name in EARNED && !met.includes(name)) { const warming = $("card").classList.contains("warming"); return meet(name, "Let's ride!", () => { showHome(); if (warming) $("card").classList.add("warming"); rideOver(name); }); }
   if ($("card").classList.contains("warming")) return startWarm(name);
   if (choreDue()) return openChore();
   if (needsCourse()) return;
@@ -1347,6 +1379,7 @@ function newWater(lakes) {
 function newPrints(grass) {      // little horseshoes
   g.lineWidth = .07; g.lineCap = "round"; g.strokeStyle = grass ? "#46391ca0" : "#8a6230"; g.beginPath();
   for (const [x, y, a] of prints) if (inLake(x, y)) continue; else for (const s of [-.28, .28]) { const X = x - Math.sin(a) * s + Math.cos(a) * s, Y = y + Math.cos(a) * s + Math.sin(a) * s; g.moveTo(X + Math.cos(a + 2.3) * .13, Y + Math.sin(a + 2.3) * .13); g.arc(X, Y, .13, a + 2.3, a - 2.3, true); } g.stroke();
+  if (S && HORSES[S.name].pony) { g.lineWidth = .15; g.strokeStyle = grass ? "#46391c50" : "#8a623060"; g.beginPath(); for (const s of [-1.050, 1.050]) { let was = null; for (const [x, y, a] of prints) { const X = x - Math.sin(a) * s, Y = y + Math.cos(a) * s, wet = inLake(x, y); if (!was || wet || Math.hypot(X - was[0], Y - was[1]) > 2.600) g.moveTo(X, Y); else g.lineTo(X, Y); was = wet ? null : [X, Y]; } } g.stroke(); }      // two long lines where the rider's boots dragged
 }
 function newFence(f, i, fallen) {      // centred on the jump, with the way over it pointing right
   if (!inView(f.x, f.y, 4.5)) return; const at = keep(["jump", i, fallen, f.type, Math.round(f.a)].join(), 9, 9, 40, c => { c.translate(4.5, 4.5); paintFence(c, f, i, fallen, dice(i * 97 + 13)); }); g.drawImage(at, -4.5, -4.5, 9, 9);
@@ -1508,16 +1541,17 @@ function frame(c, points, more) { if (!more) c.beginPath(); c.moveTo(...points[0
 const TRUNK = [[-1.3, 0], [-1.33, -.2, -1.12, -.42, -.82, -.43], [-.6, -.43, -.5, -.35, -.34, -.35], [-.12, -.36, 0, -.42, .2, -.41], [.42, -.4, .62, -.36, .78, -.26], [.9, -.16, .9, .16, .78, .26], [.62, .36, .42, .4, .2, .41], [0, .42, -.12, .36, -.34, .35], [-.5, .35, -.6, .43, -.82, .43], [-1.12, .42, -1.33, .2, -1.3, 0]];
 const NECK = [[.5, -.31], [.78, -.27, .98, -.15, 1.36, -.115], [1.42, -.05, 1.42, .05, 1.36, .115], [.98, .15, .78, .27, .5, .31], [.42, .15, .42, -.15, .5, -.31]];
 const HEAD = [[1.24, 0], [1.24, -.11, 1.34, -.155, 1.46, -.15], [1.58, -.14, 1.64, -.085, 1.76, -.085], [1.88, -.085, 1.92, -.04, 1.92, 0], [1.92, .04, 1.88, .085, 1.76, .085], [1.64, .085, 1.58, .14, 1.46, .15], [1.34, .155, 1.24, .11, 1.24, 0]];
-function horseShadow(c) { c.beginPath(); for (const part of [TRUNK, NECK, HEAD]) frame(c, part, true); c.fill(); }
+const ponyFit = c => { c.translate(.5, 0); c.scale(.74, 1.040); };      // the pony from above: shorter, rounder, and the nose stays put
+function horseShadow(c, pony) { if (pony) ponyFit(c); c.beginPath(); for (const part of [TRUNK, NECK, HEAD]) frame(c, part, true); c.fill(); }
 function realHorse(c, look, stride, who, {air = -1, go = 1, bend = 0} = {}) {      // the same size and place as the simple one. air runs from 0 to 1 over a jump
-  const beat = stride * 1.9, flying = air >= 0, m = c.getTransform(), turn = Math.atan2(m.b, m.a), lx = -.64 * Math.cos(turn) - .77 * Math.sin(turn), ly = .64 * Math.sin(turn) - .77 * Math.cos(turn), pale = parseInt(look.coat.slice(1, 3), 16) > 200;      // the light always comes from the top left of the screen
+  const pony = look.pony, beat = stride * (pony ? 3.400 : 1.9), flying = air >= 0, m = c.getTransform(), turn = Math.atan2(m.b, m.a), lx = -.64 * Math.cos(turn) - .77 * Math.sin(turn), ly = .64 * Math.sin(turn) - .77 * Math.cos(turn), pale = parseInt(look.coat.slice(1, 3), 16) > 200;      // the light always comes from the top left of the screen
   const line = (tone, wide, ...points) => { c.strokeStyle = tone; c.lineWidth = wide; c.beginPath(); c.moveTo(...points[0]); for (const p of points.slice(1)) p.length === 2 ? c.lineTo(...p) : c.quadraticCurveTo(...p); c.stroke(); };
   const lit = (points, tone, x, wide, reach) => {      // fills a shape and rounds it off with light on one side and shade on the other
     frame(c, points); c.fillStyle = tone; c.fill(); const k = wide + (reach - wide) * Math.abs(lx), f = c.createLinearGradient(x + lx * k, ly * k, x - lx * k, -ly * k);
     f.addColorStop(0, pale ? "#ffffff88" : "#ffdcae5c"); f.addColorStop(.42, pale ? "#ffffff00" : "#ffdcae00"); f.addColorStop(.58, "#00000000"); f.addColorStop(1, pale ? "#3a305066" : "#00000078"); c.fillStyle = f; c.fill();
   };
   const soft = (x, y, rx, ry, tone, strong) => { c.save(); c.translate(x, y); c.scale(rx, ry); const f = c.createRadialGradient(0, 0, 0, 0, 0, 1); f.addColorStop(0, tone + strong); f.addColorStop(1, tone + "00"); c.fillStyle = f; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); };
-  c.lineCap = c.lineJoin = "round";
+  c.lineCap = c.lineJoin = "round"; if (pony) { c.save(); ponyFit(c); }
   // legs, reaching and folding under the body
   for (const [x, y, when, fore] of [[-.92, .23, 2.5, 0], [-.92, -.23, 3.2, 0], [.68, .2, 0, 1], [.68, -.2, -.75, 1]]) {
     const reach = !flying ? go * (fore ? .62 : .6) * Math.sin(beat + when) : fore ? (air < .5 ? .3 : .3 + (air - .5) * .8) : air < .55 ? -.66 : -.66 + (air - .55) * 1.6, foot = x + reach, side = y * (flying && fore ? .8 : 1);
@@ -1543,20 +1577,26 @@ function realHorse(c, look, stride, who, {air = -1, go = 1, bend = 0} = {}) {   
   for (const y of [-1, 1]) { oval(c, 1.5, y * .125, .036, .024, "#120c0a"); oval(c, 1.85, y * .048, .02, .014, "#120c0a"); } if (!look.bonnet || !who) { c.fillStyle = look.mane; c.beginPath(); c.moveTo(1.27, -.05); c.quadraticCurveTo(1.42, -.05, 1.49, .015); c.quadraticCurveTo(1.38, .05, 1.27, .05); c.fill(); }
   if (look.bonnet && who) { c.fillStyle = look.bonnet; c.beginPath(); c.moveTo(1.24, -.13); c.lineTo(1.36, -.13); c.lineTo(1.6, 0); c.lineTo(1.36, .13); c.lineTo(1.24, .13); c.fill(); for (const y of [-1, 1]) oval(c, 1.36, y * .135, .11, .05, look.bonnet, y * .5); }
   const strap = who ? look.bridle || "#2a1a12" : "#54277a"; line(strap, .034, [1.67, -.095], [1.67, .095]); line(strap, .034, [1.4, -.15], [1.4, .15]); for (const y of [-1, 1]) line(strap, .026, [1.4, y * .15], [1.68, y * .098]); if (look.sparkle && who) for (const y of [-.1, -.03, .04, .11]) oval(c, 1.4, y, .024, .024, "#ffe27a"); if (look.magic) hornAbove(c); c.restore();
-  if (!who) return;      // no rider: a horse being led
+  if (pony) { const tones = look.ribbon === "rainbow" ? ["#ff5fa8", "#ffc928", "#2f86e0", "#35a85a", "#8d49c9"] : Array(5).fill(look.ribbon || "#ff5fa8"), tie = (x, y, q, tone) => { for (const k of [-1, 1]) { oval(c, x, y + k * .1 * q, .085 * q, .11 * q, "#2a163650", k * .5); oval(c, x, y + k * .1 * q, .07 * q, .095 * q, tone, k * .5); } oval(c, x, y, .05 * q, .045 * q, "#ffffffb0"); };
+    c.fillStyle = look.mane; c.beginPath(); c.moveTo(1.24, -.16); c.quadraticCurveTo(1.55, -.13, 1.66, .02); c.quadraticCurveTo(1.5, .15, 1.24, .16); c.fill(); [[1.27, 0, 1.500], [.98, .05, 1.200], [.7, .08, 1.200], [-1.34, 0, 1.500], [-1.72, sway, 1.100]].forEach(([x, y, q], i) => tie(x, y, q, tones[i])); }
+  if (!who) { if (pony) c.restore(); return; }      // no rider: a horse being led
   // saddle pad and saddle
   const PAD = [[-.5, -.4], [-.3, -.45, .08, -.46, .26, -.43], [.33, -.3, .33, .3, .26, .43], [.08, .46, -.3, .45, -.5, .4], [-.55, .2, -.55, -.2, -.5, -.4]]; lit(PAD, look.pad, -.1, .5, .8); if (look.trim) { c.strokeStyle = look.trim; c.lineWidth = .05; c.stroke(); } else { c.strokeStyle = "#ffffff70"; c.lineWidth = .025; c.stroke(); }
   const leather = look.saddle || "#4a2a18"; for (const y of [-1, 1]) oval(c, .02, y * .27, .23, .14, leather, y * .2); oval(c, -.12, 0, .32, .2, leather); oval(c, -.12, 0, .23, .11, "#0000002e"); c.strokeStyle = "#ffffff40"; c.lineWidth = .03; c.beginPath(); c.ellipse(-.12, 0, .3, .18, 0, 2, 4.3); c.stroke();
   // rider: folds forward and gives with the hands over a jump
-  const fold = flying ? Math.sin(Math.PI * air) : 0, f = fold * .2 + (flying ? 0 : Math.sin(beat + 1.2) * .025 * go), boot = who.boots || "#17141a", hand = .47 + fold * .24 + f * .3;
-  for (const y of [-1, 1]) { line("#fffdf6", .2, [-.17 + f * .3, y * .15], [.17, y * .385]);  line(boot, .115, [.18, y * .43], [-.03, y * .485]); oval(c, .05, y * .515, .12, .045, boot); line("#ffffff45", .02, [.15, y * .44], [.02, y * .475]); }
-  for (const y of [-1, 1]) line("#2a1a12", .024, at(1.68, y * .1), [...at(1.15, y * .24), hand, y * .085]);
+  if (pony) { c.restore(); c.save(); c.translate(.46, 0); }      // the rider is still full size
+  const rein = (x, y) => { const [X, Y] = at(x, y); return pony ? [X * .74 + .04, Y * 1.040] : [X, Y]; }, fold = flying ? Math.sin(Math.PI * air) : 0, f = fold * .2 + (flying ? 0 : Math.sin(beat + 1.2) * .025 * go), boot = who.boots || "#17141a", hand = .47 + fold * .24 + f * .3;
+  if (pony) for (const y of [-1, 1]) {      // boots along the ground, or knees up round the ears over a jump
+    const drag = Math.sin(beat * .5 + y) * .05 * go, knee = flying ? [.42, y * .6] : [.3, y * .62], foot = flying ? [.1, y * .66] : [-.12 + drag, y * .86]; if (!flying && go > .3) for (let i = 0; i < 3; i++) { const k = (beat * .22 + i / 3) % 1; oval(c, foot[0] - .15 - k * .8, foot[1] + y * k * .1, .06 + k * .14, .05 + k * .1, "#f3dfb4" + Math.round((1 - k) * 130).toString(16).padStart(2, "0")); }
+    line("#fffdf6", .2, [-.17 + f * .3, y * .16], knee); line("#00000022", .05, [-.1, y * .24], [knee[0] - .04, knee[1] + y * .06]); line(boot, .135, knee, foot); oval(c, foot[0] + .06, foot[1], .16, .07, boot); line("#ffffff45", .025, [knee[0] - .05, knee[1] - y * .02], [foot[0] + .08, foot[1] - y * .02]);
+  } else for (const y of [-1, 1]) { line("#fffdf6", .2, [-.17 + f * .3, y * .15], [.17, y * .385]);  line(boot, .115, [.18, y * .43], [-.03, y * .485]); oval(c, .05, y * .515, .12, .045, boot); line("#ffffff45", .02, [.15, y * .44], [.02, y * .475]); }
+  for (const y of [-1, 1]) line("#2a1a12", .024, rein(1.68, y * .1), [...rein(1.15, y * .24), hand, y * .085]);
   for (const y of [-1, 1]) { line(who.coat, .15, [-.04 + f, y * .22], [.17 + f, y * .29], [hand - .05, y * .11]); line(y * ly > 0 ? "#ffffff50" : "#00000030", .05, [0 + f, y * .25], [.17 + f, y * .31], [hand - .08, y * .14]); oval(c, hand, y * .085, .065, .05, "#1b1720"); }
   const back = -.27 + f * .5, TORSO = [[back, -.13], [-.2 + f, -.24, -.14 + f, -.31, -.02 + f, -.29], [.12 + f, -.26, .13 + f, .26, -.02 + f, .29], [-.14 + f, .31, -.2 + f, .24, back, .13], [back - .07, .07, back - .07, -.07, back, -.13]]; lit(TORSO, who.coat, -.08 + f, .3, .3); c.strokeStyle = "#00000055"; c.lineWidth = .025; c.stroke(); line("#00000038", .02, [back, 0], [-.05 + f, 0]);
   const hx = .07 + f * 1.15; oval(c, hx - .1, 0, .07, .11, "#f6f1e6"); oval(c, hx - .02, 0, .16, .145, who.hair);
   const flow = flying ? 0 : Math.sin(beat + 2) * .04 * go; if (who.long) { c.fillStyle = who.hair; c.beginPath(); c.moveTo(hx - .1, -.1); c.bezierCurveTo(hx - .28, -.12, hx - .36, flow - .08, hx - .5, flow); c.bezierCurveTo(hx - .36, flow + .1, hx - .28, .12, hx - .1, .1); c.fill(); for (const q of [-.04, .04]) line(who.light, .022, [hx - .16, q], [hx - .32, q + flow * .5, hx - .44, flow]); }
   else if (who.tail === "Braid") for (let i = 4; i >= 0; i--) oval(c, hx - .17 - i * .07, flow * i * .25, .05, .05 - i * .005, i % 2 ? who.light : who.hair); else if (who.tail) { oval(c, hx - .32, flow * .6, .15, .055, who.hair); line(who.light, .02, [hx - .22, 0], [hx - .43, flow * .8]); oval(c, hx - .18, 0, .03, .05, "#d8322a"); }
-  oval(c, hx + .13, 0, .1, .115, "#0e0e13"); oval(c, hx, 0, .195, .17, "#1c1c25"); line("#6a6a7d", .06, [hx - .13, 0], [hx + .13, 0]); soft(hx + lx * .08, ly * .08, .11, .1, "#ffffff", "c0");
+  oval(c, hx + .13, 0, .1, .115, "#0e0e13"); oval(c, hx, 0, .195, .17, "#1c1c25"); line("#6a6a7d", .06, [hx - .13, 0], [hx + .13, 0]); soft(hx + lx * .08, ly * .08, .11, .1, "#ffffff", "c0"); if (pony) c.restore();
 }
 function horse(c, look, stride, who, pose) {     // facing right, in metres
   if (newLook) return realHorse(c, look, stride, who, pose);
@@ -1905,7 +1945,7 @@ function draw() {
   if (S) {
     const lift = S.air?.fence >= 0 ? COURSE[S.air.fence].t.lift : .25;
     const up = S.air ? Math.sin(Math.PI * Math.min(1, S.air.gone / S.air.length)) : 0;
-    g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); if (newLook) { g.fillStyle = "#0000003a"; g.scale(1 + up * .12, 1 + up * .12); grow(g); horseShadow(g); } else oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
+    g.save(); g.translate(S.x + .25 + up, S.y + .3 + up * 1.2); g.rotate(S.a); if (newLook) { g.fillStyle = "#0000003a"; g.scale(1 + up * .12, 1 + up * .12); grow(g); horseShadow(g, HORSES[S.name].pony); } else oval(g, 0, 0, 1.6, .5, "#00000038"); g.restore();
     neckBend += (((keys.right ? 1 : 0) - (keys.left ? 1 : 0)) * (S.v > .5 && !S.done ? .3 : 0) - neckBend) * .12;      // only for show
     if (!S.air && inLake(S.x, S.y)) for (const q of [0, .5]) { const k = (S.stride * .25 + q) % 1; g.strokeStyle = "#ffffff" + Math.round((1 - k) * 150).toString(16).padStart(2, "0"); g.lineWidth = .2; g.beginPath(); g.ellipse(S.x, S.y, 1.4 + k * 1.6, 1 + k * 1.3, S.a, 0, 7); g.stroke(); }
     g.save(); g.translate(S.x, S.y); g.rotate(S.a); const size = 1 + up * lift + groundHeight(S.x, S.y) * .035; g.scale(size, size); grow(g); if (S.unicorn && newDrive) magicTrail(g, S.stride, Math.min(1, S.v / 7)); horse(g, lookOf(), S.stride, turnedOut(RIDERS[S.rider]), {air:S.air ? Math.min(1, S.air.gone / S.air.length) : -1, go:Math.min(1, S.v / 3), bend:S.unicorn && !newDrive ? 0 : neckBend}); if (S.stain) { oval(g, -.75, .2, .26, .13, "#6f7a2c", .4); oval(g, -.5, .3, .12, .07, "#59622a"); } if (S.unicorn && !newDrive) horn(g); g.restore();
@@ -1948,7 +1988,7 @@ function keepClear(x, y, room, w, h) {      // no message ever sits on top of th
   if (boxes.hush !== hush) { boxes.hush = hush; $("rail").style.visibility = hush ? "hidden" : ""; }
 }
 function scoreLine() {      // the numbers along the top, and the message
-  $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = nextName();
+  $("who").textContent = HORSES[S.name].pony ? "Sir Trots" : horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = nextName();
   $("faults").textContent = S.course === "barrels" ? S.knocked.filter(k => k).length : total(S); $("time").classList.toggle("late", timeFaults(S.time) > 0); $("time").textContent = S.time.toFixed(1);
   if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /\d faults?\b|Barrel down/.test(S.msg)); }
 }
@@ -1958,7 +1998,31 @@ function sidePortrait(n) {      // the horse from the side, wearing whatever it 
   const b = $(n.toLowerCase()), h = dressed(HORSES[n]), key = JSON.stringify(h); let i = b.querySelector("i"); if (!i) { i = document.createElement("i"); b.prepend(i); }
   if (i.dataset.key !== key) { i.dataset.key = key; i.innerHTML = `<svg viewBox="30 2 326 246" aria-hidden="true">${artShade(188, 239, 136, 9)}${artHorse(h)}${artTack(h)}</svg>`; }
 }
+function showFriends() {      // the two that have to be earned: hidden, a mystery, or ready to ride
+  let left = 0; for (const n in EARNED) { const b = $(n.toLowerCase()), on = openTo(n), more = EARNED[n] - courseRides; b.hidden = !on && (!PONY_ON || left > 0); if (!on) left++; b.classList.toggle("locked", !on); b.classList.toggle("fresh", on && !met.includes(n)); b.setAttribute("aria-disabled", !on); b.querySelector("span").textContent = on ? horseName(n) : "???"; if (!on) $("best" + n).textContent = more === 1 ? "1 more ride to meet this one" : more + " more rides to meet this one"; }
+  const shown = [...$("pick").children].filter(b => !b.hidden); shown.forEach((b, i) => b.classList.toggle("wide", shown.length % 2 === 1 && i === shown.length - 1)); $("pick").style.setProperty("--cols", shown.length === 6 ? 3 : shown.length === 5 ? 5 : 4);
+  $("bowPick").hidden = !openTo("Trots") || !met.includes("Trots"); if (!$("bowPick").hidden) drawBows($("bowPick"), portraits);
+}
+function drawBows(box, then) {      // the pony's ribbon colours
+  box.className = "bows"; box.innerHTML = `<p>Sir Trots Alot's ribbons</p>` + Object.entries(BOWS).map(([n, c]) => `<button type="button" data-bow="${n}" aria-label="${n} ribbons" aria-pressed="${n === bows}" style="background:${c === "rainbow" ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : c}"></button>`).join("");
+  box.onclick = e => { const n = e.target.dataset?.bow; if (!n) return; setBows(n); if (player?.name && !ponyTest) changedMade(); then(); box.querySelector(`[data-bow="${n}"]`)?.focus({preventScroll:true}); };
+}
+function meet(name, words, after) {      // the first time you see one of them
+  for (const c of ["card", "resultCard"]) $(c).hidden = true; $("meetCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; if (!met.includes(name)) met.push(name); keepMet(); if (player?.name && !ponyTest) changedMade();
+  const pony = name === "Trots", w = turnedOut(RIDERS[rider]), roll = dice(9);
+  const draw = () => {
+    const h = dressed(HORSES[name]), bits = Array.from({length:46}, (_, i) => `<rect x="${(roll() * 440).toFixed(1)}" y="${(roll() * 150).toFixed(1)}" width="7" height="4" fill="${RAINBOW[i % 6]}" transform="rotate(${Math.floor(roll() * 180)} 220 80)"/>`).join("");
+    $("meetPic").innerHTML = `<svg viewBox="0 0 440 280" role="img" aria-label="${pony ? "A rider sits on a very small, very round pony with ribbons in its mane. The rider's boots are flat on the ground" : "A rider beside a white unicorn with a rainbow mane"}">${artScene("grass").replace(/^/, '<g transform="translate(-22 0) scale(1.060)">')}</g>${bits}
+    ${pony ? `<g transform="translate(290 60)"><path d="M10 0H140V170H10Z" fill="#f4f1f7" stroke="#8d8896" stroke-width="3"/><path d="M22 18H140V170H22Z" fill="#2a1b33"/><path d="M22 168L-46 206H90L140 170Z" fill="#a8764a" stroke="#5d3a1e" stroke-width="2"/>${lines("M4 180H124M-16 192H108", "#5d3a1e", 2)}<rect x="28" y="-18" width="112" height="24" rx="4" fill="#54277a"/>${label("VERY SMALL HORSE", 84, -2.500, 10, "#fffaf0")}</g>${artShade(180, 262, 110, 9)}<g transform="translate(-14 16)">${ponyRide(w, h)}</g>${niko(386, 268, .62)}`
+      : `<g transform="translate(-30 22)">${artShade(190, 242, 140, 10)}${artHorse(h)}${artTack(h)}</g><g transform="translate(362 264) scale(.98)">${artStanding(w, true)}${artArm("M-15 -121L-44 -134L-70 -150", w)}${artArm("M15 -121L40 -140L42 -172", w)}<circle cx="-74" cy="-152" r="6" fill="${w.skin}"/><circle cx="42" cy="-178" r="6" fill="${w.skin}"/></g>`}</svg>`;
+    if (pony) drawBows($("meetBows"), draw); else { $("meetBows").innerHTML = ""; $("meetBows").className = ""; }
+  };
+  $("meetTitle").textContent = pony ? "Meet Sir Trots Alot!" : "It's a real unicorn!";
+  $("meetText").textContent = pony ? (ponyTest ? "" : EARNED.Trots + " rides finished! ") + "He's short, he's round, and he runs this barn now. Your feet will drag, but he jumps just like the others. Pick his ribbons. He insists." : (ponyTest ? "" : EARNED.Unicorn + " rides finished! ") + "All those rides, and there was a unicorn in the back field the whole time. It's yours to ride whenever you like, and it jumps just like the others.";
+  $("meetGo").textContent = words; $("meetGo").onclick = () => { $("meetCard").hidden = true; $("meetPic").innerHTML = ""; after(); }; draw(); if (S) cheer(true);
+}
 function portraits() {
+  showFriends();
   $("pick").classList.toggle("side", newPick);
   for (const n in HORSES) {
     if (newPick) { sidePortrait(n); continue; }
@@ -1977,7 +2041,36 @@ const fade = (x1, y1, x2, y2, ...tones) => { const id = "a" + ++artN; return [`<
 const glow = (x, y, rx, ry, tone, strength, turn = 0) => { const id = "a" + ++artN; return `<radialGradient id="${id}"><stop offset="0" stop-color="${tone}" stop-opacity="${strength}"/><stop offset=".55" stop-color="${tone}" stop-opacity="${(strength * .45).toFixed(3)}"/><stop offset="1" stop-color="${tone}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})"${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ""}/>`; };
 const inside = (d, art) => { const id = "a" + ++artN; return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${art}</g>`; };
 const filled = (d, [def, url], more = "") => `${def}<path d="${d}" fill="${url}" ${more}/>`, lines = (d, tone, wide, more = "") => `<path d="${d}" fill="none" stroke="${tone}" stroke-width="${wide}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const PONY_AT = "translate(52 67.500) scale(.72)";      // how the pony is shrunk, with its feet still on the ground
+const bow = (x, y, q, c, turn = 0) => { const [a, b, d] = c === "rainbow" ? ["#ff5fa8", "#ffc928", "#2f86e0"] : [c, c, c], rim = c === "#ffffff" ? "#b9a9c9" : deeper(d, .35); return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${q})" stroke="${rim}" stroke-width=".9" stroke-linejoin="round"><path d="M-1 1L-9 20L-3.500 17L1 21L2 2Z" fill="${d}"/><path d="M1 1L11 18L5 17L1 21L-1 2Z" fill="${a}"/><path d="M0 0C-6 -11 -18 -11 -17 -1C-17 9 -6 8 0 0Z" fill="${a}"/><path d="M0 0C6 -11 18 -11 17 -1C17 9 6 8 0 0Z" fill="${b}"/><path d="M-13 -4Q-8 -4 -4 -1M13 -4Q8 -4 4 -1" fill="none" stroke="#ffffff" stroke-width="1.500" opacity=".7"/><circle r="4" fill="${d}"/></g>`; };
+function ponyArt(h) {      // round, short, and in charge
+  const top = paler(h.coat, .26), low = h.shade, hair = h.mane, wisp = paler(hair, .55), fold = deeper(hair, .28), dim = "#1a0b08", c = h.ribbon || "#ff5fa8";
+  const body = "M72 164C68 130 94 113 126 113C152 113 168 124 190 121C212 118 222 108 236 97C250 86 264 74 284 74C302 73 314 84 323 99L342 125C350 136 351 148 341 153C330 159 316 157 306 150C296 148 291 147 286 145C284 158 283 170 279 182C268 210 230 219 178 219C116 219 76 206 72 164Z";
+  const leg = (x, far) => { const q = far ? blend(h.coat, low, .8) : h.coat, d = `M${x - 19} 186H${x + 21}C${x + 21} 204 ${x + 14} 212 ${x + 13} 220L${x + 15} 231H${x - 9}L${x - 9} 220C${x - 11} 210 ${x - 19} 204 ${x - 19} 186Z`; return filled(d, fade(x - 14, 0, x + 18, 0, far ? q : blend(q, top, .6), q, blend(q, low, .9))) + filled(`M${x - 12} 217C${x - 6} 213 ${x + 10} 213 ${x + 16} 217L${x + 20} 234L${x + 13} 230L${x + 9} 236L${x + 3} 230L${x - 3} 236L${x - 7} 230L${x - 14} 234Z`, fade(0, 214, 0, 236, wisp, hair, fold)) + filled(`M${x - 10} 231Q${x + 3} 228 ${x + 16} 231L${x + 20} 241.500H${x - 12}Z`, fade(0, 230, 0, 242, "#c78bee", "#7a3fa0")) + (far ? "" : [[-5, 236], [3, 234], [9, 238], [14, 235]].map(([a, b]) => `<circle cx="${x + a}" cy="${b}" r="1.100" fill="#fff"/>`).join("")); };
+  const tail = "M88 136C58 128 42 150 45 178C46 204 38 224 24 237C46 242 66 234 75 214C86 192 86 168 100 156Z", mane = "M300 70C276 60 250 70 232 88C216 102 203 116 194 134C206 141 215 136 219 129C221 145 234 146 238 134C244 146 257 142 259 128C267 137 277 130 277 118C285 124 293 116 292 105C300 104 306 90 300 70Z", fringe = "M284 64C304 56 327 72 331 103C324 98 319 108 312 100C306 109 300 98 294 101C284 92 278 76 284 64Z";
+  return `<g class="pony" transform="${PONY_AT}"><g class="tl">${filled(tail, fade(30, 140, 92, 220, wisp, hair, fold))}${lines("M80 142C62 146 60 172 58 194C56 214 48 226 40 232M88 150C74 160 74 184 70 204", wisp, 1.600)}${lines("M72 140C54 152 54 176 51 198C49 216 42 226 34 234", fold, 1.400)}${bow(74, 146, 1.050, c, -18)}${bow(56, 196, .72, c, 10)}</g>
+  <g transform="translate(24 -4)">${leg(98, true)}</g><g transform="translate(-20 -4)">${leg(250, true)}</g>${leg(98)}${leg(250)}
+  ${filled("M284 78C282 64 287 55 294 49C301 56 305 66 302 79Z", fade(284, 0, 304, 0, h.coat, top, low))}
+  ${filled(body, fade(0, 96, 0, 220, top, [h.coat, .42], [h.coat, .64], low))}${inside(body, glow(110, 142, 40, 30, "#ffffff", .42) + glow(190, 166, 62, 34, "#ffffff", .3) + glow(262, 116, 16, 30, "#ffffff", .3, 34) + glow(312, 112, 12, 14, "#ffffff", .35) + glow(176, 220, 96, 18, dim, .46) + glow(286, 128, 9, 24, dim, .34, 20) + glow(334, 146, 18, 15, deeper(h.shade, .3), .7) + lines("M262 150Q270 168 262 184M126 122Q100 134 106 168", dim, 1.500, `opacity=".25"`))}
+  ${filled(mane, fade(230, 78, 256, 134, wisp, hair, fold))}${lines("M288 74C268 78 262 100 260 120M270 74C248 88 242 108 238 126M250 84C230 98 224 114 218 126M298 80C288 88 286 100 284 112", wisp, 1.700)}${lines("M280 74C258 82 252 104 249 124M258 80C238 94 232 112 228 126", fold, 1.500)}
+  <ellipse cx="314" cy="111" rx="6" ry="5.500" fill="${dim}" opacity=".3"/><ellipse cx="314" cy="111.500" rx="4.600" ry="4.400" fill="#1c0f0b"/><circle cx="315.600" cy="110" r="1.500" fill="#fff"/>${lines("M307.500 105.500L320.500 109", dim, 2.200)}
+  ${filled(fringe, fade(286, 62, 318, 106, wisp, hair, fold))}${lines("M292 68C306 70 318 82 324 98M288 74C298 80 304 90 308 98", wisp, 1.500)}
+  <path d="M338 137Q344 136.500 344.500 141.500Q340 143 338 137Z" fill="#1c100d"/>${lines("M347 149Q338 152 330 147.500", "#1c100d", 1.600, `opacity=".65"`)}
+  ${h.magic ? RAINBOW.map((q, i) => lines(`M${88 - i * 3} ${140 + i * 2}C${68 - i * 3} 150 ${66 - i * 3} 180 ${62 - i * 3} 206`, q, 3.500, `opacity=".9"`)).join("") : ""}${bow(290, 63, 1.150, c, 8)}${bow(240, 98, .8, c, -30)}${bow(214, 118, .7, c, -30)}</g>`;
+}
+function ponyTack(h) {
+  const bridle = h.bridle || "#3f281a", [seat] = artTack({...h, pony:false, magic:false, bonnet:"", sparkle:false}).split("<!--head-->");
+  return `<g transform="${PONY_AT}"><g transform="translate(-13 9) scale(1.120)">${seat}</g>${lines("M322 142C300 160 262 146 216 124", "#1c100b55", 3.600)}${strap("M321 140C298 156 262 142 214 121", bridle, 2.200)}${strap("M291 84L302 122L318 145", bridle, 3)}${strap("M306 145Q326 144 335 120", bridle, 3)}<circle cx="320" cy="143" r="4.600" fill="none" stroke="#f0eef5" stroke-width="2"/>
+  ${h.bonnet ? filled("M283 80C281 64 287 55 294 48C302 56 306 67 303 80Z", fade(284, 0, 304, 0, paler(h.bonnet, .25), h.bonnet, deeper(h.bonnet, .3)), `stroke="#2a163650"`) + bow(290, 63, 1.150, h.ribbon || "#ff5fa8", 8) : ""}${h.sparkle ? [[296, 100], [299, 110], [303, 121], [309, 131]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.600" fill="#ffe27a" stroke="#a87f16" stroke-width=".6"/>`).join("") : ""}${h.magic ? `<g transform="translate(8 42)">${magicHorn()}</g>` : ""}</g>`;
+}
+const closeUp = h => h.pony ? "206 102 118 99" : "205 8 150 126";      // where to look for this horse's face
+function ponyRide(w, h) {      // sitting on the pony, with both feet on the ground
+  const boots = w.boots || "#211c26", foot = (x, far) => filled(`M${x - 9} 196H${x + 9}L${x + 8} 232C${x + 14} 233 ${x + 21} 236 ${x + 21} 241H${x - 9}Z`, fade(x - 9, 0, x + 10, 0, paler(boots, far ? .1 : .3), boots, deeper(boots, .4)));
+  return `<g transform="translate(-34 0)">${foot(214, true)}</g><g transform="translate(180 247) scale(1.060)">${artArm("M-16 -121L2 -96L34 -88", w)}${artStanding(w, true)}</g>${artHorse(h)}${artTack(h)}
+    ${lines("M186 172C196 176 206 184 208 200", "#cfc5b4", 23)}${lines("M186 171C195 175 204 183 206 199", "#fffdf6", 20)}${foot(206)}${artArm("M196 119L222 146L248 150", w)}<circle cx="250" cy="150" r="6" fill="${w.skin}"/>`;
+}
 function artHorse(h, leap) {      // leap: the logo's jumping pose, without a tail or legs of its own
+  if (h.pony && !leap) return ponyArt(h);
   const pale = brightness(h.coat) > .8, dark = brightness(h.coat) < .3, top = paler(h.coat, pale ? .5 : dark ? .24 : .2), low = pale ? blend(h.shade, "#8b84a0", .25) : h.shade, shine = pale ? .75 : dark ? .3 : .34, dim = pale ? "#77708f" : "#1a0b08", deep = pale ? .3 : .42, hair = h.mane, wisp = paler(hair, pale ? .5 : .2), fold = deeper(hair, pale ? .2 : .45);
   const hind = "M82 116C75 136 78 156 88 170C92 177 90 183 87.500 189C86.500 194 90 198 91 203L92.500 217C91 221 91 225 94 228L98 234H111L106.500 225C104.500 221 104 218 104 214L105 201C106 193 109 187 114 180C124 168 132 158 136 146L130 104Z", fore = "M229 130C227 150 232 168 236 182C235 188 235.500 194 238 200L239 216C237.500 220 238 225 241 228L244.500 234H257L252.500 225C250.500 221 250.500 218 250.500 214L251 200C253 194 253 188 252 182C255 168 262 156 266 138L250 112Z";
   const leg = (d, x, far) => { const c = far ? blend(h.coat, low, .8) : h.coat; return filled(d, fade(x - 9, 0, x + 13, 0, far ? c : blend(c, top, .6), c, far ? deeper(low, .12) : blend(c, low, .85))) + inside(d, (h.socks ? `<path d="M${x - 14} 206Q${x} 201 ${x + 16} 206V236H${x - 14}Z" fill="${far ? "#d9d3dc" : "#fffdf8"}"/>` : dark || pale ? "" : glow(x + 1, 214, 15, 34, h.mane, .55)) + glow(x + 1, 226, 6, 4, dim, deep * .7) + (far ? "" : glow(x - 4, 190, 5, 8, "#ffffff", shine * .5))) + filled(`M${x - 3} 232.500Q${x + 4} 230.500 ${x + 11.500} 232.500L${x + 17} 241.500H${x - 5}Z`, fade(0, 231, 0, 242, "#5a4a42", "#1f1613")) + lines(`M${x - 2} 235.500Q${x + 5} 234 ${x + 12.500} 235.500`, "#ffffff40", .8); };
@@ -2016,6 +2109,7 @@ const homeTest = new URLSearchParams(location.search).get("try") === "home"; if 
 const oldLogo = $("logo").innerHTML;
 function dressHome() { $("logo").innerHTML = newHome ? logoArt() : oldLogo; $("riders").classList.toggle("rich", newHome); for (const n in RIDERS) face(n); }
 function artTack(h) {
+  if (h.pony) return ponyTack(h);
   const leather = h.saddle || "#4a2d1c", bridle = h.bridle || "#3f281a", pad = "M147 98C166 106 194 105 218 92L223 134C224 141 219 145 212 146C192 150 172 149 157 145C151 143 149 139 149 134Z", quilt = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `M${132 + i * 11} 88L${172 + i * 11} 150M${172 + i * 11} 88L${132 + i * 11} 150`).join("");
   const flap = "M176 104C188 106 198 104 206 98C212 108 212 124 203 138C196 142 186 141 180 136C176 124 176 114 176 104Z", seat = "M151 90C152 85 157 84 160 89C168 98 184 101 197 95C202 91 205 86 210 84C215 84 216 92 211 99C200 109 180 112 166 107C157 103 152 97 151 90Z";
   return `${strap("M180 145C178 158 179 164 180 168M186 145C185 158 186 164 187 168", "#33241c", 2.4)}
@@ -2023,7 +2117,7 @@ function artTack(h) {
   ${glow(190, 124, 24, 24, "#000000", .35)}${filled(flap, fade(178, 100, 208, 138, paler(leather, .2), leather, deeper(leather, .4)), `stroke="${deeper(leather, .6)}" stroke-width=".8"`)}${lines("M203 106C206 116 204 126 199 134", "#ffffff", 1, `opacity=".22"`)}${lines("M180 108C180 118 181 128 184 134", "#000000", 1, `opacity=".3"`)}
   ${filled(seat, fade(0, 84, 0, 110, paler(leather, .34), leather, deeper(leather, .45)), `stroke="${deeper(leather, .6)}" stroke-width=".8"`)}${lines("M156 90C166 102 186 104 200 97", "#ffffff", 1.8, `opacity=".38"`)}
   ${strap("M190 108L189 146", deeper(leather, .15), 2.4)}<path d="M189 145C184 149 182.500 156 183 160H195C195.500 156 194 149 189 145Z" fill="none" stroke="#6d6a78" stroke-width="3.200" stroke-linejoin="round"/><path d="M188.500 145.500C184 149.500 182.800 156 183.200 159.500H195" fill="none" stroke="#e9e7f0" stroke-width="1.300" stroke-linejoin="round"/>
-  ${lines("M322 97C300 118 262 112 214 96", "#1c100b55", 3.4)}${strap("M321 95C298 114 262 108 212 93", bridle, 1.8)}
+  <!--head-->${lines("M322 97C300 118 262 112 214 96", "#1c100b55", 3.4)}${strap("M321 95C298 114 262 108 212 93", bridle, 1.8)}
   ${strap("M288 40L300 76L317 93", bridle, 2.6)}${strap("M288 42Q300 42 311 49", bridle, 3)}${strap("M307 88Q321 86 328 73", bridle, 2.8)}${strap("M300 76Q296 84 289 87", bridle, 1.6)}<circle cx="319.500" cy="95" r="4" fill="none" stroke="#5f5c69" stroke-width="2.200"/><circle cx="319.300" cy="94.700" r="4" fill="none" stroke="#f0eef5" stroke-width="1"/>
   ${h.sparkle ? [[291, 41.800], [297, 42.600], [303, 44.500], [308.500, 47.300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.300" fill="#ffe27a" stroke="#a87f16" stroke-width=".6"/><circle cx="${x - .6}" cy="${y - .7}" r=".8" fill="#fff"/>`).join("") : ""}
   ${h.bonnet ? filled("M283 41C283 28 288 19 292 12.500C298 19 303 29 302 41Z", fade(284, 0, 302, 0, paler(h.bonnet, .25), h.bonnet, deeper(h.bonnet, .3)), `stroke="#2a163650"`) + filled("M281 41C288 32 302 33 310 45L314 57C309 53 303 54 299 51C294 52 288 52 284 50Z", fade(284, 34, 306, 56, paler(h.bonnet, .25), h.bonnet, deeper(h.bonnet, .2)), `stroke="#2a163650"`) + lines("M284 48C290 50 294 50 299 49C304 52 308 51 312 54", brightness(h.bonnet) > .8 ? "#b9b2c4" : paler(h.bonnet, .55), 1.1, `stroke-dasharray="1.500 1.800"`) : ""}${h.magic ? magicHorn() : ""}`;
@@ -2312,7 +2406,7 @@ const CARDS = {
   "Kids' College Fund":() => { const glass = "M36 46H94Q98 50 98 56V90Q98 100 88 100H42Q32 100 32 90V56Q32 50 36 46Z", coin = (x, y) => `<ellipse cx="${x}" cy="${y + 1.600}" rx="7.500" ry="5" fill="#8a5f0c"/>` + filled(`M${x - 7.500} ${y}A7.500 5 0 1 1 ${x + 7.500} ${y}A7.500 5 0 1 1 ${x - 7.500} ${y}Z`, fade(x - 6, y - 4, x + 6, y + 4, "#fff6c4", "#f5c23c", "#b98a1c")) + label("$", x, y + 2.600, 7, "#8a5f0c"); return glow(65, 101, 42, 5, "#1c0e14", .45) + filled(glass, fade(32, 0, 98, 0, "#ffffffd0", "#cfe8f2b0", "#8fb6c6c0"), `stroke="#7fa9b8" stroke-width="2"`) + [[44, 94], [58, 95], [72, 95], [86, 94], [50, 88], [65, 89], [80, 88], [45, 83], [59, 83], [74, 82], [86, 83]].map(q => coin(...q)).join("") + lines("M39 56V90", "#ffffff", 3.500, `opacity=".8"`) + lines("M36 47Q65 53 94 47", "#7fa9b8", 2.500) + filled("M42 38V52Q65 62 88 52V38L65 49Z", fade(42, 0, 88, 0, "#5b5468", "#2d2836", "#15121a")) + filled("M65 11L114 30L65 49L16 30Z", fade(20, 12, 108, 48, "#6b647a", "#312c3b", "#1a1720"), `stroke="#121017" stroke-width="1"`) + lines("M20 30L65 12.500", "#ffffff", 1.200, `opacity=".4"`) + lines("M65 30L101 36V56", "#9a6510", 3.500) + lines("M65 29.500L101 35.500V56", "#ffd43b", 2) + filled("M97 54H105L108 70H94Z", fade(94, 0, 108, 0, "#ffe98a", "#d99e1e")) + lines("M98 58V69M101 58V69M104 58V69", "#9a6510", .9) + `<ellipse cx="65" cy="30" rx="3" ry="1.600" fill="#ffd43b"/>`; },
   "Your Dignity":() => { const leg = (d, b) => lines(d, "#a99e8c", 17) + lines(d, "#fffdf6", 14.500) + lines(b, "#0e0c12", 14.500) + lines(b, "#2f2a36", 11.500) + lines(b, "#8b8595", 2.500, `transform="translate(-3 0)" opacity=".8"`); return cardSky(74, artTree(18, 58, 12, 1) + artTree(110, 54, 14, 3) + lines("M4 62H126M4 70H126M40 56V76M84 56V76", "#fffaf0", 2.500)) + `<ellipse cx="65" cy="90" rx="52" ry="13" fill="#4a2e14"/>` + filled("M17 87A48 11 0 1 1 113 87A48 11 0 1 1 17 87Z", fade(0, 76, 0, 98, "#8a5f34", "#5a3a1c")) + glow(48, 85, 22, 4, "#cdeaf6", .7) + leg("M52 86L46 54", "M46 52L42 29") + leg("M78 86L88 56", "M88 54L96 33") + lines("M43 25L30 20M96 29L111 26", "#0e0c12", 11) + lines("M43 24L31 19.500M97 28L110 25.500", "#3a3444", 7) + filled("M46 80Q65 64 85 80L83 92Q65 97 48 92Z", fade(46, 68, 84, 94, "#51618f", "#1d2746", "#0c1122")) + `<ellipse cx="65" cy="93" rx="36" ry="5" fill="#5a3a1c"/>` + lines("M18 72L9 60M112 72L122 60M26 62L20 46M104 60L110 47", "#5a3a1c", 4.500) + [[8, 55], [123, 55], [19, 41], [111, 42], [66, 58], [34, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.600" fill="#6d4826"/>`).join(""); },
   "The House":() => cardSky(88, artTree(14, 66, 15, 2)) + filled("M84 20H96V46H84Z", fade(84, 0, 96, 0, "#c1705a", "#7a3626")) + lines("M84 26H96M84 32H96M84 38H96", "#e8c0ae", .8) + `<path d="M82 17H98V22H82Z" fill="#6b6872"/>` + filled("M28 48H98V95H28Z", fade(28, 0, 98, 0, "#fff3d8", "#efd9b2", "#c4a674")) + lines("M28 56H98M28 62H98M28 68H98M28 74H98M28 80H98M28 86H98", "#a98a5a", .8, `opacity=".5"`) + `<path d="M28 50H98V57H28Z" fill="#3a1a14" opacity=".25"/>` + filled("M15 55L63 16L111 55L104 58L63 26L22 58Z", fade(20, 18, 106, 56, "#e2604f", "#b22a20", "#6d120d")) + filled("M24 55L63 24L102 55Z", fade(0, 24, 0, 55, "#cf4436", "#8f1d15")) + lines("M36 47H90M45 40H81M54 33H72", "#6d120d", 1.200, `opacity=".6"`) + filled("M55 66Q55 63 58 63H69Q72 63 72 66V95H55Z", fade(55, 0, 72, 0, "#a56bc9", "#7a3fa0", "#4c2170"), `stroke="#fffaf0" stroke-width="1.500"`) + `<circle cx="68.500" cy="81" r="1.700" fill="#ffd43b"/>` + [34, 78].map(x => filled(`M${x} 62H${x + 15}V77H${x}Z`, fade(x, 62, x + 15, 77, "#d9f1fa", "#6fa9c4"), `stroke="#fffaf0" stroke-width="2.500"`) + lines(`M${x + 7.500} 62V77M${x} 69.500H${x + 15}`, "#fffaf0", 1.300) + `<path d="M${x - 1} 79H${x + 16}V82H${x - 1}Z" fill="#8a5a33"/>` + [["#d8322a", 1], ["#ffd23f", 6], ["#ee6fa8", 11]].map(([c, q]) => `<circle cx="${x + q + 1}" cy="78.500" r="2" fill="${c}"/>`).join("")).join("") + `<path d="M105 70V102" stroke="#5d3a1d" stroke-width="4"/>` + soldTag(105, 87, 0, 11),
-  "The Horse":() => filled("M15 58A50 50 0 1 1 115 58A50 50 0 1 1 15 58Z", fade(0, 8, 0, 108, "#6db9e2", "#dff2f5")) + `<svg x="8" y="8" width="114" height="96" viewBox="205 8 150 126">${sideHorse(HORSES[S?.name || "Violet"])}</svg>` + [[20, 24], [112, 30], [106, 92]].map(([x, y]) => `<path d="M${x} ${y + 4}C${x - 8} ${y - 2} ${x - 4} ${y - 7} ${x} ${y - 3}C${x + 4} ${y - 7} ${x + 8} ${y - 2} ${x} ${y + 4}Z" fill="#e8476a"/>`).join(""),
+  "The Horse":() => filled("M15 58A50 50 0 1 1 115 58A50 50 0 1 1 15 58Z", fade(0, 8, 0, 108, "#6db9e2", "#dff2f5")) + `<svg x="8" y="8" width="114" height="96" viewBox="${closeUp(HORSES[S?.name || "Violet"])}">${sideHorse(HORSES[S?.name || "Violet"])}</svg>` + [[20, 24], [112, 30], [106, 92]].map(([x, y]) => `<path d="M${x} ${y + 4}C${x - 8} ${y - 2} ${x - 4} ${y - 7} ${x} ${y - 3}C${x + 4} ${y - 7} ${x + 8} ${y - 2} ${x} ${y + 4}Z" fill="#e8476a"/>`).join(""),
 };
 const saleArt = what => newBarn ? CARDS[what]() : FOR_SALE[what][1]();
 const cardBack = () => filled("M14 5H116Q124 5 124 13V157Q124 165 116 165H14Q6 165 6 157V13Q6 5 14 5Z", fade(0, 5, 130, 165, "#8f55b8", "#6a3590", "#3f1c5a")) + inside("M10 9H120V161H10Z", lines(Array.from({length:20}, (_, i) => `M${-80 + i * 14} 0L${90 + i * 14} 170M${210 - i * 14 + 60} 0L${40 - i * 14 + 60} 170`).join(""), "#d9b8f0", 1, `opacity=".22"`)) + `<rect x="12" y="11" width="106" height="148" rx="7" fill="none" stroke="#e8c65a" stroke-width="2"/>` + glow(65, 84, 56, 44, "#ffffff", .3) + filled("M34 101Q20 101 20 87T35 74Q40 54 60 57Q80 45 93 67Q112 69 110 86Q109 101 94 101Z", fade(0, 52, 0, 102, "#ffffff", "#fff6ff", "#cdb6dd")) + label("9", 65, 93, 28, "#54277a") + [[28, 32], [102, 32], [28, 138], [102, 138]].map(([x, y]) => `<path d="M${x} ${y - 7}L${x + 1.800} ${y - 1.800}L${x + 7} ${y}L${x + 1.800} ${y + 1.800}L${x} ${y + 7}L${x - 1.800} ${y + 1.800}L${x - 7} ${y}L${x - 1.800} ${y - 1.800}Z" fill="#e8c65a"/>`).join("");
@@ -2324,7 +2418,7 @@ const stallArt = (h, w) => `<defs><radialGradient id="lumpA" cx=".35" cy=".28" r
     <g id="dig" style="transform-origin:0 -112px">${lines("M34 -118L68 -34", "#4e2f16", 7) + lines("M34 -118L68 -34", "#b98458", 4) + lines("M33 -117L67 -34", "#f0cf9e", 1.200)}${filled("M55 -41L78 -49L93 -14Q81 -3 67 -9Z", fade(58, -40, 92, -14, "#f4f5f8", "#a5a9b5", "#5b5f6b"), `stroke="#474b56" stroke-width="1.200"`)}${lines("M67 -44L79 -11", "#5b5f6b", 1.500)}${lines("M59 -36L69 -13", "#ffffff", 2, `opacity=".7"`)}
     ${artArm("M-15 -121L6 -96L42 -98", w, 10)}${artArm("M15 -121L32 -112L50 -78", w, 10)}<circle cx="42" cy="-98" r="6" fill="${w.skin}"/><circle cx="50" cy="-78" r="6" fill="${w.skin}"/></g></g>`;
 const feedArt = name => `${barnWall(360, 190, 160, 7)}${beam(0, 4, 360, 13)}${artShade(284, 183, 40, 6)}
-    <g id="feedHorse"><g transform="translate(-128 -14) scale(.96)">${sideHorse(HORSES[name])}</g></g>
+    <g id="feedHorse"${HORSES[name].pony ? ` class="short"` : ""}><g transform="translate(-128 -14) scale(.96)">${sideHorse(HORSES[name])}</g></g>
     <g id="bucket">${lines("M-41 -28Q0 -74 41 -28", "#5b5f6b", 5) + lines("M-41 -29Q0 -75 41 -29", "#e3e5ec", 2)}<circle cx="-41" cy="-26" r="4" fill="#8b8f99"/><circle cx="41" cy="-26" r="4" fill="#8b8f99"/>${pail("#2468b8")}<g id="grain"></g>${filled("M-41 -12Q0 -3 41 -12L38 9Q0 18 -38 9Z", fade(-41, 0, 41, 0, "#ffffff", "#fffaf0", "#cbbfae"))}`;
 // --- the hay maze
 function hayBits(c, w, h, n, long, tones, seed) { const roll = dice(seed); c.lineCap = "round"; for (let i = 0; i < n; i++) { const x = roll() * w, y = roll() * h, a = roll() * 6.300, l = long * (.5 + roll()); c.strokeStyle = tones[i % tones.length]; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); } }
@@ -2570,7 +2664,7 @@ function drawRibbons() {      // the stall wall, best ribbons first
   $("ribbonWall").innerHTML = `<svg viewBox="0 0 430 300" role="img" aria-label="${name} looks out of a barn stall with ${sum} ribbons on the wall">
     <rect width="430" height="300" fill="#a9703f"/>${planks}<rect width="430" height="14" fill="#6d4526"/><rect y="282" width="430" height="18" fill="#e0bd62"/>
     <clipPath id="stallDoor"><rect x="20" y="42" width="150" height="150"/></clipPath><rect x="20" y="42" width="150" height="240" fill="#3a2418"/>
-    <g clip-path="url(#stallDoor)"><g transform="translate(-182 52)">${sideHorse(look)}</g></g>
+    <g clip-path="url(#stallDoor)"><g transform="translate(${look.pony ? "-190 -46" : "-182 52"})">${sideHorse(look)}</g></g>
     <rect x="20" y="180" width="150" height="102" fill="#8a5a33"/><path d="M24 184L166 278M166 184L24 278" stroke="#6d4526" stroke-width="9"/><rect x="20" y="180" width="150" height="102" fill="none" stroke="#6d4526" stroke-width="9"/>
     <path d="M15 286V37H175V286" fill="none" stroke="#6d4526" stroke-width="10"/><rect x="52" y="215" width="86" height="28" rx="4" fill="#e8c65a" stroke="#7a5a1c" stroke-width="2"/><text x="95" y="235" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${Math.min(18, 135 / name.length).toFixed(1)}" fill="#2a1636">${name}</text>
     ${[42, 124, 206].map(y => `<path d="M188 ${y - 8}Q305 ${y + 2} 422 ${y - 8}" fill="none" stroke="#f1dcb8" stroke-width="2.500"/>`).join("")}
@@ -2928,7 +3022,7 @@ const FOR_SALE = {
   "Kids' College Fund": ["They can learn to muck stalls.", () => `<ellipse cx="65" cy="98" rx="40" ry="5" fill="#0002"/><path d="M34 46H96V90Q96 99 87 99H43Q34 99 34 90Z" fill="#d6ecf3" stroke="#7fa9b8" stroke-width="3"/><path d="M38 78H92V90Q92 95 87 95H43Q38 95 38 90Z" fill="#e8b04f"/>${[[48, 77], [62, 74], [77, 77], [86, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#f0c233" stroke="#b98a1c" stroke-width="2"/>`).join("")}<path d="M65 12L112 30L65 48L18 30Z" fill="#25222c"/><path d="M42 40V52Q65 62 88 52V40L65 49Z" fill="#3a3344"/><path d="M65 30L101 36V56" fill="none" stroke="#f0c233" stroke-width="3"/><path d="M97 55H105L107 68H95Z" fill="#f0c233"/>`],
   "Your Dignity": ["Not that there was much left after the last show.", () => `<rect x="4" y="6" width="122" height="100" rx="8" fill="#bfe2ef"/><path d="M4 74H126V98Q126 106 118 106H12Q4 106 4 98Z" fill="#79b36c"/><ellipse cx="65" cy="88" rx="50" ry="13" fill="#6d4526"/><ellipse cx="65" cy="85" rx="40" ry="8" fill="#8a5a33"/><path d="M52 86L46 52M78 86L88 54" stroke="#fffaf0" stroke-width="15" stroke-linecap="round"/><path d="M46 54L42 28M88 56L96 32" stroke="#1b1720" stroke-width="13" stroke-linecap="round"/><path d="M43 24L29 19M96 28L111 25" stroke="#1b1720" stroke-width="10" stroke-linecap="round"/><path d="M47 80Q65 66 84 80L82 90H49Z" fill="#1d2746"/><path d="M18 70L10 60M112 70L121 61M24 60L20 48" stroke="#6d4526" stroke-width="4" stroke-linecap="round"/>`],
   "The House": ["You live at the barn anyway.", () => `<rect x="4" y="6" width="122" height="100" rx="8" fill="#cfe8f2"/><path d="M4 88H126V98Q126 106 118 106H12Q4 106 4 98Z" fill="#79b36c"/><path d="M84 22H95V44H84Z" fill="#8f4a38"/><path d="M28 50H98V94H28Z" fill="#f1dcb8"/><path d="M18 54L63 18L108 54Z" fill="#a3211b"/><path d="M55 66H72V94H55Z" fill="#7a3fa0"/><circle cx="68" cy="81" r="1.800" fill="#f0c233"/><path d="M34 62H49V76H34ZM78 62H93V76H78Z" fill="#8cc3dc" stroke="#fffaf0" stroke-width="2.500"/><path d="M106 72V100" stroke="#6d4526" stroke-width="4"/><path d="M88 80H124V96H88Z" fill="#fffaf0" stroke="#a3211b" stroke-width="2"/><text x="106" y="92.500" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="12" fill="#a3211b">SOLD</text>`],
-  "The Horse": ["THE HORSE?! Absolutely not. Put that card back and pick again!", () => `<circle cx="65" cy="58" r="50" fill="#8cc3dc"/><svg x="8" y="8" width="114" height="96" viewBox="205 8 150 126">${sideHorse(HORSES[S?.name || "Violet"])}</svg>`],
+  "The Horse": ["THE HORSE?! Absolutely not. Put that card back and pick again!", () => `<circle cx="65" cy="58" r="50" fill="#8cc3dc"/><svg x="8" y="8" width="114" height="96" viewBox="${closeUp(HORSES[S?.name || "Violet"])}">${sideHorse(HORSES[S?.name || "Violet"])}</svg>`],
 };
 const SOLD_WORDS = {"Kidney":"one kidney", "Car":"the car", "Spouse/Partner":"one spouse/partner", "Kids' College Fund":"the kids' college fund", "Your Dignity":"your dignity", "The House":"the house"};
 let soldLately = []; try { const kept = JSON.parse(localStorage.getItem("soldLately")); if (Array.isArray(kept)) soldLately = kept.filter(k => k in SOLD_WORDS).slice(-3); } catch {}
@@ -3043,14 +3137,14 @@ let feed = null;
 function openFeed() {
   for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("feedCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0;
-  const mine = S?.name in HORSES ? S.name : "Violet", rest = shuffled(Object.keys(HORSES).filter(n => n !== mine && n !== "Own"));
+  const mine = S?.name in HORSES ? S.name : "Violet", rest = shuffled(Object.keys(HORSES).filter(n => n !== mine && n !== "Own" && openTo(n)));
   feed = {names:[mine, ...rest].slice(0, FEED_SIZES.length), turn:0, helped:0, lines:shuffled(FLIPS)}; nextBucket();
 }
 function nextBucket() {
   const f = feed, name = f.names[f.turn], size = FEED_SIZES[f.turn], called = horseName(name);
   Object.assign(f, {order:shuffled(GRAIN.map((_, i) => i)).slice(0, size), got:0, misses:0, stage:"ready"});
   $("feedScene").innerHTML = `<svg viewBox="0 0 360 190" role="img" aria-label="A hungry horse waiting beside a feed bucket">${newBarn ? feedArt(name) : `<rect width="360" height="190" fill="#a9713f"/>${Array.from({length:10}, (_, i) => `<path d="M${i * 40} 0V162" stroke="#8a5a30" stroke-width="3"/>`).join("")}<rect y="160" width="360" height="30" fill="#e3c26a"/><path d="M0 12H360" stroke="#6d4526" stroke-width="9"/>
-    <g id="feedHorse"><g transform="translate(-128 -14) scale(.96)">${sideHorse(HORSES[name])}</g></g>
+    <g id="feedHorse"${HORSES[name].pony ? ` class="short"` : ""}><g transform="translate(-128 -14) scale(.96)">${sideHorse(HORSES[name])}</g></g>
     <g id="bucket"><path d="M-40 -28Q0 -74 40 -28" fill="none" stroke="#8a8f9c" stroke-width="4"/><path d="M-44 -28H44L35 30H-35Z" fill="#2468b8"/><ellipse cy="-28" rx="44" ry="9" fill="#174a86"/><g id="grain"></g><path d="M-41 -12H41L38 8H-38Z" fill="#fffaf0"/>`}<text id="bucketName" y="3" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="${Math.min(16, 125 / called.length).toFixed(1)}" fill="#25222c"></text></g>
     <g id="feedNiko" hidden>${niko(196, 184, .5, 2)}</g><g id="flash"></g></svg>`;
   $("bucketName").textContent = called;
@@ -3099,7 +3193,8 @@ $("feedGo").onclick = () => {
 };
 // ===== FLY SEASON! Aim the spray, hold it on the flies, and keep it off the horse's face =====
 const FLY_SPOTS = [[128, 104], [168, 112], [206, 108], [244, 84], [236, 132], [180, 156], [104, 128], [96, 150], [100, 192], [244, 190], [150, 134], [218, 146]], FACE_SPOTS = [[314, 66], [322, 82], [302, 78]];
-const onHorse = ([x, y]) => [x * .97 + 4, y * .97 + 42], FACE = onHorse([314, 74]), MIST = 21, SPRAYER = [180, 336];      // MIST: how wide the spray is where it lands
+const PONY_SPOTS = [[128, 116], [168, 124], [206, 122], [240, 100], [236, 144], [180, 166], [104, 136], [96, 158], [100, 200], [244, 200], [150, 144], [218, 158]].map(([x, y]) => [x * .72 + 52, y * .72 + 67.5]), PONY_FACE = [[330, 124], [338, 140], [322, 134]].map(([x, y]) => [x * .72 + 52, y * .72 + 67.5]);
+const onHorse = ([x, y]) => [x * .97 + 4, y * .97 + 42], MIST = 21, SPRAYER = [180, 336];      // MIST: how wide the spray is where it lands
 let swarm = null;
 const heroArt = () => {      // when the flies win: a fly mask, and somehow a cape
   const mask = "M282 42C282 30 287 19 292 11C298 18 304 28 304 39C313 47 321 60 328 74L314 90C303 94 291 88 285 79C278 68 277 53 282 42Z", cape = "M212 86C196 96 176 102 158 98C130 92 112 84 86 92C62 100 44 88 18 98C34 112 26 126 8 140C34 142 40 156 34 172C74 160 128 168 178 146C198 136 212 118 218 100Z";
@@ -3107,7 +3202,7 @@ const heroArt = () => {      // when the flies win: a fly mask, and somehow a ca
 };
 function flyScene(name) {
   return `${barnWall(360, 340, 266, 29)}${beam(0, 4, 360, 13)}${barnWindow(24, 36, 62, 56)}${newCats ? `<g transform="translate(34 50) scale(.42)">${sitArt(CATS[0])}</g>` : ""}<g transform="rotate(-2 176 50)"><rect x="112" y="27" width="124" height="45" rx="4" fill="#fff6dc" stroke="#7a4e2a" stroke-width="2"/>${label("KILLS FLIES", 174, 43, 14, "#a3211b")}${label("ON CONTACT!*", 174, 57, 13, "#a3211b")}${label("*It does not.", 174, 67.500, 7.500, "#4a2e14")}</g>
-    ${artShade(188, 277, 140, 11)}<g transform="translate(4 42) scale(.97)"><g id="flyHorse">${artHorse(HORSES[name])}<g id="flyHero" hidden>${heroArt()}</g></g></g><g id="flyNiko" transform="translate(-300 0)">${nikoRuns().replace("<svg id=\"chase\" ", '<svg x="0" y="232" width="100" height="80" overflow="visible" ')}</g>`;
+    ${artShade(188, 277, 140, 11)}<g transform="translate(4 42) scale(.97)"><g id="flyHorse">${artHorse(HORSES[name])}<g id="flyHero" hidden>${HORSES[name].pony ? `<g transform="translate(-22 85) scale(.95)">${heroArt()}</g>` : heroArt()}</g></g></g><g id="flyNiko" transform="translate(-300 0)">${nikoRuns().replace("<svg id=\"chase\" ", '<svg x="0" y="232" width="100" height="80" overflow="visible" ')}</g>`;
 }
 function flyMeters() {
   const n = Math.ceil(swarm.left); $("flyLeft").textContent = n + (n === 1 ? " second" : " seconds"); $("flyBar").style.width = swarm.left / FLY_SECONDS * 100 + "%"; $("flyMood").style.width = Math.max(0, 1 - swarm.cross) * 100 + "%";
@@ -3117,7 +3212,7 @@ function newFly(boss) { const side = Math.random() < .5; return {boss, x:side ? 
 function openFlies() {
   for (const c of ["card", "resultCard", "mapCard", "muckCard", "billCard", "keysCard", "feedCard", "cubeCard", "parkCard", "mazeCard", "cartCard", "stackCard"]) $(c).hidden = true;
   $("flyCard").hidden = $("panel").hidden = false; $("panel").scrollTop = 0; $("flyNext").hidden = true; $("flyStart").hidden = false; const name = S?.name in HORSES ? S.name : "Violet";
-  swarm = {name:horseName(name), left:FLY_SECONDS, on:false, over:false, flies:[], fallen:[], drops:[], toCome:FLIES, got:0, boss:0, cross:0, full:1, empty:false, aim:[180, 130], down:false, face:0, wasted:0, hold:0, niko:null, nikoAt:9 + Math.random() * 6, turn:{}, jokes:shuffled(["$38 a bottle. The flies seem to enjoy it.", "You sprayed yourself. You will not be bothered by flies today.", "The barn has never smelled so strongly of lemon."])};
+  swarm = {pony:HORSES[name].pony, nose:onHorse(HORSES[name].pony ? [294, 162] : [314, 74]), name:horseName(name), left:FLY_SECONDS, on:false, over:false, flies:[], fallen:[], drops:[], toCome:FLIES, got:0, boss:0, cross:0, full:1, empty:false, aim:[180, 130], down:false, face:0, wasted:0, hold:0, niko:null, nikoAt:9 + Math.random() * 6, turn:{}, jokes:shuffled(["$38 a bottle. The flies seem to enjoy it.", "You sprayed yourself. You will not be bothered by flies today.", "The barn has never smelled so strongly of lemon."])};
   for (let i = 0; i < 4; i++) swarm.flies.push({...newFly(), x:70 + i * 62, y:80 + Math.random() * 90}); swarm.toCome -= 4;
   $("flyPic").innerHTML = `<svg viewBox="0 0 360 340" aria-hidden="true">${flyScene(name)}</svg>`; flyMeters(); $("flyText").textContent = "Hold and drag to aim the spray. Let go to refill the bottle. And not the face!";
   const run = swarm; let was = performance.now(); const go = now => { if (swarm !== run) return; const dt = Math.min(.05, Math.max(0, (now - was) / 1000)); was = now; swarmStep(dt); drawSwarm(); requestAnimationFrame(go); }; requestAnimationFrame(go);
@@ -3136,7 +3231,7 @@ function swarmStep(dt) {
     z.full = Math.max(0, z.full - dt / SPRAY_SECONDS); z.wasted += dt; if (!z.full) { z.empty = true; flySay("Pffft. Empty! Let go so it can refill.", 1.600); }
     const a = Math.random() * 7, q = Math.sqrt(Math.random()) * MIST; for (let i = 0; i < 2; i++) z.drops.push({x:z.aim[0] + Math.cos(a + i * 3) * q, y:z.aim[1] + Math.sin(a + i * 3) * q, vx:(Math.random() - .5) * 26, vy:12 + Math.random() * 26, t:0, life:.35 + Math.random() * .35});
     z.noise = (z.noise || 0) - dt; if (z.noise <= 0 && ac && musicOn && ac.state === "running") { z.noise = .09; hiss(ac, ac.currentTime + .005, .12, .09, 4200); }
-    if (Math.hypot((z.aim[0] - FACE[0]) / 1.150, z.aim[1] - FACE[1]) < 30) { z.face += dt; if (z.face > .22) { z.face = -.7; z.cross += .1; stomp("toss"); flySay("Not the face!", 1.500); } } else z.face = Math.min(0, z.face + dt);
+    if (Math.hypot((z.aim[0] - swarm.nose[0]) / 1.150, z.aim[1] - swarm.nose[1]) < 30) { z.face += dt; if (z.face > .22) { z.face = -.7; z.cross += .1; stomp("toss"); flySay("Not the face!", 1.500); } } else z.face = Math.min(0, z.face + dt);
     if (z.wasted > 2 && z.jokes.length) { z.wasted = -4; flySay(z.jokes.pop(), 2.500); }
   } else if (!pull) { z.full = Math.min(1, z.full + dt / REFILL_SECONDS); if (z.empty && z.full > .25) z.empty = false; }
   // the flies
@@ -3150,7 +3245,7 @@ function swarmStep(dt) {
     }
     f.air -= dt; const dx = f.to[0] - f.x, dy = f.to[1] - f.y, far = Math.hypot(dx, dy), fast = f.boss ? 150 : 130; f.x += (dx / (far || 1) * Math.min(fast, far * 6) + Math.sin(f.beat * 9) * 34) * dt; f.y += (dy / (far || 1) * Math.min(fast, far * 6) + Math.cos(f.beat * 11) * 34) * dt;
     if (f.spot) { if (far < 5) { [f.x, f.y] = f.to; f.sat = 0; } }
-    else if (far < 14) { if (f.air > 0) f.to = [30 + Math.random() * 300, 40 + Math.random() * 190]; else { f.face = !f.boss && Math.random() < .2; const spots = f.face ? FACE_SPOTS : FLY_SPOTS; f.spot = spots[Math.floor(Math.random() * spots.length)]; f.to = onHorse(f.spot); f.to = [f.to[0] + (Math.random() - .5) * 8, f.to[1] + (Math.random() - .5) * 8]; f.sat = -1; } }
+    else if (far < 14) { if (f.air > 0) f.to = [30 + Math.random() * 300, 40 + Math.random() * 190]; else { f.face = !f.boss && Math.random() < .2; const spots = z.pony ? f.face ? PONY_FACE : PONY_SPOTS : f.face ? FACE_SPOTS : FLY_SPOTS; f.spot = spots[Math.floor(Math.random() * spots.length)]; f.to = onHorse(f.spot); f.to = [f.to[0] + (Math.random() - .5) * 8, f.to[1] + (Math.random() - .5) * 8]; f.sat = -1; } }
   }
   // Niko helps, in his way
   if (playing && !z.niko && FLY_SECONDS - z.left > z.nikoAt) z.niko = {x:-100, got:false};
@@ -3172,7 +3267,7 @@ function drawSwarm() {
   const [ax, ay] = z.aim, turn = Math.max(-1.050, Math.min(1.050, Math.atan2(ax - SPRAYER[0], SPRAYER[1] - 46 - ay))), nx = SPRAYER[0] + Math.sin(turn) * 62, ny = SPRAYER[1] - Math.cos(turn) * 62;
   if (z.spraying) { const a = Math.atan2(ay - ny, ax - nx), px = -Math.sin(a), py = Math.cos(a), f = q.createLinearGradient(nx, ny, ax, ay); f.addColorStop(0, "#ffffffd8"); f.addColorStop(1, "#dff1ff50"); q.fillStyle = f; q.beginPath(); q.moveTo(nx + px * 2, ny + py * 2); q.lineTo(ax + px * MIST, ay + py * MIST); q.lineTo(ax - px * MIST, ay - py * MIST); q.lineTo(nx - px * 2, ny - py * 2); q.fill(); softSpot(q, ax, ay, MIST * 1.250, MIST * 1.250, "#ffffff", "c0"); }
   for (const d of z.drops) oval(q, d.x, d.y, 1.700, 1.700, `rgba(255,255,255,${(.9 * (1 - d.t / d.life)).toFixed(2)})`);
-  const face = Math.hypot((ax - FACE[0]) / 1.150, ay - FACE[1]) < 30, ring = face ? "#d8322a" : "#54277a"; for (const [tone, wide] of [["#fffaf0", 5], [ring, 2.500]]) { q.strokeStyle = tone; q.lineWidth = wide; q.lineCap = "round"; q.beginPath(); q.arc(ax, ay, MIST, 0, 7); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { q.moveTo(ax + x * (MIST - 6), ay + y * (MIST - 6)); q.lineTo(ax + x * (MIST + 5), ay + y * (MIST + 5)); } if (face) { q.moveTo(ax - 9, ay - 9); q.lineTo(ax + 9, ay + 9); q.moveTo(ax + 9, ay - 9); q.lineTo(ax - 9, ay + 9); } q.stroke(); }
+  const face = Math.hypot((ax - swarm.nose[0]) / 1.150, ay - swarm.nose[1]) < 30, ring = face ? "#d8322a" : "#54277a"; for (const [tone, wide] of [["#fffaf0", 5], [ring, 2.500]]) { q.strokeStyle = tone; q.lineWidth = wide; q.lineCap = "round"; q.beginPath(); q.arc(ax, ay, MIST, 0, 7); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { q.moveTo(ax + x * (MIST - 6), ay + y * (MIST - 6)); q.lineTo(ax + x * (MIST + 5), ay + y * (MIST + 5)); } if (face) { q.moveTo(ax - 9, ay - 9); q.lineTo(ax + 9, ay + 9); q.moveTo(ax + 9, ay - 9); q.lineTo(ax - 9, ay + 9); } q.stroke(); }
   q.save(); q.translate(...SPRAYER); q.rotate(turn); const box = (x, y, l, t, rr, ...tones) => { const f = q.createLinearGradient(x, 0, x + l, 0); tones.forEach((t, i) => f.addColorStop(i / (tones.length - 1), t)); q.fillStyle = f; q.beginPath(); q.roundRect(x, y, l, t, rr); q.fill(); };
   box(-20, -36, 40, 60, 9, "#ffffff", "#e7edf2", "#a9b6c2"); q.save(); q.beginPath(); q.roundRect(-16, -32, 32, 52, 6); q.clip(); q.fillStyle = "#cfd9e0"; q.fillRect(-16, -32, 32, 52); const high = 34 * z.full; q.fillStyle = z.empty ? "#e98b84" : "#59c06f"; q.fillRect(-16, 2 - high, 32, high + 20); q.fillStyle = "#ffffff55"; q.fillRect(-13, -32, 5, 52); q.restore(); box(-7, -44, 14, 9, 2, "#f0645a", "#d8322a", "#8f1a1c"); box(-9, -60, 18, 17, 4, "#f0645a", "#d8322a", "#8f1a1c"); box(-4, -64, 8, 6, 1.500, "#ffffff", "#9aa7b3"); q.strokeStyle = "#8f1a1c"; q.lineWidth = 4; q.beginPath(); q.moveTo(9, -52); q.quadraticCurveTo(z.spraying ? 14 : 20, -46, z.spraying ? 11 : 17, -36); q.stroke(); q.restore();
 }
@@ -3205,7 +3300,7 @@ const cubeHeap = (n, seed, x, wide, y, tall) => { const roll = dice(seed); retur
 const threadArt = (d, hay) => hay ? lines(d, "#6d5a1c", 4.200) + lines(d, "#d9c25c", 2.800) + lines(d, "#fff2b0", .9) : lines(d, "#5a4632", 4.600) + lines(d, "#f7efdc", 3.200) + lines(d, "#c9a98a", 1, `stroke-dasharray="1.500 3"`);
 function sackArt(name) {      // the barn, the horse waiting behind the bag, and the bag
   const body = "M40 142Q180 134 320 142Q330 176 324 226Q330 284 316 326Q180 338 44 326Q30 284 36 226Q30 176 40 142Z", roll = dice(47);
-  return `${barnWall(360, 350, 306, 13)}${beam(0, 4, 360, 13)}${newCats ? lines("M276 97V110L290 97M342 97V110L328 97", "#432812", 4) + beam(264, 90, 90, 8) + `<g transform="translate(280 24) scale(.58)">${sitArt(CATS[1])}</g>` : ""}<g id="cubeHorse"><g transform="translate(-142 0) scale(1.06)">${sideHorse(HORSES[name])}</g></g>${artShade(180, 330, 168, 12)}
+  return `${barnWall(360, 350, 306, 13)}${beam(0, 4, 360, 13)}${newCats ? lines("M276 97V110L290 97M342 97V110L328 97", "#432812", 4) + beam(264, 90, 90, 8) + `<g transform="translate(280 24) scale(.58)">${sitArt(CATS[1])}</g>` : ""}<g id="cubeHorse"><g transform="translate(${HORSES[name].pony ? "-128 -84" : "-142 0"}) scale(1.06)">${HORSES[name].pony ? filled("M70 241H330V325H70Z", fade(0, 241, 0, 325, "#e8c869", "#c79c3b", "#94702a")) + lines("M112 241V325M150 241V325M74 262H120M78 288H126M72 308H118", "#7d5b1c", 2.500) : ""}${sideHorse(HORSES[name])}</g></g>${artShade(180, 330, 168, 12)}
     ${filled(body, fade(30, 0, 330, 0, "#a98456", ["#e6c896", .16], ["#dcb981", .55], ["#c49c62", .82], "#7a5932"))}${inside(body, lines(Array.from({length:46}, (_, i) => `M${30 + i * 6.600} 134V336`).join(""), "#8a6638", .8, `opacity=".22"`) + lines(Array.from({length:32}, (_, i) => `M28 ${138 + i * 6.200}H332`).join(""), "#fff0d0", .8, `opacity=".25"`) + dotted(9, 47, (_, i) => { const x = 46 + i * 33 + roll() * 12; return lines(`M${x} ${166 + roll() * 6}q${roll() * 12 - 6} 16 ${roll() * 8 - 4} 34`, "#6b4a26", 3, `opacity=".25"`) + lines(`M${x + 3} ${166 + roll() * 6}q${roll() * 12 - 6} 16 ${roll() * 8 - 4} 30`, "#fff3d8", 2, `opacity=".4"`); }) + glow(100, 250, 60, 80, "#ffffff", .3) + glow(180, 334, 170, 26, "#4a2e14", .5))}
     ${filled("M76 212H284Q292 212 292 220V304Q292 312 284 312H76Q68 312 68 304V220Q68 212 76 212Z", fade(0, 212, 0, 312, "#3f9a5b", "#2f7d47", "#1c5530"), `stroke="#fff6dc" stroke-width="2.500"`)}${label("HAY CUBES", 180, 248, 33, "#fff6dc")}${label("NOW EASY TO OPEN!*", 180, 268, 13.500, "#ffd43b")}${cubeHeap(9, 5, 180, 42, 296, 12)}${label("*It is not.", 252, 305, 8.500, "#d9efd9")}${label("22 KG", 98, 304, 12, "#fff6dc")}
     <g transform="rotate(-5 74 200)">${label("PULL HERE", 84, 203, 11.500, "#a3211b")}${lines("M118 199Q138 200 146 190M146 190L139 191M146 190L145 197", "#a3211b", 2)}</g>
@@ -3715,7 +3810,7 @@ function dragStep(dt) {
   const far = Math.hypot(X - hw.nx, Y - hw.ny); if (far > 3.2) { hw.na = Math.atan2(Y - hw.ny, X - hw.nx); const run = Math.min(far - 3.2, 8 * dt); hw.nx += Math.cos(hw.na) * run; hw.ny += Math.sin(hw.na) * run; if ((hw.paws += run) > .8) { hw.paws = 0; hw.odd = !hw.odd; const q = hw.odd ? .2 : -.2, u = hw.nx - Math.sin(hw.na) * q, v = hw.ny + Math.cos(hw.na) * q; oval(hw.c, u, v, .11, .09, "#c79e62"); for (const m of [-.6, 0, .6]) oval(hw.c, u + Math.cos(hw.na + m) * .16, v + Math.sin(hw.na + m) * .16, .045, .045, "#c79e62"); } }
   // and somebody always walks across it
   if (!hw.walked && (ringDone() > 45 || hw.clock < DRAG_SECONDS * .45)) {
-    hw.walked = true; const dir = hw.x > W / 2 ? 1 : -1, at = hw.y > H / 2 ? .3 : .7; hw.walk = {x:dir > 0 ? -2 : W + 2, y:H * at, dir, a:(at < .5 ? 1 : -1) * dir * .12, step:0, n:0, look:oneOf(Object.keys(HORSES).filter(k => k !== "Own"))}; ringSay("\"Oh, were you doing the ring?\"", 3.2);
+    hw.walked = true; const dir = hw.x > W / 2 ? 1 : -1, at = hw.y > H / 2 ? .3 : .7; hw.walk = {x:dir > 0 ? -2 : W + 2, y:H * at, dir, a:(at < .5 ? 1 : -1) * dir * .12, step:0, n:0, look:oneOf(Object.keys(HORSES).filter(k => k !== "Own" && openTo(k)))}; ringSay("\"Oh, were you doing the ring?\"", 3.2);
   }
   const w = hw.walk; if (w) {
     const A = w.dir > 0 ? w.a : Math.PI + w.a, go = 3.1 * dt; w.x += Math.cos(A) * go; w.y += Math.sin(A) * go; w.head = A; w.step += go;
@@ -3897,7 +3992,7 @@ function drawPark(w, h, r) {
   const out = pk.stage === "unload", c = Math.cos(pk.a), n = Math.sin(pk.a), hx = pk.x - c * RIG.hitch, hy = pk.y - n * RIG.hitch;
   trailerAt(hx, hy, pk.b, "#7a3fa0", out ? Math.min(1, pk.t / .8) : 0); truckAt(pk.x, pk.y, pk.a, "#fffaf0", pk.steer);
   if (out) {      // your two horses: the one you ride and a stablemate
-    const [, b] = shapes(pk), mine = S?.name in HORSES ? S.name : "Violet", mate = Object.keys(HORSES).find(k => k !== mine && k !== "Own");
+    const [, b] = shapes(pk), mine = S?.name in HORSES ? S.name : "Violet", mate = Object.keys(HORSES).find(k => k !== mine && k !== "Own" && openTo(k));
     [mine, mate].forEach((name, i) => { const gone = (pk.t - .9 - i * 1.5) * 2.1; if (gone < 0) return; const dir = i ? 1 : -1, tail = b.y + b.l, turned = gone > 3.6; g.save(); g.translate(b.x + (turned ? dir * (gone - 3.6) : 0), tail - 1.6 + Math.min(gone, 3.6)); g.rotate(turned ? dir > 0 ? 0 : Math.PI : Math.PI / 2); oval(g, 0, .2, 1.5, .5, "#0003"); horse(g, HORSES[name], gone * 1.6, null); g.restore(); });
   }
   g.setTransform(r, 0, 0, r, 0, 0);
@@ -4053,7 +4148,7 @@ function startWarm(name) {
   let n = 0; try { n = Number(localStorage.getItem("warmups")) || 0; localStorage.setItem("warmups", n + 1); } catch {}
   const late = n % LATE_EVERY === 0, before = S; useCourse("warmup"); labels(); const types = ["cross", "vertical", "oxer"];
   COURSE.forEach((f, i) => { f.type = types[i]; aim(f); f.mark = {c:f.c, s:f.s}; f.home = f.a; });
-  S = newRound(name); S.next = -1; S.msg = ""; S.stain = false; prints = []; for (const k in keys) keys[k] = false;
+  S = newRound(name); S.next = -1; S.msg = ""; S.stain = false; S.unicorn = name === "Unicorn"; prints = []; for (const k in keys) keys[k] = false;
   const others = CROWD.map(([coat, shade, mane, pad, who, jacket], i) => ({look:{coat, shade, mane, pad}, who:{...RIDERS[who], coat:jacket}, ...[{x:22, y:31, a:0}, {x:44, y:14, a:-2}, {x:7, y:12, a:1.4}, {x:21, y:5, a:0}, {x:44, y:20, a:1.6}][i], v:4, pace:4.2 + i * .45, stride:i * 2, wait:0, ghost:0, tries:0}));
   wu = {before, late, others, good:0, laps:0, angle:null, clock:0, coach:late ? null : {x:26, y:18, a:1}, sent:0, talk:[], chatAt:3, cutAt:9, haltAt:15, bagAt:13 + Math.random() * 8, dog:null, dogAt:newDogs ? 9 + Math.random() * 7 : 1e9, liftAt:20, down:[0, 0, 0], people:[{x:41, y:20.6, a:2.2, tone:"#2c62a8", hat:"#fffaf0"}, {x:22, y:14.6, a:-.9, tone:"#c9362c", hat:"#23232b"}, {x:10.8, y:21.6, a:-.5, tone:"#3f7d4e", hat:"#e8a31c"}]};
   others.forEach(o => newPlan(o)); solidPeople();
@@ -4197,7 +4292,7 @@ function warmTalk() {      // speech bubbles, kept on the screen
   }
 }
 function warmScore() {      // the numbers along the top, and the message
-  $("who").textContent = horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = COURSE[S.next]?.t.word || "\u2013"; $("faults").textContent = wu.good; $("time").classList.toggle("late", wu.late); $("time").textContent = wu.late ? "Late" : "Here";
+  $("who").textContent = HORSES[S.name].pony ? "Sir Trots" : horseName(S.name); $("on").textContent = riderName(S.rider) + " on"; $("next").textContent = COURSE[S.next]?.t.word || "\u2013"; $("faults").textContent = wu.good; $("time").classList.toggle("late", wu.late); $("time").textContent = wu.late ? "Late" : "Here";
   if (S.msg !== lastMsg) { $("msg").textContent = lastMsg = S.msg; $("msg").classList.toggle("bad", /^Pole down/.test(S.msg)); }
 }
 $("goWarm").hidden = !warmOpen; $("goWarm").onclick = openWarm; $("warmBack").onclick = () => { $("card").classList.remove("warming"); portraits(); $("panel").scrollTop = 0; }; $("toClass").onclick = leaveWarm; $("lateGo").onclick = () => { if (!wu) return; wu.hold = false; $("lateCard").hidden = true; say("Press Faster to set off", 4); document.activeElement?.blur(); };
@@ -4628,7 +4723,7 @@ $("closeShop").onclick = $("hideShop").onclick = $("payLater").onclick = closeSh
 addEventListener("keydown", e => { if (e.key === "Escape" && !($("shopCard").hidden && $("payCard").hidden)) closeShop(); }); $("goShop").onclick = () => openShop("shop");
 
 // ===== PLAYERS AND LEADERBOARD =====
-const boardOn = Boolean(FIREBASE.projectId && FIREBASE.apiKey);
+const boardOn = Boolean(FIREBASE.projectId && FIREBASE.apiKey) && !ponyTest;      // test rides stay off the leaderboard
 const DATABASE = "projects/" + FIREBASE.projectId + "/databases/(default)/documents";
 const STORE = "https://firestore.googleapis.com/v1/", SIGNUP = "https://identitytoolkit.googleapis.com/v1/accounts:signUp", RENEW = "https://securetoken.googleapis.com/v1/token";
 let player = null;      // {uid, renew, name}, remembered on this device. locked means there is a password, and auth is the login's own number if it was replaced
@@ -4733,16 +4828,18 @@ async function become(next, ticket) {      // swap this device over to another p
 // A player's ribbons, best rounds, and own horse and rider are backed up where only they can read them.
 const bestKeys = () => Object.keys(COURSES).flatMap(c => [...Object.keys(RIDERS), "Own"].flatMap(p => [...Object.keys(HORSES), "Own"].map(h => [COURSES[c].best + p + h, p, h, COURSES[c].time])));
 function forget() {
-  ribbons = Array(10).fill(0); try { for (const [k] of bestKeys()) localStorage.removeItem(k); for (const k of ["ribbons", "own-horse", "own-rider", "purse"]) localStorage.removeItem(k); } catch {}
-  purse = payNews = null;
+  ribbons = Array(10).fill(0); try { for (const [k] of bestKeys()) localStorage.removeItem(k); for (const k of ["ribbons", "own-horse", "own-rider", "purse", "courseRides", "met", "bows"]) localStorage.removeItem(k); } catch {}
+  courseRides = 0; met = []; setBows("Pink"); purse = payNews = null;
   made.horse = made.rider = null; showMade(); if (rider === "Own") setRider("Bec");
 }
 function myThings() {
   const best = {}; for (const [k] of bestKeys()) try { const b = JSON.parse(localStorage.getItem(k)); if (b) best[k] = b; } catch {}
-  return {stamp:player.stamp || 0, ribbons, horse:made.horse, rider:made.rider, best, purse:shopTest ? sparePurse : myPurse()};
+  return {stamp:player.stamp || 0, ribbons, horse:made.horse, rider:made.rider, best, purse:shopTest ? sparePurse : myPurse(), rides:courseRides, met, bows};
 }
 let sparePurse;      // while testing the shop, the real purse is left alone
 function mergeThings(kept) {      // put the backup together with what's on this device, keeping the best of both
+  setCourseRides(Math.max(courseRides, Math.floor(Number(kept.rides ?? (Array.isArray(kept.ribbons) ? kept.ribbons.reduce((a, b) => a + (Number(b) || 0), 0) : 0))) || 0));
+  if (Array.isArray(kept.met)) { met = [...new Set([...met, ...kept.met.filter(n => n in EARNED)])]; keepMet(); } if (kept.bows in BOWS && kept.stamp !== player.stamp && !player.changed) setBows(kept.bows);
   if (Array.isArray(kept.ribbons)) ribbons = ribbons.map((n, i) => Math.max(n, Math.floor(Number(kept.ribbons[i])) || 0));
   try { localStorage.setItem("ribbons", JSON.stringify(ribbons)); } catch {}
   if (kept.stamp !== player.stamp && !player.changed) for (const kind of ["horse", "rider"]) {      // another device saved last, so use its horse and rider
@@ -4928,7 +5025,7 @@ async function openBoard(board) {
     if (board === "money") return await showMoney();
     const rows = await topScores(board); if (boardShown !== board) return;
     $("boardNote").textContent = rows.length ? "" : "No scores yet. Be the first!";
-    $("boardList").replaceChildren(...rows.map((s, i) => row(i + 1, s.name + (s.uid === player.uid ? " (you)" : ""), (s.rider === "Own" ? "Own rider" : s.rider) + " on " + (s.horse === "Own" ? "own horse" : s.horse), (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s")));
+    $("boardList").replaceChildren(...rows.map((s, i) => row(i + 1, s.name + (s.uid === player.uid ? " (you)" : ""), (s.rider === "Own" ? "Own rider" : s.rider) + " on " + (s.horse === "Own" ? "own horse" : horseName(s.horse)), (board === "barrels" ? "" : plural(s.faults) + ", ") + (s.tenths / 10).toFixed(1) + " s")));
   } catch { if (boardShown === board) $("boardNote").textContent = "The leaderboard can't be reached right now. Try again in a moment."; }
 }
 function offerPost() {      // shown after each finished round
@@ -4977,7 +5074,7 @@ function namePage(mode) {
   $("skipName").hidden = !player?.name || mode === "add"; $("skipName").textContent = player?.name ? "Stay as " + player.name : "Play without a name for now";
 }
 function openNameCard(mode) {
-  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "barrowCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
+  for (const c of ["card", "resultCard", "makerCard", "billCard", "keysCard", "parkCard", "feedCard", "cubeCard", "flyCard", "barrowCard", "meetCard", "mazeCard", "cartCard", "ringCard", "mapCard", "boardCard", "ribbonCard", "shopCard", "payCard"]) $(c).hidden = true;
   $("nick").value = ""; $("showSecret").checked = false; $("secret").type = "password"; namePage(mode); $("nameCard").hidden = false; $("panel").hidden = false; $("panel").scrollTop = 0;
 }
 function askName() { if (boardOn && !player?.name && !riding()) openNameCard("new"); }
@@ -5039,6 +5136,8 @@ $("violet").onclick = () => rideOver("Violet");
 $("narcos").onclick = () => rideOver("Narcos");
 $("inka").onclick = () => rideOver("Inka");
 $("jacob").onclick = () => rideOver("Jacob");
+$("trots").onclick = () => rideOver("Trots");
+$("unicorn").onclick = () => rideOver("Unicorn");
 $("own").onclick = () => rideOver("Own");
 
 let last = 0, owed = 0;
@@ -5071,6 +5170,7 @@ if (new URLSearchParams(location.search).get("try") === "cart") { trying = true;
 if (new URLSearchParams(location.search).get("try") === "alfalfa") { trying = true; $("nameCard").hidden = true; openMaze(); }      // or ?try=alfalfa for the hay maze
 if (new URLSearchParams(location.search).get("try") === "feed") { trying = true; $("nameCard").hidden = true; openFeed(); }      // or ?try=feed for the feeding game
 if (new URLSearchParams(location.search).get("try") === "cubes") { trying = true; $("nameCard").hidden = true; openCubes(); }      // or ?try=cubes for the hay cube bag
+if (ponyTest) { $("nameCard").hidden = true; showHome(); met = []; meet("Trots", "Next", () => meet("Unicorn", "Take me to the horses", () => { showHome(); portraits(); $("panel").scrollTop = 0; })); }      // or ?try=pony for the pony and the unicorn. Nothing goes to the leaderboard
 if (new URLSearchParams(location.search).get("try") === "barrow") { trying = true; $("nameCard").hidden = true; openBarrow(); }      // or ?try=barrow for the wheelbarrow
 if (new URLSearchParams(location.search).get("try") === "flies") { trying = true; $("nameCard").hidden = true; openFlies(); }      // or ?try=flies for the fly spray
 if (new URLSearchParams(location.search).get("try") === "park") { trying = true; $("nameCard").hidden = true; openPark(); }      // or ?try=park for the trailer game
