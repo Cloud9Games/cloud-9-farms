@@ -2066,8 +2066,10 @@ function ponyTack(h) {
 const closeUp = h => h.pony ? "206 102 118 99" : "205 8 150 126";      // where to look for this horse's face
 function ponyRide(w, h) {      // sitting on the pony, with both feet on the ground
   const boots = w.boots || "#211c26", foot = (x, far) => filled(`M${x - 9} 196H${x + 9}L${x + 8} 232C${x + 14} 233 ${x + 21} 236 ${x + 21} 241H${x - 9}Z`, fade(x - 9, 0, x + 10, 0, paler(boots, far ? .1 : .3), boots, deeper(boots, .4)));
-  return `<g transform="translate(-34 0)">${foot(214, true)}</g><g transform="translate(180 247) scale(1.060)">${artArm("M-16 -121L2 -96L34 -88", w)}${artStanding(w, true)}</g>${artHorse(h)}${artTack(h)}
-    ${lines("M186 172C196 176 206 184 208 200", "#cfc5b4", 23)}${lines("M186 171C195 175 204 183 206 199", "#fffdf6", 20)}${foot(206)}${artArm("M196 119L222 146L248 150", w)}<circle cx="250" cy="150" r="6" fill="${w.skin}"/>`;
+  return `${foot(200, true)}${artHorse(h)}${artTack(h)}
+    <clipPath id="seated"><path d="M-60 -200H60V-66H-60Z"/></clipPath>
+    ${lines("M186 163C200 158 215 163 218 176C219 186 217 192 216 201", "#cfc5b4", 22)}${lines("M185 162C199 157 214 162 217 175C218 185 216 192 215 200", "#fffdf6", 19.500)}${foot(215)}
+    <g transform="translate(182 238) scale(1.060)">${artArm("M15 -120L38 -98L50 -76", w)}<g clip-path="url(#seated)">${artStanding(w, true)}</g>${artArm("M-15 -119L-4 -90L38 -73", w)}</g><circle cx="236" cy="158" r="5.500" fill="${w.skin}"/><circle cx="225" cy="161" r="5.500" fill="${w.skin}"/>`;
 }
 function artHorse(h, leap) {      // leap: the logo's jumping pose, without a tail or legs of its own
   if (h.pony && !leap) return ponyArt(h);
