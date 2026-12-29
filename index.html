@@ -73,7 +73,7 @@ select.on{border-color:#7a3fa0;background:#fff}select:focus-visible{outline:3px 
 #cubeCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;width:min(560px,100%)}#cubeCard h1{font-size:28px;margin:0}#cubeText{font-weight:700;min-height:3.9em;margin:4px 0 8px;line-height:1.3}#cubeScene svg{display:block;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#cubeScene.zip,#cubeScene.zip svg{touch-action:none;cursor:grab}
 .end{cursor:pointer;-webkit-tap-highlight-color:transparent}.end:focus{outline:none}.end:focus-visible{outline:3px solid #ffb84a}.end.twitch .thread{animation:twitch .5s ease-in-out}.end.sway .thread{animation:sway .9s ease-in-out}@keyframes sway{50%{transform:rotate(10deg)}}#sackEnds.wait{opacity:.45}#sackEnds{transition:opacity .15s}.end.gone{pointer-events:none}.end.gone .thread{transition:transform .5s ease-in,opacity .5s}.end.snap .thread,.end.hay .thread{transform:translate(14px,90px) rotate(150deg);opacity:0}.end.knot .thread{transform:scale(.55,.32);transition:transform .15s}@keyframes twitch{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(7deg)}}
 #cubeHorse.huff{animation:huff .5s ease-in-out infinite alternate}@keyframes huff{to{transform:translate(3px,-5px)}}#cubeHorse{transition:transform .7s}#cubeHorse.munch{transform:translate(6px,16px)}#cubeNiko[hidden]{display:none}.tug{animation:tug .5s ease-in-out infinite alternate}@keyframes tug{to{transform:translateX(5px)}}#cubeDo{margin-top:12px;min-height:54px}#cubeZip{width:100%;background:var(--plum);color:var(--cream);touch-action:manipulation}@media(max-width:480px){#cubeCard{padding:12px 10px}#cubeText{font-size:16px}}@media(prefers-reduced-motion:reduce){#cubeHorse.huff,.tug{animation:none}}
-#pick button:not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:center}#pick .locked{background:#d8cde0;cursor:default}#pick .locked:hover{background:#d8cde0}#pick.side .locked i{background:radial-gradient(circle at 50% 42%,#e9def2,#c6b3d6 62%,#a78fbc)}.locked i svg{filter:brightness(0) opacity(.62)}.friend.fresh span::after{content:" New!";color:var(--red)}.bows{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bows p{margin:0;width:100%;font-weight:700}.bows button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #2a163666;touch-action:manipulation}.bows button[aria-pressed=true]{box-shadow:0 0 0 4px #54277a}#meetCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#meetCard h1{font-size:28px;margin:0 0 10px;line-height:1.1}#meetPic svg{display:block;width:100%;max-height:44vh;border-radius:10px;background:#bfe2ef}#meetText{font-weight:600;margin:10px 0 0;line-height:1.35}#meetGo{width:100%;background:var(--red);color:#fff;font-size:19px;margin-top:14px}
+#pick button:not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:center}#card.lent #pick button:not(.only),#card.lent #makeHorse{display:none}#card.lent #pick .only{grid-column:1/-1}#card.lent #pick .only i{height:150px}#card.lent #makers{grid-template-columns:1fr}#card.lent.warming #pick small{display:block}#pick .locked{background:#d8cde0;cursor:default}#pick .locked:hover{background:#d8cde0}#pick.side .locked i{background:radial-gradient(circle at 50% 42%,#e9def2,#c6b3d6 62%,#a78fbc)}.locked i svg{filter:brightness(0) opacity(.62)}.friend.fresh span::after{content:" New!";color:var(--red)}.bows{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}.bows p{margin:0;width:100%;font-weight:700}.bows button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #2a163666;touch-action:manipulation}.bows button[aria-pressed=true]{box-shadow:0 0 0 4px #54277a}#meetCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;width:min(560px,100%)}#meetCard h1{font-size:28px;margin:0 0 10px;line-height:1.1}#meetPic svg{display:block;width:100%;max-height:44vh;border-radius:10px;background:#bfe2ef}#meetText{font-weight:600;margin:10px 0 0;line-height:1.35}#meetGo{width:100%;background:var(--red);color:#fff;font-size:19px;margin-top:14px}
 #tackBox{display:block;width:100%;margin:16px 0 0;padding:0;background:none;overflow:hidden;touch-action:manipulation}#tackBox:hover{background:none;filter:brightness(1.060)}#tackBox svg{display:block;width:100%;height:auto}#tackBox[hidden],.dirty #tackBox,#paused:not([hidden])~#tackBox{display:none}#tackCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px;width:min(620px,100%)}#tackCard h1{margin:0;font-size:28px;line-height:1.1;overflow-wrap:anywhere}#tackText{margin:8px 0 12px;font-weight:600;line-height:1.35}#tackGames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#tackGames button{padding:0 4px 10px;background:#ece2f0;overflow:hidden;font-size:16px;line-height:1.15;display:flex;flex-direction:column;align-items:center;touch-action:manipulation}#tackGames svg{display:block;width:calc(100% + 8px);margin:0 -4px 8px;background:radial-gradient(circle at 50% 42%,#fff,#e6d8f0 62%,#c7aedb)}#tackShut{width:100%;margin-top:14px;background:var(--plum);color:var(--cream)}#tackOut{display:block;width:100%;margin-top:8px;background:none;color:inherit;font-size:15px;text-decoration:underline;min-height:44px;padding:4px}#tackOut[hidden]{display:none}@media(max-width:480px){#tackCard{padding:14px}#tackGames{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #barrowCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#barrowCard h1{font-size:26px;margin:0}#barrowText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#barrowPic{display:block;position:static;width:min(100%,max(200px,calc((100vh - 372px)*1.059)));width:min(100%,max(200px,calc((100dvh - 372px)*1.059)));height:auto;aspect-ratio:360/340;margin:0 auto;border-radius:10px;touch-action:none;-webkit-touch-callout:none}#barrowPic:focus{outline:none}#barrowPic:focus-visible{outline:3px solid #ffb84a}#barrowBars{display:flex;gap:16px;margin-top:8px}.gauge{display:flex;align-items:center;gap:8px;flex:1}.gauge div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}.gauge i{display:block;height:100%;background:#7a3fa0}.gauge b{min-width:32px;text-align:right}#barrowPads{display:flex;gap:8px;margin-top:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#barrowPads[hidden]{display:none}#barrowPads button{flex:1;min-width:0;min-height:62px;padding:6px 2px;font-size:19px;background:var(--plum);color:var(--cream);touch-action:none}#barrowPads #barrowGo{flex:1.7;background:var(--red);color:#fff}#barrowPads button.on{filter:brightness(1.3);transform:translateY(2px)}#barrowNext{margin-top:10px;min-height:62px}@media(max-width:480px){#barrowCard{padding:12px 10px}#barrowText{font-size:16px;min-height:3.9em}}@media(max-height:700px){#barrowCard h1{display:none}}@media(max-height:560px){#barrowText{min-height:1.3em}#barrowPads button{min-height:48px}}
 #flyCard{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 16px 14px;width:min(560px,100%)}#flyCard h1{font-size:26px;margin:0}#flyText{font-weight:700;min-height:2.6em;margin:2px 0 6px;line-height:1.3}#flyScene{position:relative;width:min(100%,max(56vh,330px));margin:0 auto;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#flyScene svg{display:block;width:100%}#flyAir{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}#flyAir:focus{outline:none}#flyAir:focus-visible{outline:3px solid #ffb84a;outline-offset:-3px}#flyDo{position:absolute;left:10px;right:10px;bottom:8px;pointer-events:none}#flyDo button{pointer-events:auto;touch-action:manipulation;box-shadow:0 3px 12px #0007}#flyTemper{display:flex;align-items:center;gap:10px;margin:6px 0 0}#flyTemper div{flex:1;height:14px;border-radius:7px;background:#ece2f0;overflow:hidden}#flyMood{display:block;height:100%;background:#2f8a44}
@@ -1186,8 +1186,8 @@ function begin(name, bonus) {
   if (choreDue()) return openChore();
   if (bonus) enterBarrels(); else if (courseId === "barrels") setCourse(chosen);
   onResults = false; showHome(); $("bonus").hidden = true;
-  const gift = treat || S && (bonus || !S.done && S.course !== "barrels") && S.gift || ""; treat = ""; S = newRound(gift && gift !== "Unicorn" ? gift : name); S.gift = gift; S.own = name; rideNote();      // a gift lasts through restarts until the round is finished, and can stay for the bonus barrel race prints = []; for (const k in keys) keys[k] = false;
-  surprises(gift === "Unicorn");
+  const gift = bonus ? S?.gift || "" : gifted(); if (!bonus) treat = ""; S = newRound(gift || name); S.gift = gift; rideNote();      // a gift lasts through restarts until the round is finished, and can stay for the bonus barrel race prints = []; for (const k in keys) keys[k] = false;
+  surprises();
   $("panel").hidden = true; document.activeElement?.blur(); if (musicOn) startMusic();
 }
 
@@ -1201,8 +1201,9 @@ const PONY_JUDGES = ["Rider's feet touched the ground. Rider's feet never left t
 const pale = c => [1, 3, 5].every(i => parseInt(c.slice(i, i + 2), 16) > 200);
 const TREATS = {Unicorn:"a unicorn", Trots:"Sir Trots Alot", Taco:"Taco the Donkey"};      // nine taps on the logo lends you one of these for a ride, even if you haven't earned it yet
 let treat = "", pokes = 0;
-function surprises(magic) {      // what this round has in store
-  S.unicorn = Boolean(magic) || S.name === "Unicorn"; S.stain = pale(HORSES[S.name].coat) && Math.random() < .25; S.shoe = Math.random() < .08; S.railAt = 7 + Math.random() * 5; S.bagAt = Math.random() < .3 ? 6 + Math.random() * 14 : Infinity; $("rail").textContent = "";
+const gifted = () => treat || S && !S.done && S.course !== "barrels" && S.gift || "";      // the surprise animal that is waiting, or being ridden now. The main page shows only that one
+function surprises() {      // what this round has in store
+  S.unicorn = S.name === "Unicorn"; S.stain = pale(HORSES[S.name].coat) && Math.random() < .25; S.shoe = Math.random() < .08; S.railAt = 7 + Math.random() * 5; S.bagAt = Math.random() < .3 ? 6 + Math.random() * 14 : Infinity; $("rail").textContent = "";
   if (Math.random() < .4) { S.hushAt = 4.5; $("rail").textContent = S.name in WRONG_NAMES ? `"Now in the ring: ${oneOf(WRONG_NAMES[S.name])}! Sorry, ${horseName(S.name)}."` : `"Now in the ring: something starting with ${horseName(S.name)[0].toUpperCase()}!"`; }      // the announcer
 }
 function ringside(dt) {      // shouts from the rail, and the plastic bag
@@ -1233,7 +1234,7 @@ $("scene").onclick = e => {      // keep poking the horse and see what happens
 let taps = 0, tapped = 0;
 $("logo").onclick = () => {      // nine taps on the Cloud 9 logo
   const now = performance.now(); taps = now - tapped < 1500 ? taps + 1 : 1; tapped = now; if (taps < 9) return;
-  taps = 0; treat = oneOf(Object.keys(TREATS)); $("rain")?.remove(); const rain = document.createElement("div"); rain.id = "rain"; const carrot = newDrive ? carrotArt() : JUNK.find(j => j.name === "Carrot").art;
+  taps = 0; treat = oneOf(Object.keys(TREATS)); portraits(); $("rain")?.remove(); const rain = document.createElement("div"); rain.id = "rain"; const carrot = newDrive ? carrotArt() : JUNK.find(j => j.name === "Carrot").art;
   rain.innerHTML = Array.from({length:44}, (_, i) => `<svg viewBox="-34 -38 68 76" style="left:${(i * 37.7) % 100}%;animation-delay:${((i * 13) % 44 / 18).toFixed(2)}s">${carrot}</svg>`).join("") + `<b role="status">Cloud 9! It's raining carrots, and your next ride is ${TREATS[treat]}!</b>`; document.body.append(rain); setTimeout(() => rain.remove(), 5400);
 };
 let late = 0;
@@ -1252,12 +1253,12 @@ $("fiveMore").onclick = () => {      // barn time
 // ===== OFF TO THE ARENA: the rider arrives by golf cart or scooter =====
 let arriving = 0;
 function rideOver(name) {
-  if (!openTo(name)) return;
-  if (name in EARNED && !met.includes(name)) { const warming = $("card").classList.contains("warming"); return meet(name, "Let's ride!", () => { showHome(); if (warming) $("card").classList.add("warming"); rideOver(name); }); }
+  const lent = name === gifted(); if (!lent && !openTo(name)) return;
+  if (!lent && name in EARNED && !met.includes(name)) { const warming = $("card").classList.contains("warming"); return meet(name, "Let's ride!", () => { showHome(); if (warming) $("card").classList.add("warming"); rideOver(name); }); }
   if ($("card").classList.contains("warming")) return startWarm(name);
   if (choreDue()) return openChore();
   if (needsCourse()) return;
-  begin(name); name = S.name; if (!ARRIVE_SECONDS) return;
+  begin(name); if (!ARRIVE_SECONDS) return;
   arrived(); const mine = owns("cart"), cart = mine || Math.random() < .5;
   arriveScene(name, courseId, mine ? "fancy" : cart ? "cart" : "scooter"); for (const part of [.53, .75]) yaps.push(setTimeout(yap, ARRIVE_SECONDS * 1000 * part));
   const luck = Math.random(), pals = !newDogs || luck >= .5 ? [] : luck < .15 ? [...DOGS] : [looseDog()], trip = ARRIVE_SECONDS + pals.length * .6; if (pals.length) palsJoin(pals);      // on half the rides, one or both of them come too
@@ -2012,8 +2013,9 @@ function sidePortrait(n) {      // the horse from the side, wearing whatever it 
   if (i.dataset.key !== key) { i.dataset.key = key; i.innerHTML = `<svg viewBox="30 2 326 246" aria-hidden="true">${artShade(188, 239, 136, 9)}${artHorse(h)}${artTack(h)}</svg>`; }
 }
 function showFriends() {      // the ones that have to be earned: hidden, a mystery, or ready to ride
-  let left = 0; for (const n in EARNED) { const b = $(n.toLowerCase()), on = openTo(n), more = EARNED[n] - courseRides; if (n === "Taco" && !TACO_ON && !on) { b.hidden = true; continue; } b.hidden = !on && (!PONY_ON || left > 0); if (!on) left++; b.classList.toggle("locked", !on); b.classList.toggle("fresh", on && !met.includes(n)); b.setAttribute("aria-disabled", !on); b.querySelector("span").textContent = on ? horseName(n) : "???"; if (!on) $("best" + n).textContent = more === 1 ? "1 more ride to meet this one" : more + " more rides to meet this one"; }
+  const lent = gifted(); let left = 0; for (const n in EARNED) { const b = $(n.toLowerCase()), on = openTo(n) || n === lent, more = EARNED[n] - courseRides; if (n === "Taco" && !TACO_ON && !on) { b.hidden = true; continue; } b.hidden = !on && (!PONY_ON || left > 0); if (!on) left++; b.classList.toggle("locked", !on); b.classList.toggle("fresh", on && n !== lent && !met.includes(n)); b.setAttribute("aria-disabled", !on); b.querySelector("span").textContent = on ? horseName(n) : "???"; if (!on) $("best" + n).textContent = more === 1 ? "1 more ride to meet this one" : more + " more rides to meet this one"; }
   const shown = [...$("pick").children].filter(b => !b.hidden); shown.forEach((b, i) => b.classList.toggle("wide", shown.length % 2 === 1 && i === shown.length - 1)); $("pick").style.setProperty("--cols", shown.length === 6 ? 3 : shown.length === 5 ? 5 : 4);
+  $("card").classList.toggle("lent", Boolean(lent)); for (const b of $("pick").children) b.classList.toggle("only", b.id === lent.toLowerCase()); if (lent) $("best" + lent).textContent = "Your surprise ride!";
 }
 function drawBows(box, then) {      // the pony's ribbon colours, chosen once, when you meet
   box.className = "bows"; box.innerHTML = `<p>Pick his ribbon colour. You only choose once!</p>` + Object.entries(BOWS).map(([n, c]) => `<button type="button" data-bow="${n}" aria-label="${n} ribbons" aria-pressed="${n === bows}" style="background:${c === "rainbow" ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : c}"></button>`).join("");
@@ -4546,7 +4548,7 @@ function pause() {
   if (!riding()) return;
   letGo();
   $("logo").style.display = "none";
-  $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
+  $("title").textContent = "Retire from this round?"; $("text").textContent = S.course === "barrels" ? "The clock is paused. This is your one go at the barrels, so choosing a horse now gives it up." : S.gift ? "The clock is paused. Start again, choose a different rider, or keep riding." : "The clock is paused. Start again, choose a different rider and horse, or keep riding.";
   fillMenus(); $("warn").hidden = !S.entry?.n; if (S.entry?.n) $("warn").textContent = "Careful! This is prize ride " + S.entry.n + " of " + ENTRIES + ". If you retire or restart now, it counts as one of your " + ENTRIES + " rides for the prize money and gets no score.";
   $("again").hidden = S.course === "barrels";
   onResults = false; showHome(); $("paused").hidden = false; $("goWarm").hidden = true; $("panel").hidden = false; $("panel").scrollTop = 0;
@@ -4654,14 +4656,14 @@ $("makerDelete").onclick = () => {
 };
 showMade();
 $("resume").onclick = () => { setRider(S.rider); S.course === "barrels" ? enterBarrels() : setCourse(S.course); $("panel").hidden = true; document.activeElement?.blur(); };
-$("again").onclick = () => begin(S.own || S.name);
+$("again").onclick = () => begin(S.name);
 function chooseRide() {      // from the results to choosing a course, rider and horse
   onResults = false; showHome(); $("paused").hidden = $("warn").hidden = true; $("logo").style.display = "";
   $("goWarm").hidden = !warmOpen; $("title").textContent = S ? "Choose your next ride" : "Cloud 9 Jumpers"; if (S) $("text").textContent = "Pick your course and rider, then tap a horse to set off.";
   fillMenus(); showBest(); portraits(); $("panel").scrollTop = 0; showPay();
 }
 $("rideAgain").onclick = () => choreDue() ? openChore() : chooseRide();
-$("bonus").onclick = () => { setRider(S.rider); begin(S.own || S.name, true); };
+$("bonus").onclick = () => { setRider(S.rider); begin(S.name, true); };
 
 // ===== THE TACK SHOP: spend prize money on things to wear, and keep them in the tack room. It never changes a score =====
 const shopTest = ["shop", "art"].includes(new URLSearchParams(location.search).get("try")), shopOpen = SHOP_ON || shopTest;
